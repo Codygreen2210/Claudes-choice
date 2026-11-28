@@ -185,9 +185,12 @@ def frame(f):
     WATER_MAP.inputs['Location'].default_value = (0.04 * t + 0.9 * max(0.0, t - T_RIVER) * smooth(T_RIVER, T_RIVER + 0.5, t), 0.02 * t, 0.15 * t)
     for k, o in enumerate(RIPS7):
         t0 = (T_STATUE if k < 2 else T_RIVER + 0.25 * (k - 2)); d = t - t0 - 0.12 * (k % 2)
-        if d < 0 or d > 1.4: o.location = FAR; continue
-        c_ = Vector((X7 + (0.0 if k < 2 else -0.45 + 0.3 * (k - 2)), Y7 + (0.0 if k < 2 else 0.12 * ((k % 2) * 2 - 1)), 0.292))
-        o.location = c_; r_ = 0.12 + 0.35 * d; o.scale = (r_, r_ * 0.85, 1)
+        if d < 0 or d > 1.0: o.location = FAR; continue
+        # rings stay inside the water (inner pool: x +-0.69, y +-0.34)
+        c_ = Vector((X7 + (0.0 if k < 2 else -0.36 + 0.24 * (k - 2)), Y7 + (0.0 if k < 2 else 0.12 * ((k % 2) * 2 - 1)), 0.292))
+        o.location = c_
+        if k < 2: r_ = 0.38 + 0.28 * d; o.scale = (r_, r_ * 0.48, 1)
+        else: r_ = 0.1 + 0.2 * d; o.scale = (r_, r_ * 0.7, 1)
     for k, o in enumerate(SPL7):
         d = t - T_STATUE
         if not 0 < d < 0.7: o.location = FAR; continue

@@ -54,7 +54,7 @@ M_SEA = noisy(mat('sea', (0.08, 0.22, 0.38), 0.5), 4.0, 0.15); M_LAND = noisy(ma
 M_BLUEP = noisy(mat('bluep', (0.03, 0.12, 0.32), 0.7), 5.0, 0.12); M_CHALK = mat('chalk', (0.85, 0.9, 0.95), 0.6)
 M_SQ1 = mat('sq1', (0.75, 0.68, 0.52), 0.4); M_SQ2 = mat('sq2', (0.16, 0.09, 0.05), 0.4)
 M_PAWNW = mat('pawnw', (0.82, 0.78, 0.68), 0.35, coat=0.3); M_PAWNB = noisy(mat('pawnb', (0.35, 0.2, 0.09), 0.4, coat=0.3), 20.0, 0.3)
-M_FLAME = emis('flame', (1.0, 0.42, 0.06), 9.0); M_FLAME2 = emis('flame2', (1.0, 0.8, 0.25), 12.0)
+M_FLAME = emis('flame', (1.0, 0.16, 0.0), 1.8); M_FLAME2 = emis('flame2', (1.0, 0.42, 0.02), 2.4)
 M_STEAM = mat('steam', (0.85, 0.85, 0.85), 0.95, alpha=0.14); M_STEAM.blend_method = 'BLEND'
 M_RING = emis_mix('ringm', (1.0, 0.75, 0.35), 6.0, 'fade')
 M_WATER = mat('water', (0.06, 0.25, 0.32), 0.04, trans=0.15, ior=1.33, coat=0.6)
@@ -308,7 +308,7 @@ HELM5 = empty('helm5', HALL)
 lathe('hl5d', [(0.0, 0.12), (0.05, 0.118), (0.085, 0.1), (0.1, 0.06), (0.105, 0.0), (0.112, -0.005), (0.112, 0.0), (0.0, 0.0)], 32, M_STEEL, HELM5).scale = (1.0, 1.12, 1.0)
 for sx in (-1, 1): box(f'hl5c{sx}', (0.012, 0.06, 0.08), (0.1 * sx, -0.03, -0.035), M_BRASS, rot=(0, R(-8 * sx), 0), parent=HELM5)
 tube('hl5r', [(0, 0.11, 0.11), (0, 0.04, 0.17), (0, -0.05, 0.16), (0, -0.1, 0.11)], 0.022, M_REDV, HELM5, seg=10)
-HELM5_REST = Vector((X5 - 0.36, Y5 - 0.27, TOP5 + 0.006 + 0.005)); HELM5.location = (0, 0, -60)
+HELM5_REST = Vector((X5 + 0.42, Y5 - 0.1, TOP5 + 0.006 + 0.005)); HELM5.location = (0, 0, -60)
 wall_sign('sg5', X5, 2.35, 'THE REAL BULL', 1.4, 0.4, 0.14)
 track_spot('e5', X5, (X5, Y5, 0.85), 950, ang=44)
 
