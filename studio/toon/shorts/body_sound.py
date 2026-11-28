@@ -5058,6 +5058,11 @@ elif name == 'bull3d':
     for t0, d0 in ((T_CARRY, 1.1), (T_BACK, 1.0)):
         put('whoosh', t0, -14, seed=int(t0) % 9); ticks(t0, t0 + d0, 7.0, -14, f0=700, f1=1400); put('chess', t0 + d0, -12, seed=3)
     put('pop', T_YEAR10, -13, seed=10); put('ding', T_YEAR10 + 0.03, -17, seed=11)
+    # ---- fills for the gaps the final check found: a clock ticking back the years, a page turn between the lines, a riser into the twist
+    ticks(T_YEAR1 + 0.25, T_BUST - 0.15, 5.0, -19, 1500, 2600); put('whoosh airy', T_BUST - 0.6, -17, seed=41)
+    put('page', B[7] + 1.38, -11, seed=9); put('whoosh airy', B[7] + 1.5, -13, seed=42); noise(B[7] + 1.35, B[7] + 1.95, 180, 1400, -11, swell=[0.3, 1.0, 0.4]); put('thud', B[7] + 1.6, -12, seed=5, dur=0.4)
+    put('pop', B[7] + 1.8, -15, seed=7)
+    put('riser', B[9] + 0.42, -14, seed=3, dur=0.7); put('impact', B[9] + 0.45, -16, seed=4)
     put('whoosh airy', T_HELM - 0.32, -15, seed=48); put('metal', T_HELM, -9, seed=14, dur=0.6); put('thud', T_HELM + 0.01, -14, seed=1, dur=0.4)
     # ---- the writer: the spot comes up; the scroll unrolls
     put('whoosh', B[11] - 0.12, -14, seed=25); put('switch', T_WRITER - 0.1, -13, seed=2); put('magic', T_WRITER + 0.1, -18, seed=5)
