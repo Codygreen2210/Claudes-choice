@@ -1,0 +1,24 @@
+total 2068
+drwxr-xr-x 2 runner runner   4096 Nov 28 23:07 .
+drwxr-xr-x 4 runner runner   4096 Nov 28 23:07 ..
+-rw-r--r-- 1 runner runner 298481 Nov 28 23:07 clip_01310.mp4
+-rw-r--r-- 1 runner runner 192409 Nov 28 23:07 clip_01320.mp4
+-rw-r--r-- 1 runner runner 180346 Nov 28 23:07 clip_01330.mp4
+-rw-r--r-- 1 runner runner 179968 Nov 28 23:07 clip_01340.mp4
+-rw-r--r-- 1 runner runner 173115 Nov 28 23:07 clip_01350.mp4
+-rw-r--r-- 1 runner runner 161987 Nov 28 23:07 clip_01360.mp4
+-rw-r--r-- 1 runner runner 194079 Nov 28 23:07 clip_01370.mp4
+-rw-r--r-- 1 runner runner 268154 Nov 28 23:07 clip_01380.mp4
+-rw-r--r-- 1 runner runner 233166 Nov 28 23:07 clip_01390.mp4
+-rw-r--r-- 1 runner runner 168042 Nov 28 23:07 clip_01400.mp4
+-rw-r--r-- 1 runner runner      0 Nov 28 23:07 files.txt
+-rw-r--r-- 1 runner runner    763 Nov 28 23:07 log_1310.txt
+-rw-r--r-- 1 runner runner    763 Nov 28 23:07 log_1320.txt
+-rw-r--r-- 1 runner runner    763 Nov 28 23:07 log_1330.txt
+-rw-r--r-- 1 runner runner    763 Nov 28 23:07 log_1340.txt
+-rw-r--r-- 1 runner runner    763 Nov 28 23:07 log_1350.txt
+-rw-r--r-- 1 runner runner    763 Nov 28 23:07 log_1360.txt
+-rw-r--r-- 1 runner runner    763 Nov 28 23:07 log_1370.txt
+-rw-r--r-- 1 runner runner    763 Nov 28 23:07 log_1380.txt
+-rw-r--r-- 1 runner runner    764 Nov 28 23:07 log_1390.txt
+-rw-r--r-- 1 runner runner    763 Nov 28 23:07 log_1400.txt
