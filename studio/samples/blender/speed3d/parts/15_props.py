@@ -105,7 +105,7 @@ for sx in (-1, 1):
         bevel(cyl, 0.05, 3)
         prim('cylinder', f'car_rim{sx}{wy}', M_RIM, CAR, loc=(sx * 0.93, wy, 0.33), rot=(0, R(90), 0), radius=0.22, depth=0.02, vertices=10)
 for o_ in [c for c in S.objects if c.parent == CAR]: o_.location.z -= 0.6
-NOSE['car'] = nose_hit(car_st, 0.4, -0.6)
+NOSE['car'] = nose_hit(car_st, 0.4, -0.6) + Vector((0, 0, 0.015))     # ride 1.5 cm over the hood skin so camera shake never dips the lens inside it
 
 # ================================================================ 2. the baseball: white leather, red stitched seam, spins backwards
 M_LEATHER = noisy(mat('leather', (0.86, 0.83, 0.76), 0.62, sheen=0.3), 300, 0.12, 0.12)

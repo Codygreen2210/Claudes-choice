@@ -338,7 +338,7 @@ for sx in (-1, 1):
         bevel(cyl, 0.05, 3)
         prim('cylinder', f'car_rim{sx}{wy}', M_RIM, CAR, loc=(sx * 0.93, wy, 0.33), rot=(0, R(90), 0), radius=0.22, depth=0.02, vertices=10)
 for o_ in [c for c in S.objects if c.parent == CAR]: o_.location.z -= 0.6
-NOSE['car'] = nose_hit(car_st, 0.4, -0.6)
+NOSE['car'] = nose_hit(car_st, 0.4, -0.6) + Vector((0, 0, 0.015))     # ride 1.5 cm over the hood skin so camera shake never dips the lens inside it
 
 # ================================================================ 2. the baseball: white leather, red stitched seam, spins backwards
 M_LEATHER = noisy(mat('leather', (0.86, 0.83, 0.76), 0.62, sheen=0.3), 300, 0.12, 0.12)
@@ -792,11 +792,13 @@ def frame(f):
             # the slow-motion bullet drags a faint trace of bent air behind it (the 'bullet trace' shooters see)
             STREAK.location = L['P'] + L['look'] * EPS + L['dir'] * (d - EPS + 0.03); STREAK.rotation_mode = 'QUATERNION'; STREAK.rotation_quaternion = L['q']
             STREAK.scale = (0.0016, 1.6, 0.0016); STREAK['glow'] = 0.25; continue
-        continue      # real motion blur now draws the real-speed run (see 85_blur.py)
+        if L['nm'] != 'meteor': continue      # real motion blur draws the other real-speed runs (see 85_blur.py)
+        # the meteor is a speck kilometres off: a glowing fireball streak so you can see it coming
         if d is None or mode_at(L, t) != 'real' or d < 3: continue
         ln_ = min(L['v'] / FPS, d * 0.9); r_ = max(0.002, d * (0.0007 if L['nm'] == 'bullet' else 0.004))
         STREAK.location = L['P'] + L['dir'] * d; STREAK.rotation_mode = 'QUATERNION'; STREAK.rotation_quaternion = L['q']
-        STREAK.scale = (r_, ln_, r_); STREAK['glow'] = 1.0 if L['nm'] == 'meteor' else 0.6
+        g_ = 1.0 - d / L['Dreal']; r_ *= 1.0 + 3.0 * g_ * g_          # the fireball swells and brightens as it closes in
+        STREAK.scale = (r_, ln_, r_); STREAK['glow'] = 1.0 + 2.0 * g_
     # ---- the shooting star far off (line 13): a slow streak across the high sky
     s_ = smooth(T_STAR - 0.3, T_STAR + 1.6, t)
     if T_STAR - 0.3 < t < T_STAR + 2.0:
