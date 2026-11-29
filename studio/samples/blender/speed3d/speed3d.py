@@ -750,7 +750,7 @@ def place(L, d, t):
 
 
 def frame(f):
-    t = f / FPS; S.frame_set(f)
+    t = f / FPS; S.frame_set(int(math.floor(f)), subframe=f - math.floor(f))
     # ---- sky and light
     el = sun_el(t); night = smooth(R(3), R(-9), el) if el < R(3) else 0.0
     try: sky.sun_elevation = el; sky.sun_rotation = SUN_ROT
@@ -792,6 +792,7 @@ def frame(f):
             # the slow-motion bullet drags a faint trace of bent air behind it (the 'bullet trace' shooters see)
             STREAK.location = L['P'] + L['look'] * EPS + L['dir'] * (d - EPS + 0.03); STREAK.rotation_mode = 'QUATERNION'; STREAK.rotation_quaternion = L['q']
             STREAK.scale = (0.0016, 1.6, 0.0016); STREAK['glow'] = 0.25; continue
+        continue      # real motion blur now draws the real-speed run (see 85_blur.py)
         if d is None or mode_at(L, t) != 'real' or d < 3: continue
         ln_ = min(L['v'] / FPS, d * 0.9); r_ = max(0.002, d * (0.0007 if L['nm'] == 'bullet' else 0.004))
         STREAK.location = L['P'] + L['dir'] * d; STREAK.rotation_mode = 'QUATERNION'; STREAK.rotation_quaternion = L['q']
@@ -812,6 +813,33 @@ def frame(f):
             if tn < t < tn + 0.6: cp = cp - L['dir'] * 0.012 * math.sin(math.pi * (t - tn) / 0.6) + shake(t, 0.004, 4.0, 15.0) * math.exp(-(t - tn) * 8)
     look(cp, ct, lens, 8.0)
     bpy.context.view_layer.update()
+# ================================================================ motion blur. Everything here is placed by frame() in code, not by keyframes, so
+# Blender would see nothing moving and draw no blur. For each rendered frame we pose the scene a quarter frame before and after
+# (a 180-degree shutter, like a film camera), key every moving thing at those three times, then render: Cycles blurs along the keys.
+S.render.use_motion_blur = True; S.render.motion_blur_shutter = 0.5
+try: S.render.motion_blur_position = 'CENTER'
+except Exception: pass
+try: bpy.context.preferences.edit.keyframe_new_interpolation_type = 'LINEAR'
+except Exception: pass
+MOVERS = [CAM, CAR, BALL, BALLS, TRAIN, LINER, JET, BUL, BULS, MET, METS, STREAK, SSTAR] + TIRES + FANS + SPARKS
+for o in MOVERS:
+    try: o.cycles.motion_steps = 3 if o in (BALLS, BULS, METS) or o in FANS or o in TIRES else 1     # spinning things get a curved blur
+    except Exception: pass
+def _rot_path(o): return 'rotation_quaternion' if o.rotation_mode == 'QUATERNION' else 'rotation_euler'
+def frame_blur(f):
+    for o in MOVERS: o.animation_data_clear()
+    for sub in (-0.25, 0.25, 0.0):                     # the open and close of the shutter, then the frame itself last
+        frame(f + sub)
+        for o in MOVERS:
+            for path in ('location', _rot_path(o), 'scale'): o.keyframe_insert(path, frame=f + sub)
+    for o in MOVERS:
+        ad = o.animation_data
+        if ad and ad.action:
+            try: fcs = ad.action.fcurves
+            except Exception: fcs = [fc for ly in ad.action.layers for st in ly.strips for cb in st.channelbags for fc in cb.fcurves]
+            for fc in fcs:
+                for kp in fc.keyframe_points: kp.interpolation = 'LINEAR'
+    S.frame_set(int(f)); frame(f)
 # ================================================================ CAMCHECK=1: fly the camera through every frame and report any frame where it comes within 6 cm of a prop's box
 if os.environ.get('CAMCHECK'):
     N_ = int(round(TOTAL * FPS)); skip = ('hfloor', 'hback', 'hfront', 'hleft', 'hright', 'hceil', 'hwains', 'hrail', 'rail')
@@ -838,5 +866,5 @@ if __name__ == '__main__':
         J = STRIDE['jobs']; job = a.f0 // STRIDE['ch']; todo = list(range(job, N_, J)); names = [a.f0 + i for i in range(len(todo))]
     else: todo = list(range(a.f0, min(a.f1, N_))); names = todo
     for f, nm in zip(todo, names):
-        frame(f); S.render.filepath = os.path.join(a.out, f'f_{nm:05d}.png'); bpy.ops.render.render(write_still=True); print('frame', f, '->', nm, flush=True)
+        frame_blur(f); S.render.filepath = os.path.join(a.out, f'f_{nm:05d}.png'); bpy.ops.render.render(write_still=True); print('frame', f, '->', nm, flush=True)
 

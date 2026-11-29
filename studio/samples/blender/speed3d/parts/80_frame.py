@@ -51,7 +51,7 @@ def place(L, d, t):
 
 
 def frame(f):
-    t = f / FPS; S.frame_set(f)
+    t = f / FPS; S.frame_set(int(math.floor(f)), subframe=f - math.floor(f))
     # ---- sky and light
     el = sun_el(t); night = smooth(R(3), R(-9), el) if el < R(3) else 0.0
     try: sky.sun_elevation = el; sky.sun_rotation = SUN_ROT
@@ -93,6 +93,7 @@ def frame(f):
             # the slow-motion bullet drags a faint trace of bent air behind it (the 'bullet trace' shooters see)
             STREAK.location = L['P'] + L['look'] * EPS + L['dir'] * (d - EPS + 0.03); STREAK.rotation_mode = 'QUATERNION'; STREAK.rotation_quaternion = L['q']
             STREAK.scale = (0.0016, 1.6, 0.0016); STREAK['glow'] = 0.25; continue
+        continue      # real motion blur now draws the real-speed run (see 85_blur.py)
         if d is None or mode_at(L, t) != 'real' or d < 3: continue
         ln_ = min(L['v'] / FPS, d * 0.9); r_ = max(0.002, d * (0.0007 if L['nm'] == 'bullet' else 0.004))
         STREAK.location = L['P'] + L['dir'] * d; STREAK.rotation_mode = 'QUATERNION'; STREAK.rotation_quaternion = L['q']
