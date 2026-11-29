@@ -707,22 +707,22 @@ track_spot('e5', X5, (X5, Y5, 1.1), 1000, ang=46)
 
 # ================================================================ exhibit 6: the family name - a letter to France; NO; they change their own (x = 20.8)
 X6, Y6 = 20.8, 4.05
-TOP6 = table('tab6', X6, Y6, 1.4, 0.75)
-FAM6 = [figure('fam6a', 'man', M_COAT[0], (X6 - 0.44, Y6 + 0.05, TOP6), 1.6), figure('fam6b', 'lady', M_DRESS[4], (X6 - 0.28, Y6 + 0.06, TOP6), 1.6),
-        figure('fam6c', 'lady', M_DRESS[2], (X6 - 0.36, Y6 - 0.06, TOP6), 1.05)]
-NS6 = empty('ns6', HALL, loc=(X6 - 0.36, Y6 - 0.2, TOP6))
+TOP6 = table('tab6', X6, Y6, 1.1, 0.7)
+FAM6 = [figure('fam6a', 'man', M_COAT[0], (X6 - 0.32, Y6 + 0.08, TOP6), 2.3), figure('fam6b', 'lady', M_DRESS[4], (X6 - 0.15, Y6 + 0.1, TOP6), 2.3),
+        figure('fam6c', 'lady', M_DRESS[2], (X6 - 0.05, Y6 + 0.0, TOP6), 1.5)]
+NS6 = empty('ns6', HALL, loc=(X6 - 0.25, Y6 - 0.24, TOP6)); NS6.scale = (1.1, 1.1, 1.1)
 for sx in (-1, 1): tube(f'ns6p{sx}', [(0.1 * sx, 0, 0), (0.1 * sx, 0, 0.12)], 0.004, M_WOODDK, NS6, seg=6)
 NSB6 = empty('ns6b', NS6, loc=(0, 0, 0.1))
 box('ns6bd', (0.26, 0.014, 0.06), (0, 0, 0), M_WOOD, bv=0.003, parent=NSB6)
 text3d('ns6f', 'GUILLOTIN', 0.032, (0, -0.009, 0), (R(90), 0, 0), M_GILT, NSB6, extrude=0.001)
 text3d('ns6k', 'NEW NAME', 0.032, (0, 0.009, 0), (R(90), 0, R(180)), M_GILT, NSB6, extrude=0.001)
-box('desk6', (0.26, 0.14, 0.09), (X6 + 0.36, Y6 + 0.02, TOP6 + 0.045), M_WOODDK, bv=0.004, parent=HALL)
-OFF6 = figure('off6', 'official', M_OFFC, (X6 + 0.36, Y6 + 0.14, TOP6), 1.6)
+box('desk6', (0.3, 0.16, 0.12), (X6 + 0.27, Y6 + 0.0, TOP6 + 0.06), M_WOODDK, bv=0.004, parent=HALL)
+OFF6 = figure('off6', 'official', M_OFFC, (X6 + 0.27, Y6 + 0.15, TOP6), 2.3)
 LET6 = empty('let6', HALL)
 box('let6p', (0.15, 0.004, 0.1), (0, 0, 0), M_PARCH, parent=LET6)
 text3d('let6t', 'PLEASE RENAME\nTHE MACHINE', 0.014, (0, -0.003, 0.016), (R(90), 0, 0), M_INK, LET6, extrude=0.0005)
 for k in range(2): box(f'let6l{k}', (0.1, 0.002, 0.003), (0, -0.003, -0.022 - 0.012 * k), M_GREY, parent=LET6)
-LET6_A = Vector((X6 - 0.34, Y6 - 0.08, TOP6 + 0.2)); LET6_B = Vector((X6 + 0.36, Y6 - 0.075, TOP6 + 0.15))
+LET6_A = Vector((X6 - 0.2, Y6 - 0.06, TOP6 + 0.28)); LET6_B = Vector((X6 + 0.29, Y6 - 0.1, TOP6 + 0.14))
 LET6.location = (0, 0, -60)
 NO6 = stamp_text('no6', 'NO', 0.06, (0, -0.005, -0.004), (R(90), 0, R(-10)), M_STAMP, LET6)
 wall_sign('sg6', X6, 2.4, 'THE FAMILY NAME', 1.6, 0.4, 0.14)
@@ -818,8 +818,8 @@ CK = [
     key(B[6] - 0.15, (X4 + 0.02, 2.92, 1.6), (X4, 5.3, 1.62), 26),
     key(B[6] + 0.7, (X5 - 0.02, Y5 - 1.6, 1.2), (X5 - 0.02, Y5, 1.05), 26),                   # myth 2: the rumour and the headstone
     key(B[7] - 0.15, (X5 + 0.01, Y5 - 1.56, 1.2), (X5 - 0.01, Y5, 1.05), 26),
-    key(B[7] + 0.7, (X6 - 0.02, Y6 - 1.3, TOP6 + 0.46), (X6 - 0.02, Y6, TOP6 + 0.18), 28),   # the family name
-    key(B[8] - 0.15, (X6 + 0.01, Y6 - 1.26, TOP6 + 0.46), (X6, Y6, TOP6 + 0.18), 28),
+    key(B[7] + 0.7, (X6 - 0.02, Y6 - 1.12, TOP6 + 0.4), (X6 - 0.02, Y6, TOP6 + 0.17), 27),   # the family name
+    key(B[8] - 0.15, (X6, Y6 - 1.08, TOP6 + 0.4), (X6 - 0.01, Y6, TOP6 + 0.17), 27),
     key(B[8] + 0.7, (X7, 3.25, 1.95), (X7, 5.3, 1.95), 26),                                    # the timeline
     key(T_STAR - 0.8, (X7 + 0.03, 3.3, 1.95), (X7, 5.3, 1.95), 26),
     key(T_STAR - 0.05, (XT7 - 0.02, YT7 - 1.1, TOP7 + 0.45), (XT7, YT7, TOP7 + 0.12), 26),      # the reel, the ticket, the popcorn
