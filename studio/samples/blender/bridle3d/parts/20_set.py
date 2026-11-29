@@ -95,11 +95,11 @@ def wall_sign(name, x, z, body, w=1.6, h=0.42, size=0.2, m_bg=None, m_txt=None, 
     text3d(name + 't', body, size, (0, -0.012, 0), (R(90), 0, 0), m_txt or M_GILT, P_, extrude=0.003); return P_
 
 
-def tent_card(name, loc, body, size, m_txt, w=0.24, h=0.12, rz=0.0, m_card=None):
+def tent_card(name, loc, body, size, m_txt, w=0.24, h=0.12, rz=0.0, m_card=None, fwd=0.009):
     """a little folded card standing on a table, text on its front (-y) face; pivot at its base"""
     c_ = empty(name, HALL, loc=loc); c_.rotation_euler = (0, 0, rz)
     for s_ in (-1, 1): box(f'{name}{s_}', (w, 0.004, h), (0, s_ * h * 0.2, h * 0.48), m_card or M_PAPER, rot=(R(-12 * s_), 0, 0), parent=c_)
-    text3d(name + 't', body, size, (0, -h * 0.2 - 0.009, h * 0.47), (R(78), 0, 0), m_txt, c_, extrude=0.001); return c_
+    text3d(name + 't', body, size, (0, -h * 0.2 - fwd, h * 0.47), (R(78), 0, 0), m_txt, c_, extrude=0.001); return c_
 
 
 PLAT_Z = 0.12
@@ -219,13 +219,13 @@ track_spot('e2', X2, (X2, 5.0, 1.7), 950, ang=50)
 # ================================================================ exhibit 3: the first record - the stall, the official's scale, the town cross, an hourglass (x = 10.6)
 X3, Y3 = 10.6, 4.05
 TOP3 = table('tab3', X3, Y3, 1.3, 0.8)
-SX3 = X3 - 0.22
-box('stall3', (0.34, 0.15, 0.08), (SX3, Y3 + 0.1, TOP3 + 0.04), M_WOOD, bv=0.004, parent=HALL)
+SX3 = X3 - 0.15
+box('stall3', (0.3, 0.13, 0.08), (SX3, Y3 + 0.14, TOP3 + 0.04), M_WOOD, bv=0.004, parent=HALL)
 for sx in (-1, 1):
-    for sy in (0, 1): tube(f'stp3{sx}{sy}', [(SX3 + 0.16 * sx, Y3 + 0.03 + 0.16 * sy, TOP3), (SX3 + 0.16 * sx, Y3 + 0.03 + 0.16 * sy, TOP3 + 0.27)], 0.004, M_WOODDK, HALL, seg=6)
-OFF3 = figure('off3', 'official', M_OFFC, (SX3 - 0.07, Y3 + 0.24, TOP3), 1.5)
+    for sy in (0, 1): tube(f'stp3{sx}{sy}', [(SX3 + 0.14 * sx, Y3 + 0.08 + 0.13 * sy, TOP3), (SX3 + 0.14 * sx, Y3 + 0.08 + 0.13 * sy, TOP3 + 0.27)], 0.004, M_WOODDK, HALL, seg=6)
+OFF3 = figure('off3', 'official', M_OFFC, (SX3 - 0.06, Y3 + 0.27, TOP3), 1.5)
 # the balance scale on the stall: a post, a beam that tips, two pans on cords
-SC3 = Vector((SX3 + 0.06, Y3 + 0.07, TOP3 + 0.08))
+SC3 = Vector((SX3 + 0.05, Y3 + 0.12, TOP3 + 0.08))
 tube('scp3', [tuple(SC3), tuple(SC3 + Vector((0, 0, 0.12)))], 0.0035, M_BRASS, HALL, seg=8)
 box('scb3', (0.04, 0.03, 0.006), tuple(SC3 + Vector((0, 0, 0.003))), M_BRASS, parent=HALL)
 BEAM3 = empty('beam3', HALL, loc=tuple(SC3 + Vector((0, 0, 0.12))))
@@ -237,12 +237,12 @@ for sx in (-1, 1):
     lathe(f'pd3{sx}', [(0.0, -0.074), (0.03, -0.074), (0.034, -0.066), (0.03, -0.068), (0.0, -0.07)], 20, M_BRASS, pv)
     PANS3.append(pv)
 prim('cylinder', 'wt3', M_IRON, PANS3[0], loc=(0, 0, -0.064), vertices=12, radius=0.01, depth=0.012)
-LADY3 = figure('lady3', 'lady', M_SCOLD, (X3 - 0.02, Y3 - 0.1, TOP3), 1.4)
-LADY3_A = Vector((X3 - 0.02, Y3 - 0.1, TOP3)); LADY3_B = Vector((X3 + 0.14, Y3 + 0.02, TOP3))
+LADY3 = figure('lady3', 'lady', M_SCOLD, (X3 - 0.06, Y3 - 0.1, TOP3), 1.5)
+LADY3_A = Vector((X3 - 0.06, Y3 - 0.1, TOP3)); LADY3_B = Vector((X3 + 0.1, Y3 + 0.07, TOP3))
 MB3 = mini_bridle('mb3', LADY3, M_IRONB)
-BUB3 = bubble('bub3', (X3 + 0.04, Y3 - 0.14, TOP3 + 0.33), 'FAKE\nMEASURES!', 0.03, 0.22, 0.12, tail=-1)
+BUB3 = bubble('bub3', (X3 + 0.0, Y3 - 0.14, TOP3 + 0.35), 'FAKE\nMEASURES!', 0.03, 0.22, 0.12, tail=-1)
 # the town cross: steps, a shaft, a capital and a cross on top
-XC3 = Vector((X3 + 0.25, Y3 + 0.12, TOP3))
+XC3 = Vector((X3 + 0.19, Y3 + 0.18, TOP3))
 lathe('mc3s', [(0.0, 0.0), (0.11, 0.0), (0.11, 0.025), (0.08, 0.025), (0.08, 0.05), (0.055, 0.05), (0.055, 0.07), (0.0, 0.07)], 8, M_STONE, HALL, loc=tuple(XC3))
 prim('cylinder', 'mc3c', M_STONE, HALL, loc=tuple(XC3 + Vector((0, 0, 0.2))), vertices=12, radius=0.018, depth=0.26)
 lathe('mc3k', [(0.0, 0.33), (0.03, 0.33), (0.036, 0.345), (0.0, 0.35)], 12, M_STONE, HALL, loc=tuple(XC3))
@@ -257,7 +257,7 @@ for k in range(7):
     lk.rotation_quaternion = d_.to_track_quat('X', 'Z') @ Quaternion((1, 0, 0), R(90) * (k % 2)) @ Quaternion((0, 1, 0), R(90)); lk.scale = (1.0, 1.4, 1.0)
 CHAIN3.scale = (1e-4,) * 3
 # the hourglass that turns over for "an hour"
-HG3 = empty('hg3', HALL, loc=(X3 + 0.34, Y3 - 0.2, TOP3 + 0.075))
+HG3 = empty('hg3', HALL, loc=(X3 + 0.2, Y3 - 0.2, TOP3 + 0.075))
 for sz in (-1, 1): prim('cylinder', f'hg3d{sz}', M_WOODDK, HG3, loc=(0, 0, 0.068 * sz), vertices=16, radius=0.04, depth=0.012)
 for a_ in (0.5, 2.6, 4.7): tube(f'hg3r{a_}', [(0.033 * math.cos(a_), 0.033 * math.sin(a_), -0.064), (0.033 * math.cos(a_), 0.033 * math.sin(a_), 0.064)], 0.003, M_WOODDK, HG3, seg=6)
 lathe('hg3g', [(0.001, -0.062), (0.027, -0.06), (0.026, -0.03), (0.006, -0.004), (0.004, 0.0), (0.006, 0.004), (0.026, 0.03), (0.027, 0.06), (0.001, 0.062)], 24, M_GLASS, HG3)
@@ -301,7 +301,7 @@ NOTE5 = empty('note5', HALL)
 box('nt5p', (0.11, 0.004, 0.075), (0, 0, 0), M_PARCH, parent=NOTE5)
 text3d('nt5t', 'REQUEST', 0.017, (0, -0.003, 0.01), (R(90), 0, 0), M_INK, NOTE5, extrude=0.0005)
 for k in range(2): box(f'nt5l{k}', (0.07, 0.002, 0.003), (0, -0.003, -0.012 - 0.012 * k), M_GREY, parent=NOTE5)
-NOTE5_A = Vector((X5 - 0.17, Y5 - 0.06, TOP5 + 0.15)); NOTE5_B = Vector((X5 + 0.16, Y5 - 0.06, TOP5 + 0.13))
+NOTE5_A = Vector((X5 - 0.17, Y5 - 0.06, TOP5 + 0.15)); NOTE5_B = Vector((X5 + 0.21, Y5 - 0.14, TOP5 + 0.065))
 NOTE5.location = (0, 0, -60)
 OKS5 = stamp_text('ok5', 'YES', 0.04, (0, -0.005, -0.004), (R(90), 0, R(-10)), M_GREENINK, NOTE5)
 wall_sign('sg5', X5, 2.35, 'HUSBANDS COULD ASK', 1.8, 0.4, 0.13)
@@ -391,13 +391,15 @@ prim('uv_sphere', 'pin8h', M_STAMP, PIN8, loc=(0, -0.055, 0), segments=12, ring_
 PIN8_REST = Vector((*ll([(-74.2, 40.26)], *LL8)[0][:1], -0.03, *ll([(-74.2, 40.26)], *LL8)[0][1:]))        # Monmouth County, on the coast
 X8D, Y8D = X8 + 0.05, 3.75
 TOP8 = table('desk8', X8D, Y8D, 1.0, 0.6, 0.8)
-lathe('blk8', [(0.0, 0.0), (0.084, 0.0), (0.084, 0.035), (0.077, 0.042), (0.0, 0.042)], 32, M_WOODDK, HALL, loc=(X8D + 0.46 - 0.17 * 1.4, Y8D + 0.06, TOP8))
-GAV8 = empty('gav8', HALL, loc=(X8D + 0.46, Y8D + 0.06, TOP8 + 0.053 * 1.4)); GAV8.scale = (1.4, 1.4, 1.4)
+GAVP = empty('gavp', HALL, loc=(X8D + 0.43, Y8D - 0.08, TOP8 + 0.053 * 1.5)); GAVP.rotation_euler = (0, 0, R(-62))
+_gh = Vector((X8D + 0.43, Y8D - 0.08, 0)) + Quaternion((0, 0, 1), R(-62)) @ Vector((-0.17 * 1.5, 0, 0))
+lathe('blk8', [(0.0, 0.0), (0.09, 0.0), (0.09, 0.035), (0.082, 0.042), (0.0, 0.042)], 32, M_WOODDK, HALL, loc=(_gh.x, _gh.y, TOP8))
+GAV8 = empty('gav8', GAVP); GAV8.scale = (1.5, 1.5, 1.5)
 tube('gv8h', [(0, 0, 0), (-0.16, 0, 0.0)], 0.007, M_WOOD, GAV8, seg=10)
 prim('cylinder', 'gv8k', M_WOOD, GAV8, loc=(-0.17, 0, 0.0), rot=(R(90), 0, 0), vertices=20, radius=0.022, depth=0.09)
 for sy in (-1, 1): prim('cylinder', f'gv8b{sy}', M_BRASS, GAV8, loc=(-0.17, 0.03 * sy, 0.0), rot=(R(90), 0, 0), vertices=20, radius=0.0235, depth=0.008)
-CD8A = tent_card('cd8a', (X8D - 0.32, Y8D - 0.14, TOP8), '1970\nCHARGED', 0.04, M_INK, 0.26, 0.22)
-CD8B = tent_card('cd8b', (X8D - 0.02, Y8D - 0.14, TOP8), '1972\nTHROWN OUT', 0.04, M_STAMP, 0.3, 0.22)
+CD8A = tent_card('cd8a', (X8D - 0.22, Y8D - 0.14, TOP8), '1970\nCHARGED', 0.038, M_INK, 0.23, 0.22, fwd=0.03)
+CD8B = tent_card('cd8b', (X8D + 0.04, Y8D - 0.14, TOP8), '1972\nTHROWN OUT', 0.038, M_STAMP, 0.26, 0.22, fwd=0.03)
 CD8A.scale = (1e-4,) * 3; CD8B.scale = (1e-4,) * 3
 wall_sign('sg8', X8 + 0.12, 2.95, 'NEW JERSEY', 1.3, 0.38, 0.15)
 track_spot('e8', X8, (X8, 4.5, 1.2), 1000, ang=50)

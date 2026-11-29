@@ -13,18 +13,18 @@ H = HEADC
 CK = [
     key(0.0, H + Vector((0.5, -0.78, 0.12)), H + Vector((0.0, 0.0, -0.04)), 40),            # the bridle snaps shut on the head
     key(B[1] - 0.15, H + Vector((0.34, -0.86, 0.06)), H + Vector((0.0, 0.0, -0.05)), 40),
-    key(B[1] + 0.75, H + Vector((0.78, -0.06, 0.0)), H + Vector((0.0, -0.05, -0.05)), 46),   # side view: the plate on the tongue
-    key(B[2] - 0.15, H + Vector((0.76, -0.12, 0.01)), H + Vector((0.0, -0.05, -0.05)), 46),
+    key(B[1] + 0.75, H + Vector((0.86, -0.12, -0.04)), H + Vector((0.0, -0.06, -0.06)), 40),   # side view: the plate on the tongue
+    key(B[2] - 0.15, H + Vector((0.84, -0.18, -0.03)), H + Vector((0.0, -0.06, -0.06)), 40),
     key(B[2] + 0.7, (X1 + 0.02, Y1 - 0.95, TOP1 + 0.4), (X1 + 0.02, Y1, TOP1 + 0.2), 24),         # the three ladies
     key(B[3] - 0.15, (X1 + 0.03, Y1 - 0.91, TOP1 + 0.39), (X1 + 0.02, Y1, TOP1 + 0.2), 24),
     key(B[3] + 0.7, (X2, 2.55, 1.9), (X2, 5.3, 1.95), 26),                                   # Scotland, 1567
     key(B[4] - 0.15, (X2 + 0.02, 2.62, 1.9), (X2, 5.3, 1.95), 26),
-    key(B[4] + 0.7, (X3 + 0.0, Y3 - 1.08, TOP3 + 0.42), (X3 + 0.0, Y3, TOP3 + 0.15), 25),   # the stall, the cross, the hourglass
-    key(T_FIXED - 0.3, (X3 + 0.02, Y3 - 1.06, TOP3 + 0.42), (X3 + 0.02, Y3, TOP3 + 0.15), 25),
-    key(T_FIXED + 0.5, (X3 + 0.08, Y3 - 1.04, TOP3 + 0.41), (X3 + 0.08, Y3, TOP3 + 0.15), 25),
-    key(B[5] - 0.15, (X3 + 0.09, Y3 - 1.03, TOP3 + 0.41), (X3 + 0.09, Y3, TOP3 + 0.15), 25),
-    key(B[5] + 0.6, (X4 - 0.34, Y4 - 1.05, TOP4 + 0.42), (X4 - 0.3, Y4, TOP4 + 0.1), 28),      # through the street (we follow her)
-    key(B[6] - 0.15, (X4 + 0.22, Y4 - 1.02, TOP4 + 0.42), (X4 + 0.26, Y4, TOP4 + 0.1), 28),
+    key(B[4] + 0.7, (X3 + 0.01, Y3 - 0.82, TOP3 + 0.55), (X3 + 0.02, Y3 + 0.02, TOP3 + 0.09), 30),   # the stall, the cross, the hourglass
+    key(T_FIXED - 0.3, (X3 + 0.02, Y3 - 0.8, TOP3 + 0.55), (X3 + 0.02, Y3 + 0.02, TOP3 + 0.09), 30),
+    key(T_FIXED + 0.5, (X3 + 0.04, Y3 - 0.78, TOP3 + 0.55), (X3 + 0.04, Y3 + 0.02, TOP3 + 0.09), 30),
+    key(B[5] - 0.15, (X3 + 0.05, Y3 - 0.77, TOP3 + 0.55), (X3 + 0.04, Y3 + 0.02, TOP3 + 0.09), 30),
+    key(B[5] + 0.6, (X4 - 0.32, Y4 - 0.92, TOP4 + 0.36), (X4 - 0.3, Y4, TOP4 + 0.1), 31),      # through the street (we follow her)
+    key(B[6] - 0.15, (X4 + 0.22, Y4 - 0.9, TOP4 + 0.36), (X4 + 0.26, Y4, TOP4 + 0.1), 31),
     key(B[6] + 0.65, (X5 + 0.01, Y5 - 0.72, TOP5 + 0.38), (X5 + 0.01, Y5 + 0.05, TOP5 + 0.15), 26),   # the husband's request
     key(B[7] - 0.15, (X5 + 0.03, Y5 - 0.69, TOP5 + 0.38), (X5 + 0.01, Y5 + 0.05, TOP5 + 0.15), 26),
     key(B[7] + 0.7, (X6 - 0.4, 3.0, 1.72), (X6 - 0.4, 4.0, PLAT_Z + 1.0), 30),                  # the law book
@@ -64,7 +64,7 @@ def drop_on(t, t0, h=0.06, dur=0.18):
 def hinge_angle(t):
     """the side halves: open 78 deg at the start, swing shut by T_SNAP, slam bounce"""
     if t < T_SNAP:
-        u = clamp(t / T_SNAP, 0, 1); return R(62) * (1 - u ** 2.2)
+        u = clamp(t / T_SNAP, 0, 1); return R(40) * (1 - u ** 1.8)
     d = t - T_SNAP; return R(5) * math.exp(-d * 11) * abs(math.sin(d * 34))
 
 
