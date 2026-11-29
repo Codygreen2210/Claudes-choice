@@ -75,7 +75,7 @@ def frame(f):
     set_blade(G0, blade_z(t))
     for k, p in enumerate(DUST0):
         d = t - T_CRASH
-        if d < 0 or d > 1.2: p.location = FAR; continue
+        if True: p.location = FAR; continue                         # no dust: the puffs read as cotton balls
         a_ = 2 * math.pi * k / len(DUST0) + 0.3; sp = 0.12 + 0.05 * h1(k)
         p.location = LUNC0 + Vector((math.cos(a_) * sp * (1 - math.exp(-d * 4)) * 1.6, -0.06 - 0.12 * d, -0.1 + 0.08 * d + 0.04 * math.sin(a_)))
         p.scale = (0.035 + 0.06 * d,) * 3
