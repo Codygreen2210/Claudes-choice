@@ -87,10 +87,10 @@ def ring(t, dur, db=-13):
     M.fx_(S.bp(x, 1200, 6000) * env(n, 0.01, 0.05), t, db)
 
 
-HYPE = ('ele', 'g9', 'foot', 'cramp', 'robot', 'stone', 'torn', 'cabin', 'crush', 'penny', 'hole', 'sunz', 'boat', 'glass', 'fork', 'egg', 'grape', 'fryer3d', 'pyr3d', 'rome3d', 'emu3d', 'peig3d', 'halifax3d', 'whale3d', 'maiden3d', 'viking3d', 'pilgrim3d', 'sword3d', 'hope3d', 'bull3d')                 # fun science Shorts: the upbeat bed (kit.hype_score) instead of the light one
+HYPE = ('ele', 'g9', 'foot', 'cramp', 'robot', 'stone', 'torn', 'cabin', 'crush', 'penny', 'hole', 'sunz', 'boat', 'glass', 'fork', 'egg', 'grape', 'fryer3d', 'pyr3d', 'rome3d', 'emu3d', 'peig3d', 'halifax3d', 'whale3d', 'maiden3d', 'viking3d', 'pilgrim3d', 'sword3d', 'hope3d', 'bull3d', 'speed3d')                 # fun science Shorts: the upbeat bed (kit.hype_score) instead of the light one
 M.swishes(-18)
-(M.light_score if name not in HYPE else (lambda **k: None))(key={'hiccup': 62, 'yawn': 57, 'diarrhea': 59, 'gum': 64, 'dream': 55, 'twitch': 61, 'greenpoop': 58, 'fart': 63, 'regum': 64, 'candy': 57, 'flu': 59, 'clocks': 62, 'turkey': 60, 'octopus': 55, 'tattoo': 58, 'digest': 62, 'bored': 57, 'ocean': 60, 'scared': 55, 'spider': 58, 'sneeze': 57, 'ice': 56, 'nosleep': 55, 'lightning': 54, 'knuckles': 59, 'pepper': 57, 'bat': 53, 'water': 60, 'contacts': 56, 'lava': 52, 'blackhole': 50, 'quicksand': 57, 'avalanche': 52, 'mold': 60, 'elevator': 55, 'sink': 57, 'bleach': 56, 'gum3d': 62, 'diesel': 55, 'plane': 53, 'estop': 55, 'yellowstone': 52, 'heartstop': 50, 'afterdeath': 48, 'dogchoc': 57, 'choke': 53, 'grease': 55, 'fryer': 54, 'energy': 56, 'cola': 57, 'monoxide': 53, 'starve': 52, 'brokenheart': 50, 'bruise': 58, 'screens': 57, 'moon': 52, 'sled': 55, 'jet': 50, 'af447': 48, 'tackle': 50, 'coaster': 52, 'heli': 50, 'grizzly': 50, 'campbell': 50, 'campbellx': 50, 'acid': 52, 'clock': 48, 'ele': 57, 'g9': 57, 'foot': 55, 'cramp': 53, 'robot': 57, 'stone': 50, 'torn': 45, 'cabin': 50, 'crush': 45, 'penny': 55, 'hole': 50, 'sunz': 45, 'boat': 50, 'glass': 52, 'fork': 54, 'egg': 55, 'grape': 53, 'fryer3d': 52, 'pyr3d': 57, 'rome3d': 50, 'emu3d': 55, 'peig3d': 52, 'halifax3d': 50, 'whale3d': 45, 'maiden3d': 50, 'viking3d': 50, 'pilgrim3d': 53, 'sword3d': 50, 'hope3d': 50, 'bull3d': 50}[name], db=-21)
-reveal = {'hiccup': 4, 'yawn': 4, 'diarrhea': 6, 'gum': 5, 'dream': 3, 'twitch': 3, 'greenpoop': 6, 'fart': 3, 'regum': 5, 'candy': 5, 'flu': 5, 'clocks': 5, 'turkey': 5, 'octopus': 4, 'tattoo': 5, 'digest': 7, 'bored': 5, 'ocean': 7, 'scared': 8, 'spider': 7, 'sneeze': 6, 'ice': 5, 'nosleep': 7, 'lightning': 6, 'knuckles': 7, 'pepper': 7, 'bat': 6, 'water': 6, 'contacts': 6, 'lava': 5, 'blackhole': 6, 'quicksand': 5, 'avalanche': 8, 'mold': 8, 'elevator': 7, 'sink': 3, 'bleach': 7, 'gum3d': 7, 'diesel': 7, 'plane': 8, 'estop': 8, 'yellowstone': 8, 'heartstop': 5, 'afterdeath': 8, 'dogchoc': 6, 'choke': 5, 'grease': 4, 'fryer': 4, 'energy': 5, 'cola': 4, 'monoxide': 5, 'starve': 5, 'brokenheart': 4, 'bruise': 4, 'screens': 6, 'moon': 7, 'sled': 6, 'jet': 7, 'af447': 9, 'tackle': 5, 'coaster': 7, 'heli': 7, 'grizzly': 8, 'campbell': 12, 'campbellx': 11, 'acid': 8, 'clock': 9, 'ele': 11, 'g9': 10, 'foot': 4, 'cramp': 4, 'robot': 6, 'stone': 7, 'torn': 7, 'cabin': 7, 'crush': 8, 'penny': 11, 'hole': 9, 'sunz': 7, 'boat': 12, 'glass': 9, 'fork': 7, 'egg': 6, 'grape': 5, 'fryer3d': 6, 'pyr3d': 7, 'rome3d': 7, 'emu3d': 7, 'peig3d': 7, 'halifax3d': 6, 'whale3d': 8, 'maiden3d': 7, 'viking3d': 7, 'pilgrim3d': 7, 'sword3d': 7, 'hope3d': 7, 'bull3d': 7}[name]
+(M.light_score if name not in HYPE else (lambda **k: None))(key={'hiccup': 62, 'yawn': 57, 'diarrhea': 59, 'gum': 64, 'dream': 55, 'twitch': 61, 'greenpoop': 58, 'fart': 63, 'regum': 64, 'candy': 57, 'flu': 59, 'clocks': 62, 'turkey': 60, 'octopus': 55, 'tattoo': 58, 'digest': 62, 'bored': 57, 'ocean': 60, 'scared': 55, 'spider': 58, 'sneeze': 57, 'ice': 56, 'nosleep': 55, 'lightning': 54, 'knuckles': 59, 'pepper': 57, 'bat': 53, 'water': 60, 'contacts': 56, 'lava': 52, 'blackhole': 50, 'quicksand': 57, 'avalanche': 52, 'mold': 60, 'elevator': 55, 'sink': 57, 'bleach': 56, 'gum3d': 62, 'diesel': 55, 'plane': 53, 'estop': 55, 'yellowstone': 52, 'heartstop': 50, 'afterdeath': 48, 'dogchoc': 57, 'choke': 53, 'grease': 55, 'fryer': 54, 'energy': 56, 'cola': 57, 'monoxide': 53, 'starve': 52, 'brokenheart': 50, 'bruise': 58, 'screens': 57, 'moon': 52, 'sled': 55, 'jet': 50, 'af447': 48, 'tackle': 50, 'coaster': 52, 'heli': 50, 'grizzly': 50, 'campbell': 50, 'campbellx': 50, 'acid': 52, 'clock': 48, 'ele': 57, 'g9': 57, 'foot': 55, 'cramp': 53, 'robot': 57, 'stone': 50, 'torn': 45, 'cabin': 50, 'crush': 45, 'penny': 55, 'hole': 50, 'sunz': 45, 'boat': 50, 'glass': 52, 'fork': 54, 'egg': 55, 'grape': 53, 'fryer3d': 52, 'pyr3d': 57, 'rome3d': 50, 'emu3d': 55, 'peig3d': 52, 'halifax3d': 50, 'whale3d': 45, 'maiden3d': 50, 'viking3d': 50, 'pilgrim3d': 53, 'sword3d': 50, 'hope3d': 50, 'bull3d': 50, 'speed3d': 50}[name], db=-21)
+reveal = {'hiccup': 4, 'yawn': 4, 'diarrhea': 6, 'gum': 5, 'dream': 3, 'twitch': 3, 'greenpoop': 6, 'fart': 3, 'regum': 5, 'candy': 5, 'flu': 5, 'clocks': 5, 'turkey': 5, 'octopus': 4, 'tattoo': 5, 'digest': 7, 'bored': 5, 'ocean': 7, 'scared': 8, 'spider': 7, 'sneeze': 6, 'ice': 5, 'nosleep': 7, 'lightning': 6, 'knuckles': 7, 'pepper': 7, 'bat': 6, 'water': 6, 'contacts': 6, 'lava': 5, 'blackhole': 6, 'quicksand': 5, 'avalanche': 8, 'mold': 8, 'elevator': 7, 'sink': 3, 'bleach': 7, 'gum3d': 7, 'diesel': 7, 'plane': 8, 'estop': 8, 'yellowstone': 8, 'heartstop': 5, 'afterdeath': 8, 'dogchoc': 6, 'choke': 5, 'grease': 4, 'fryer': 4, 'energy': 5, 'cola': 4, 'monoxide': 5, 'starve': 5, 'brokenheart': 4, 'bruise': 4, 'screens': 6, 'moon': 7, 'sled': 6, 'jet': 7, 'af447': 9, 'tackle': 5, 'coaster': 7, 'heli': 7, 'grizzly': 8, 'campbell': 12, 'campbellx': 11, 'acid': 8, 'clock': 9, 'ele': 11, 'g9': 10, 'foot': 4, 'cramp': 4, 'robot': 6, 'stone': 7, 'torn': 7, 'cabin': 7, 'crush': 8, 'penny': 11, 'hole': 9, 'sunz': 7, 'boat': 12, 'glass': 9, 'fork': 7, 'egg': 6, 'grape': 5, 'fryer3d': 6, 'pyr3d': 7, 'rome3d': 7, 'emu3d': 7, 'peig3d': 7, 'halifax3d': 6, 'whale3d': 8, 'maiden3d': 7, 'viking3d': 7, 'pilgrim3d': 7, 'sword3d': 7, 'hope3d': 7, 'bull3d': 7, 'speed3d': 12}[name]
 
 if name == 'hiccup':
     hic(0.0); hic(2.0, -8)
@@ -5081,6 +5081,99 @@ elif name == 'bull3d':
         put('whoosh airy', tt + 0.02, -16, seed=60 + k, pan=float(g_.uniform(-0.4, 0.4)))
     for tt in (B[3], B[6], B[8], B[9], B[13]):
         noise(tt - 0.7, tt + 0.05, 250, 4500, -18, swell=[0.2, 0.5, 1.0]); ticks(tt - 0.55, tt - 0.02, 12.0, -20, f0=900, f1=2600)
+elif name == 'speed3d':
+    # First-person speed (one continuous shot, seven levels). Each level: a rising build as it comes, its own sound (a car's engine and tyres,
+    # a fastball's hiss, a bullet train's roar and horn, an airliner's jet whine, a fighter you can't hear coming, a bullet's crack, a meteor's
+    # fire-roar) - then a hard freeze hit as it stops an inch away; a tape rewind; the slow-motion run with its sound slowed and low, a heartbeat
+    # sub under it. Wind on the salt pan by day, crickets by night; the fighter's boom lands late, twice.
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'senses'))
+    from sfxlib import Lib as _Lib
+    from scipy.signal import resample_poly as _rs
+    LB = _Lib(); g_ = np.random.default_rng(71); END = B[-1] + DUR[-1]
+    def rec(words, seed=0, dur=None, off=0.0, slow=1, **kw):
+        c = LB.find(words, **kw)
+        if not c: raise LookupError(words)
+        e = c[seed % min(len(c), 4)] if words != 'whoosh airy' else LB.pick(words, seed=seed, **kw); x = LB.load(e)
+        a0 = int(off * 48000); x = x[a0:] if a0 < len(x) - 4800 else x
+        if slow != 1: x = _rs(x, int(round(slow * 4)), 4, axis=0)        # slowed: longer and lower
+        if dur: n = min(len(x), int(dur * 48000)); x = x[:n] * np.r_[np.ones(max(0, n - 1440)), np.linspace(1, 0, min(n, 1440))][:, None]
+        return _rs(x, 147, 160, axis=0).T
+    def put(words, t, db, seed=0, dur=None, pan=0.0, off=0.0, slow=1, **kw):
+        try: M.fx_(rec(words, seed, dur, off, slow, **kw), t, db, pan)
+        except LookupError as e_: print('no sound:', e_)
+    def noise(t0, t1, lo, hi, db, swell=None, pan=0.0, wob=0.0):
+        n = int((t1 - t0) * SR)
+        if n <= 0: return
+        tt = np.arange(n) / SR; x = S.norm(S.bp(g_.standard_normal(n), lo, hi))
+        if wob: x = x * (0.75 + 0.25 * np.sin(2 * np.pi * wob * tt))
+        env_ = np.ones(n) if swell is None else np.interp(tt, np.linspace(0, tt[-1], len(swell)), swell)
+        M.fx_(x * env_ * M.env(n, 0.05, 0.15), t0, db, pan)
+    def tone(t0, dur, f, db, f1=None, pan=0.0, harm=1):
+        n = int(dur * SR); tt = np.arange(n) / SR; ff = np.linspace(f, f1 or f, n); ph = 2 * np.pi * np.cumsum(ff) / SR
+        x = sum(np.sin(k * ph) / k for k in range(1, harm + 1)); M.fx_(S.norm(x) * M.env(n, 0.02, 0.1), t0, db, pan)
+    def thump(t, db, f=55):
+        n = int(0.5 * SR); tt = np.arange(n) / SR; M.fx_(np.sin(2 * np.pi * f * tt * (1 + 0.6 * np.exp(-tt / 0.04))) * np.exp(-tt / 0.16), t, db)
+    def heart(t0, t1, db, bpm=70):
+        t = t0
+        while t < t1 - 0.3: thump(t, db, 50); thump(t + 0.24, db - 4, 46); t += 60.0 / bpm
+    HERE_ = os.path.join(os.environ.get('STUDIO_ROOT', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')), 'studio', 'samples', 'blender', 'speed3d')
+    EV = json.load(open(os.path.join(HERE_, 'events.json'))); LVS = json.load(open(os.path.join(HERE_, 'levels.json')))
+    M.music_drop = 13.0; M.lufs = -14.0; M.fx_under = 11.0; M.air = 0.0
+    plan = []
+    for k, L in enumerate(LVS):
+        i0 = B[2 * k]; plan.append((i0 if k else 0.0, L['stop'], 'build' if k < 6 else 'build'))
+        plan.append((L['stop'], L['stop'] + 0.4, 'stop')); plan.append((L['stop'] + 0.4, B[2 * k + 1] + DUR[2 * k + 1] if k < 6 else EV['REVEAL'], 'full' if k >= 3 else 'light'))
+    plan.append((EV['REVEAL'], END, 'full'))
+    plan = [(a, b, m) for a, b, m in plan if b > a + 0.05]
+    M.hype_score(bpm=118, key=50, db=-22, anchor=0.3, plan=plan)
+    # ---- the air: wind over the salt pan by day, fading to crickets at night
+    put('wind', 0.0, -27, seed=1, dur=36.0); noise(0.0, END, 120, 900, -33, wob=0.3)
+    put('crickets', 35.0, -28, seed=1, dur=END - 35.0); put('night', 40.0, -30, seed=2, dur=END - 40.0)
+    snd = {'car': [('car engine', -12, 0), ('car pass', -10, 1)], 'ball': [('whoosh', -11, 2), ('swoosh', -12, 1)], 'train': [('train pass', -10, 0), ('train horn', -12, 1)],
+           'liner': [('jet engine', -11, 0), ('airplane', -12, 1)], 'jet': [], 'bullet': [('bullet whiz', -9, 0), ('crack', -12, 1)],
+           'meteor': [('fire whoosh', -10, 0), ('rumble', -9, 1), ('meteor', -10, 0)]}
+    for k, L in enumerate(LVS):
+        nm, go, stop, r0, r1, s1 = L['nm'], L['go'], L['stop'], L['rew0'], L['rew1'], L['slow1']
+        i0 = B[2 * k]
+        # level up: a rising build that grows a notch each level, and a ding when the level is named
+        if k:
+            put('riser', i0 - 0.1, -17 + k * 0.8, seed=k, dur=max(0.8, stop - i0 + 0.1)); put('ding', i0 + 0.05, -15, seed=k)
+            tone(i0, stop - i0, 70 + 8 * k, -24 + k, 140 + 30 * k, harm=3)
+        # the real run
+        run = max(0.35, stop - go)
+        for w, db, sd in snd[nm]: put(w, max(0.0, stop - run - 0.15), db, seed=sd, dur=run + 0.3)
+        if nm == 'ball': put('glove', stop - 0.02, -14, seed=0, dur=0.4)
+        if nm == 'bullet': put('gunshot', go - 0.05, -24, seed=0, dur=0.6, pan=0.0)   # a far-off crack, then the snap as it arrives
+        if nm == 'jet': noise(go, stop, 40, 200, -26, swell=[0.2, 0.6, 1.0])           # you can't hear it coming - just a low pressure swell
+        # the freeze: a hard hit and a sub drop, a whoosh into it
+        put('whoosh', stop - 0.22, -12, seed=k); put('impact', stop, -8 - (k >= 5) * 1.5, seed=k % 4); thump(stop, -9, 45)
+        put('freeze', stop + 0.02, -15, seed=k % 4, dur=0.8)
+        if nm == 'meteor': put('braam', stop, -10, seed=0, dur=2.0); put('explosion', stop + 0.02, -15, seed=1, dur=1.2)
+        # the frozen hold till the rewind: a low pressure drone, a heartbeat, a short riser into the rewind (no dead air)
+        noise(stop + 0.1, r0 + 0.15, 50, 380, -17, swell=[1.0, 0.75, 1.0]); heart(stop + 0.3, r0, -15, 72 + 4 * k); put('riser', r0 - 0.45, -16, seed=k + 2, dur=0.5)
+        if r0 - stop > 1.2:      # a long hold (the car): a ticking clock and a brain-whir under the line
+            for j in range(int((r0 - stop - 0.4) / 0.25)): put('tick', stop + 0.35 + 0.25 * j, -16 - (j % 2) * 3, seed=j % 4, dur=0.12)
+            tone(stop + 0.4, r0 - stop - 0.3, 220, -20, 330, harm=4); put('glitch', r0 - 0.7, -17, seed=3, dur=0.35)
+        # rewind
+        put('tape rewind', r0, -12, seed=k % 3, dur=r1 - r0 + 0.1); put('reverse', r0, -15, seed=k, dur=r1 - r0 + 0.15)
+        # the slow-motion run: its own sound slowed down and low, a heartbeat under it, then the freeze again
+        sw = max(0.6, s1 - r1)
+        for w, db, sd in snd[nm][:1] or [('whoosh', -12, 3)]: put(w, r1, db - 2, seed=sd, dur=sw, slow=3)
+        put('swell', r1, -18, seed=k, dur=sw); heart(r1 + 0.1, s1, -17, 66 + 6 * k)
+        put('whoosh', s1 - 0.3, -13, seed=k + 5, slow=2); put('impact', s1, -10, seed=(k + 1) % 4); thump(s1, -11, 42)
+    # the fighter's boom lands late - and again in slow motion on "hear it"
+    put('sonic boom', EV['BOOM'][0], -7, seed=0, dur=2.0); put('boom', EV['BOOM'][0] + 0.02, -12, seed=1, dur=1.5)
+    put('sonic boom', EV['BOOM'][1], -9, seed=1, dur=1.8, slow=2)
+    put('rumble', EV['BOOM'][1] + 0.1, -11, seed=2, dur=1.4); noise(EV['BOOM'][1], EV['BOOM'][1] + 1.1, 40, 300, -15, swell=[1.0, 0.6])
+    # facts get a small hit each
+    for tk in ('HALF', 'TWICE', 'QUART', 'BIG', 'FIELD', 'SOUND', 'FILLS', 'GUESS', 'MILES'):
+        put('pop', EV[tk] - 0.05, -17, seed=hash(tk) % 5)
+    # moves between lanes: a whoosh each
+    for k in range(6): put('whoosh airy', LVS[k]['slow1'] + 0.4, -15, seed=40 + k)
+    # the shooting star, the look up, and the big pull-back
+    put('whoosh airy', EV['LOOKUP'], -15, seed=50); put('magic', EV['STAR'] - 0.2, -15, seed=2); put('shimmer', EV['STAR'], -18, seed=1, dur=1.6)
+    put('riser', EV['REVEAL'] - 0.6, -14, seed=3, dur=0.9); put('impact', EV['REVEAL'] + 0.3, -11, seed=2); put('sting', EV['REVEAL'] + 0.35, -15, seed=3, dur=1.4)
+    put('pop', END - 2.4, -15, seed=1); put('ding', END - 2.35, -16, seed=2)
 elif name == 'boat':
     # Tanker hits the docked riverboat in New Orleans (one continuous shot). Tanker drone and its horn, bow wave rush, the dock crowd and
     # suitcase wheels, a riser into the hit (steel crunch, glass, splash), the dining room (dishes rattle, water pouring in, groans as she
