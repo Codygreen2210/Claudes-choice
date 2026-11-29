@@ -1,0 +1,121 @@
+{
+ "hook": "THE GUILLOTINE",
+ "hookEnd": false,
+ "labels": [
+  [
+   1,
+   0.45,
+   0.75,
+   "MYTH #1",
+   "red"
+  ],
+  [
+   1,
+   0.75,
+   1.0,
+   "HE DIDN'T INVENT IT"
+  ],
+  [
+   2,
+   0.05,
+   0.4,
+   "AGAINST THE DEATH PENALTY"
+  ],
+  [
+   2,
+   0.4,
+   0.7,
+   "1789"
+  ],
+  [
+   2,
+   0.7,
+   1.0,
+   "SAME FOR RICH AND POOR"
+  ],
+  [
+   3,
+   0.05,
+   0.5,
+   "DESIGNED BY ANTOINE LOUIS"
+  ],
+  [
+   3,
+   0.5,
+   1.0,
+   "BUILT BY A HARPSICHORD MAKER"
+  ],
+  [
+   4,
+   0.05,
+   1.0,
+   "FIRST CALLED THE LOUISETTE"
+  ],
+  [
+   5,
+   0.05,
+   1.0,
+   "OLDER MACHINES IN BRITAIN"
+  ],
+  [
+   6,
+   0.05,
+   0.5,
+   "MYTH #2",
+   "red"
+  ],
+  [
+   6,
+   0.5,
+   1.0,
+   "DIED NATURALLY IN 1814"
+  ],
+  [
+   7,
+   0.05,
+   0.6,
+   "FRANCE SAID NO",
+   "red"
+  ],
+  [
+   7,
+   0.6,
+   1.0,
+   "FAMILY CHANGED THEIR NAME"
+  ],
+  [
+   8,
+   0.05,
+   1.0,
+   "USED FOR NEARLY 200 YEARS",
+   "red"
+  ],
+  [
+   9,
+   0.05,
+   1.0,
+   "LAST USED IN 1977",
+   "red"
+  ],
+  [
+   10,
+   0.05,
+   1.0,
+   "DEATH PENALTY ENDED, 1981"
+  ],
+  [
+   11,
+   0.0,
+   1.0,
+   "FOLLOW",
+   "red"
+  ]
+ ],
+ "readouts": [],
+ "cap": {
+  "size": 74,
+  "y": 1390,
+  "stroke": 9,
+  "case": "asis"
+ }
+}
