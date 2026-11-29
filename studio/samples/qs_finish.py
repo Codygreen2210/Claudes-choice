@@ -166,7 +166,8 @@ def overlay(fr, t):
     if cap:                                            # caption style: cfg 'cap' {size, y, stroke, case: upper|asis} (Zack D look: asis, smaller)
         cs = (_cfg.get('cap') if '--cfg' in sys.argv else None) or {}
         txt_ = cap[2].upper() if cs.get('case', 'upper') == 'upper' else cap[2].rstrip('.,')
-        items.append((txt_, cs.get('y', 960 + 390), cs.get('size', 92), (255, 255, 255, 255), cs.get('stroke', 12)))
+        cy = next((y_ for a_, b_, y_ in cs.get('yAt', []) if a_ <= t < b_), cs.get('y', 960 + 390))   # yAt [[t0, t1, y]]: lift captions off a prop
+        items.append((txt_, cy, cs.get('size', 92), (255, 255, 255, 255), cs.get('stroke', 12)))
     key = tuple(items)
     if key not in _C:
         _C.clear() if len(_C) > 64 else None

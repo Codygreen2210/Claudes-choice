@@ -5337,9 +5337,11 @@ elif name == 'guillo3d':
     at(SCRAPE, 0.0, -12, dur=T_CRASH + 0.05, off=0.0); put('whoosh', 0.0, -16, seed=1, dur=T_CRASH + 0.1)
     at(HEAVYWOOD, T_CRASH, -4, dur=1.2, peak=True); at(IRON_CLOSE, T_CRASH + 0.01, -9, dur=1.4, peak=True); put('impact', T_CRASH, -13, seed=6)
     at(DUST, T_CRASH + 0.05, -20, dur=1.0)
+    at(CREAK, T_CRASH + 0.75, -11, dur=1.0, off=0.0); put('whoosh', T_NAME0 - 0.75, -12, seed=2); put('whoosh airy', T_NAME0 - 0.8, -11, seed=31, dur=0.9)   # the rope settles as the camera pulls back
     put('sting', T_NAME0 + 0.1, -18, seed=2, dur=1.2)
     # ---- exhibit 1: Dr. Guillotin; MYTH #1 pops; the MYTH stamp thumps
     put('whoosh', B[1] - 0.12, -14, seed=3); at(WOOD, B[1] + 0.6, -18)
+    at(POP, T_DOC, -14); at(PAGE, (T_DOC + T_MYTH1) / 2, -14); put('riser', T_MYTH1 - 1.1, -19, seed=0, dur=1.1)   # the name plate, then a lift into MYTH #1
     at(POP, T_MYTH1, -12); put('ding', T_MYTH1 + 0.03, -18, seed=4)
     at(SHUT, T_NEVER1, -6, peak=True); put('impact', T_NEVER1 + 0.01, -15, seed=6)
     # ---- exhibit 2: an assembly murmur; the card; 1789; the balance swings level with brass clinks
@@ -5347,6 +5349,9 @@ elif name == 'guillo3d':
     at(PUB, B[2] + 0.3, -25, dur=B[3] - B[2] - 0.2, off=2.0)
     at(POP, T_AGAINST, -12); at(PAPER_ := 'A4-PAPER-BALL_Drop_1', T_AGAINST + 0.05, -18)
     at(POP, T_Y1789, -12); put('ding', T_Y1789 + 0.03, -17, seed=4)
+    put('crowd murmur', T_Y1789 + 0.3, -20, seed=0, dur=2.0)                                   # the 1789 assembly stirs, then a gavel-like knock
+    for k in range(2): at(HEAVYWOOD, T_Y1789 + 1.25 + 0.22 * k, -17 - k, dur=0.4, peak=True)
+    at(PAGE, (T_Y1789 + T_QUICK) / 2 + 0.3, -17); at(SMALLMET, T_QUICK - 0.1, -14, dur=0.4); at(TAP, T_QUICK + 0.05, -15, peak=True)   # the balance wobbles
     at(SMALLMET, T_SAME - 0.2, -12, dur=0.5); put('coin', T_SAME + 0.15, -14, seed=1, dur=0.5); at(TAP, T_SAME + 0.35, -18, peak=True)
     at(POP, T_RICH, -13)
     # ---- exhibit 3: a pencil on the drawing; a harpsichord flourish; taps as the model goes up; LOUISETTE
@@ -5375,6 +5380,7 @@ elif name == 'guillo3d':
     at(CREAK, T_CHANGED - 0.05, -13, dur=0.6, off=1.2); put('whoosh', T_CHANGED, -18, seed=15); at(WOOD, T_CHANGED + 0.5, -13)
     # ---- exhibit 7: the clock ticks the years along the bar; NEARLY 200 YEARS; 1977; the projector runs, popcorn rustles
     put('whoosh', B[8] - 0.12, -14, seed=18)
+    put('impact', T_TWIST, -13, seed=3); put('boom', T_TWIST + 0.02, -19, seed=1, dur=1.0)    # the twist lands
     at(TICKS, B[8] + 0.5, -16, dur=T_KEPT - B[8] - 0.4, off=1.5); at(TICKS, T_KEPT, -12, dur=T_YEARS - T_KEPT + 0.3, off=0.5)
     at(POP, T_YEARS, -11); put('ding', T_YEARS + 0.03, -15, seed=8)
     at(TICKS, T_YEARS + 0.5, -20, dur=T_Y1977 - T_YEARS - 0.5, off=3.0)
