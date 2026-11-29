@@ -1,0 +1,109 @@
+{
+ "hook": "THE SCOLD'S BRIDLE",
+ "hookEnd": false,
+ "labels": [
+  [
+   1,
+   0.05,
+   0.55,
+   "IRON TONGUE PLATE"
+  ],
+  [
+   1,
+   0.55,
+   1.0,
+   "SOME HAD A SPIKE",
+   "red"
+  ],
+  [
+   2,
+   0.05,
+   1.0,
+   "SCOLDS"
+  ],
+  [
+   3,
+   0.05,
+   1.0,
+   "SCOTLAND, 1567"
+  ],
+  [
+   4,
+   0.05,
+   0.45,
+   "FIRST RECORD"
+  ],
+  [
+   4,
+   0.45,
+   1.0,
+   "LOCKED IN FOR AN HOUR",
+   "red"
+  ],
+  [
+   5,
+   0.05,
+   1.0,
+   "PUBLIC SHAME"
+  ],
+  [
+   6,
+   0.05,
+   1.0,
+   "HUSBANDS COULD ASK",
+   "red"
+  ],
+  [
+   7,
+   0.05,
+   0.55,
+   "NEVER LEGAL",
+   "red"
+  ],
+  [
+   7,
+   0.55,
+   1.0,
+   "USED ANYWAY"
+  ],
+  [
+   8,
+   0.05,
+   1.0,
+   "STILL USED IN 1856"
+  ],
+  [
+   9,
+   0.05,
+   1.0,
+   "A CRIME UNTIL 1967",
+   "red"
+  ],
+  [
+   10,
+   0.05,
+   0.5,
+   "NEW JERSEY, 1970"
+  ],
+  [
+   10,
+   0.5,
+   1.0,
+   "THROWN OUT, 1972"
+  ],
+  [
+   11,
+   0.0,
+   1.0,
+   "FOLLOW",
+   "red"
+  ]
+ ],
+ "readouts": [],
+ "cap": {
+  "size": 74,
+  "y": 1390,
+  "stroke": 9,
+  "case": "asis"
+ }
+}

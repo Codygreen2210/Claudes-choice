@@ -87,10 +87,10 @@ def ring(t, dur, db=-13):
     M.fx_(S.bp(x, 1200, 6000) * env(n, 0.01, 0.05), t, db)
 
 
-HYPE = ('ele', 'g9', 'foot', 'cramp', 'robot', 'stone', 'torn', 'cabin', 'crush', 'penny', 'hole', 'sunz', 'boat', 'glass', 'fork', 'egg', 'grape', 'fryer3d', 'pyr3d', 'rome3d', 'emu3d', 'peig3d', 'halifax3d', 'whale3d', 'maiden3d', 'viking3d', 'pilgrim3d', 'sword3d', 'hope3d', 'bull3d', 'speed3d')                 # fun science Shorts: the upbeat bed (kit.hype_score) instead of the light one
+HYPE = ('ele', 'g9', 'foot', 'cramp', 'robot', 'stone', 'torn', 'cabin', 'crush', 'penny', 'hole', 'sunz', 'boat', 'glass', 'fork', 'egg', 'grape', 'fryer3d', 'pyr3d', 'rome3d', 'emu3d', 'peig3d', 'halifax3d', 'whale3d', 'maiden3d', 'viking3d', 'pilgrim3d', 'sword3d', 'hope3d', 'bull3d', 'speed3d', 'bridle3d')                 # fun science Shorts: the upbeat bed (kit.hype_score) instead of the light one
 M.swishes(-18)
-(M.light_score if name not in HYPE else (lambda **k: None))(key={'hiccup': 62, 'yawn': 57, 'diarrhea': 59, 'gum': 64, 'dream': 55, 'twitch': 61, 'greenpoop': 58, 'fart': 63, 'regum': 64, 'candy': 57, 'flu': 59, 'clocks': 62, 'turkey': 60, 'octopus': 55, 'tattoo': 58, 'digest': 62, 'bored': 57, 'ocean': 60, 'scared': 55, 'spider': 58, 'sneeze': 57, 'ice': 56, 'nosleep': 55, 'lightning': 54, 'knuckles': 59, 'pepper': 57, 'bat': 53, 'water': 60, 'contacts': 56, 'lava': 52, 'blackhole': 50, 'quicksand': 57, 'avalanche': 52, 'mold': 60, 'elevator': 55, 'sink': 57, 'bleach': 56, 'gum3d': 62, 'diesel': 55, 'plane': 53, 'estop': 55, 'yellowstone': 52, 'heartstop': 50, 'afterdeath': 48, 'dogchoc': 57, 'choke': 53, 'grease': 55, 'fryer': 54, 'energy': 56, 'cola': 57, 'monoxide': 53, 'starve': 52, 'brokenheart': 50, 'bruise': 58, 'screens': 57, 'moon': 52, 'sled': 55, 'jet': 50, 'af447': 48, 'tackle': 50, 'coaster': 52, 'heli': 50, 'grizzly': 50, 'campbell': 50, 'campbellx': 50, 'acid': 52, 'clock': 48, 'ele': 57, 'g9': 57, 'foot': 55, 'cramp': 53, 'robot': 57, 'stone': 50, 'torn': 45, 'cabin': 50, 'crush': 45, 'penny': 55, 'hole': 50, 'sunz': 45, 'boat': 50, 'glass': 52, 'fork': 54, 'egg': 55, 'grape': 53, 'fryer3d': 52, 'pyr3d': 57, 'rome3d': 50, 'emu3d': 55, 'peig3d': 52, 'halifax3d': 50, 'whale3d': 45, 'maiden3d': 50, 'viking3d': 50, 'pilgrim3d': 53, 'sword3d': 50, 'hope3d': 50, 'bull3d': 50, 'speed3d': 50}[name], db=-21)
-reveal = {'hiccup': 4, 'yawn': 4, 'diarrhea': 6, 'gum': 5, 'dream': 3, 'twitch': 3, 'greenpoop': 6, 'fart': 3, 'regum': 5, 'candy': 5, 'flu': 5, 'clocks': 5, 'turkey': 5, 'octopus': 4, 'tattoo': 5, 'digest': 7, 'bored': 5, 'ocean': 7, 'scared': 8, 'spider': 7, 'sneeze': 6, 'ice': 5, 'nosleep': 7, 'lightning': 6, 'knuckles': 7, 'pepper': 7, 'bat': 6, 'water': 6, 'contacts': 6, 'lava': 5, 'blackhole': 6, 'quicksand': 5, 'avalanche': 8, 'mold': 8, 'elevator': 7, 'sink': 3, 'bleach': 7, 'gum3d': 7, 'diesel': 7, 'plane': 8, 'estop': 8, 'yellowstone': 8, 'heartstop': 5, 'afterdeath': 8, 'dogchoc': 6, 'choke': 5, 'grease': 4, 'fryer': 4, 'energy': 5, 'cola': 4, 'monoxide': 5, 'starve': 5, 'brokenheart': 4, 'bruise': 4, 'screens': 6, 'moon': 7, 'sled': 6, 'jet': 7, 'af447': 9, 'tackle': 5, 'coaster': 7, 'heli': 7, 'grizzly': 8, 'campbell': 12, 'campbellx': 11, 'acid': 8, 'clock': 9, 'ele': 11, 'g9': 10, 'foot': 4, 'cramp': 4, 'robot': 6, 'stone': 7, 'torn': 7, 'cabin': 7, 'crush': 8, 'penny': 11, 'hole': 9, 'sunz': 7, 'boat': 12, 'glass': 9, 'fork': 7, 'egg': 6, 'grape': 5, 'fryer3d': 6, 'pyr3d': 7, 'rome3d': 7, 'emu3d': 7, 'peig3d': 7, 'halifax3d': 6, 'whale3d': 8, 'maiden3d': 7, 'viking3d': 7, 'pilgrim3d': 7, 'sword3d': 7, 'hope3d': 7, 'bull3d': 7, 'speed3d': 12}[name]
+(M.light_score if name not in HYPE else (lambda **k: None))(key={'hiccup': 62, 'yawn': 57, 'diarrhea': 59, 'gum': 64, 'dream': 55, 'twitch': 61, 'greenpoop': 58, 'fart': 63, 'regum': 64, 'candy': 57, 'flu': 59, 'clocks': 62, 'turkey': 60, 'octopus': 55, 'tattoo': 58, 'digest': 62, 'bored': 57, 'ocean': 60, 'scared': 55, 'spider': 58, 'sneeze': 57, 'ice': 56, 'nosleep': 55, 'lightning': 54, 'knuckles': 59, 'pepper': 57, 'bat': 53, 'water': 60, 'contacts': 56, 'lava': 52, 'blackhole': 50, 'quicksand': 57, 'avalanche': 52, 'mold': 60, 'elevator': 55, 'sink': 57, 'bleach': 56, 'gum3d': 62, 'diesel': 55, 'plane': 53, 'estop': 55, 'yellowstone': 52, 'heartstop': 50, 'afterdeath': 48, 'dogchoc': 57, 'choke': 53, 'grease': 55, 'fryer': 54, 'energy': 56, 'cola': 57, 'monoxide': 53, 'starve': 52, 'brokenheart': 50, 'bruise': 58, 'screens': 57, 'moon': 52, 'sled': 55, 'jet': 50, 'af447': 48, 'tackle': 50, 'coaster': 52, 'heli': 50, 'grizzly': 50, 'campbell': 50, 'campbellx': 50, 'acid': 52, 'clock': 48, 'ele': 57, 'g9': 57, 'foot': 55, 'cramp': 53, 'robot': 57, 'stone': 50, 'torn': 45, 'cabin': 50, 'crush': 45, 'penny': 55, 'hole': 50, 'sunz': 45, 'boat': 50, 'glass': 52, 'fork': 54, 'egg': 55, 'grape': 53, 'fryer3d': 52, 'pyr3d': 57, 'rome3d': 50, 'emu3d': 55, 'peig3d': 52, 'halifax3d': 50, 'whale3d': 45, 'maiden3d': 50, 'viking3d': 50, 'pilgrim3d': 53, 'sword3d': 50, 'hope3d': 50, 'bull3d': 50, 'speed3d': 50, 'bridle3d': 50}[name], db=-21)
+reveal = {'hiccup': 4, 'yawn': 4, 'diarrhea': 6, 'gum': 5, 'dream': 3, 'twitch': 3, 'greenpoop': 6, 'fart': 3, 'regum': 5, 'candy': 5, 'flu': 5, 'clocks': 5, 'turkey': 5, 'octopus': 4, 'tattoo': 5, 'digest': 7, 'bored': 5, 'ocean': 7, 'scared': 8, 'spider': 7, 'sneeze': 6, 'ice': 5, 'nosleep': 7, 'lightning': 6, 'knuckles': 7, 'pepper': 7, 'bat': 6, 'water': 6, 'contacts': 6, 'lava': 5, 'blackhole': 6, 'quicksand': 5, 'avalanche': 8, 'mold': 8, 'elevator': 7, 'sink': 3, 'bleach': 7, 'gum3d': 7, 'diesel': 7, 'plane': 8, 'estop': 8, 'yellowstone': 8, 'heartstop': 5, 'afterdeath': 8, 'dogchoc': 6, 'choke': 5, 'grease': 4, 'fryer': 4, 'energy': 5, 'cola': 4, 'monoxide': 5, 'starve': 5, 'brokenheart': 4, 'bruise': 4, 'screens': 6, 'moon': 7, 'sled': 6, 'jet': 7, 'af447': 9, 'tackle': 5, 'coaster': 7, 'heli': 7, 'grizzly': 8, 'campbell': 12, 'campbellx': 11, 'acid': 8, 'clock': 9, 'ele': 11, 'g9': 10, 'foot': 4, 'cramp': 4, 'robot': 6, 'stone': 7, 'torn': 7, 'cabin': 7, 'crush': 8, 'penny': 11, 'hole': 9, 'sunz': 7, 'boat': 12, 'glass': 9, 'fork': 7, 'egg': 6, 'grape': 5, 'fryer3d': 6, 'pyr3d': 7, 'rome3d': 7, 'emu3d': 7, 'peig3d': 7, 'halifax3d': 6, 'whale3d': 8, 'maiden3d': 7, 'viking3d': 7, 'pilgrim3d': 7, 'sword3d': 7, 'hope3d': 7, 'bull3d': 7, 'speed3d': 12, 'bridle3d': 7}[name]
 
 if name == 'hiccup':
     hic(0.0); hic(2.0, -8)
@@ -5174,6 +5174,115 @@ elif name == 'speed3d':
     put('whoosh airy', EV['LOOKUP'], -15, seed=50); put('magic', EV['STAR'] - 0.2, -15, seed=2); put('shimmer', EV['STAR'], -18, seed=1, dur=1.6)
     put('riser', EV['REVEAL'] - 0.6, -14, seed=3, dur=0.9); put('impact', EV['REVEAL'] + 0.3, -11, seed=2); put('sting', EV['REVEAL'] + 0.35, -15, seed=3, dur=1.4)
     put('pop', END - 2.4, -15, seed=1); put('ding', END - 2.35, -16, seed=2)
+elif name == 'bridle3d':
+    # The scold's bridle (one museum shot). Every sound is the real sound of the thing on screen: the iron halves creak on their hinge
+    # and clank shut, the padlock clicks; a scrape as the plate presses, a ping for the spike; pub walla on gossip / argue / talk back;
+    # a map pin; a market for the stall, a coin clink as the scale tips, the bridle clanks on, footsteps, a chain rattles, the hourglass
+    # thunks over and sand runs; a booing crowd, footsteps on the street, squishy hits for the things thrown; paper for the husband's note,
+    # a stamp thump; a book opens, NOT LEGAL thumps, a church bell for the church court; a clock ticks the years on the timeline, ENDED
+    # thumps; a pin; a gavel bangs twice. A quiet museum hall under it all, the music low.
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'senses'))
+    from sfxlib import Lib as _Lib
+    from scipy.signal import resample_poly as _rs
+    LB = _Lib(); g_ = np.random.default_rng(53); END = B[-1] + DUR[-1]
+    def src(sub):
+        c = [e for e in LB.items if sub.lower() in e['src'].lower()]
+        if not c: raise LookupError(sub)
+        return sorted(c, key=lambda e: e['src'])[0]
+    def clip(sub, dur=None, off=0.0, peak=False):
+        x = LB.load(src(sub))
+        if peak:                                        # start a little before the loudest hit, so the hit lands on the cue
+            env_ = np.abs(x).max(1); pk = int(np.argmax(env_)); off = max(0.0, pk / 48000 - 0.012)
+        a0 = int(off * 48000); x = x[a0:] if a0 < len(x) - 2400 else x
+        if dur: n = min(len(x), int(dur * 48000)); x = x[:n] * np.r_[np.ones(max(0, n - 1440)), np.linspace(1, 0, min(n, 1440))][:, None]
+        return _rs(x, 147, 160, axis=0).T
+    def at(sub, t, db, dur=None, off=0.0, peak=False, pan=0.0):
+        if dur is not None and dur < 0.08: return
+        try: M.fx_(clip(sub, dur, off, peak), t - (0.012 if peak else 0.0), db, pan)
+        except LookupError as e_: print('no sound:', e_)
+    def put(words, t, db, seed=0, dur=None, pan=0.0):
+        c = LB.find(words)
+        if not c: print('no sound:', words); return
+        x = LB.load(c[seed % min(len(c), 4)])
+        if dur: n = min(len(x), int(dur * 48000)); x = x[:n] * np.r_[np.ones(max(0, n - 1440)), np.linspace(1, 0, min(n, 1440))][:, None]
+        M.fx_(_rs(x, 147, 160, axis=0).T, t, db, pan)
+    EV = json.load(open(os.path.join(os.environ.get('STUDIO_ROOT', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')), 'studio', 'samples', 'blender', 'bridle3d', 'events.json')))
+    globals().update({'T_' + k: v for k, v in EV.items()})
+    M.music_drop = 13.0; M.lufs = -14.0; M.fx_under = 11.0; M.air = 0.0
+    M.hype_score(bpm=92, key=50, db=-25, anchor=T_NEVER, plan=[(0.0, B[2], 'light'), (B[2], B[7] - 0.4, 'full'), (B[7] - 0.4, B[7] + 0.3, 'stop'),
+                                                             (B[7] + 0.3, B[11], 'full'), (B[11], END, 'light')])
+    IRON_CLOSE = 'Woodstove, Door, Iron, Close'; TAP = 'Metal Old File Impact Tap Against Tire Iron'; HINGE = 'DOORGate_Wooden Metal Hinge Creaks'
+    LOCK = 'Cabin,frontdoor,deadbolt,lock'; LATCH = 'MECHLtch_Click Deep Mechanism Latch'; RING = 'Metal_Ringout_MKH8060_14'
+    SMALLMET = 'Antique Measuring Tape'; CHAIN = 'METAL CHAIN Old Barn'; WOOD = 'WOODImpt_Drops20_InMotionAudio'; SAND = 'Stone Sand Trickle Reverberant'
+    BOO = 'Crowd,Bar  Pub,Male,Boo'; PUB = 'Pub Walla, Crowd, Bar'; MARKET = 'Outdoor Market, People, Sellers'; MUSEUM = 'Crowd Interior Hall Museum Footsteps'
+    SQ = 'Squishes_Orange_3'; MUD = 'mud_splat_heavy_03'; PAGE = 'Encyclopedia Glossy Page Turn'; BOOKOPEN = 'Book, Open, Paper'; SHUT = 'shut_small_book_002'
+    BELL = 'Church Bells, Near Distance, In Church Tower'; TICKS = 'CLOCKTick_InsJ_Clock-12_Ticking_Multi_LOOP'; HEAVYWOOD = "Wooden Hit, Dark, Heavy Hit"
+    POP = 'Interface Pop High Short'; STEP = 'PM_SDNG_Single_Step_Footstep_46'; PAPER = 'A4-PAPER-BALL_Drop_1'
+    # ---- the room: a quiet museum hall all the way through
+    for k in range(int(END // 7.5) + 1): at(MUSEUM, 7.5 * k, -33, dur=7.9, off=0.0)
+    # ---- exhibit 0: the halves creak round on the hinge and CLANK shut; the padlock; the head goes see-through; scrape; spike; 'not a word'
+    at(HINGE, 0.0, -13, dur=T_SNAP + 0.05, off=1.2); put('whoosh airy', 0.05, -20, seed=2)
+    at(IRON_CLOSE, T_SNAP, -7, dur=1.6, peak=True); at(TAP, T_SNAP + 0.01, -14, peak=True)
+    at(LATCH, T_LOCK - 0.05, -12); at(LOCK, T_LOCK + 0.08, -10, peak=True); at(SMALLMET, T_LOCK + 0.25, -18, dur=0.4)
+    put('sting', T_NAME0 + 0.1, -18, seed=2, dur=1.2)
+    put('whoosh', B[1] - 0.12, -15, seed=3); put('whoosh airy', T_GHOST - 0.05, -17, seed=5)
+    at(SMALLMET, T_PRESS - 0.05, -11, dur=0.45); at(TAP, T_PRESS + 0.25, -15, peak=True)
+    at(RING, T_SPIKE, -12, peak=True); at(LATCH, T_SPIKE + 0.02, -16)
+    noise_t0 = T_SPIKE + 0.5
+    # ---- exhibit 1: the ladies; gossip / argue / talk back each get a pop and a burst of talk
+    put('whoosh', B[2] - 0.12, -14, seed=6); at(WOOD, B[2] + 0.55, -17)
+    at(PUB, B[2] + 0.4, -24, dur=T_G1 - B[2] - 0.3, off=2.0)
+    for k, (tk, off_) in enumerate(((T_G1, 0.5), (T_G2, 3.1), (T_G3, 5.4))):
+        at(POP, tk - 0.05, -12); at(PUB, tk, -15, dur=0.55, off=off_)
+    at(BOO, T_G3 + 0.35, -19, dur=0.7, off=0.6)
+    # ---- exhibit 2: the pin taps into Edinburgh; 1567 pops
+    put('whoosh', B[3] - 0.12, -14, seed=8); put('whoosh airy', T_PIN2 - 0.3, -17, seed=31)
+    at(LATCH, T_PIN2, -12); at(TAP, T_PIN2 + 0.02, -20, peak=True); at(POP, T_YEAR2, -12); put('ding', T_YEAR2 + 0.03, -17, seed=4)
+    at(PAGE, B[3] + 0.6, -20)
+    # ---- exhibit 3: a market; her complaint; the scale tips with a coin clink; the bridle clanks on; steps; the chain; the hourglass
+    put('whoosh', B[4] - 0.12, -14, seed=10)
+    at(MARKET, B[4] + 0.2, -22, dur=B[5] - B[4] + 0.1, off=1.0)
+    at(POP, T_SAID - 0.05, -12); at(PUB, T_SAID + 0.05, -19, dur=0.6, off=7.0)
+    at(SMALLMET, T_CHEAT - 0.05, -12, dur=0.4); put('coin', T_CHEAT + 0.25, -14, seed=1, dur=0.5)
+    at(TAP, T_LOCKED, -10, peak=True); at(LATCH, T_LOCKED + 0.08, -14)
+    for k in range(4): at(STEP, T_LOCKED + 0.4 + 0.22 * k, -17 - (k % 2) * 2, peak=True)
+    at(CHAIN, T_FIXED - 0.05, -10, dur=1.2)
+    at(WOOD, T_HOUR + 0.35, -11); at(SAND, T_HOUR + 0.45, -19, dur=B[5] - T_HOUR + 0.2, off=1.0)
+    # ---- exhibit 4: footsteps down the street; the crowd boos; squishy hits
+    put('whoosh', B[5] - 0.12, -14, seed=12)
+    at(PUB, B[5] + 0.3, -21, dur=T_JEER - B[5], off=9.0)
+    for k in range(9): at(STEP, B[5] + 0.45 + 0.3 * k, -15 - (k % 2) * 2, peak=True, pan=-0.3 + 0.07 * k)
+    at(BOO, T_JEER - 0.1, -10, dur=B[6] - T_JEER + 0.3, off=0.0)
+    for k in range(8):
+        tl = T_THREW + 0.17 * k + 0.42
+        put('whoosh airy', tl - 0.32, -22, seed=60 + k); at(SQ if k % 2 else MUD, tl, -13 - (k % 3), dur=0.45, peak=True, pan=float(g_.uniform(-0.3, 0.3)))
+    # ---- exhibit 5: the husband's note slides over; YES thumps; the bridle clanks onto his wife
+    put('whoosh', B[6] - 0.12, -14, seed=14)
+    at(PAGE, T_ASK - 0.15, -12); put('whoosh airy', T_ASK, -18, seed=70)
+    at(SHUT, T_PUT - 0.1, -9, peak=True); at(TAP, T_WIFE, -10, peak=True); at(LATCH, T_WIFE + 0.06, -14)
+    at(PUB, B[6] + 0.3, -26, dur=T_ASK - B[6], off=12.0)
+    # ---- exhibit 6: the book opens; NOT LEGAL thumps; the town hall and the church pop up (the church with its bell); the bridle
+    put('whoosh', B[7] - 0.12, -14, seed=16)
+    at(BOOKOPEN, T_BOOK - 0.05, -11, dur=1.3); at(PAGE, T_BOOK + 0.45, -16)
+    at(SHUT, T_NEVER, -6, peak=True); put('impact', T_NEVER + 0.01, -15, seed=6)
+    put('whoosh', T_COUNCIL - 0.55, -15, seed=17)
+    at(WOOD, T_COUNCIL + 0.15, -12); at(POP, T_COUNCIL, -15)
+    at(WOOD, T_CHURCH + 0.15, -13); at(BELL, T_CHURCH + 0.1, -13, dur=1.8, off=0.0)
+    at(TAP, T_USED + 0.1, -12, peak=True); at(POP, T_USED, -15)
+    # ---- exhibit 7: a clock ticks the years along; 1856 dings; on to 1967; ENDED thumps
+    put('whoosh', B[8] - 0.12, -14, seed=18)
+    at(TICKS, T_TL0, -13, dur=T_TL1 - T_TL0 + 0.3); put('ding', T_TL1 + 0.15, -14, seed=8)
+    at(PAGE, T_TL1 + 0.8, -20)
+    at(TICKS, T_TL2 - 0.3, -12, dur=T_TL3 - T_TL2 + 0.3, off=0.5); put('ding', T_TL3, -15, seed=9)
+    at(SHUT, T_ENDED, -6, peak=True); put('impact', T_ENDED + 0.01, -14, seed=4)
+    at(TICKS, B[8] + 0.6, -22, dur=T_TL0 - B[8] - 0.5, off=1.5); at(TICKS, T_TL1 + 0.5, -21, dur=T_TL2 - T_TL1 - 0.8, off=2.0)
+    # ---- exhibit 8: the pin; 1970 CHARGED; the gavel bangs twice; 1972 THROWN OUT; follow
+    put('whoosh', B[10] + 0.2, -14, seed=20)
+    at(LATCH, T_PIN8, -12); at(TAP, T_PIN8 + 0.02, -20, peak=True)
+    at(POP, T_CHARGED, -12); at(PAPER, T_CHARGED + 0.05, -16)
+    for tb in (T_JUDGE + 0.25, T_THREW8): at(HEAVYWOOD, tb, -7, dur=0.9, peak=True)
+    at(POP, T_THREW8 + 0.1, -13); put('sting', T_THREW8 + 0.15, -17, seed=5, dur=1.2)
+    put('whoosh', T_FOLLOW - 0.15, -14, seed=22); put('success', T_FOLLOW + 0.1, -16, seed=0, dur=1.4)
 elif name == 'boat':
     # Tanker hits the docked riverboat in New Orleans (one continuous shot). Tanker drone and its horn, bow wave rush, the dock crowd and
     # suitcase wheels, a riser into the hit (steel crunch, glass, splash), the dining room (dishes rattle, water pouring in, groans as she
