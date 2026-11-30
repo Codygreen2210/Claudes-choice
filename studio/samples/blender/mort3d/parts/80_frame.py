@@ -35,8 +35,8 @@ CK = [
     key(B[9] - 0.15, (X7 + 0.03, Y7 - 1.57, 1.6), (X7 + 0.03, 5.3, 1.9), 26),
     key(B[9] + 0.7, (X8 + 0.05, Y8 - 1.8, 1.4), (X8 + 0.05, Y8, 1.08), 26),                    # BURKE HANGED; to the medical school
     key(B[10] - 0.15, (X8 + 0.08, Y8 - 1.77, 1.4), (X8 + 0.06, Y8, 1.08), 26),
-    key(B[10] + 0.7, (X9 + 0.1, Y9 - 1.75, 1.6), (X9 + 0.1, Y9, 1.4), 26),                     # 1832: PASSED; the cage not needed
-    key(B[11] - 0.15, (X9 + 0.13, Y9 - 1.72, 1.6), (X9 + 0.11, Y9, 1.4), 26),
+    key(B[10] + 0.7, (X9 - 0.03, Y9 - 1.85, 1.6), (X9 - 0.03, Y9, 1.38), 26),                     # 1832: PASSED; the cage not needed
+    key(B[11] - 0.15, (X9, Y9 - 1.82, 1.6), (X9 - 0.02, Y9, 1.38), 26),
     key(B[11] + 0.7, (X10, Y10 - 1.95, 1.3), (X10, Y10, 1.15), 28),                            # the case lights up: Burke's skeleton
     key(TOTAL, (X10, Y10 - 1.6, 1.45), (X10, Y10, 1.3), 28),
 ]
@@ -108,6 +108,7 @@ def frame(f):
     # ---- exhibit 5: the family; the cage drops on and the padlock snaps shut
     for k, o in enumerate(FAM5): o.scale = ((2.2 if k < 2 else 1.5) * pop(t, T_FAMS + 0.12 * k, 0.22, 0.3),) * 3
     MS5['root'].location.z = drop(t, T_LOCKED + 0.02, MS5_Z + 1.5, MS5_Z, T_LOCKED - 0.4, 0.02)
+    MS5['root'].scale = ((0.42 if t >= T_LOCKED - 0.4 else 1e-4),) * 3                       # out of sight until it drops
     MS5['shackle'].location.z = 0.045 + 0.035 * (1 - smooth(T_CAGE5 - 0.05, T_CAGE5 + 0.03, t))
     # ---- exhibit 6: the calendar runs to WEEK 6; the cage is dug up and carried to the next grave; FOR RENT; the next family
     wk = 0 if t < T_WEEKS - 0.25 else min(5, int((t - (T_WEEKS - 0.25)) / 0.17) + 1)
