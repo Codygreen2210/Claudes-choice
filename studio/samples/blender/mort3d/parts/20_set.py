@@ -302,6 +302,7 @@ for k, g_ in enumerate((GA6, GB6)):
     mound(f'gr6{k}', HALL, tuple(g_), 0.27); headstone(f'hs6{k}', HALL, (g_.x, g_.y + 0.36, TOP6), 0.26, '')
 MS6 = mortsafe('ms6', HALL, tuple(GA6 + Vector((0, 0, 0.015))), 0.28)
 FAMB6 = hide(figure('fam6', 'lady', M_DRESS[0], (GB6.x - 0.24, GB6.y - 0.12, TOP6), 1.9))
+DOC6 = figure('doc6', 'doctor', M_HAT, (GA6.x + 0.25, GA6.y - 0.16, TOP6), 1.9); DOC6_0 = Vector(DOC6.location)
 TAG6 = empty('tag6', HALL); box('tag6p', (0.14, 0.004, 0.07), (0, 0, 0), M_TAG, bv=0.004, parent=TAG6)
 text3d('tag6t', 'FOR RENT', 0.022, (0, -0.004, 0), (R(90), 0, 0), M_INK, TAG6, extrude=0.0005); hide(TAG6)
 CAL6 = empty('cal6', HALL, loc=(X6, 5.36, 1.95))

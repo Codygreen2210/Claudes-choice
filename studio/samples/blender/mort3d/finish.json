@@ -1,0 +1,115 @@
+{
+ "hook": "THE MORTSAFE",
+ "hookEnd": false,
+ "readouts": [],
+ "labels": [
+  [
+   1,
+   0.05,
+   0.72,
+   "KEPT VAMPIRES IN?"
+  ],
+  [
+   1,
+   0.72,
+   1.0,
+   "MYTH",
+   "red"
+  ],
+  [
+   2,
+   0.05,
+   0.4,
+   "KEEPS THE LIVING OUT"
+  ],
+  [
+   2,
+   0.4,
+   1.0,
+   "DOCTORS NEEDED BODIES"
+  ],
+  [
+   3,
+   0.05,
+   1.0,
+   "VERY FEW LEGAL BODIES"
+  ],
+  [
+   4,
+   0.05,
+   1.0,
+   "GRAVE ROBBERS",
+   "red"
+  ],
+  [
+   5,
+   0.05,
+   1.0,
+   "LOCKED OVER THE COFFIN"
+  ],
+  [
+   6,
+   0.05,
+   0.42,
+   "ABOUT 6 WEEKS"
+  ],
+  [
+   6,
+   0.62,
+   1.0,
+   "RENTED TO THE NEXT FAMILY"
+  ],
+  [
+   7,
+   0.02,
+   0.4,
+   "THE TWIST",
+   "red"
+  ],
+  [
+   7,
+   0.4,
+   1.0,
+   "NEVER DUG A GRAVE",
+   "red"
+  ],
+  [
+   8,
+   0.05,
+   1.0,
+   "1828: 16 VICTIMS"
+  ],
+  [
+   9,
+   0.05,
+   1.0,
+   "BURKE WAS HANGED"
+  ],
+  [
+   10,
+   0.05,
+   1.0,
+   "1832: A NEW LAW"
+  ],
+  [
+   11,
+   0.1,
+   1.0,
+   "STILL ON DISPLAY",
+   "red"
+  ],
+  [
+   12,
+   0.0,
+   1.0,
+   "FOLLOW",
+   "red"
+  ]
+ ],
+ "cap": {
+  "size": 74,
+  "y": 1390,
+  "stroke": 9,
+  "case": "asis"
+ }
+}

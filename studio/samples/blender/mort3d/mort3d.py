@@ -777,6 +777,7 @@ for k, g_ in enumerate((GA6, GB6)):
     mound(f'gr6{k}', HALL, tuple(g_), 0.27); headstone(f'hs6{k}', HALL, (g_.x, g_.y + 0.36, TOP6), 0.26, '')
 MS6 = mortsafe('ms6', HALL, tuple(GA6 + Vector((0, 0, 0.015))), 0.28)
 FAMB6 = hide(figure('fam6', 'lady', M_DRESS[0], (GB6.x - 0.24, GB6.y - 0.12, TOP6), 1.9))
+DOC6 = figure('doc6', 'doctor', M_HAT, (GA6.x + 0.25, GA6.y - 0.16, TOP6), 1.9); DOC6_0 = Vector(DOC6.location)
 TAG6 = empty('tag6', HALL); box('tag6p', (0.14, 0.004, 0.07), (0, 0, 0), M_TAG, bv=0.004, parent=TAG6)
 text3d('tag6t', 'FOR RENT', 0.022, (0, -0.004, 0), (R(90), 0, 0), M_INK, TAG6, extrude=0.0005); hide(TAG6)
 CAL6 = empty('cal6', HALL, loc=(X6, 5.36, 1.95))
@@ -882,8 +883,8 @@ CK = [
     key(T_DROP + 0.3, (X0 + 0.5, Y0 - 2.78, 1.55), (X0, Y0 + 0.15, 0.62), 30),
     key(T_NAME0 + 0.1, (X0 + 0.35, Y0 - 3.1, 1.95), (X0, Y0 + 0.2, 1.3), 30),                # ease back: the whole grave and the sign
     key(B[1] - 0.15, (X0 + 0.32, Y0 - 3.15, 1.95), (X0, Y0 + 0.2, 1.31), 30),
-    key(B[1] + 0.75, (X1, Y1 - 1.45, 1.35), (X1, Y1, 1.18), 28),                                # the phone post and the little vampire cage
-    key(B[2] - 0.15, (X1 + 0.03, Y1 - 1.42, 1.35), (X1 + 0.01, Y1, 1.18), 28),
+    key(B[1] + 0.75, (X1 + 0.01, Y1 - 1.64, 1.38), (X1 + 0.01, Y1, 1.17), 28),                                # the phone post and the little vampire cage
+    key(B[2] - 0.15, (X1 + 0.04, Y1 - 1.61, 1.38), (X1 + 0.02, Y1, 1.17), 28),
     key(B[2] + 0.6, (X2 - 0.45, Y2 - 1.05, TOP2 + 0.42), (X2 - 0.45, Y2, TOP2 + 0.15), 28),   # the robber's spade hits the cage
     key(T_Y1800 - 0.3, (X2 - 0.43, Y2 - 1.03, TOP2 + 0.42), (X2 - 0.45, Y2, TOP2 + 0.15), 28),
     key(T_Y1800 + 0.5, (X2 + 0.2, Y2 - 1.3, TOP2 + 0.52), (X2 + 0.2, Y2, TOP2 + 0.32), 28),  # EARLY 1800s: the doctor and the students
@@ -948,7 +949,7 @@ def frame(f):
     # ---- exhibit 0: the cage drops over the grave
     MS0['root'].location.z = drop(t, T_DROP, 2.4, MS0_Z, None, 0.035)
     # ---- exhibit 1: the post; the hearts; the vampire in the cage rattles; MYTH; the vampire is gone on 'wrong'
-    POST1.scale = (pop(t, T_ONLINE, 0.25, 0.25),) * 3; HEART1.scale = (pop(t, T_ONLINE + 0.45, 0.25, 0.35),) * 3
+    POST1.scale = (pop(t, T_ONLINE, 0.25, 0.25),) * 3; HEART1.scale = (pop(t, T_ONLINE + 1.1, 0.25, 0.35),) * 3
     vs = pop(t, T_VAMP - 0.1, 0.25, 0.3) * unpop(t, T_WRONG + 0.05, 0.3)
     VAMP1.scale = (2.4 * vs,) * 3
     d = t - T_VAMP; VAMP1.rotation_euler = (0, R(7) * math.sin(d * 34) * math.exp(-d * 2.5) if d > 0 else 0.0, 0)
@@ -985,6 +986,9 @@ def frame(f):
     TAG6.location = (GB6.x + 0.06, GB6.y - 0.32, TOP6 + 0.17); TAG6.rotation_euler = (0, R(6) * math.sin(t * 3), 0)
     TAG6.scale = (pop(t, T_RENTED + 0.05, 0.25, 0.35),) * 3
     FAMB6.scale = (1.9 * pop(t, T_NEXT, 0.22, 0.3),) * 3
+    tr = smooth(T_NOUSE + 0.05, T_NOUSE + 0.4, t); wk_ = smooth(T_NOUSE + 0.35, T_NOUSE + 1.0, t)        # the doctor gives up on this grave and walks off
+    DOC6.rotation_euler = (0, 0, R(160) * tr); DOC6.location = DOC6_0 + Vector((0.12 * wk_, 0.12 * wk_, hop(t, T_NOUSE, 0.015) + 0.006 * abs(math.sin(t * 16)) * (wk_ * (1 - wk_) * 4)))
+    DOC6.scale = (1.9 * unpop(t, T_NOUSE + 0.85, 0.25),) * 3
     # ---- exhibit 7: Burke and Hare; the red X over the clean spade on 'never'; 1828; the tally to 16; coins on 'sold'
     for k, o in enumerate(BH7): o.location.z = TOP7 + hop(t, T_FAMOUS + 0.1 * k, 0.02)
     XM7.scale = slam(t, T_NEVER)
