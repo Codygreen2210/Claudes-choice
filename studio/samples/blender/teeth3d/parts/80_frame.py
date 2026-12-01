@@ -15,10 +15,10 @@ CK = [
     key(T_SNAP + 0.25, (X0 + 0.08, Y0 - 0.78, Z0 + 0.2), (X0, Y0, Z0), 30),
     key(T_GLASS + 0.1, (X0 + 0.25, Y0 - 1.85, 1.75), (X0, Y0, 1.55), 30),                       # ease back: the case, the plate and the sign
     key(B[1] - 0.15, (X0 + 0.22, Y0 - 1.9, 1.75), (X0, Y0, 1.56), 30),
-    key(B[1] + 0.7, (X1 - 0.03, Y1 - 1.38, 1.42), (X1 - 0.03, Y1, 0.93), 24),                    # the school book; the wooden set; MYTH
-    key(B[2] - 0.15, (X1, Y1 - 1.35, 1.42), (X1 - 0.02, Y1, 0.93), 24),
-    key(B[2] + 0.7, (X2 + 0.05, Y2 - 1.7, 1.55), (X2 + 0.05, Y2, 1.35), 28),                     # the teeth fall out year by year
-    key(T_PRES + 0.35, (X2 + 0.08, Y2 - 1.65, 1.55), (X2 + 0.06, Y2, 1.35), 28),
+    key(B[1] + 0.7, (X1 + 0.05, Y1 - 1.12, 1.33), (X1 + 0.05, Y1, 0.96), 24),                    # the school book; the wooden set; MYTH
+    key(B[2] - 0.15, (X1 + 0.08, Y1 - 1.09, 1.33), (X1 + 0.06, Y1, 0.96), 24),
+    key(B[2] + 0.7, (X2 + 0.05, Y2 - 1.4, 1.45), (X2 + 0.05, Y2, 1.38), 28),                     # the teeth fall out year by year
+    key(T_PRES + 0.35, (X2 + 0.08, Y2 - 1.36, 1.45), (X2 + 0.06, Y2, 1.38), 28),
     key(T_ONE3 - 0.1, (X2 - 0.17, Y2 - 0.95, 1.2), (X2 - 0.17, Y2, 1.12), 28),                  # in close: one tooth left
     key(B[4] - 0.15, (X2 - 0.17, Y2 - 0.92, 1.2), (X2 - 0.17, Y2, 1.12), 28),
     key(B[4] + 0.7, (X3, Y3 - 1.4, 1.35), (X3, Y3, 0.95), 26),                                    # the dentist's bench

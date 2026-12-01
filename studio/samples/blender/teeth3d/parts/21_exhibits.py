@@ -78,7 +78,7 @@ KEY0 = light_at('key0', 'AREA', (X0 - 1.4, Y0 - 1.9, 2.2), (X0, Y0, 1.1), 120, (
 # ================================================================ exhibit 1: the old school book says WOODEN TEETH; the wooden set; MYTH (x = 3.6)
 X1, Y1 = 3.6, 4.1
 TOP1 = table('tab1', X1, Y1, 1.25, 0.75)
-BK1 = empty('bk1', HALL, loc=(X1 - 0.2, Y1 + 0.02, TOP1 + 0.02)); BK1.rotation_euler = (R(18), 0, 0); BK1.scale = (1.9, 1.9, 1.9)
+BK1 = empty('bk1', HALL, loc=(X1 - 0.14, Y1 + 0.02, TOP1 + 0.02)); BK1.rotation_euler = (R(18), 0, 0); BK1.scale = (1.9, 1.9, 1.9)
 box('bk1sp', (0.02, 0.24, 0.02), (0, 0, 0.0), M_LEATHER, parent=BK1)
 for s_ in (-1, 1):
     box(f'bk1c{s_}', (0.2, 0.26, 0.012), (s_ * 0.1, 0, 0.012), M_RED, bv=0.003, parent=BK1)
@@ -88,14 +88,14 @@ for k in range(5): box(f'bk1la{k}', (0.14, 0.006, 0.001), (-0.1, -0.02 - 0.02 * 
 text3d('bk1u', "WASHINGTON'S\nWOODEN TEETH", 0.017, (0.1, 0.07, 0.0295), (0, 0, 0), M_INK, BK1, extrude=0.0005)
 for k in range(3): box(f'bk1lb{k}', (0.14, 0.006, 0.001), (0.1, -0.05 - 0.02 * k, 0.029), M_GREY, parent=BK1)
 STAMP1 = stamp_text('stamp1', 'MYTH', 0.034, (0.1, -0.035, 0.034), (0, 0, 0), M_STAMP, BK1, rz=R(14))
-DW1 = dentures('dw1', HALL, (X1 + 0.33, Y1 - 0.06, TOP1 + 0.215 * 0.34), 0.34, mt=M_WOODT, mb=M_WOODT, springs=False, rz=R(-14))
+DW1 = dentures('dw1', HALL, (X1 + 0.3, Y1 - 0.12, TOP1 + 0.215 * 0.34), 0.34, mt=M_WOODT, mb=M_WOODT, springs=False, rz=R(-14))
 set_open(DW1, 0.25); hide(DW1['root'])
-XM1 = empty('xm1', HALL, loc=(X1 + 0.33, Y1 - 0.24, TOP1 + 0.15))
+XM1 = empty('xm1', HALL, loc=(X1 + 0.3, Y1 - 0.3, TOP1 + 0.15))
 for sg in (-1, 1): box(f'xm1{sg}', (0.035, 0.02, 0.36), (0, 0, 0), M_STAMP, bv=0.008, rot=(0, R(40 * sg), 0), parent=XM1)
 hide(XM1)
-prim('uv_sphere', 'apple1', M_RED, HALL, loc=(X1 + 0.5, Y1 + 0.22, TOP1 + 0.045), segments=20, ring_count=12, radius=0.045)
-tube('apple1s', [(X1 + 0.5, Y1 + 0.22, TOP1 + 0.085), (X1 + 0.505, Y1 + 0.22, TOP1 + 0.11)], 0.004, M_WOODDK, HALL, seg=6)
-wall_sign('sg1', X1, 2.35, 'OLD SCHOOL BOOK', 1.6, 0.36, 0.15)
+prim('uv_sphere', 'apple1', M_RED, HALL, loc=(X1 + 0.44, Y1 + 0.22, TOP1 + 0.045), segments=20, ring_count=12, radius=0.045)
+tube('apple1s', [(X1 + 0.44, Y1 + 0.22, TOP1 + 0.085), (X1 + 0.445, Y1 + 0.22, TOP1 + 0.11)], 0.004, M_WOODDK, HALL, seg=6)
+wall_sign('sg1', X1, 1.72, 'OLD SCHOOL BOOK', 1.4, 0.3, 0.13)
 track_spot('e1', X1, (X1, Y1, 1.0), 1000, ang=44)
 
 # ================================================================ exhibit 2: the teeth he lost, year by year, down to one (x = 7.2)
@@ -108,11 +108,11 @@ GONE2 = [o for o in D2['teeth_up'] + D2['teeth_lo'] if o is not KEEP2]
 random.Random(7).shuffle(GONE2)
 GW2 = hide(figure('gw2', 'gw', M_HAT, (X2 + 0.42, Y2 - 0.12, 0.05), 6.0, rz=R(-20)))
 box('gw2b', (0.36, 0.36, 0.05), (X2 + 0.42, Y2 - 0.12, 0.025), M_WOODDK, bv=0.008, parent=HALL)
-YR2 = empty('yr2', HALL, loc=(X2 - 0.1, 5.37, 2.25))
+YR2 = empty('yr2', HALL, loc=(X2 - 0.1, 5.37, 1.95))
 box('yr2b', (1.0, 0.02, 0.42), (0, 0, 0), M_PLAQ, bv=0.006, parent=YR2); box('yr2f', (1.05, 0.016, 0.47), (0, 0.006, 0), M_GILT, bv=0.006, parent=YR2)
 YEARS2 = [hide(text3d(f'yr2t{y_}', str(y_), 0.22, (0, -0.014, 0), (R(90), 0, 0), M_GILT, YR2, extrude=0.003)) for y_ in range(1756, 1790)]
 hide(YR2)
-AGE2 = hide(wall_sign('ag2', X2 - 0.1, 1.72, 'AGE 24', 0.8, 0.3, 0.14))
+AGE2 = hide(wall_sign('ag2', X2 - 0.1, 1.55, 'AGE 24', 0.8, 0.3, 0.14))
 RING2 = empty('ring2', HALL); ring('ring2r', RING2, (0, 0, 0), 0.06, 0.006, M_GLINT); hide(RING2)
 track_spot('e2', X2, (X2, Y2, 1.1), 950, ang=46)
 
