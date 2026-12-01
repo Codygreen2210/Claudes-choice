@@ -21,12 +21,12 @@ CK = [
     key(T_PRES + 0.35, (X2 + 0.08, Y2 - 1.36, 1.45), (X2 + 0.06, Y2, 1.38), 28),
     key(T_ONE3 - 0.1, (X2 - 0.17, Y2 - 0.95, 1.2), (X2 - 0.17, Y2, 1.12), 28),                  # in close: one tooth left
     key(B[4] - 0.15, (X2 - 0.17, Y2 - 0.92, 1.2), (X2 - 0.17, Y2, 1.12), 28),
-    key(B[4] + 0.7, (X3, Y3 - 1.4, 1.35), (X3, Y3, 0.95), 26),                                    # the dentist's bench
-    key(B[5] - 0.15, (X3 + 0.03, Y3 - 1.37, 1.35), (X3 + 0.01, Y3, 0.95), 26),
+    key(B[4] + 0.7, (X3 - 0.08, Y3 - 1.2, 1.3), (X3 - 0.08, Y3, 0.97), 26),                                    # the dentist's bench
+    key(B[5] - 0.15, (X3 - 0.05, Y3 - 1.17, 1.3), (X3 - 0.07, Y3, 0.97), 26),
     key(B[5] + 0.7, (X4 + 0.05, Y4 - 1.3, 1.35), (X4, Y4, 1.02), 28),                            # the big model: the springs
     key(B[6] - 0.15, (X4 + 0.08, Y4 - 1.26, 1.35), (X4 + 0.01, Y4, 1.02), 28),
-    key(B[6] + 0.7, (X5, Y5 - 1.4, 1.5), (X5, Y5, 1.05), 28),                                    # 1796: the last tooth into the gift box
-    key(B[7] - 0.15, (X5 + 0.03, Y5 - 1.37, 1.5), (X5 + 0.01, Y5, 1.05), 28),
+    key(B[6] + 0.7, (X5, Y5 - 1.1, 1.32), (X5, Y5, 1.0), 28),                                    # 1796: the last tooth into the gift box
+    key(B[7] - 0.15, (X5 + 0.03, Y5 - 1.07, 1.32), (X5 + 0.01, Y5, 1.0), 28),
     key(B[7] + 0.7, (X6 - 0.25, Y6 - 1.5, 1.5), (X6 - 0.25, Y6, 1.05), 28),                     # Madeira pours
     key(B[8] - 0.1, (X6 - 0.22, Y6 - 1.47, 1.5), (X6 - 0.24, Y6, 1.05), 28),
     key(B[8] + 0.6, (X6 + 0.33, Y6 - 0.85, 1.15), (X6 + 0.35, Y6, 0.9), 28),                    # in close: the ivory stains, the cracks go dark
@@ -143,7 +143,7 @@ def frame(f):
     CRACK_V.outputs[0].default_value = smooth(T_CRACKS - 0.1, T_GRAIN + 0.1, t)
     # ---- exhibit 7: the lips push out
     lp = smooth(T_PUSH9, T_LIPS + 0.2, t); lp = lp + 0.15 * math.sin(math.pi * clamp((t - T_LIPS) / 0.3, 0, 1))
-    BU7['lips'].scale = (1 + 0.12 * lp, 1 + 1.1 * lp, 1 + 0.12 * lp); BU7['lips'].location.y = -0.112 - 0.014 * lp
+    BU7['lips'].scale = (1 + 0.25 * lp, 1 + 2.0 * lp, 1 + 0.3 * lp); BU7['lips'].location.y = -0.112 - 0.024 * lp
     # ---- exhibit 8: 1796 again; the painter's brush dabs; the red ring round the stiff mouth
     Y8S.scale = (pop(t, T_YEAR10 - 0.1, 0.25, 0.25),) * 3
     db = abs(math.sin(t * 5.0)) * smooth(T_STUART - 0.3, T_STUART, t)
