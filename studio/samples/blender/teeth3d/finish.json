@@ -1,0 +1,147 @@
+{
+ "hook": "WASHINGTON'S TEETH",
+ "hookEnd": false,
+ "readouts": [],
+ "labels": [
+  [
+   1,
+   0.05,
+   0.62,
+   "MADE OF WOOD?"
+  ],
+  [
+   1,
+   0.62,
+   1.0,
+   "MYTH",
+   "red"
+  ],
+  [
+   2,
+   0.05,
+   0.5,
+   "FIRST TOOTH OUT AT 24"
+  ],
+  [
+   2,
+   0.5,
+   1.0,
+   "MORE EVERY YEAR"
+  ],
+  [
+   3,
+   0.05,
+   1.0,
+   "1789: ONE TOOTH LEFT",
+   "red"
+  ],
+  [
+   4,
+   0.05,
+   1.0,
+   "HIPPO IVORY + HUMAN TEETH"
+  ],
+  [
+   5,
+   0.05,
+   0.55,
+   "GOLD SPRINGS"
+  ],
+  [
+   5,
+   0.55,
+   1.0,
+   "GUMS RUBBED RAW",
+   "red"
+  ],
+  [
+   6,
+   0.05,
+   0.55,
+   "1796: LAST TOOTH OUT"
+  ],
+  [
+   6,
+   0.55,
+   1.0,
+   "A GIFT FOR HIS DENTIST"
+  ],
+  [
+   7,
+   0.05,
+   0.5,
+   "SO WHY WOOD?"
+  ],
+  [
+   7,
+   0.5,
+   1.0,
+   "MADEIRA WINE"
+  ],
+  [
+   8,
+   0.05,
+   0.45,
+   "WINE STAINED THE IVORY"
+  ],
+  [
+   8,
+   0.45,
+   1.0,
+   "CRACKS LIKE WOOD GRAIN"
+  ],
+  [
+   9,
+   0.02,
+   0.4,
+   "THE TWIST",
+   "red"
+  ],
+  [
+   9,
+   0.4,
+   1.0,
+   "HIS LIPS PUSHED OUT",
+   "red"
+  ],
+  [
+   10,
+   0.05,
+   0.6,
+   "GILBERT STUART, 1796"
+  ],
+  [
+   10,
+   0.6,
+   1.0,
+   "THE STIFF MOUTH",
+   "red"
+  ],
+  [
+   11,
+   0.05,
+   1.0,
+   "THE ONE DOLLAR BILL",
+   "red"
+  ],
+  [
+   12,
+   0.05,
+   1.0,
+   "CHECK YOUR WALLET"
+  ],
+  [
+   13,
+   0.0,
+   1.0,
+   "FOLLOW",
+   "red"
+  ]
+ ],
+ "cap": {
+  "size": 74,
+  "y": 1390,
+  "stroke": 9,
+  "case": "asis"
+ }
+}
