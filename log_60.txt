@@ -1,0 +1,17 @@
+cores 4
+00:00.394  cycles           | WARNING CUEW initialization failed: Error opening the library
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+EGL Error (0x3009): EGL_BAD_MATCH: Arguments are inconsistent (for example, a valid context requires buffers not supplied by a valid surface).
+frame 1176 -> 60
+frame 1177 -> 61
+frame 1178 -> 62
+frame 1179 -> 63
+frame 1180 -> 64
+frame 1181 -> 65
+frame 1182 -> 66
+frame 1183 -> 67
+frame 1184 -> 68
+frame 1185 -> 69
+rendered 10 frames
+chunk 60-70 in 489 s
