@@ -852,7 +852,7 @@ track_spot('e8', X8, (X8, 5.0, 1.6), 1100, ang=40)
 # ================================================================ exhibit 9: 1656 - Paul Furst makes fun of doctors; the poem; money from the dead (x = 30.6)
 X9, Y9 = 9 * XS, 4.1
 TOP9 = table('tab9', X9 + 0.1, Y9, 1.2, 0.7)
-FU9 = figure('fu9', 'man', M_COAT[1], (X9 - 0.52, Y9 - 0.1, 0.0), 6.3, rz=R(-35))
+FU9 = figure('fu9', 'man', M_COAT[1], (X9 - 0.3, Y9 + 0.48, 0.0), 10.5, rz=R(-10))
 PP9 = empty('pp9', HALL, loc=(X9 + 0.05, Y9 - 0.05, TOP9 + 0.01)); box('pp9b', (0.5, 0.36, 0.006), (0, 0, 0), M_SEPIA, parent=PP9)
 PD9 = plague_doc('pd9', PP9, (-0.12, 0.0, 0.004), 0.12, coat=M_SEPINK); PD9['root'].rotation_euler = (R(-90), 0, 0); PD9['root'].scale = (0.12, 0.12, 0.012)
 QU9 = empty('qu9', HALL, loc=(X9 + 0.32, Y9 - 0.12, TOP9 + 0.02))
@@ -980,8 +980,8 @@ CK = [
     key(T_WAXC + 0.4, (X7 + 0.45, Y7 - 1.9, 1.4), (X7 + 0.5, Y7, 1.2), 28),                   # the coat: fleas bounce off
     key(B[8] - 0.15, (X7 + 0.47, Y7 - 1.86, 1.4), (X7 + 0.5, Y7, 1.2), 28),
     key(B[8] + 0.7, (X8, Y8 - 1.1, 1.62), (X8, 5.3, 1.62), 26),                                 # the twist: the engraving; JOKE
-    key(B[9] - 0.15, (X8 + 0.02, Y8 - 1.05, 1.62), (X8 + 0.01, 5.3, 1.62), 26),
-    key(B[9] + 0.7, (X9 - 0.15, Y9 - 1.9, 1.5), (X9 - 0.15, Y9 + 0.3, 1.35), 26),                # Paul Furst; the poem; the money
+    key(T_FURST + 0.05, (X8 + 0.02, Y8 - 1.05, 1.62), (X8 + 0.01, 5.3, 1.62), 26),               # hold on the joke picture until his name
+    key(T_FURST + 0.75, (X9 - 0.15, Y9 - 1.9, 1.5), (X9 - 0.15, Y9 + 0.3, 1.35), 26),                # Paul Furst; the poem; the money
     key(B[10] - 0.15, (X9 - 0.12, Y9 - 1.85, 1.5), (X9 - 0.13, Y9 + 0.3, 1.35), 26),
     key(B[10] + 0.7, (X10, Y10 - 2.0, 1.5), (X10, 5.3, 1.48), 26),                                # cartoons
     key(B[11] - 0.15, (X10 + 0.03, Y10 - 1.95, 1.5), (X10 + 0.01, 5.3, 1.48), 26),
@@ -1060,9 +1060,9 @@ def frame(f):
     # ---- exhibit 8: the engraving; JOKE
     EN8.location.y = 5.33; STAMP8.scale = slam(t, T_JOKE)
     # ---- exhibit 9: 1656; Furst hops; the quill scribbles; the poem lines; coins
-    Y16569.scale = (pop(t, T_Y1656, 0.25, 0.25),) * 3
-    FU9.location.z = hop(t, T_FURST, 0.03)
-    sc_ = smooth(T_FURST, T_FURST + 0.3, t)
+    Y16569.scale = (pop(t, T_FURST + 0.6, 0.25, 0.25),) * 3
+    FU9.location.z = hop(t, T_FURST + 0.8, 0.03)
+    sc_ = smooth(T_FURST + 0.6, T_FURST + 0.9, t)
     QU9.location = (X9 + 0.32 + 0.03 * math.sin(t * 13) * sc_, Y9 - 0.12 + 0.015 * math.sin(t * 7) * sc_, TOP9 + 0.02 + 0.008 * abs(math.sin(t * 13)) * sc_)
     P9A.scale = (pop(t, T_SCARED - 0.1, 0.25, 0.3),) * 3; P9B.scale = (pop(t, T_MONEY - 0.1, 0.25, 0.3),) * 3
     for k, c in enumerate(CO9): c.scale = (pop(t, T_MONEY + 0.12 * k, 0.15, 0.4),) * 3

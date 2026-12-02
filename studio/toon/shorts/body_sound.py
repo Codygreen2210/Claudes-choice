@@ -5743,8 +5743,8 @@ elif name == 'plague3d':
     put('whoosh', B[8] - 0.12, -14, seed=21); put('impact', T_TWIST, -11, seed=3); put('boom', T_TWIST + 0.02, -18, seed=1, dur=1.0)
     at(PAGE, T_FAMOUS, -15, dur=0.5); at(SHUT, T_JOKE, -6, peak=True); put('impact', T_JOKE + 0.01, -15, seed=6); at(LAUGH, T_JOKE + 0.2, -15, dur=1.4)
     # ---- exhibit 9: 1656; Furst hops; the quill scratches; the poem lines; coins drop
-    put('whoosh', B[9] - 0.12, -14, seed=22); at(POP, T_Y1656, -12); put('ding', T_Y1656 + 0.03, -16, seed=6); at(WOOD, T_FURST + 0.05, -14)
-    for k in range(6): at(PENCIL, T_FURST + 0.3 + 0.36 * k, -15 - (k % 2), dur=0.3, off=0.3 * (k % 3))
+    at(PAGE, T_Y1656, -16, dur=0.4); put('whoosh', T_FURST + 0.05, -14, seed=22); at(POP, T_FURST + 0.6, -12); put('ding', T_FURST + 0.63, -16, seed=6); at(WOOD, T_FURST + 0.85, -14)
+    for k in range(5): at(PENCIL, T_FURST + 0.9 + 0.36 * k, -15 - (k % 2), dur=0.3, off=0.3 * (k % 3))
     at(POP, T_SCARED - 0.1, -12); put('boom', T_SCARED, -20, seed=1, dur=0.6)
     at(POP, T_MONEY - 0.1, -12); at(COINS, T_MONEY + 0.05, -11, dur=1.0)
     # ---- exhibit 10: the cartoons pop up one by one; CARTOONS

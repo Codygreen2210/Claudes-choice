@@ -197,7 +197,7 @@ track_spot('e8', X8, (X8, 5.0, 1.6), 1100, ang=40)
 # ================================================================ exhibit 9: 1656 - Paul Furst makes fun of doctors; the poem; money from the dead (x = 30.6)
 X9, Y9 = 9 * XS, 4.1
 TOP9 = table('tab9', X9 + 0.1, Y9, 1.2, 0.7)
-FU9 = figure('fu9', 'man', M_COAT[1], (X9 - 0.52, Y9 - 0.1, 0.0), 6.3, rz=R(-35))
+FU9 = figure('fu9', 'man', M_COAT[1], (X9 - 0.3, Y9 + 0.48, 0.0), 10.5, rz=R(-10))
 PP9 = empty('pp9', HALL, loc=(X9 + 0.05, Y9 - 0.05, TOP9 + 0.01)); box('pp9b', (0.5, 0.36, 0.006), (0, 0, 0), M_SEPIA, parent=PP9)
 PD9 = plague_doc('pd9', PP9, (-0.12, 0.0, 0.004), 0.12, coat=M_SEPINK); PD9['root'].rotation_euler = (R(-90), 0, 0); PD9['root'].scale = (0.12, 0.12, 0.012)
 QU9 = empty('qu9', HALL, loc=(X9 + 0.32, Y9 - 0.12, TOP9 + 0.02))
