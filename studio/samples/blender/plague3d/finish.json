@@ -1,0 +1,140 @@
+{
+ "hook": "THE PLAGUE DOCTOR",
+ "hookEnd": false,
+ "readouts": [],
+ "labels": [
+  [
+   1,
+   0.05,
+   0.55,
+   "WORN IN THE BLACK DEATH?"
+  ],
+  [
+   1,
+   0.55,
+   1.0,
+   "MYTH",
+   "red"
+  ],
+  [
+   2,
+   0.05,
+   1.0,
+   "ALMOST 300 YEARS LATER"
+  ],
+  [
+   3,
+   0.05,
+   0.6,
+   "1619: CHARLES DE LORME"
+  ],
+  [
+   3,
+   0.6,
+   1.0,
+   "DOCTOR TO THE KING"
+  ],
+  [
+   4,
+   0.05,
+   0.45,
+   "\"BAD AIR\""
+  ],
+  [
+   4,
+   0.45,
+   1.0,
+   "FLOWERS + SPICES IN THE BEAK"
+  ],
+  [
+   5,
+   0.05,
+   0.7,
+   "55+ THINGS"
+  ],
+  [
+   5,
+   0.7,
+   1.0,
+   "POWDERED SNAKE",
+   "red"
+  ],
+  [
+   6,
+   0.05,
+   0.6,
+   "WAXED LEATHER COAT"
+  ],
+  [
+   6,
+   0.6,
+   1.0,
+   "A STICK, SO NO TOUCHING"
+  ],
+  [
+   7,
+   0.05,
+   0.45,
+   "FLEAS + GERMS",
+   "red"
+  ],
+  [
+   7,
+   0.45,
+   1.0,
+   "THE COAT HELPED A LITTLE"
+  ],
+  [
+   8,
+   0.02,
+   0.4,
+   "THE TWIST",
+   "red"
+  ],
+  [
+   8,
+   0.4,
+   1.0,
+   "IT WAS A JOKE",
+   "red"
+  ],
+  [
+   9,
+   0.05,
+   0.45,
+   "1656: PAUL FURST"
+  ],
+  [
+   9,
+   0.45,
+   1.0,
+   "MAKING FUN OF DOCTORS"
+  ],
+  [
+   10,
+   0.05,
+   1.0,
+   "CARTOONS"
+  ],
+  [
+   11,
+   0.05,
+   1.0,
+   "ONLY 2 REAL MASKS LEFT",
+   "red"
+  ],
+  [
+   12,
+   0.0,
+   1.0,
+   "FOLLOW",
+   "red"
+  ]
+ ],
+ "cap": {
+  "size": 74,
+  "y": 1390,
+  "stroke": 9,
+  "case": "asis"
+ }
+}
