@@ -62,7 +62,7 @@ CK = [
     key(T_BIG + 0.3, (EC.x + 0.15, Y3 - 1.65, 1.5), (EC.x + 0.15, 5.3, 1.45), 26),                  # back out: the slice swept all the way round
     key(B[6] - 0.15, (EC.x + 0.17, Y3 - 1.62, 1.5), (EC.x + 0.16, 5.3, 1.45), 26),
     key(B[6] + 0.7, (X4, Y4 - 1.5, 1.4), (X4, Y4, 1.08), 26),                                   # shape vs size
-    key(B[7] - 0.15, (X4 + 0.03, Y4 - 1.45, 1.4), (X4 + 0.01, Y4, 1.08), 26),
+    key(T_SIZE + 0.45, (X4 + 0.03, Y4 - 1.45, 1.4), (X4 + 0.01, Y4, 1.08), 26),          # hold until the real Earth has swelled
     key(B[7] + 0.75, (X5 + 0.05, Y5 - 1.05, 1.55), (X5 + 0.05, 5.3, 1.45), 24),                     # the map: 3,000 vs 12,000 miles
     key(B[8] - 0.15, (X5 + 0.08, Y5 - 1.0, 1.55), (X5 + 0.07, 5.3, 1.45), 24),
     key(B[8] + 0.7, (X6 + 0.15, Y6 - 1.65, 1.5), (X6 + 0.15, Y6, 0.98), 26),                    # the ship; the barrels run out
@@ -98,8 +98,9 @@ def frame(f):
     SUN3.scale = (pop(t, T_NOON - 0.2, 0.3, 0.25) * (1 + 0.04 * math.sin(t * 6)),) * 3
     for k, (o, ln) in enumerate(RAYS3):
         u = smooth(T_NOON + 0.05 * k, T_NOON + 0.5 + 0.05 * k, t); o.scale = (1, 1, max(1e-4, ln * u))
-    WG3.scale = (pop(t, T_STRAIGHT + 0.25, 0.2, 0.4) * (1 + 0.1 * math.sin(t * 12)),) * 3
-    SH3.scale = (max(1e-4, smooth(T_SHADOW4 - 0.3, T_SHADOW4 + 0.2, t)), 1, 1)
+    fl_w = math.exp(-((t - T_WELL3 - 0.15) / 0.18) ** 2); fl_s = math.exp(-((t - T_SHADOW3 - 0.15) / 0.18) ** 2)          # quick flashes as they're named
+    WG3.scale = (max(1e-4, max(pop(t, T_STRAIGHT + 0.25, 0.2, 0.4), 1.3 * fl_w)) * (1 + 0.1 * math.sin(t * 12)),) * 3
+    SH3.scale = (max(1e-4, max(smooth(T_SHADOW4 - 0.3, T_SHADOW4 + 0.2, t), fl_s)), 1, 1)
     ANG3.scale = (pop(t, T_ANGLE - 0.05, 0.25, 0.35),) * 3
     WED3.scale = (pop(t, T_BIG - 0.1, 0.2, 0.2),) * 3
     sw = smooth(T_BIG + 0.3, T_CLOSE - 0.1, t)

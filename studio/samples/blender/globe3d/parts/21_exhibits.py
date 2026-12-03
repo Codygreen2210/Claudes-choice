@@ -130,7 +130,7 @@ for a_ in (0.0, AA): box(f'wed3b{a_}', (0.012, 0.01, ER), (math.sin(a_) * ER / 2
 hide(WED3)
 SWP3 = empty('swp3', ED3, loc=(0, -0.055, 0)); box('swp3b', (0.014, 0.01, ER), (0, 0, ER / 2), M_GOLDL, parent=SWP3); hide(SWP3)
 X503 = hide(text3d('x503', 'x 50', 0.16, (0.0, -0.06, -0.1), (R(90), 0, 0), M_GOLDL, ED3, extrude=0.003))
-ERA3 = figure('era3', 'doctor', M_WHITE, (X3 + 0.75, Y3 - 0.1, 0.0), 6.5, rz=R(-30))
+ERA3 = figure('era3', 'doctor', M_WHITE, (X3 + 0.6, Y3 + 0.5, 0.0), 7.0, rz=R(-35))
 plate('pl3', X3 - 0.15, 5.31, 0.38, 'ERATOSTHENES, ANCIENT GREECE', 0.7, 0.026)
 track_spot('e3', X3, (X3, 5.0, 1.6), 1100, ang=46)
 
