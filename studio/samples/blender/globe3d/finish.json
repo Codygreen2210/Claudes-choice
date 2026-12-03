@@ -1,0 +1,140 @@
+{
+ "hook": "THE 1492 GLOBE",
+ "hookEnd": false,
+ "readouts": [],
+ "labels": [
+  [
+   1,
+   0.05,
+   0.6,
+   "THEY THOUGHT IT WAS FLAT?"
+  ],
+  [
+   1,
+   0.6,
+   1.0,
+   "MYTH",
+   "red"
+  ],
+  [
+   2,
+   0.05,
+   1.0,
+   "KNOWN FOR CENTURIES"
+  ],
+  [
+   3,
+   0.05,
+   1.0,
+   "ERATOSTHENES, ANCIENT GREECE"
+  ],
+  [
+   4,
+   0.05,
+   0.5,
+   "NO SHADOW IN THE WELL"
+  ],
+  [
+   4,
+   0.5,
+   1.0,
+   "A SHADOW HERE"
+  ],
+  [
+   5,
+   0.05,
+   0.55,
+   "ABOUT 7 DEGREES"
+  ],
+  [
+   5,
+   0.55,
+   1.0,
+   "x 50 = THE WHOLE EARTH"
+  ],
+  [
+   6,
+   0.05,
+   0.5,
+   "NOT THE SHAPE"
+  ],
+  [
+   6,
+   0.5,
+   1.0,
+   "THE SIZE",
+   "red"
+  ],
+  [
+   7,
+   0.05,
+   0.6,
+   "HIS GUESS: 3,000 MILES"
+  ],
+  [
+   7,
+   0.6,
+   1.0,
+   "REALLY: 12,000",
+   "red"
+  ],
+  [
+   8,
+   0.05,
+   1.0,
+   "NOT ENOUGH FOOD + WATER",
+   "red"
+  ],
+  [
+   9,
+   0.05,
+   0.55,
+   "NOTHING BUT OCEAN"
+  ],
+  [
+   9,
+   0.55,
+   1.0,
+   "SAVED BY AMERICA"
+  ],
+  [
+   10,
+   0.02,
+   0.4,
+   "THE TWIST",
+   "red"
+  ],
+  [
+   10,
+   0.4,
+   1.0,
+   "A BOOK FROM 1828"
+  ],
+  [
+   11,
+   0.05,
+   0.5,
+   "WASHINGTON IRVING"
+  ],
+  [
+   11,
+   0.5,
+   1.0,
+   "THE HEADLESS HORSEMAN",
+   "red"
+  ],
+  [
+   12,
+   0.0,
+   1.0,
+   "FOLLOW",
+   "red"
+  ]
+ ],
+ "cap": {
+  "size": 74,
+  "y": 1390,
+  "stroke": 9,
+  "case": "asis"
+ }
+}
