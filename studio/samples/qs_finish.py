@@ -49,7 +49,7 @@ def text_layer(items):
     """items: [(text, y, size, fill, stroke)] -> list of (y0, y1, premultiplied rgb, inverse alpha) bands."""
     lay = Image.new('RGBA', (W, H), (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     for txt, y, size, fill, stroke in items:
-        if txt.startswith('[CLOCK]'):                # the countdown: a dark rounded box with the time in it
+        if isinstance(txt, str) and txt.startswith('[CLOCK]'):                # the countdown: a dark rounded box with the time in it
             cx, txt = txt[7:].split('|'); cx = float(cx); f = font(size); tw = max(d.textlength('0:00', font=f), d.textlength(txt.split('|')[-1] if '|' in txt else txt, font=f))
             d.rounded_rectangle([cx - tw / 2 - 34, y - size * 0.62 - 10, cx + tw / 2 + 34, y + size * 0.62 + 14], radius=28, fill=(18, 12, 10, 210))
             tx = d.textlength(txt, font=f); d.text((cx - tx / 2, y - size * 0.62), txt, font=f, fill=fill); continue
