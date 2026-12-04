@@ -95,7 +95,7 @@ box('sd5', (0.85, 0.5, 0.012), (0, 0.05, TOP5 + 0.006), M_SAND2, parent=EX[K5])
 PR5 = gladiator('pr5', EX[K5], (-0.16, 0.05, TOP5 + 0.012), 0.8, rz=R(70), kind='murm')
 VE5 = gladiator('ve5', EX[K5], (0.16, 0.05, TOP5 + 0.012), 0.8, rz=R(-70), kind='thraex')
 BH5 = [big_hand(f'bh5{j}', EX[K5], (x_, WALLY - 0.34, 1.72), 1.15) for j, x_ in enumerate((-0.3, 0.3))]
-STAMP5 = stamp_text('stamp5', 'NOPE', 0.2, (0, -0.32, 1.55), (R(90), 0, 0), M_STAMP, EX[K5], rz=R(-10)); hide(STAMP5)
+STAMP5 = stamp_text('stamp5', 'NOPE', 0.17, (0, WALLY - 0.22, 2.02), (R(90), 0, 0), M_STAMP, EX[K5], rz=R(-8)); hide(STAMP5)
 plate('pl5', K5, 0, -0.26, 0.72, 'EQUAL THEY YIELDED', 0.5, 0.03)
 track_spot('e5', K5, (0, 0.1, 1.3), 950, ang=46)
 
