@@ -54,6 +54,15 @@ def text_layer(items):
             d.rounded_rectangle([cx - tw / 2 - 34, y - size * 0.62 - 10, cx + tw / 2 + 34, y + size * 0.62 + 14], radius=28, fill=(18, 12, 10, 210))
             tx = d.textlength(txt, font=f); d.text((cx - tx / 2, y - size * 0.62), txt, font=f, fill=fill); continue
         f = font(size)
+        cx_ = W / 2
+        if isinstance(txt, tuple):                   # (runs, centre x, max width): a caption with hot words in their own colour
+            runs, cx_, mw = txt; plain = ' '.join(w for w, _ in runs)
+            while d.textlength(plain, font=f) > mw and size > 50:
+                size -= 4; f = font(size)
+            x_ = cx_ - d.textlength(plain, font=f) / 2; sp = d.textlength(' ', font=f)
+            for w, c_ in runs:
+                d.text((x_, y - size * 0.62), w, font=f, fill=c_ or fill, stroke_width=stroke, stroke_fill=(18, 12, 10, 255)); x_ += d.textlength(w, font=f) + sp
+            continue
         while d.textlength(txt, font=f) > W - 110 and size > 50:
             size -= 6; f = font(size)
         tw = d.textlength(txt, font=f)
@@ -85,9 +94,11 @@ LABELS = [  # (beat, from-fraction, to-fraction, text)
     (8, 0.15, 1.0, 'LEAN BACK + FLOAT'),
 ]
 HOOKEND = True
+LAY = {}
 if '--cfg' in sys.argv:                 # another Short: {"hook": "...", "labels": [[beat, f0, f1, text, "red"?], ...]}
     _cfg = json.load(open(sys.argv[sys.argv.index('--cfg') + 1]))
     HOOK = _cfg.get('hook', HOOK); LABELS = [tuple(l) for l in _cfg.get('labels', [])]
+    LAY = _cfg.get('layout', {})                # {"hookY", "hookSize", "labelY", "labelScale", "subY"}: Shorts safe zone (top 288 px, bottom ~670 px are covered)
     HOOKEND = _cfg.get('hookEnd', True)   # false: no hook word at the end (a Short that ends on a memorial, not a loop)
 CLOCK = _cfg.get('clock') if '--cfg' in sys.argv else None
 # photosensitivity warning (optional): {"lines": [[text, size, "red"|"white"], ...], "until": s, "y": row of the first line}. Shown from frame one
@@ -146,7 +157,7 @@ _C = {}
 def overlay(fr, t):
     items = []
     if HOOK and (t < B[1] or (HOOKEND and t > TOTAL - 0.45)):                        # hook word, full size from frame one (and into the loop); '' = none (Zack D look)
-        items.append((HOOK, 165, 165, YEL, 14))
+        items.append((HOOK, LAY.get('hookY', 165), LAY.get('hookSize', 165), YEL, 14))
     if WARN and (t < WARN.get('until', 2.5) or t > TOTAL - 0.45):
         y = WARN.get('y', 300)
         for txt, sz, *col in WARN['lines']:
@@ -154,7 +165,7 @@ def overlay(fr, t):
     for b, f0, f1, txt, *col in LABELS:
         if HOOKEND and t > TOTAL - 0.45: break                                       # the hook word owns the top for the loop (a last label ran under it)
         if B[b] + DUR[b] * f0 <= t < B[b] + DUR[b] * f1:
-            items.append((txt, 150, 88 if len(txt) > 14 else 124, RED if col and col[0] == 'red' else YEL, 12))
+            items.append((txt, LAY.get('labelY', 150), int((88 if len(txt) > 14 else 124) * LAY.get('labelScale', 1.0)), RED if col and col[0] == 'red' else YEL, 12))
     ck = clock_at(t)
     if ck:
         items.append(('[CLOCK]' + str(CLOCK.get('x', W // 2)) + '|' + ck[0], CLOCK.get('y', 330), 112, RED if ck[1] else (255, 255, 255, 255), 12))
@@ -167,6 +178,10 @@ def overlay(fr, t):
         cs = (_cfg.get('cap') if '--cfg' in sys.argv else None) or {}
         txt_ = cap[2].upper() if cs.get('case', 'upper') == 'upper' else cap[2].rstrip('.,')
         cy = next((y_ for a_, b_, y_ in cs.get('yAt', []) if a_ <= t < b_), cs.get('y', 960 + 390))   # yAt [[t0, t1, y]]: lift captions off a prop
+        hot = [h.lower() for h in cs.get('hot', [])]
+        if hot or 'x' in cs:                          # hot words (numbers, names, the payoff) in yellow; x / maxW keep it off the right-side buttons
+            runs = tuple((w, YEL if w.lower().strip('.,!?:;\'"') in hot or any(ch.isdigit() for ch in w) else None) for w in txt_.split())
+            txt_ = (runs, cs.get('x', W / 2), cs.get('maxW', W - 110))
         items.append((txt_, cy, cs.get('size', 92), (255, 255, 255, 255), cs.get('stroke', 12)))
     key = tuple(items)
     if key not in _C:
@@ -183,7 +198,7 @@ def overlay(fr, t):
         pop = min(1, u / 0.12) * (1 - max(0, (u - 0.85) / 0.15))
         press = 1 - 0.08 * np.exp(-((u - 0.45) / 0.06) ** 2)
         im = Image.fromarray(out); d = ImageDraw.Draw(im)
-        bw, bh = 430 * pop * press, 112 * pop * press; cx, cy = W / 2, 1640
+        bw, bh = 430 * pop * press, 112 * pop * press; cx, cy = W / 2, LAY.get('subY', 1640)
         if bw > 4:
             col = (200, 20, 20) if abs(u - 0.45) > 0.08 else (150, 150, 150)
             d.rounded_rectangle([cx - bw / 2, cy - bh / 2, cx + bw / 2, cy + bh / 2], radius=bh / 2, fill=col)
