@@ -1,0 +1,138 @@
+{
+ "hook": "SALEM, 1692",
+ "hookEnd": true,
+ "layout": {
+  "hookY": 410,
+  "hookSize": 118,
+  "labelY": 410,
+  "labelScale": 0.92,
+  "subY": 1010
+ },
+ "readouts": [],
+ "labels": [
+  [
+   1,
+   0.05,
+   1.0,
+   "BETTY, 9 + ABIGAIL, 11"
+  ],
+  [
+   2,
+   0.4,
+   1.0,
+   "200+ ACCUSED",
+   "red"
+  ],
+  [
+   3,
+   0.05,
+   0.55,
+   "GHOSTS AS PROOF"
+  ],
+  [
+   3,
+   0.55,
+   1.0,
+   "THE JUDGES BELIEVED IT"
+  ],
+  [
+   4,
+   0.3,
+   1.0,
+   "30 GUILTY",
+   "red"
+  ],
+  [
+   5,
+   0.0,
+   0.3,
+   "NOT ONE BURNED",
+   "red"
+  ],
+  [
+   5,
+   0.3,
+   0.62,
+   "ENGLISH LAW: HANGING"
+  ],
+  [
+   5,
+   0.62,
+   1.0,
+   "19 HANGED",
+   "red"
+  ],
+  [
+   6,
+   0.1,
+   1.0,
+   "EVEN WORSE..."
+  ],
+  [
+   7,
+   0.05,
+   0.45,
+   "GILES COREY"
+  ],
+  [
+   7,
+   0.45,
+   1.0,
+   "CRUSHED UNDER STONES",
+   "red"
+  ],
+  [
+   8,
+   0.0,
+   0.55,
+   "FOR 2 DAYS"
+  ],
+  [
+   8,
+   0.55,
+   1.0,
+   "\"MORE WEIGHT\"",
+   "red"
+  ],
+  [
+   9,
+   0.05,
+   1.0,
+   "HIS WIFE: HANGED TOO"
+  ],
+  [
+   10,
+   0.0,
+   0.7,
+   "FOLLOW",
+   "red"
+  ]
+ ],
+ "cap": {
+  "size": 80,
+  "y": 1180,
+  "stroke": 10,
+  "case": "asis",
+  "x": 500,
+  "maxW": 860,
+  "hot": [
+   "burned",
+   "hanged",
+   "hanged.",
+   "witches",
+   "witches.",
+   "ghosts",
+   "guilty",
+   "guilty.",
+   "stones",
+   "weight",
+   "weight.",
+   "wife",
+   "wife.",
+   "salem",
+   "gallows",
+   "worse",
+   "worse."
+  ]
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "hook": "COLOSSEUM, 80 AD",
+ "hookEnd": true,
+ "layout": {
+  "hookY": 410,
+  "hookSize": 118,
+  "labelY": 410,
+  "labelScale": 0.92,
+  "subY": 1010
+ },
+ "readouts": [],
+ "labels": [
+  [
+   1,
+   0.05,
+   0.45,
+   "PRISCUS VS. VERUS"
+  ],
+  [
+   1,
+   0.45,
+   1.0,
+   "LIFT A FINGER = QUIT"
+  ],
+  [
+   2,
+   0.05,
+   0.5,
+   "HOURS OF FIGHTING"
+  ],
+  [
+   2,
+   0.5,
+   1.0,
+   "\"LET THEM GO!\""
+  ],
+  [
+   3,
+   0.05,
+   0.55,
+   "EMPEROR TITUS"
+  ],
+  [
+   3,
+   0.55,
+   1.0,
+   "EVERY MOVIE..."
+  ],
+  [
+   4,
+   0.0,
+   1.0,
+   "THUMBS DOWN = DEATH?",
+   "red"
+  ],
+  [
+   5,
+   0.0,
+   0.4,
+   "NOPE",
+   "red"
+  ],
+  [
+   5,
+   0.4,
+   1.0,
+   "BOTH QUIT AT ONCE"
+  ],
+  [
+   6,
+   0.05,
+   1.0,
+   "A TIE: BOTH WON + WENT FREE"
+  ],
+  [
+   7,
+   0.05,
+   1.0,
+   "THE ONLY FIGHT WRITTEN DOWN"
+  ],
+  [
+   8,
+   0.0,
+   0.3,
+   "MYTH #2",
+   "red"
+  ],
+  [
+   8,
+   0.3,
+   0.75,
+   "\"TURNED THUMB\""
+  ],
+  [
+   8,
+   0.75,
+   1.0,
+   "WHICH WAY?",
+   "red"
+  ],
+  [
+   9,
+   0.1,
+   1.0,
+   "FROM A PAINTING: 1872",
+   "red"
+  ],
+  [
+   10,
+   0.0,
+   0.7,
+   "FOLLOW",
+   "red"
+  ]
+ ],
+ "cap": {
+  "size": 80,
+  "y": 1180,
+  "stroke": 10,
+  "case": "asis",
+  "x": 500,
+  "maxW": 860,
+  "hot": [
+   "colosseum.",
+   "priscus",
+   "verus.",
+   "finger",
+   "free.",
+   "titus",
+   "thumbs",
+   "dies.",
+   "tie.",
+   "freedom.",
+   "myth",
+   "painting",
+   "death"
+  ]
+ }
+}
