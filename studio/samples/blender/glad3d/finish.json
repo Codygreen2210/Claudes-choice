@@ -6,7 +6,7 @@
   "hookSize": 118,
   "labelY": 410,
   "labelScale": 0.92,
-  "subY": 1010
+  "subY": 880
  },
  "readouts": [],
  "labels": [
@@ -135,5 +135,6 @@
    "painting",
    "death"
   ]
- }
+ },
+ "subButton": false
 }
