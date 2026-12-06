@@ -1,0 +1,5 @@
+# ================================================================ moving bits: event times (each pinned to its word; see events.py / events.json)
+EV = json.load(open(os.path.join(HERE, 'events.json')))
+globals().update({'T_' + k: v for k, v in EV.items()})
+bpy.context.view_layer.update()
+def wpos(o, off=(0, 0, 0)): return o.matrix_world @ Vector(off)
