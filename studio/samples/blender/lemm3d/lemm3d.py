@@ -859,6 +859,11 @@ for o in _pl:
     o.location = (0, 0, 0)
 
 
+def _si(n, name):
+    """the enabled input socket called name (older Blender keeps one copy per data type)"""
+    c = [x for x in n.inputs if x.name == name and getattr(x, 'enabled', True)]; return c[0] if c else n.inputs[name]
+def _so(n):
+    c = [x for x in n.outputs if getattr(x, 'enabled', True)]; return c[0]
 def scatter(o, density, seed, dens_attr=None, smin=0.6, smax=1.3):
     """geometry nodes on o: plants dropped on its faces (density per square metre, times the vertex group dens_attr if given)"""
     ng = bpy.data.node_groups.new('scat_' + o.name, 'GeometryNodeTree')
@@ -873,15 +878,15 @@ def scatter(o, density, seed, dens_attr=None, smin=0.6, smax=1.3):
     ci = nd.new('GeometryNodeCollectionInfo'); ci.inputs['Collection'].default_value = PLANTS; ci.inputs['Separate Children'].default_value = True; ci.inputs['Reset Children'].default_value = True
     ip = nd.new('GeometryNodeInstanceOnPoints'); ip.inputs['Pick Instance'].default_value = True
     ln.new(dp.outputs['Points'], ip.inputs['Points']); ln.new(ci.outputs[0], ip.inputs['Instance'])
-    ri = nd.new('FunctionNodeRandomValue'); ri.data_type = 'INT'; ri.inputs['Min'].default_value = 0; ri.inputs['Max'].default_value = len(_pl) - 1; ri.inputs['Seed'].default_value = seed + 1
-    ln.new(ri.outputs[0], ip.inputs['Instance Index'])
-    rv = nd.new('FunctionNodeRandomValue'); rv.data_type = 'FLOAT_VECTOR'; rv.inputs['Min'].default_value = (R(-8), R(-8), 0); rv.inputs['Max'].default_value = (R(8), R(8), 2 * math.pi)
-    rv.inputs['Seed'].default_value = seed + 2
+    ri = nd.new('FunctionNodeRandomValue'); ri.data_type = 'INT'; _si(ri, 'Min').default_value = 0; _si(ri, 'Max').default_value = len(_pl) - 1; _si(ri, 'Seed').default_value = seed + 1
+    ln.new(_so(ri), ip.inputs['Instance Index'])
+    rv = nd.new('FunctionNodeRandomValue'); rv.data_type = 'FLOAT_VECTOR'; _si(rv, 'Min').default_value = (R(-8), R(-8), 0); _si(rv, 'Max').default_value = (R(8), R(8), 2 * math.pi)
+    _si(rv, 'Seed').default_value = seed + 2
     try:
-        e2r = nd.new('FunctionNodeEulerToRotation'); ln.new(rv.outputs[0], e2r.inputs[0]); ln.new(e2r.outputs[0], ip.inputs['Rotation'])
-    except Exception: ln.new(rv.outputs[0], ip.inputs['Rotation'])
-    rs = nd.new('FunctionNodeRandomValue'); rs.data_type = 'FLOAT'; rs.inputs['Min'].default_value = smin; rs.inputs['Max'].default_value = smax; rs.inputs['Seed'].default_value = seed + 3
-    ln.new(rs.outputs[0], ip.inputs['Scale'])
+        e2r = nd.new('FunctionNodeEulerToRotation'); ln.new(_so(rv), e2r.inputs[0]); ln.new(e2r.outputs[0], ip.inputs['Rotation'])
+    except Exception: ln.new(_so(rv), ip.inputs['Rotation'])
+    rs = nd.new('FunctionNodeRandomValue'); rs.data_type = 'FLOAT'; _si(rs, 'Min').default_value = smin; _si(rs, 'Max').default_value = smax; _si(rs, 'Seed').default_value = seed + 3
+    ln.new(_so(rs), ip.inputs['Scale'])
     jg = nd.new('GeometryNodeJoinGeometry'); ln.new(gi.outputs[0], jg.inputs[0]); ln.new(ip.outputs[0], jg.inputs[0]); ln.new(jg.outputs[0], go.inputs[0])
     md = o.modifiers.new('plants', 'NODES'); md.node_group = ng; return md
 

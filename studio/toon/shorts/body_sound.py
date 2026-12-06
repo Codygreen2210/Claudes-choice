@@ -87,10 +87,10 @@ def ring(t, dur, db=-13):
     M.fx_(S.bp(x, 1200, 6000) * env(n, 0.01, 0.05), t, db)
 
 
-HYPE = ('ele', 'g9', 'foot', 'cramp', 'robot', 'stone', 'torn', 'cabin', 'crush', 'penny', 'hole', 'sunz', 'boat', 'glass', 'fork', 'egg', 'grape', 'fryer3d', 'pyr3d', 'rome3d', 'emu3d', 'peig3d', 'halifax3d', 'whale3d', 'maiden3d', 'viking3d', 'pilgrim3d', 'sword3d', 'hope3d', 'bull3d', 'speed3d', 'bridle3d', 'guillo3d', 'mort3d', 'teeth3d', 'plague3d', 'globe3d', 'salem3d', 'glad3d')                 # fun science Shorts: the upbeat bed (kit.hype_score) instead of the light one
+HYPE = ('ele', 'g9', 'foot', 'cramp', 'robot', 'stone', 'torn', 'cabin', 'crush', 'penny', 'hole', 'sunz', 'boat', 'glass', 'fork', 'egg', 'grape', 'fryer3d', 'pyr3d', 'rome3d', 'emu3d', 'peig3d', 'halifax3d', 'whale3d', 'maiden3d', 'viking3d', 'pilgrim3d', 'sword3d', 'hope3d', 'bull3d', 'speed3d', 'bridle3d', 'guillo3d', 'mort3d', 'teeth3d', 'plague3d', 'globe3d', 'salem3d', 'glad3d', 'lemm3d')                 # fun science Shorts: the upbeat bed (kit.hype_score) instead of the light one
 M.swishes(-18)
-(M.light_score if name not in HYPE else (lambda **k: None))(key={'hiccup': 62, 'yawn': 57, 'diarrhea': 59, 'gum': 64, 'dream': 55, 'twitch': 61, 'greenpoop': 58, 'fart': 63, 'regum': 64, 'candy': 57, 'flu': 59, 'clocks': 62, 'turkey': 60, 'octopus': 55, 'tattoo': 58, 'digest': 62, 'bored': 57, 'ocean': 60, 'scared': 55, 'spider': 58, 'sneeze': 57, 'ice': 56, 'nosleep': 55, 'lightning': 54, 'knuckles': 59, 'pepper': 57, 'bat': 53, 'water': 60, 'contacts': 56, 'lava': 52, 'blackhole': 50, 'quicksand': 57, 'avalanche': 52, 'mold': 60, 'elevator': 55, 'sink': 57, 'bleach': 56, 'gum3d': 62, 'diesel': 55, 'plane': 53, 'estop': 55, 'yellowstone': 52, 'heartstop': 50, 'afterdeath': 48, 'dogchoc': 57, 'choke': 53, 'grease': 55, 'fryer': 54, 'energy': 56, 'cola': 57, 'monoxide': 53, 'starve': 52, 'brokenheart': 50, 'bruise': 58, 'screens': 57, 'moon': 52, 'sled': 55, 'jet': 50, 'af447': 48, 'tackle': 50, 'coaster': 52, 'heli': 50, 'grizzly': 50, 'campbell': 50, 'campbellx': 50, 'acid': 52, 'clock': 48, 'ele': 57, 'g9': 57, 'foot': 55, 'cramp': 53, 'robot': 57, 'stone': 50, 'torn': 45, 'cabin': 50, 'crush': 45, 'penny': 55, 'hole': 50, 'sunz': 45, 'boat': 50, 'glass': 52, 'fork': 54, 'egg': 55, 'grape': 53, 'fryer3d': 52, 'pyr3d': 57, 'rome3d': 50, 'emu3d': 55, 'peig3d': 52, 'halifax3d': 50, 'whale3d': 45, 'maiden3d': 50, 'viking3d': 50, 'pilgrim3d': 53, 'sword3d': 50, 'hope3d': 50, 'bull3d': 50, 'speed3d': 50, 'bridle3d': 50, 'guillo3d': 50, 'mort3d': 48, 'teeth3d': 50, 'plague3d': 45, 'globe3d': 50, 'salem3d': 45, 'glad3d': 50}[name], db=-21)
-reveal = {'hiccup': 4, 'yawn': 4, 'diarrhea': 6, 'gum': 5, 'dream': 3, 'twitch': 3, 'greenpoop': 6, 'fart': 3, 'regum': 5, 'candy': 5, 'flu': 5, 'clocks': 5, 'turkey': 5, 'octopus': 4, 'tattoo': 5, 'digest': 7, 'bored': 5, 'ocean': 7, 'scared': 8, 'spider': 7, 'sneeze': 6, 'ice': 5, 'nosleep': 7, 'lightning': 6, 'knuckles': 7, 'pepper': 7, 'bat': 6, 'water': 6, 'contacts': 6, 'lava': 5, 'blackhole': 6, 'quicksand': 5, 'avalanche': 8, 'mold': 8, 'elevator': 7, 'sink': 3, 'bleach': 7, 'gum3d': 7, 'diesel': 7, 'plane': 8, 'estop': 8, 'yellowstone': 8, 'heartstop': 5, 'afterdeath': 8, 'dogchoc': 6, 'choke': 5, 'grease': 4, 'fryer': 4, 'energy': 5, 'cola': 4, 'monoxide': 5, 'starve': 5, 'brokenheart': 4, 'bruise': 4, 'screens': 6, 'moon': 7, 'sled': 6, 'jet': 7, 'af447': 9, 'tackle': 5, 'coaster': 7, 'heli': 7, 'grizzly': 8, 'campbell': 12, 'campbellx': 11, 'acid': 8, 'clock': 9, 'ele': 11, 'g9': 10, 'foot': 4, 'cramp': 4, 'robot': 6, 'stone': 7, 'torn': 7, 'cabin': 7, 'crush': 8, 'penny': 11, 'hole': 9, 'sunz': 7, 'boat': 12, 'glass': 9, 'fork': 7, 'egg': 6, 'grape': 5, 'fryer3d': 6, 'pyr3d': 7, 'rome3d': 7, 'emu3d': 7, 'peig3d': 7, 'halifax3d': 6, 'whale3d': 8, 'maiden3d': 7, 'viking3d': 7, 'pilgrim3d': 7, 'sword3d': 7, 'hope3d': 7, 'bull3d': 7, 'speed3d': 12, 'bridle3d': 7, 'guillo3d': 7, 'mort3d': 7, 'teeth3d': 9, 'plague3d': 8, 'globe3d': 10, 'salem3d': 5, 'glad3d': 6}[name]
+(M.light_score if name not in HYPE else (lambda **k: None))(key={'hiccup': 62, 'yawn': 57, 'diarrhea': 59, 'gum': 64, 'dream': 55, 'twitch': 61, 'greenpoop': 58, 'fart': 63, 'regum': 64, 'candy': 57, 'flu': 59, 'clocks': 62, 'turkey': 60, 'octopus': 55, 'tattoo': 58, 'digest': 62, 'bored': 57, 'ocean': 60, 'scared': 55, 'spider': 58, 'sneeze': 57, 'ice': 56, 'nosleep': 55, 'lightning': 54, 'knuckles': 59, 'pepper': 57, 'bat': 53, 'water': 60, 'contacts': 56, 'lava': 52, 'blackhole': 50, 'quicksand': 57, 'avalanche': 52, 'mold': 60, 'elevator': 55, 'sink': 57, 'bleach': 56, 'gum3d': 62, 'diesel': 55, 'plane': 53, 'estop': 55, 'yellowstone': 52, 'heartstop': 50, 'afterdeath': 48, 'dogchoc': 57, 'choke': 53, 'grease': 55, 'fryer': 54, 'energy': 56, 'cola': 57, 'monoxide': 53, 'starve': 52, 'brokenheart': 50, 'bruise': 58, 'screens': 57, 'moon': 52, 'sled': 55, 'jet': 50, 'af447': 48, 'tackle': 50, 'coaster': 52, 'heli': 50, 'grizzly': 50, 'campbell': 50, 'campbellx': 50, 'acid': 52, 'clock': 48, 'ele': 57, 'g9': 57, 'foot': 55, 'cramp': 53, 'robot': 57, 'stone': 50, 'torn': 45, 'cabin': 50, 'crush': 45, 'penny': 55, 'hole': 50, 'sunz': 45, 'boat': 50, 'glass': 52, 'fork': 54, 'egg': 55, 'grape': 53, 'fryer3d': 52, 'pyr3d': 57, 'rome3d': 50, 'emu3d': 55, 'peig3d': 52, 'halifax3d': 50, 'whale3d': 45, 'maiden3d': 50, 'viking3d': 50, 'pilgrim3d': 53, 'sword3d': 50, 'hope3d': 50, 'bull3d': 50, 'speed3d': 50, 'bridle3d': 50, 'guillo3d': 50, 'mort3d': 48, 'teeth3d': 50, 'plague3d': 45, 'globe3d': 50, 'salem3d': 45, 'glad3d': 50, 'lemm3d': 45}[name], db=-21)
+reveal = {'hiccup': 4, 'yawn': 4, 'diarrhea': 6, 'gum': 5, 'dream': 3, 'twitch': 3, 'greenpoop': 6, 'fart': 3, 'regum': 5, 'candy': 5, 'flu': 5, 'clocks': 5, 'turkey': 5, 'octopus': 4, 'tattoo': 5, 'digest': 7, 'bored': 5, 'ocean': 7, 'scared': 8, 'spider': 7, 'sneeze': 6, 'ice': 5, 'nosleep': 7, 'lightning': 6, 'knuckles': 7, 'pepper': 7, 'bat': 6, 'water': 6, 'contacts': 6, 'lava': 5, 'blackhole': 6, 'quicksand': 5, 'avalanche': 8, 'mold': 8, 'elevator': 7, 'sink': 3, 'bleach': 7, 'gum3d': 7, 'diesel': 7, 'plane': 8, 'estop': 8, 'yellowstone': 8, 'heartstop': 5, 'afterdeath': 8, 'dogchoc': 6, 'choke': 5, 'grease': 4, 'fryer': 4, 'energy': 5, 'cola': 4, 'monoxide': 5, 'starve': 5, 'brokenheart': 4, 'bruise': 4, 'screens': 6, 'moon': 7, 'sled': 6, 'jet': 7, 'af447': 9, 'tackle': 5, 'coaster': 7, 'heli': 7, 'grizzly': 8, 'campbell': 12, 'campbellx': 11, 'acid': 8, 'clock': 9, 'ele': 11, 'g9': 10, 'foot': 4, 'cramp': 4, 'robot': 6, 'stone': 7, 'torn': 7, 'cabin': 7, 'crush': 8, 'penny': 11, 'hole': 9, 'sunz': 7, 'boat': 12, 'glass': 9, 'fork': 7, 'egg': 6, 'grape': 5, 'fryer3d': 6, 'pyr3d': 7, 'rome3d': 7, 'emu3d': 7, 'peig3d': 7, 'halifax3d': 6, 'whale3d': 8, 'maiden3d': 7, 'viking3d': 7, 'pilgrim3d': 7, 'sword3d': 7, 'hope3d': 7, 'bull3d': 7, 'speed3d': 12, 'bridle3d': 7, 'guillo3d': 7, 'mort3d': 7, 'teeth3d': 9, 'plague3d': 8, 'globe3d': 10, 'salem3d': 5, 'glad3d': 6, 'lemm3d': 6}[name]
 
 if name == 'hiccup':
     hic(0.0); hic(2.0, -8)
@@ -6060,6 +6060,112 @@ elif name == 'glad3d':
     at(SHUT, T_Y1872 + 0.05, -5, peak=True); put('impact', T_Y1872 + 0.06, -12, seed=6); put('boom', T_Y1872 + 0.08, -17, seed=1, dur=1.0)
     # ---- follow: back round to the arena
     put('whoosh', T_FOLLOW - 0.2, -13, seed=22, dur=0.9); at(POP, T_FOLLOW + 0.4, -15)
+elif name == 'lemm3d':
+    # The lemming myth: a nature film that turns into an expose (one shot). Cold open with no voice: Arctic wind, surf on the rocks, gulls, a lone
+    # lemming squeaking, then the pitter-patter of the horde, squeaks, the drop and little splashes far below; a record scratch and a tape REWIND
+    # (everything winding backwards); the documentary (strings over a light bed); the freeze on "not what actually happens" (a heartbeat, a long
+    # whoosh round the frozen fall); burrows and a river (a brook, a swimmer); out through the screen: a projector rattles, the expose bed with a
+    # low drone; typewriter, file flap, red string twangs, pins, the crate sliding; a cash register-ish clunk for "bought", the turntable whirr,
+    # the broom and plops; EXPOSED slams; TV static then a news sting; back through the screen with a big whoosh to the wind on the cliff (the loop).
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'senses'))
+    from sfxlib import Lib as _Lib
+    from scipy.signal import resample_poly as _rs
+    LB = _Lib(); END = B[-1] + DUR[-1]
+    def src(sub):
+        c = [e for e in LB.items if sub.lower() in e['src'].lower()]
+        if not c: raise LookupError(sub)
+        return sorted(c, key=lambda e: e['src'])[0]
+    def clip(sub, dur=None, off=0.0, peak=False, rev=False):
+        x = LB.load(src(sub))
+        if peak:
+            env_ = np.abs(x).max(1); pk = int(np.argmax(env_)); off = max(0.0, pk / 48000 - 0.012)
+        a0 = int(off * 48000); x = x[a0:] if a0 < len(x) - 2400 else x
+        if dur: n = min(len(x), int(dur * 48000)); x = x[:n] * np.r_[np.ones(max(0, n - 1440)), np.linspace(1, 0, min(n, 1440))][:, None]
+        if rev: x = x[::-1]
+        return _rs(x, 147, 160, axis=0).T
+    def at(sub, t, db, dur=None, off=0.0, peak=False, pan=0.0, rev=False):
+        if dur is not None and dur < 0.08: return
+        try: M.fx_(clip(sub, dur, off, peak, rev), t - (0.012 if peak else 0.0), db, pan)
+        except LookupError as e_: print('no sound:', e_)
+    def put(words, t, db, seed=0, dur=None, pan=0.0, rev=False):
+        c = LB.find(words)
+        if not c: print('no sound:', words); return
+        x = LB.load(c[seed % min(len(c), 4)])
+        if dur: n = min(len(x), int(dur * 48000)); x = x[:n] * np.r_[np.ones(max(0, n - 1440)), np.linspace(1, 0, min(n, 1440))][:, None]
+        if rev: x = x[::-1]
+        M.fx_(_rs(x, 147, 160, axis=0).T, t, db, pan)
+    def ev(nm):
+        return json.load(open(os.path.join(os.environ.get('STUDIO_ROOT', os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', '..')), 'studio', 'samples', 'blender', nm, 'events.json')))
+    globals().update({'T_' + k: v for k, v in ev('lemm3d').items()})
+    WIND = 'WINDDsgn_Wind, Rush, Whoosh, Long x5 01'; SURF = 'Ocean Waves Surf On Rocks Close'; SURF2 = 'Ocean Waves Surf Close 2'; GULL = 'countryside quiet forest bird gull call'
+    SQK = 'CREASmall_ Small Species A Voices Skitter Squeak Phrase 02'; SQK2 = 'ICEFric_Dry Ice Squeak Metal Animal Mouse Imitation Short 07'; FEET = 'ANF045'
+    SPLASH = 'GS projectile splash 004'; PLOP = 'water_bubble_19'; SCRATCH = 'Record Player,Needle,Vinyl,Scratch,Abrupt,Hasty'; TAPE = 'tape_fx_001'
+    GLITCH = 'Quick Glitch 26'; HEART = 'Heartbeat,Sound Design,Pulse,Throb'; BROOK = 'WATRFlow_Babbling Brook, Snow Melt'; PROJ = 'Projector_Antique_A_Run_01'
+    TYPE = 'Typewriter_t5_Halda_classroom_small_close_dist'; TKEY = 'COMType_Typewriter Space Key'; PAGE = 'Encyclopedia Glossy Page Turn'; SHUT = 'shut_small_book_002'
+    POP = 'Interface Pop High Short'; WOOD = 'WOODImpt_Drops20_InMotionAudio'; STATIC = 'Radio Static 9'; SHUTTER = 'Camera Shutter Click Design Rise And Quick Stereo'
+    DRONE = 'DSGNDron_Tense Metallic Tone, Cinematic, Eerie, Wail'; PAPER = 'A4 Printing Paper Rattle Page Turn Tail'; TICK = 'CLOCKTick_InsJ_Clock-07_Ticking_Single-01'
+    GRASS = 'grass 3 single step 3'
+    M.music_drop = 13.0; M.lufs = -14.0; M.fx_under = 10.0; M.air = 0.0
+    M.hype_score(bpm=96, key=45, db=-25, anchor=T_EXPOSED, plan=[(0.0, 2.5, 'build'), (2.5, 3.4, 'stop'), (3.4, 6.8, 'light'), (6.8, 11.45, 'full'), (11.45, 13.1, 'stop'),
+                                                               (13.1, 20.1, 'light'), (20.1, 21.9, 'build'), (21.9, T_EXPOSED - 0.05, 'full'), (T_EXPOSED - 0.05, T_EXPOSED + 0.5, 'stop'),
+                                                               (T_EXPOSED + 0.5, 37.8, 'full'), (37.8, 40.0, 'build'), (40.0, END, 'light')])
+    am = [45, 52, 57, 60]; fm = [41, 48, 53, 57]; cm = [48, 55, 60, 64]; gm = [43, 50, 55, 59]
+    for t0_, t1_, ch in ((3.4, 6.8, am), (6.8, 9.2, fm), (9.2, 11.45, cm), (13.1, 16.0, am), (16.0, 20.1, fm)): M.strings(ch, t0_, t1_ + 0.4, -27)     # the nature-film strings
+    M.drone(20.1, 38.9, root=33, db=-27); M.drone(0.0, 2.5, root=33, db=-28)
+    # ---- the cliff, the cold open: wind, surf, gulls, a squeak; the horde patters past and over; splashes far below
+    at(WIND, 0.0, -18, dur=3.0); at(SURF, 0.0, -19, dur=2.6); at(SURF2, 0.9, -18, dur=1.6); at(GULL, 0.3, -27, dur=1.6); at(SQK, 0.15, -19, dur=0.7)
+    for k in range(14): at(FEET, 0.35 + 0.15 * k, -20 - (k % 3), dur=0.25, pan=0.3 * math.sin(k * 1.7))
+    for k in range(5): at(SQK2, 0.6 + 0.37 * k, -21 - (k % 2), dur=0.3, pan=0.4 * math.sin(k * 2.3))
+    put('whoosh', 1.0, -15, seed=3, dur=0.9); put('whoosh airy', 1.9, -16, seed=31, dur=0.8)
+    for k in range(9): at(SPLASH if k % 3 == 0 else PLOP, 1.55 + 0.11 * k, -22 - (k % 3), dur=0.35, pan=0.2 * math.sin(k))
+    # ---- REWIND: a needle scratch, the tape winds back (everything played backwards), a glitch as it catches
+    at(SCRATCH, 2.47, -11, dur=0.5); at(TAPE, 2.55, -13, dur=0.8); at(SURF, 2.55, -21, dur=0.75, rev=True); put('whoosh', 2.6, -16, seed=5, dur=0.7, rev=True)
+    for k in range(6): at(SQK2, 2.6 + 0.1 * k, -22, dur=0.15, rev=True)
+    at(GLITCH, 3.28, -14, dur=0.3); put('whoosh', 3.32, -14, seed=9, dur=0.9); at(SURF, 3.4, -18, dur=1.6); at(GULL, 3.5, -24, dur=1.2); at(WIND, 3.3, -22, dur=3.6, off=2.0); at(SURF2, 3.3, -21, dur=7.0)
+    # ---- the documentary: the wide over the sea, the horde running, the plunge
+    put('whoosh', 4.0, -16, seed=8, dur=1.2); at(GULL, 5.2, -26, dur=1.5)
+    put('whoosh', 7.0, -16, seed=12, dur=0.9)
+    for k in range(26): at(FEET, 7.2 + 0.16 * k, -21 - (k % 3), dur=0.22, pan=0.35 * math.sin(k * 1.3))
+    for k in range(7): at(SQK2, 7.4 + 0.55 * k, -22, dur=0.3, pan=0.3 * math.sin(k * 2.1))
+    for k in range(10): at(SPLASH if k % 3 == 0 else PLOP, 10.3 + 0.12 * k, -21 - (k % 3), dur=0.35)
+    put('whoosh', 10.4, -15, seed=14, dur=0.8)
+    # ---- the freeze: a heartbeat and a long slow whoosh round the frozen fall (no dead air)
+    at(GLITCH, 11.5, -15, dur=0.25); at(HEART, 11.5 + 0.05, -16, dur=1.7); put('whoosh airy', 11.5 + 0.2, -15, seed=70, dur=1.6); at(WIND, 11.5, -24, dur=1.8, off=4.0)
+    # ---- the truth: burrows (pops and squeaks, little feet in grass), the brook and the swimmer
+    put('whoosh', 13.1, -14, seed=16, dur=1.1)
+    for k in range(10): at(POP, T_EXPLODE - 0.25 + 0.12 * k, -21 - (k % 3), pan=0.3 * math.sin(k * 1.9))
+    for k in range(6): at(SQK, T_EXPLODE + 0.1 + 0.4 * k, -23, dur=0.4, pan=0.3 * math.sin(k * 2.7))
+    for k in range(14): at(GRASS, T_SPREAD + 0.14 * k, -22 - (k % 3), dur=0.3, pan=0.3 * math.sin(k))
+    put('whoosh', 16.4, -15, seed=18, dur=1.0); at(BROOK, 16.5, -19, dur=4.2); at(PLOP, 16.95, -16, dur=0.5)
+    for k in range(10): at(PLOP, 17.2 + 0.22 * k, -25, dur=0.25)
+    at(SPLASH, 19.4, -21, dur=0.4); at(SQK, 19.6, -21, dur=0.5)
+    # ---- out of the screen: the projector starts, the expose bed and drone
+    put('whoosh', 20.2, -13, seed=20, dur=1.4); at(PROJ, 20.4, -20, dur=18.4); at(SHUTTER, 20.5, -18)
+    # ---- the desk: file flips open, typing
+    put('whoosh', 22.0, -16, seed=21, dur=0.7); at(PAGE, T_DISNEY - 0.35, -14, dur=0.6)
+    for k in range(18): at(TKEY if k % 6 == 5 else TYPE, 22.25 + 0.12 * k, -18 - (k % 2), dur=0.12)
+    at(TICK, T_WHITE, -16, dur=0.2)
+    # ---- the board: string twangs and pins, Alberta pops, the crate slides, the note
+    put('whoosh', 25.0, -15, seed=22, dur=0.8)
+    for k in range(3): at(WOOD, T_CREW - 0.3 + 0.15 * k, -17); put('boing', T_CREW - 0.25 + 0.15 * k, -24, seed=k)
+    at(POP, T_ALBERTA - 0.1, -13); at(WOOD, T_ALBERTA - 0.05, -14)
+    for k in range(10): at(POP, T_ALBERTA + 0.1 + 0.06 * k, -22)
+    at(PAPER, T_ALBERTA + 0.2, -19, dur=1.0); at(POP, T_WILD - 0.35, -14); at(PAGE, T_WILD - 0.3, -18, dur=0.4)
+    # ---- the reconstruction: bought; the turntable whirrs up; the broom and the plops
+    put('whoosh', 27.9, -15, seed=23, dur=0.8); at(SHUT, T_BOUGHT - 0.1, -12, peak=True); put('coin', T_BOUGHT, -16, seed=0)
+    at('MECHMisc_Tool Tape Measure Pull Retract Spring Slide Spin Long 07', T_SPINNING - 0.3, -17, dur=1.6)
+    for k in range(6): at(SQK2, T_SPINNING + 0.1 + 0.2 * k, -23, dur=0.2)
+    put('whoosh', 30.3, -16, seed=24, dur=0.6)
+    for k in range(5): at('Scrape_Cloth_10', T_DROVE + 0.25 * k, -19, dur=0.3)
+    for k in range(6): at(PLOP, T_DROVE + 0.5 + 0.17 * k, -17 - (k % 2), dur=0.3)
+    # ---- EXPOSED; the TV: static, then a news sting; 1982
+    put('whoosh', 32.4, -15, seed=25, dur=0.6); at(SHUT, T_EXPOSED - 0.05, -5, peak=True); put('impact', T_EXPOSED - 0.04, -12, seed=6); put('boom', T_EXPOSED, -17, seed=1, dur=1.2)
+    put('whoosh', 33.6, -16, seed=26, dur=0.7); at(STATIC, 33.7, -21, dur=T_REPORTER - 0.3 - 33.7); at(GLITCH, T_REPORTER - 0.35, -15, dur=0.25)
+    put('riser', T_REPORTER - 0.2, -22, seed=0, dur=1.0); at(TICK, T_INVEST, -18, dur=0.2); at(POP, T_Y1982 - 0.1, -12); put('impact', T_Y1982 - 0.08, -16, seed=4)
+    # ---- back through the screen, a swoop to the cliff, the wind and the lone lemming again (the loop)
+    put('whoosh', 37.9, -14, seed=27, dur=0.8); put('whoosh', 38.55, -11, seed=28, dur=1.3); at(SHUTTER, 38.7, -17)
+    at(WIND, 39.0, -20, dur=END - 39.0, off=1.0); at(SURF, 39.2, -21, dur=END - 39.2); at(GULL, 40.4, -27, dur=1.4)
+    at(SQK, 41.0, -21, dur=0.6); at(SHUT, T_FRAMED + 0.05, -11, peak=True); put('impact', T_FRAMED + 0.06, -17, seed=3)
 elif name == 'boat':
     # Tanker hits the docked riverboat in New Orleans (one continuous shot). Tanker drone and its horn, bow wave rush, the dock crowd and
     # suitcase wheels, a riser into the hit (steel crunch, glass, splash), the dining room (dishes rattle, water pouring in, groans as she

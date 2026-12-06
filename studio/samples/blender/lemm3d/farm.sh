@@ -1,5 +1,5 @@
 #!/bin/bash
-# Send the Salem Short to the Blender farm.   bash farm.sh TAG F0 F1 CH SAMPLES SCALE [stride|redo JSON]
+# Send the lemmings Short to the Blender farm.   bash farm.sh TAG F0 F1 CH SAMPLES SCALE [stride|redo JSON]
 set -e
 cd "$(git -C "$(dirname "$0")" rev-parse --show-toplevel)"
 G=studio/samples/blender/lemm3d; tag=$1; f0=$2; f1=$3; ch=$4; sp=$5; sc=$6; kind=$7; js=$8
