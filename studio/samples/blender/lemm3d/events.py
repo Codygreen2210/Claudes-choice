@@ -1,4 +1,4 @@
-"""Event times for the Salem Short, pinned to the words of the narration (word times estimated the way the captions are:
+"""Event times for the lemmings Short, pinned to the words of the narration (word times estimated the way the captions are:
 spread across each line's voice span by word length). Writes events.json, read by the scene (parts/40_actors.py) and the sound (body_sound.py).
     python3 events.py"""
 import json, os, re
@@ -19,17 +19,18 @@ def at(i, word, n=1, frac=0.0):
 
 
 E = {}
-E['FLAMES'] = at(0, 'flames'); E['VILLAGE'] = at(0, 'village'); E['EVERYONE'] = at(0, 'everyone'); E['SALEM0'] = at(0, 'salem'); E['WITCHES0'] = at(0, 'witches')
-E['GIRLS'] = at(1, 'girls'); E['SCREAMED'] = at(1, 'screamed'); E['TWISTED'] = at(1, 'twisted'); E['HURTING'] = at(1, 'hurting')
-E['NAMING'] = at(2, 'naming'); E['SOON'] = at(2, 'soon'); E['HUNDRED'] = at(2, 'two'); E['ACCUSED'] = at(2, 'accused')
-E['COURT'] = at(3, 'court'); E['GHOSTS'] = at(3, 'ghosts'); E['ATTACK'] = at(3, 'attacking'); E['JUDGES'] = at(3, 'judges'); E['BELIEVED'] = at(3, 'believed')
-E['THIRTY'] = at(4, 'thirty'); E['GUILTY'] = at(4, 'guilty')
-E['NOTONE'] = at(5, 'not'); E['BURNED'] = at(5, 'burned'); E['ENGLISH'] = at(5, 'english'); E['HANGED'] = at(5, 'hanged'); E['NINETEEN'] = at(5, 'nineteen'); E['GALLOWS'] = at(5, 'gallows')
-E['FARMER'] = at(6, 'farmer'); E['WORSE'] = at(6, 'worse')
-E['GILES'] = at(7, 'giles'); E['NOTSAY'] = at(7, 'not'); E['LAID'] = at(7, 'laid'); E['PILED'] = at(7, 'piled'); E['STONES'] = at(7, 'stones'); E['TOP'] = at(7, 'top')
-E['TWODAYS'] = at(8, 'two'); E['AGAIN'] = at(8, 'again'); E['LEGEND'] = at(8, 'legend'); E['MORE'] = at(8, 'more')
-E['THREE'] = at(9, 'three'); E['HANGED9'] = at(9, 'hanged'); E['WIFE'] = at(9, 'wife')
-E['FOLLOW'] = at(10, 'follow')
+E['FAMOUS'] = at(0, 'famous'); E['MYTH0'] = at(0, 'myth'); E['MILLIONS'] = at(0, 'millions')
+E['SUPPOSEDLY'] = at(1, 'supposedly'); E['THROW'] = at(1, 'throw'); E['CLIFFS'] = at(1, 'cliffs'); E['MASSIVE'] = at(1, 'massive'); E['FOLLOWING'] = at(1, 'following'); E['DEATHS'] = at(1, 'deaths')
+E['NOT2'] = at(2, 'not'); E['HAPPENS'] = at(2, 'happens')
+E['POPS'] = at(3, 'populations'); E['EXPLODE'] = at(3, 'explode'); E['SPREAD'] = at(3, 'spread'); E['FOOD'] = at(3, 'food')
+E['ACCIDENT'] = at(4, 'accidentally'); E['DROWN'] = at(4, 'drown'); E['CROSS'] = at(4, 'cross'); E['WATER4'] = at(4, 'water'); E['DELIB'] = at(4, 'deliberately'); E['KILL'] = at(4, 'kill')
+E['WHERE'] = at(5, 'where'); E['MYTH5'] = at(5, 'myth'); E['COME'] = at(5, 'come')
+E['Y1958'] = at(6, 'nineteen'); E['DISNEY'] = at(6, 'disney'); E['DOC'] = at(6, 'documentary'); E['WHITE'] = at(6, 'white')
+E['CREW'] = at(7, 'crew'); E['ALBERTA'] = at(7, 'alberta'); E['NATURALLY'] = at(7, 'naturally'); E['WILD'] = at(7, 'wild')
+E['BOUGHT'] = at(8, 'bought'); E['SPINNING'] = at(8, 'spinning'); E['PLATFORM'] = at(8, 'platform'); E['DROVE'] = at(8, 'drove'); E['RIVERBANK'] = at(8, 'riverbank'); E['FOOTAGE'] = at(8, 'footage')
+E['EXPOSED'] = at(9, 'exposed'); E['CANADIAN'] = at(9, 'canadian'); E['REPORTER'] = at(9, 'reporter'); E['INVEST'] = at(9, 'investigated'); E['Y1982'] = at(9, 'nineteen')
+E['NEXT'] = at(10, 'next'); E['CALLS'] = at(10, 'calls'); E['LEMMING10'] = at(10, 'lemming')
+E['REMEMBER'] = at(11, 'remember'); E['EVEN'] = at(11, 'even'); E['FRAMED'] = at(11, 'framed')
 for k, v in E.items(): E[k] = round(v, 3)
 json.dump(E, open(os.path.join(HERE, 'events.json'), 'w'), indent=1)
 if __name__ == '__main__':

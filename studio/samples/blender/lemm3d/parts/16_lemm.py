@@ -1,91 +1,121 @@
-# ================================================================ props for the Salem story: flames, a pyre, a ghost, a gavel, a hill with candles, stones
-M_FLAMEY = emis('flamey', (1.0, 0.72, 0.28), 4.5)                 # the hot yellow core of a flame
-M_EMBER = emis('ember', (1.0, 0.45, 0.08), 6.0)
-M_STICK = noisy(mat('stick', (0.22, 0.13, 0.06), 0.85), 40.0, 0.35)
-M_POST = noisy(mat('post', (0.17, 0.1, 0.05), 0.75), 30.0, 0.3)
-M_ROPE2 = noisy(mat('rope2', (0.55, 0.45, 0.28), 0.9), 120.0, 0.3)
-M_DIRT = noisy(mat('dirt', (0.2, 0.14, 0.08), 0.95), 18.0, 0.35)
-M_GHOST = mat('ghost', (0.85, 0.95, 1.0), 0.4, emit=(0.55, 0.8, 1.0), estr=1.2, alpha=0.55); M_GHOST.blend_method = 'BLEND'
+# ================================================================ props for the lemming story: the lemming (real fur), an old film camera on a tripod, a turntable,
+# a broom, evidence-room things (file, film can, typewriter, stamp, cork board, pins and string, a lamp, an old TV)
 M_STONE2 = noisy(mat('stone2', (0.36, 0.34, 0.31), 0.85), 14.0, 0.35, 0.1)
 M_STONE3 = noisy(mat('stone3', (0.27, 0.25, 0.23), 0.85), 14.0, 0.35, 0.1)
-M_HILL = noisy(mat('hill', (0.17, 0.24, 0.08), 0.9), 25.0, 0.35)
-M_WAX = mat('wax', (0.92, 0.88, 0.78), 0.4, sheen=0.2)
-M_BEARD = mat('beard', (0.86, 0.85, 0.82), 0.8)
-M_MEET = noisy(mat('meet', (0.45, 0.35, 0.22), 0.8), 20.0, 0.2)
-M_SKY = noisy(mat('sky', (0.12, 0.08, 0.06), 0.8), 4.0, 0.2)
 M_PINE = noisy(mat('pine', (0.07, 0.15, 0.06), 0.85), 30.0, 0.3)
-M_SEPIA = noisy(mat('sepia', (0.78, 0.68, 0.5), 0.85), 7.0, 0.12); M_SEPINK = mat('sepink', (0.2, 0.13, 0.07), 0.7)
-M_SUN = emis('sun', (1.0, 0.8, 0.3), 4.0); M_MOONB = emis('moonb', (0.8, 0.86, 1.0), 2.5)
 
 
-def flame_tongue(name, parent, m):
-    """a teardrop flame 1 tall and 1 wide at scale 1 (base at its origin); scale it per frame"""
-    prof = [(0.0, 0.0), (0.32, 0.05), (0.48, 0.18), (0.44, 0.36), (0.3, 0.58), (0.14, 0.8), (0.04, 0.94), (0.0, 1.0)]
-    return lathe(name, prof, 20, m, parent)
+def hair_mat(name, melanin, red, rough=0.38, rand=0.15, tip_light=0.0):
+    m = bpy.data.materials.new(name); m.use_nodes = True; nt = m.node_tree; nt.nodes.remove(nt.nodes['Principled BSDF'])
+    hb = nt.nodes.new('ShaderNodeBsdfHairPrincipled')
+    try: hb.parametrization = 'MELANIN'
+    except Exception: pass
+    for k_, v_ in (('Melanin', melanin), ('Melanin Redness', red), ('Roughness', rough), ('Random Color', rand), ('Random Roughness', 0.2), ('Coat', 0.15)):
+        try: hb.inputs[k_].default_value = v_
+        except Exception: pass
+    if tip_light:                                          # lighter tips: melanin falls off along the strand
+        hi = nt.nodes.new('ShaderNodeHairInfo'); nt.links.new(math_(nt, 'MULTIPLY', math_(nt, 'SUBTRACT', 1.0, math_(nt, 'MULTIPLY', hi.outputs['Intercept'], tip_light)), melanin), hb.inputs['Melanin'])
+    nt.links.new(hb.outputs[0], nt.nodes['Material Output'].inputs['Surface']); return m
 
 
-def fire(name, parent, loc, n=14, rad=0.07, seed=0, lt_e=60.0):
-    """a fire: n flame tongues round a ring (outer red, inner orange, a yellow core), embers and a flickering light.
-    returns dict root, tongues [(obj, (x, y), base h, seed)], embers, light"""
-    rt = empty(name, parent, loc=loc); rr = random.Random(seed); T_ = []
-    for k in range(n):
-        a_ = 2 * math.pi * k / n + rr.uniform(-0.2, 0.2); r_ = rad * (0.4 + 0.6 * rr.random())
-        m = (M_FLAME, M_FLAME2, M_FLAMEY)[k % 3]
-        o = flame_tongue(f'{name}_t{k}', rt, m); T_.append((o, (r_ * math.cos(a_), r_ * math.sin(a_)), 0.9 + 0.5 * rr.random(), rr.uniform(0, 50)))
-    for k in range(4):                                   # the bright core
-        o = flame_tongue(f'{name}_c{k}', rt, M_FLAMEY); T_.append((o, (0.015 * math.cos(k * 1.6), 0.015 * math.sin(k * 1.6)), 1.3, rr.uniform(0, 50)))
-    EM = [(prim('uv_sphere', f'{name}_e{k}', M_EMBER, rt, loc=(0, 0, 0), segments=6, ring_count=4, radius=1.0), rr.random(), rr.uniform(-1, 1), rr.uniform(-1, 1)) for k in range(12)]
-    lt = bpy.data.lights.new(name + '_l', 'POINT'); lt.energy = lt_e; lt.color = (1.0, 0.55, 0.2); lt.shadow_soft_size = 0.05
-    lo = bpy.data.objects.new(name + '_l', lt); S.collection.objects.link(lo); lo.parent = rt; lo.location = (0, 0, 0.12)
-    return dict(root=rt, tongues=T_, embers=EM, light=lo, light_e=lt_e, rad=rad)
+M_FURB = hair_mat('furback', 0.74, 0.38, tip_light=0.3)        # the brown lemming: warm tawny back with a darker stripe of guard hairs
+M_FURD = hair_mat('furdark', 0.9, 0.35, rough=0.32)
+M_FURL = hair_mat('furbelly', 0.42, 0.35, rough=0.45, tip_light=0.2)  # pale buff belly
+M_SKINL = noisy(mat('lemskin', (0.42, 0.27, 0.18), 0.7, sheen=0.4), 30.0, 0.2)   # the body under the fur
+M_LEYE = mat('lemeye', (0.004, 0.003, 0.003), 0.04, coat=1.0)
+M_NOSE = mat('lemnose', (0.2, 0.1, 0.09), 0.35, coat=0.4); M_EAR = mat('lemear', (0.16, 0.09, 0.06), 0.6, sheen=0.4); M_PAW = noisy(mat('lempaw', (0.05, 0.035, 0.028), 0.6, sheen=0.2), 60.0, 0.15)
+M_CLAW = mat('lemclaw', (0.3, 0.26, 0.2), 0.35)
+M_WHISK = mat('whisk', (0.35, 0.32, 0.3), 0.3)
+LEM_LEN = 0.12                                                     # nose to rump, metres (a brown lemming is about 12-15 cm)
 
 
-def fire_frame(F, t, level, height=0.22, wid=0.05):
-    """flames at `level` (0 out .. 1 full); t should be the wrapped time so the loop seam matches"""
-    for o, (x_, y_), hb, sd in F['tongues']:
-        f_ = 0.75 + 0.25 * wob(t, 6.0, sd) + 0.12 * math.sin(t * 17 + sd)
-        h_ = max(1e-4, height * hb * f_ * level); w_ = max(1e-4, wid * (0.8 + 0.3 * wob(t, 4.0, sd + 9)) * min(1.0, 0.3 + level))
-        o.scale = (w_, w_, h_); o.location = (x_ * (0.6 + 0.4 * level), y_ * (0.6 + 0.4 * level), 0.0)
-        o.rotation_euler = (0.25 * wob(t, 3.0, sd + 2), 0.25 * wob(t, 3.0, sd + 5), 0)
-    for k, (o, ph, dx, dy) in enumerate(F['embers']):
-        u = (t * 0.7 + ph) % 1.0
-        o.location = (F['rad'] * dx + 0.04 * math.sin(u * 9 + k), F['rad'] * dy, 0.05 + 0.55 * u * level)
-        o.scale = ((0.006 * (1 - u) * (level > 0.05)) + 1e-4,) * 3
-    F['light'].data.energy = F['light_e'] * level * (0.8 + 0.25 * wob(t, 9.0, 3.0))
+def _lem_body(name):
+    """the lemming's skin: a fat egg, rump round, head blunt and a little lower; nose toward +x, belly on z = 0.004, origin between the feet"""
+    me = bpy.data.meshes.new(name); bm = bmesh.new(); bmesh.ops.create_uvsphere(bm, u_segments=40, v_segments=24, radius=1.0)
+    for v in bm.verts:
+        x, y, z = v.co
+        hx = smooth(0.15, 0.95, x)                                     # 0 on the body, 1 at the head end
+        rw = 0.031 * (1 - 0.32 * hx) * (0.92 + 0.08 * smooth(-1, -0.4, -x))   # half width
+        rh = 0.029 * (1 - 0.28 * hx)                                   # half height
+        X = 0.06 * x + 0.004 * hx
+        Z = 0.031 + rh * z - 0.006 * hx + 0.003 * smooth(-0.6, 0.0, x) * (1 - hx) * (z > 0)
+        Y = rw * y
+        if z < 0: Z = 0.031 + rh * 0.85 * z - 0.006 * hx                  # a flatter belly
+        v.co = Vector((X, Y, max(0.006, Z)))
+    bm.to_mesh(me); bm.free()
+    for p in me.polygons: p.use_smooth = True
+    return me
 
 
-def pyre(name, parent, loc, s=1.0, seed=1):
-    """a stake in a pile of sticks on a dirt patch: post about 0.5 tall at s = 1; returns dict root, post_top, base"""
-    rt = empty(name, parent, loc=loc); rt.scale = (s, s, s); rr = random.Random(seed)
-    prim('cylinder', name + '_dirt', M_DIRT, rt, loc=(0, 0, 0.004), vertices=40, radius=0.22, depth=0.008)
-    prim('cylinder', name + '_post', M_POST, rt, loc=(0, 0.035, 0.26), vertices=12, radius=0.016, depth=0.52)
-    for k in range(46):                                   # sticks leaning into the post
-        a_ = 2 * math.pi * k / 46 + rr.uniform(-0.1, 0.1); r0 = rr.uniform(0.09, 0.15); top = rr.uniform(0.05, 0.12)
-        p0 = (r0 * math.cos(a_), 0.035 + r0 * math.sin(a_), 0.006); p1 = (0.03 * math.cos(a_), 0.035 + 0.03 * math.sin(a_), top)
-        tube(f'{name}_s{k}', [p0, p1], 0.005 + 0.003 * rr.random(), M_STICK, rt, seg=6)
-    return dict(root=rt)
+def _fur(o, vg, m, count, length, align, seed, dens_child=14, rad=0.00035):
+    o.data.materials.append(m); mi = len(o.data.materials)
+    ps_ = o.modifiers.new(f'fur{vg}', 'PARTICLE_SYSTEM'); P = o.particle_systems[-1]; st = P.settings
+    st.type = 'HAIR'; st.count = count; st.hair_length = length; st.use_advanced_hair = True; st.emit_from = 'FACE'; st.use_emit_random = True
+    k4 = 0.25; st.normal_factor = length * k4; st.object_align_factor = tuple(a_ * k4 for a_ in align); st.factor_random = length * 0.25 * k4; st.material = mi   # hair comes out 4x the velocity
+    st.child_type = 'INTERPOLATED'; st.child_percent = 1; st.rendered_child_count = dens_child; st.child_length = 1.0; st.child_length_threshold = 0.25
+    st.clump_factor = 0.25; st.roughness_1 = 0.002; st.roughness_2 = 0.003; st.roughness_endpoint = 0.0008; st.child_radius = 0.004
+    st.radius_scale = rad; st.root_radius = 1.0; st.tip_radius = 0.15; st.display_step = 3; st.render_step = 3
+    try: st.hair_step = 5
+    except Exception: pass
+    P.seed = seed; P.vertex_group_density = vg; return P
 
 
-def ghost(name, parent, loc, s=1.0):
-    """a see-through glowing ghost about 0.2 tall at s = 1: a round head, a wavy sheet hem, two dark eyes and a mouth"""
-    rt = empty(name, parent, loc=loc); rt.scale = (s, s, s)
-    prof = [(0.0, 0.2), (0.04, 0.198), (0.065, 0.18), (0.07, 0.15), (0.062, 0.1), (0.07, 0.05), (0.085, 0.0)]
-    lathe(name + '_b', prof, 32, M_GHOST, rt)
-    for sx in (-1, 1): prim('uv_sphere', f'{name}_e{sx}', M_HAT, rt, loc=(0.022 * sx, -0.062, 0.15), segments=10, ring_count=6, radius=1.0, scale=(0.011, 0.006, 0.016))
-    prim('uv_sphere', name + '_m', M_HAT, rt, loc=(0, -0.066, 0.11), segments=10, ring_count=6, radius=1.0, scale=(0.012, 0.006, 0.018))
-    for sx in (-1, 1): tube(f'{name}_a{sx}', [(0.06 * sx, 0, 0.12), (0.11 * sx, -0.03, 0.15), (0.13 * sx, -0.05, 0.19)], 0.014, M_GHOST, rt, seg=8)
-    lt = bpy.data.lights.new(name + '_l', 'POINT'); lt.energy = 4.0; lt.color = (0.6, 0.85, 1.0); lt.shadow_soft_size = 0.05
-    lo = bpy.data.objects.new(name + '_l', lt); S.collection.objects.link(lo); lo.parent = rt; lo.location = (0, -0.1, 0.12)
+def lemming_parts(name, parent, pose='run', fur=True):
+    """one lemming under `parent` (nose toward +x, feet on z = 0, about 12 cm long). pose: run0..run3 (a scurry cycle), sit, swim.
+    Returns the body object."""
+    rt = empty(name, parent)
+    body = obj(name + '_b', _lem_body(name + '_bm'), M_SKINL, parent=rt)
+    vgb = body.vertex_groups.new(name='back'); vgl = body.vertex_groups.new(name='belly'); vgd = body.vertex_groups.new(name='stripe')
+    for v in body.data.vertices:
+        zc = (v.co.z - 0.031) / 0.03; up = smooth(-0.55, 0.05, zc)
+        vgb.add([v.index], up, 'REPLACE'); vgl.add([v.index], 1 - up, 'REPLACE')
+        vgd.add([v.index], smooth(0.55, 0.95, zc) * smooth(-0.05, 0.0, v.co.x - 0.05) * (1 - abs(v.co.y) / 0.02 if abs(v.co.y) < 0.02 else 0), 'REPLACE')
+    if fur:
+        _fur(body, 'back', M_FURB, 3000, 0.008, (-0.010, 0, 0.002), 1)
+        _fur(body, 'belly', M_FURL, 1200, 0.006, (-0.006, 0, -0.002), 2)
+        _fur(body, 'stripe', M_FURD, 500, 0.009, (-0.012, 0, 0.002), 3, dens_child=8)
+    hx, hz = 0.06, 0.026                                                     # the face
+    for sy in (-1, 1):
+        prim('uv_sphere', f'{name}_e{sy}', M_LEYE, rt, loc=(0.047, 0.0128 * sy, 0.036), segments=14, ring_count=8, radius=1.0, scale=(0.0042, 0.0036, 0.004))
+        prim('uv_sphere', f'{name}_er{sy}', M_EAR, rt, loc=(0.03, 0.0185 * sy, 0.045), segments=12, ring_count=8, radius=1.0, scale=(0.0028, 0.0014, 0.0032))
+        for k in range(6):                                                   # whiskers
+            a_ = R(-30 + 12 * k)
+            tube(f'{name}_w{sy}{k}', [(0.062, 0.006 * sy, 0.027), (0.07, (0.006 + 0.01) * sy, 0.028 + 0.004 * math.sin(a_)), (0.075, (0.006 + 0.022) * sy, 0.026 + 0.01 * math.sin(a_))],
+                 0.00011, M_WHISK, rt, seg=4, caps=False)
+    prim('uv_sphere', name + '_n', M_NOSE, rt, loc=(hx + 0.0025, 0, 0.0285), segments=12, ring_count=8, radius=1.0, scale=(0.0028, 0.0038, 0.0028))
+    prim('uv_sphere', name + '_t', M_SKINL, rt, loc=(-0.061, 0, 0.026), segments=10, ring_count=6, radius=1.0, scale=(0.008, 0.005, 0.005))
+    # feet: a scurry cycle (front pair and back pair swing opposite), each a little paw with claws
+    ph = {'run0': 0.0, 'run1': 0.25, 'run2': 0.5, 'run3': 0.75}.get(pose)
+    for k, (fx, fy) in enumerate(((0.035, 0.016), (0.035, -0.016), (-0.032, 0.02), (-0.032, -0.02))):
+        if pose == 'swim': continue
+        sw = 0.0; lift = 0.0
+        if ph is not None:
+            q = 2 * math.pi * (ph + (0.5 if k in (1, 2) else 0.0)); sw = 0.014 * math.sin(q); lift = 0.006 * max(0.0, math.cos(q))
+        if pose == 'sit': fx = fx * (0.7 if k < 2 else 1.0)
+        prim('uv_sphere', f'{name}_p{k}', M_PAW, rt, loc=(fx + sw, fy, 0.0035 + lift), segments=12, ring_count=8, radius=1.0, scale=(0.0085, 0.0055, 0.0035))
+        for c in range(3): prim('cone', f'{name}_c{k}{c}', M_CLAW, rt, loc=(fx + sw + 0.009, fy + 0.003 * (c - 1), 0.002 + lift), rot=(0, R(95), 0), vertices=6, radius1=0.0009, radius2=0.0, depth=0.004)
     return rt
 
 
-def gavel(name, parent, loc, s=1.0):
-    """a judge's gavel lying on its block; returns the pivot (rotation y lifts the head)"""
-    prim('cylinder', name + '_blk', M_WOODDK, parent, loc=loc, vertices=24, radius=0.05 * s, depth=0.02 * s)
-    pv = empty(name + '_pv', parent, loc=(loc[0] + 0.12 * s, loc[1], loc[2] + 0.025 * s))
-    tube(name + '_h', [(0, 0, 0), (-0.12 * s, 0, 0)], 0.008 * s, M_WOOD, pv, seg=10)
-    o = prim('cylinder', name + '_hd', M_WOOD, pv, loc=(-0.12 * s, 0, 0.0), rot=(R(90), 0, 0), vertices=20, radius=0.022 * s, depth=0.08 * s)
-    return pv
+LEMPOSE = {}
+def lemming_collections():
+    """one collection per pose, kept out of the scene, for instancing: run0..run3, sit, swim"""
+    for p in ('run0', 'run1', 'run2', 'run3', 'sit', 'swim'):
+        col = bpy.data.collections.new('lem_' + p); hold = empty('lemhold_' + p); hold.location = (0, 0, 0)
+        rt = lemming_parts('lem_' + p, hold, p)
+        for o in [hold] + list(hold.children_recursive):
+            for c_ in o.users_collection: c_.objects.unlink(o)
+            col.objects.link(o)
+        LEMPOSE[p] = col
+    return LEMPOSE
+
+
+def lem_inst(name, parent=None, pose='run0', s=1.0):
+    """a lemming placed by an empty that instances a pose collection; change .instance_collection to animate the feet"""
+    e_ = bpy.data.objects.new(name, None); S.collection.objects.link(e_); e_.instance_type = 'COLLECTION'; e_.instance_collection = LEMPOSE[pose]
+    e_.scale = (s, s, s)
+    if parent: e_.parent = parent
+    return e_
 
 
 def stone(name, parent, r_, seed, m=None):
@@ -98,32 +128,34 @@ def stone(name, parent, r_, seed, m=None):
     return o
 
 
-def candle(name, parent, loc, s=1.0, m_fl=None, h=0.04):
-    """a small candle h tall; returns its flame object (scale it to light it)"""
-    rt = empty(name, parent, loc=loc); rt.scale = (s, s, s)
-    prim('cylinder', name + '_w', M_WAX, rt, loc=(0, 0, h / 2), vertices=12, radius=0.008, depth=h)
-    f_ = flame_tongue(name + '_f', rt, m_fl or M_FLAMEY); f_.location = (0, 0, h + 0.002); f_.scale = (1e-4,) * 3
-    return f_
-
-
-def tree(name, parent, loc, s=1.0):
-    rt = empty(name, parent, loc=loc); rt.scale = (s, s, s)
-    prim('cylinder', name + '_tr', M_WOODDK, rt, loc=(0, 0, 0.03), vertices=8, radius=0.008, depth=0.06)
-    for k, (z_, r_) in enumerate(((0.06, 0.05), (0.1, 0.038), (0.135, 0.025))): prim('cone', f'{name}_c{k}', M_PINE, rt, loc=(0, 0, z_), vertices=12, radius1=r_, radius2=0.0, depth=0.07)
-    return rt
-
-
-def meeting_house(name, parent, loc, s=1.0, rz=0.0):
-    rt = empty(name, parent, loc=loc); rt.scale = (s, s, s); rt.rotation_euler = (0, 0, rz)
-    box(name + '_b', (0.2, 0.14, 0.1), (0, 0, 0.05), M_MEET, bv=0.004, parent=rt)
-    o = prim('cylinder', name + '_r', M_ROOF, rt, loc=(0, 0, 0.1), rot=(0, R(90), 0), vertices=3, radius=0.1, depth=0.22); o.scale = (1.0, 0.85, 1.0)
-    box(name + '_d', (0.035, 0.004, 0.06), (0, -0.071, 0.03), M_WOODDK, parent=rt)
-    for sx in (-1, 1): box(f'{name}_w{sx}', (0.03, 0.004, 0.03), (0.06 * sx, -0.071, 0.06), M_LAMP, parent=rt)
-    box(name + '_bt', (0.04, 0.04, 0.07), (0, 0, 0.17), M_MEET, parent=rt); prim('cone', name + '_sp', M_ROOF, rt, loc=(0, 0, 0.23), vertices=4, radius1=0.035, radius2=0.0, depth=0.06)
-    return rt
-
-
-def beard(name, fig, s):
-    """an old man's white beard and hair on a figure() made at scale s (the figure root is `fig`)"""
-    prim('uv_sphere', name + '_bd', M_BEARD, fig, loc=(0, -0.012, 0.096), segments=12, ring_count=8, radius=1.0, scale=(0.012, 0.008, 0.014))
-    for sx in (-1, 1): prim('uv_sphere', f'{name}_hr{sx}', M_BEARD, fig, loc=(0.016 * sx, 0.002, 0.108), segments=10, ring_count=6, radius=1.0, scale=(0.005, 0.009, 0.008))
+M_CAMB = noisy(mat('cambody', (0.06, 0.06, 0.065), 0.38, 0.75, coat=0.3), 30.0, 0.2, 0.1); M_CHROME = mat('chrome', (0.8, 0.8, 0.82), 0.12, 1.0)
+M_LENS = mat('lensg', (0.02, 0.03, 0.04), 0.02, coat=1.0); M_TRIPW = noisy(mat('tripw', (0.28, 0.16, 0.07), 0.45, coat=0.3), 25.0, 0.3)
+def film_camera(name, parent, loc, rz=0.0, s=1.0, tilt=-4.0, leg=1.18):
+    """a 1950s studio film camera (two film magazines on top like ears, a long lens with a sunshade) on a wooden tripod, lens toward +x; about 1.7 m tall.
+    returns dict root, head (pan it), reels (spin them)"""
+    rt = empty(name, parent, loc=loc); rt.rotation_euler = (0, 0, rz); rt.scale = (s, s, s)
+    for k in range(3):
+        a_ = 2 * math.pi * k / 3 + R(30); fx, fy = 0.45 * math.cos(a_), 0.45 * math.sin(a_)
+        tube(f'{name}_lg{k}', [(fx * leg / 1.18, fy * leg / 1.18, 0.0), (0.05 * math.cos(a_), 0.05 * math.sin(a_), leg)], 0.018, M_TRIPW, rt, seg=8)
+        prim('cone', f'{name}_ft{k}', M_CHROME, rt, loc=(fx * leg / 1.18, fy * leg / 1.18, 0.02), rot=(0, 0, 0), vertices=8, radius1=0.012, radius2=0.018, depth=0.04)
+    prim('cylinder', name + '_pl', M_CAMB, rt, loc=(0, 0, leg + 0.02), vertices=24, radius=0.1, depth=0.05)
+    hd = empty(name + '_hd', rt, loc=(0, 0, leg + 0.06)); hd.rotation_euler = (0, R(tilt), 0)
+    box(name + '_bd', (0.42, 0.2, 0.26), (0.0, 0, 0.15), M_CAMB, bv=0.025, parent=hd)
+    box(name + '_vf', (0.22, 0.06, 0.07), (-0.08, -0.13, 0.2), M_CAMB, bv=0.012, parent=hd)
+    prim('cylinder', name + '_ep', M_BLACK, hd, loc=(-0.21, -0.13, 0.2), rot=(0, R(90), 0), vertices=16, radius=0.025, depth=0.04)
+    prim('cylinder', name + '_ln', M_CAMB, hd, loc=(0.29, 0, 0.13), rot=(0, R(90), 0), vertices=32, radius=0.045, depth=0.18)
+    prim('cylinder', name + '_lr', M_CHROME, hd, loc=(0.37, 0, 0.13), rot=(0, R(90), 0), vertices=32, radius=0.05, depth=0.02)
+    prim('cylinder', name + '_lg', M_LENS, hd, loc=(0.381, 0, 0.13), rot=(0, R(90), 0), vertices=32, radius=0.04, depth=0.004)
+    box(name + '_mb', (0.02, 0.24, 0.2), (0.45, 0, 0.13), M_CAMB, parent=hd)
+    for sy in (-1, 1): box(f'{name}_mbs{sy}', (0.12, 0.006, 0.2), (0.4, 0.12 * sy, 0.13), M_CAMB, parent=hd)
+    reels = []
+    for k, (x_, r_) in enumerate(((-0.1, 0.13), (0.1, 0.13))):
+        pv = empty(f'{name}_rp{k}', hd, loc=(x_, 0, 0.42 + 0.02 * k)); pv.rotation_euler = (R(90), 0, 0)
+        prim('cylinder', f'{name}_rl{k}', M_CAMB, pv, loc=(0, 0, 0), vertices=40, radius=r_, depth=0.07)
+        for j in range(3): box(f'{name}_rh{k}{j}', (0.11, 0.035, 0.074), (0.05 * math.cos(j * 2.09), 0.05 * math.sin(j * 2.09), 0), M_BLACK, rot=(0, 0, j * 2.09), parent=pv)
+        prim('cylinder', f'{name}_rc{k}', M_CHROME, pv, loc=(0, 0, 0.0), vertices=16, radius=0.02, depth=0.076); reels.append(pv)
+    box(name + '_nk', (0.25, 0.08, 0.06), (0, 0, 0.3), M_CAMB, parent=hd)
+    tube(name + '_hn', [(-0.21, 0.0, 0.05), (-0.45, 0.0, -0.05)], 0.012, M_TRIPW, hd, seg=8)
+    prim('cylinder', name + '_cr', M_CHROME, hd, loc=(0.0, 0.11, 0.12), rot=(R(90), 0, 0), vertices=12, radius=0.02, depth=0.02)
+    tube(name + '_ck', [(0.0, 0.12, 0.12), (0.0, 0.14, 0.12), (0.0, 0.14, 0.05)], 0.006, M_CHROME, hd, seg=6)
+    return dict(root=rt, head=hd, reels=reels)

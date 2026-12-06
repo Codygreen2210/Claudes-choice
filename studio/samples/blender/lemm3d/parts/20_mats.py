@@ -1,6 +1,6 @@
 
-# ================================================================ set: a round museum room, the Salem witch trials in 9 exhibits round the wall
-N_EX = 9
+HALL = empty("hall")
+# ================================================================ shared materials and small helpers (the sets are in 22_nature.py and 24_room.py)
 def brick_mat(name, c1, c2, mortar, scale=1.0, rough=0.85, plane='xz', bump=0.6, row=0.5, w=0.5, mortar_w=0.02, seed=0.0):
     m = mat(name, c1, rough); nt = m.node_tree; b = nt.nodes['Principled BSDF']
     mp = nt.nodes.new('ShaderNodeMapping'); nt.links.new(coord(nt, 'Object'), mp.inputs['Vector'])
@@ -65,66 +65,6 @@ _wbp = _wnt.nodes.new('ShaderNodeBump'); _wbp.inputs['Strength'].default_value =
 _wnt.links.new(tnoise(_wnt, WATER_MAP.outputs['Vector'], 7.0, 3.0, 1.5), _wbp.inputs['Height']); _wnt.links.new(_wbp.outputs['Normal'], _wb.inputs['Normal'])
 M_RIPPLE = mat('ripple', (0.8, 0.9, 0.95), 0.1, alpha=0.5); M_RIPPLE.blend_method = 'BLEND'
 
-# ---------------------------------------------------------------- the museum rotunda: a round room with the exhibits round its wall. The camera
-# turns once round the room (to the right, like reading), so the last frame is the first frame again: a seamless loop.
-RR = 5.2; RE = 4.15                                   # wall radius; each exhibit's origin sits at radius RE (its back wall is at local y = WALLY)
-WALLY = RR - RE
-HALL = empty('hall')
-prim('cylinder', 'hfloor', M_WOODF, HALL, loc=(0, 0, -0.1), vertices=128, radius=RR + 0.35, depth=0.2)
-lathe('hwall', [(RR, -0.05), (RR, 6.05), (RR + 0.3, 6.05), (RR + 0.3, -0.05), (RR, -0.05)], 128, M_PLASTER, HALL)
-lathe('hwains', [(RR - 0.06, 0.0), (RR - 0.06, 1.0), (RR + 0.01, 1.0), (RR + 0.01, 0.0), (RR - 0.06, 0.0)], 128, M_WAINS, HALL)
-lathe('hrail', [(RR - 0.09, 0.995), (RR - 0.09, 1.045), (RR + 0.01, 1.045), (RR + 0.01, 0.995), (RR - 0.09, 0.995)], 128, M_GILT, HALL)
-prim('cylinder', 'hceil', M_CEIL, HALL, loc=(0, 0, 6.15), vertices=128, radius=RR + 0.35, depth=0.3)
-for k_ in range(12):                                  # ceiling beams like spokes, and a round boss in the middle
-    a_ = 2 * math.pi * (k_ + 0.5) / 12
-    box(f'beam{k_}', (RR, 0.3, 0.35), (RR / 2 * math.cos(a_), RR / 2 * math.sin(a_), 5.83), M_WOOD, bv=0.01, rot=(0, 0, a_), parent=HALL)
-prim('cylinder', 'hboss', M_WOOD, HALL, loc=(0, 0, 5.8), vertices=48, radius=0.6, depth=0.4)
-EXA = [-2 * math.pi * k_ / N_EX for k_ in range(N_EX)]      # clockwise seen from above: the camera pans right from one exhibit to the next
-EX = []
-for k_, a_ in enumerate(EXA):
-    e_ = empty(f'ex{k_}', HALL, loc=(RE * math.cos(a_), RE * math.sin(a_), 0.0)); e_.rotation_euler = (0, 0, a_ - math.pi / 2); EX.append(e_)
-
-
-def LW(k, x, y, z):
-    """exhibit k's local point (x right, y toward its wall, z up) -> world"""
-    a_ = EXA[k] - math.pi / 2; c_, s_ = math.cos(a_), math.sin(a_); o_ = EX[k].location
-    return Vector((o_.x + x * c_ - y * s_, o_.y + x * s_ + y * c_, z))
-
-
-MUSEUM_LIGHTS = []                                  # (light, base energy)
-SPOTS = {}
-def track_spot(key_, k, target, e=900, size=0.12, ang=46, back=1.3):
-    """a ceiling spot for exhibit k; target is a point in the exhibit's own frame"""
-    p = LW(k, 0.0, -back, 5.45); tg = LW(k, *target)
-    can = prim('cylinder', f'can{key_}', M_BLACK, HALL, loc=p, vertices=16, radius=0.07, depth=0.22)
-    can.rotation_mode = 'QUATERNION'; can.rotation_quaternion = (tg - p).to_track_quat('-Z', 'Y')
-    lt = light_at(f'spot{key_}', 'SPOT', p, tg, e, (1.0, 0.92, 0.80), size); lt.data.spot_size = R(ang); lt.data.spot_blend = 0.6
-    MUSEUM_LIGHTS.append((lt, e)); SPOTS[key_] = (lt, e); return lt
-for k_ in range(5):
-    a_ = 2 * math.pi * k_ / 5 + 0.3
-    MUSEUM_LIGHTS.append((light_at(f'amb{k_}', 'AREA', (2.3 * math.cos(a_), 2.3 * math.sin(a_), 5.7), (2.3 * math.cos(a_), 2.3 * math.sin(a_), 0), 140, (1.0, 0.93, 0.84), 2.5), 140))
-
-
-def wall_sign(name, k, x, z, body, w=1.6, h=0.42, size=0.2, m_bg=None, m_txt=None, y=None):
-    P_ = empty(name, EX[k], loc=(x, WALLY - 0.16 if y is None else y, z))
-    box(name + 'b', (w, 0.02, h), (0, 0, 0), m_bg or M_PLAQ, bv=0.006, parent=P_)
-    box(name + 'f', (w + 0.05, 0.016, h + 0.05), (0, 0.006, 0), M_GILT, bv=0.006, parent=P_)
-    text3d(name + 't', body, size, (0, -0.012, 0), (R(90), 0, 0), m_txt or M_GILT, P_, extrude=0.003); return P_
-
-
-def tent_card(name, k, loc, body, size, m_txt, w=0.24, h=0.12, rz=0.0, m_card=None, fwd=0.009):
-    """a little folded card standing on a table in exhibit k, text on its front (-y) face; pivot at its base"""
-    c_ = empty(name, EX[k], loc=loc); c_.rotation_euler = (0, 0, rz)
-    for s_ in (-1, 1): box(f'{name}{s_}', (w, 0.004, h), (0, s_ * h * 0.2, h * 0.48), m_card or M_PAPER, rot=(R(-12 * s_), 0, 0), parent=c_)
-    text3d(name + 't', body, size, (0, -h * 0.2 - fwd, h * 0.47), (R(78), 0, 0), m_txt, c_, extrude=0.001); return c_
-
-
-PLAT_Z = 0.12
-M_PLATM = noisy(mat('platm', (0.10, 0.06, 0.04), 0.5, coat=0.2), 10.0, 0.2)
-def platform(k, w, d=1.5, y=0.0):
-    box(f'plat{k}', (w, d, PLAT_Z), (0, y, PLAT_Z / 2), M_PLATM, bv=0.01, parent=EX[k])
-
-
 def puffs(name, n, m=None):
     return [prim('uv_sphere', f'{name}{k}', m or M_STEAM, HALL, loc=(0, 0, -50), segments=14, ring_count=8, radius=1.0) for k in range(n)]
 
@@ -157,9 +97,11 @@ M_THROW = noisy(mat('throw', (0.25, 0.3, 0.08), 0.7), 30.0, 0.4); M_THROW2 = noi
 M_AWN = brick_mat('awn', (0.6, 0.06, 0.05), (0.85, 0.82, 0.75), (0.85, 0.82, 0.75), 1.0, rough=0.8, plane='xy', bump=0.0, row=2.0, w=0.08, mortar_w=0.0, seed=0.0)
 
 
-def table(name, k, x, y, w, d, h=0.78):
-    box(name + 'l', (w - 0.06, d - 0.06, h - 0.02), (x, y, (h - 0.02) / 2), M_WOODDK, bv=0.012, parent=EX[k])
-    box(name + 't', (w, d, 0.03), (x, y, h - 0.005), M_WOOD, bv=0.006, parent=EX[k]); return h + 0.01
+def table(name, parent, x, y, w, d, h=0.78, m_top=None):
+    for sx in (-1, 1):
+        for sy in (-1, 1): box(f'{name}l{sx}{sy}', (0.05, 0.05, h - 0.03), (x + sx * (w / 2 - 0.06), y + sy * (d / 2 - 0.06), (h - 0.03) / 2), M_WOODDK, bv=0.006, parent=parent)
+    box(name + 'a', (w - 0.1, d - 0.1, 0.08), (x, y, h - 0.07), M_WOODDK, bv=0.006, parent=parent)
+    box(name + 't', (w, d, 0.035), (x, y, h - 0.015), m_top or M_WOOD, bv=0.006, parent=parent); return h
 
 
 def stamp_text(name, body, size, loc, rot, m, parent, rz=0.0):

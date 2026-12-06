@@ -1,7 +1,9 @@
-# Salem 1692 as a round museum room. Frame one is right on the flames of a witch burning (the myth); the girls; the list of the accused;
-# ghosts as proof in court; 30 guilty; but not one was burned - English law hanged them, 19 on Gallows Hill; Giles Corey pressed under
-# stones for two days ("more weight"); his wife hanged three days later; then the camera comes back round to the flames (a seamless loop).
-#   python3 salem3d.py OUTDIR F0 F1 [--samples 32] [--scale 1.0] [--only f,f]
+# The lemming myth as a nature film that turns into an expose. A lone lemming sits at an Arctic cliff edge, an old film camera behind it (frame one and the
+# last frame: a seamless loop). The cold open: a stream of lemmings pours off the cliff, then it all REWINDS. The myth told like a documentary (the plunge,
+# bullet time on the fall); the truth (burrows, spreading out, one swimming a river). Then the camera pulls back out of the river shot and it was a picture on a
+# projection screen in a dark evidence room: the case file (White Wilderness, 1958), the map (Alberta), the reconstruction (bought, a turntable, a riverbank),
+# EXPOSED, a 1982 report on an old TV; back through the screen and a swoop to the lone lemming. "Even the lemmings were framed."
+#   python3 lemm3d.py OUTDIR F0 F1 [--samples 32] [--scale 1.0] [--only f,f]
 import sys, os, math, json, argparse, random
 import numpy as np
 import bpy, bmesh, addon_utils
