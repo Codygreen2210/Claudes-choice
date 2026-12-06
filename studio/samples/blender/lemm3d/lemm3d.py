@@ -704,12 +704,12 @@ def tundra_mat(name):
     c2 = mixc(nt, ramp_v(nt, mid, 0.6, 0.68), c1, (0.3, 0.29, 0.22))                           # pale lichen patches
     c3 = mixc(nt, ramp_v(nt, fine, 0.6, 0.7), c2, (0.05, 0.035, 0.02))                         # peat showing through
     c4 = mixc(nt, ramp_v(nt, tnoise(nt, co, 2.5, 4.0), 0.66, 0.72), c3, (0.32, 0.09, 0.03))     # rusty bearberry
-    mic = tnoise(nt, co, 55.0, 6.0); vo = nt.nodes.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 260.0; nt.links.new(co, vo.inputs['Vector'])
+    mic = tnoise(nt, co, 140.0, 8.0, 0.6); vo = nt.nodes.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 260.0; nt.links.new(co, vo.inputs['Vector'])
     c5 = mixc(nt, ramp_v(nt, mic, 0.35, 0.7), math_c(nt, c4, 0.7), math_c(nt, c4, 1.25))                 # moss and lichen speckle up close
     c6 = mixc(nt, ramp_v(nt, tnoise(nt, co, 23.0, 5.0), 0.62, 0.68), c5, (0.38, 0.37, 0.3))              # little pale lichen crusts
     nt.links.new(c6, b.inputs['Base Color'])
-    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.9; bp.inputs['Distance'].default_value = 0.012
-    hb = math_(nt, 'ADD', math_(nt, 'ADD', fine, math_(nt, 'MULTIPLY', mic, 0.5)), math_(nt, 'MULTIPLY', vo.outputs['Distance'], -0.25))
+    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.55; bp.inputs['Distance'].default_value = 0.006
+    hb = math_(nt, 'ADD', math_(nt, 'MULTIPLY', fine, 0.6), math_(nt, 'ADD', math_(nt, 'MULTIPLY', mic, 0.8), math_(nt, 'MULTIPLY', vo.outputs['Distance'], -0.04)))
     nt.links.new(hb, bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
     return m
 M_TUNDRA = tundra_mat('tundra')
@@ -956,6 +956,11 @@ _fac = math_(_nt, 'ADD', math_(_nt, 'ADD', math_(_nt, 'MULTIPLY', _gr, 0.1), mat
 FILMV_FAC = _nt.nodes.new('ShaderNodeMath'); FILMV_FAC.operation = 'MULTIPLY'; _nt.links.new(_fac, FILMV_FAC.inputs[0]); FILMV_FAC.inputs[1].default_value = 1.0
 _nt.links.new(FILMV_FAC.outputs[0], _mx.inputs['Fac']); _nt.links.new(_tr.outputs[0], _mx.inputs[1]); _nt.links.new(_e.outputs[0], _mx.inputs[2])
 _nt.links.new(_mx.outputs[0], _nt.nodes['Material Output'].inputs['Surface'])
+M_SUNSTOP = bpy.data.materials.new('sunstop'); M_SUNSTOP.use_nodes = True; _sn = M_SUNSTOP.node_tree; _sn.nodes.remove(_sn.nodes['Principled BSDF'])
+_lp = _sn.nodes.new('ShaderNodeLightPath'); _st = _sn.nodes.new('ShaderNodeBsdfTransparent'); _sd = _sn.nodes.new('ShaderNodeBsdfDiffuse'); _sd.inputs['Color'].default_value = (0, 0, 0, 1)
+_sm = _sn.nodes.new('ShaderNodeMixShader'); _sn.links.new(math_(_sn, 'SUBTRACT', 1.0, _lp.outputs['Is Camera Ray']), _sm.inputs['Fac']); _sn.links.new(_st.outputs[0], _sm.inputs[1]); _sn.links.new(_sd.outputs[0], _sm.inputs[2])
+_sn.links.new(_sm.outputs[0], _sn.nodes['Material Output'].inputs['Surface'])
+SUNSTOP = box('r_sunstop', (SCR_W + 0.02, 0.002, SCR_H + 0.02), (0, -0.03, SCR_Z + SCR_H / 2), M_SUNSTOP, parent=ROOM)   # the camera sees through it; no light (sun, sky bounce) comes in through it
 FILMV = box('r_veil', (SCR_W, 0.002, SCR_H), (0, 0.004, SCR_Z + SCR_H / 2), M_FILMV, parent=ROOM)
 
 # ---- the projector on a cart, its beam to the screen
@@ -975,8 +980,8 @@ for k, (y_, z_) in enumerate(((-0.14, 1.48), (0.2, 1.42))):
 _bv = []; _bf = []; _a = RL(0, 4.24, 1.1) - RO
 for (x_, z_) in ((-SCR_W / 2, SCR_Z), (SCR_W / 2, SCR_Z), (SCR_W / 2, SCR_Z + SCR_H), (-SCR_W / 2, SCR_Z + SCR_H)): _bv.append((x_ * 0.98, 0.03, z_ + 0.02 * (1 if z_ < 1 else -1)))
 _bv.append(tuple(_a)); _bf = [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)]
-BEAM = mesh('pj_beam', _bv, _bf, M_BEAM, ROOM, smooth_=False); BEAM['fade'] = 1.0
-PJL = light_at('pj_light', 'SPOT', RL(0, 4.3, 1.1), RL(0, 0, SCR_Z + SCR_H / 2), 140, (0.85, 0.9, 1.0), 0.03); PJL.data.spot_size = R(48); PJL.data.spot_blend = 0.3
+BEAM = mesh('pj_beam', _bv, _bf, M_BEAM, ROOM, smooth_=False); BEAM['fade'] = 0.06
+PJL = light_at('pj_light', 'SPOT', RL(0, 4.3, 1.1), RL(0, 0, SCR_Z + SCR_H / 2), 30, (0.85, 0.9, 1.0), 0.03); PJL.data.spot_size = R(38); PJL.data.spot_blend = 0.15
 
 # ---- the cork evidence board on the left wall: film stills, a map, notes, red string between red pins
 BD = empty('board', ROOM, loc=(-RW / 2 + 0.02, 3.3, 1.65)); BD.rotation_euler = (0, 0, R(-90))      # its front faces +x (into the room); local x runs toward the screen... flipped below
@@ -1109,6 +1114,10 @@ def aim(lt, p, q): lt.location = p; lt.rotation_mode = 'QUATERNION'; lt.rotation
 aim(LAMPL, DK.matrix_world @ Vector((0.55, 0.12, DKZ + 0.32)), DK.matrix_world @ Vector((-0.1, -0.05, DKZ)))
 aim(TVL, TV.matrix_world @ Vector((-0.04, -0.4, 0.97)), TV.matrix_world @ Vector((-0.04, -1.5, 0.9)))
 for o in [ROOM] + list(ROOM.children_recursive): RM.append(o)
+for o in S.objects:
+    if o.type == 'LIGHT':
+        try: o.visible_camera = False
+        except Exception: pass
 RM += [PJL, LAMPL, TVL, RBULB, RSPILL]
 # ================================================================ the actors outdoors: the lone lemming at the edge (frame one and the last frame), the old film camera
 # behind it, a stream of lemmings pouring off the cliff (the myth), lemmings popping out of burrows and spreading out (the truth), one swimming the river
@@ -1215,7 +1224,7 @@ def swim_frame(t, t0, t1):
     for j, o in enumerate(RIPS):                                                     # ripples left behind it, spreading
         tj = t0 + 0.35 * j + 0.35 * int(max(0.0, t - t0) / (0.35 * len(RIPS))) * len(RIPS); age = t - tj
         if age < 0 or age > 2.0 or tj > t1: o.location = (0, 0, -60); continue
-        u = (tj - t0) / (t1 - t0); o.location = (lerp(xa, xb, u), SW_Y, wz + 0.003); r_ = 0.05 + 0.16 * age; o.scale = (r_, r_, 1.0)
+        u = (tj - t0) / (t1 - t0); o.location = (lerp(xa, xb, u), SW_Y, wz + 0.003); r_ = 0.03 + 0.09 * age; o.scale = (r_, r_, 1.0)
         M_RIPW.diffuse_color = (1, 1, 1, 1)
 # ================================================================ moving bits: event times (each pinned to its word; see events.py / events.json)
 EV = json.load(open(os.path.join(HERE, 'events.json')))
@@ -1294,15 +1303,16 @@ CK += [
     key(27.6, RL(-1.45, 3.2, 1.6), BDW(0.45, -0.05), 30),
     key(28.4, RL(0.55, 4.0, 1.45), RTW + Vector((-0.45, 0, 0.05)), 32),                          # the reconstruction: bought, spun on a turntable
     key(30.2, RL(0.62, 4.15, 1.4), RTW + Vector((-0.3, 0, 0.05)), 34),
-    key(30.7, RL(1.72, 4.95, 1.15), RTW + Vector((0.55, 0, 0.15)), 40),                          # ... driven off a riverbank
-    key(32.0, RL(1.7, 5.02, 1.12), RTW + Vector((0.55, 0, 0.15)), 42),
+    key(30.7, RTW + Vector((0.62, -0.78, 0.62)), RTW + Vector((0.58, 0.0, 0.12)), 38),            # ... driven off a riverbank
+    key(32.0, RTW + Vector((0.6, -0.7, 0.58)), RTW + Vector((0.58, 0.0, 0.12)), 40),
     key(32.85, RL(1.35, 1.55, 1.3), FILEW, 40),                                                   # EXPOSED on the file
     key(33.5, RL(1.38, 1.62, 1.28), FILEW, 40),
     key(34.2, RL(1.1, 3.2, 1.22), TVW, 42),                                                       # the TV: a Canadian reporter, 1982
     key(37.4, RL(1.25, 3.4, 1.18), TVW, 44),
     key(38.15, RL(0.0, 2.3, 1.35), RL(0.0, 0.0, 1.45), 28),                                       # back to the screen ...
     key(38.75, RL(0.0, -0.35, 1.35), RL(0.0, -4.0, 1.2), 28),                                     # ... and through it
-    key(39.3, (-12.0, -1.6, HZ + 3.2), (E0, 0.0, HZ - 0.5), 32),                                  # a swoop to the cliff
+    key(39.05, (-18.0, -3.2, HZ + 2.2), (-6.0, -2.0, HZ + 0.4), 30),                              # a swoop to the cliff
+    key(39.4, (-10.0, -1.8, HZ + 2.8), (E0, 0.0, HZ - 0.5), 32),
     key(39.95, (E0 + 1.5, -0.95, HZ + 0.35), (HERO_P.x, 0.0, HZ + 0.04), 60),
     key(40.6, (E0 + 0.4, -0.3, HZ + 0.09), (HERO_P.x + 0.01, 0.0, HZ + 0.06), 60),
     key(TOTAL, *C0),                                                                               # frame one again
@@ -1328,7 +1338,7 @@ def room_frame(t):
     for k, pv in enumerate(PJREELS): pv.rotation_euler = (0, R(90), t * (3.0 + k))
     FILMV_FAC.inputs[1].default_value = 0.85 + 0.15 * wob(t, 18.0, 2.0)
     FILMV_MAP.inputs['Location'].default_value = (h1(int(t * 24)) * 3, 0, h1(int(t * 24) + 7) * 3)
-    BEAM['fade'] = 1.0 + 0.1 * wob(t, 20.0, 1.0)
+    BEAM['fade'] = 0.06 * (1.0 + 0.15 * wob(t, 20.0, 1.0))
     # desk: the case file opens; typing
     FCOV.rotation_euler = (0, -R(172) * smooth(T_DISNEY - 0.35, T_DISNEY + 0.15, t), 0)
     msg = 'WHITE WILDERNESS  1958'; n_ = int(clamp((t - 22.2) / 2.2, 0, 1) * len(msg)); TWTXT.data.body = msg[:n_]

@@ -53,6 +53,11 @@ _fac = math_(_nt, 'ADD', math_(_nt, 'ADD', math_(_nt, 'MULTIPLY', _gr, 0.1), mat
 FILMV_FAC = _nt.nodes.new('ShaderNodeMath'); FILMV_FAC.operation = 'MULTIPLY'; _nt.links.new(_fac, FILMV_FAC.inputs[0]); FILMV_FAC.inputs[1].default_value = 1.0
 _nt.links.new(FILMV_FAC.outputs[0], _mx.inputs['Fac']); _nt.links.new(_tr.outputs[0], _mx.inputs[1]); _nt.links.new(_e.outputs[0], _mx.inputs[2])
 _nt.links.new(_mx.outputs[0], _nt.nodes['Material Output'].inputs['Surface'])
+M_SUNSTOP = bpy.data.materials.new('sunstop'); M_SUNSTOP.use_nodes = True; _sn = M_SUNSTOP.node_tree; _sn.nodes.remove(_sn.nodes['Principled BSDF'])
+_lp = _sn.nodes.new('ShaderNodeLightPath'); _st = _sn.nodes.new('ShaderNodeBsdfTransparent'); _sd = _sn.nodes.new('ShaderNodeBsdfDiffuse'); _sd.inputs['Color'].default_value = (0, 0, 0, 1)
+_sm = _sn.nodes.new('ShaderNodeMixShader'); _sn.links.new(math_(_sn, 'SUBTRACT', 1.0, _lp.outputs['Is Camera Ray']), _sm.inputs['Fac']); _sn.links.new(_st.outputs[0], _sm.inputs[1]); _sn.links.new(_sd.outputs[0], _sm.inputs[2])
+_sn.links.new(_sm.outputs[0], _sn.nodes['Material Output'].inputs['Surface'])
+SUNSTOP = box('r_sunstop', (SCR_W + 0.02, 0.002, SCR_H + 0.02), (0, -0.03, SCR_Z + SCR_H / 2), M_SUNSTOP, parent=ROOM)   # the camera sees through it; no light (sun, sky bounce) comes in through it
 FILMV = box('r_veil', (SCR_W, 0.002, SCR_H), (0, 0.004, SCR_Z + SCR_H / 2), M_FILMV, parent=ROOM)
 
 # ---- the projector on a cart, its beam to the screen
@@ -72,8 +77,8 @@ for k, (y_, z_) in enumerate(((-0.14, 1.48), (0.2, 1.42))):
 _bv = []; _bf = []; _a = RL(0, 4.24, 1.1) - RO
 for (x_, z_) in ((-SCR_W / 2, SCR_Z), (SCR_W / 2, SCR_Z), (SCR_W / 2, SCR_Z + SCR_H), (-SCR_W / 2, SCR_Z + SCR_H)): _bv.append((x_ * 0.98, 0.03, z_ + 0.02 * (1 if z_ < 1 else -1)))
 _bv.append(tuple(_a)); _bf = [(0, 1, 4), (1, 2, 4), (2, 3, 4), (3, 0, 4)]
-BEAM = mesh('pj_beam', _bv, _bf, M_BEAM, ROOM, smooth_=False); BEAM['fade'] = 1.0
-PJL = light_at('pj_light', 'SPOT', RL(0, 4.3, 1.1), RL(0, 0, SCR_Z + SCR_H / 2), 140, (0.85, 0.9, 1.0), 0.03); PJL.data.spot_size = R(48); PJL.data.spot_blend = 0.3
+BEAM = mesh('pj_beam', _bv, _bf, M_BEAM, ROOM, smooth_=False); BEAM['fade'] = 0.06
+PJL = light_at('pj_light', 'SPOT', RL(0, 4.3, 1.1), RL(0, 0, SCR_Z + SCR_H / 2), 30, (0.85, 0.9, 1.0), 0.03); PJL.data.spot_size = R(38); PJL.data.spot_blend = 0.15
 
 # ---- the cork evidence board on the left wall: film stills, a map, notes, red string between red pins
 BD = empty('board', ROOM, loc=(-RW / 2 + 0.02, 3.3, 1.65)); BD.rotation_euler = (0, 0, R(-90))      # its front faces +x (into the room); local x runs toward the screen... flipped below
@@ -206,4 +211,8 @@ def aim(lt, p, q): lt.location = p; lt.rotation_mode = 'QUATERNION'; lt.rotation
 aim(LAMPL, DK.matrix_world @ Vector((0.55, 0.12, DKZ + 0.32)), DK.matrix_world @ Vector((-0.1, -0.05, DKZ)))
 aim(TVL, TV.matrix_world @ Vector((-0.04, -0.4, 0.97)), TV.matrix_world @ Vector((-0.04, -1.5, 0.9)))
 for o in [ROOM] + list(ROOM.children_recursive): RM.append(o)
+for o in S.objects:
+    if o.type == 'LIGHT':
+        try: o.visible_camera = False
+        except Exception: pass
 RM += [PJL, LAMPL, TVL, RBULB, RSPILL]

@@ -70,15 +70,16 @@ CK += [
     key(27.6, RL(-1.45, 3.2, 1.6), BDW(0.45, -0.05), 30),
     key(28.4, RL(0.55, 4.0, 1.45), RTW + Vector((-0.45, 0, 0.05)), 32),                          # the reconstruction: bought, spun on a turntable
     key(30.2, RL(0.62, 4.15, 1.4), RTW + Vector((-0.3, 0, 0.05)), 34),
-    key(30.7, RL(1.72, 4.95, 1.15), RTW + Vector((0.55, 0, 0.15)), 40),                          # ... driven off a riverbank
-    key(32.0, RL(1.7, 5.02, 1.12), RTW + Vector((0.55, 0, 0.15)), 42),
+    key(30.7, RTW + Vector((0.62, -0.78, 0.62)), RTW + Vector((0.58, 0.0, 0.12)), 38),            # ... driven off a riverbank
+    key(32.0, RTW + Vector((0.6, -0.7, 0.58)), RTW + Vector((0.58, 0.0, 0.12)), 40),
     key(32.85, RL(1.35, 1.55, 1.3), FILEW, 40),                                                   # EXPOSED on the file
     key(33.5, RL(1.38, 1.62, 1.28), FILEW, 40),
     key(34.2, RL(1.1, 3.2, 1.22), TVW, 42),                                                       # the TV: a Canadian reporter, 1982
     key(37.4, RL(1.25, 3.4, 1.18), TVW, 44),
     key(38.15, RL(0.0, 2.3, 1.35), RL(0.0, 0.0, 1.45), 28),                                       # back to the screen ...
     key(38.75, RL(0.0, -0.35, 1.35), RL(0.0, -4.0, 1.2), 28),                                     # ... and through it
-    key(39.3, (-12.0, -1.6, HZ + 3.2), (E0, 0.0, HZ - 0.5), 32),                                  # a swoop to the cliff
+    key(39.05, (-18.0, -3.2, HZ + 2.2), (-6.0, -2.0, HZ + 0.4), 30),                              # a swoop to the cliff
+    key(39.4, (-10.0, -1.8, HZ + 2.8), (E0, 0.0, HZ - 0.5), 32),
     key(39.95, (E0 + 1.5, -0.95, HZ + 0.35), (HERO_P.x, 0.0, HZ + 0.04), 60),
     key(40.6, (E0 + 0.4, -0.3, HZ + 0.09), (HERO_P.x + 0.01, 0.0, HZ + 0.06), 60),
     key(TOTAL, *C0),                                                                               # frame one again
@@ -104,7 +105,7 @@ def room_frame(t):
     for k, pv in enumerate(PJREELS): pv.rotation_euler = (0, R(90), t * (3.0 + k))
     FILMV_FAC.inputs[1].default_value = 0.85 + 0.15 * wob(t, 18.0, 2.0)
     FILMV_MAP.inputs['Location'].default_value = (h1(int(t * 24)) * 3, 0, h1(int(t * 24) + 7) * 3)
-    BEAM['fade'] = 1.0 + 0.1 * wob(t, 20.0, 1.0)
+    BEAM['fade'] = 0.06 * (1.0 + 0.15 * wob(t, 20.0, 1.0))
     # desk: the case file opens; typing
     FCOV.rotation_euler = (0, -R(172) * smooth(T_DISNEY - 0.35, T_DISNEY + 0.15, t), 0)
     msg = 'WHITE WILDERNESS  1958'; n_ = int(clamp((t - 22.2) / 2.2, 0, 1) * len(msg)); TWTXT.data.body = msg[:n_]

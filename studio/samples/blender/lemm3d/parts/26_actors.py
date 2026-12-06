@@ -103,5 +103,5 @@ def swim_frame(t, t0, t1):
     for j, o in enumerate(RIPS):                                                     # ripples left behind it, spreading
         tj = t0 + 0.35 * j + 0.35 * int(max(0.0, t - t0) / (0.35 * len(RIPS))) * len(RIPS); age = t - tj
         if age < 0 or age > 2.0 or tj > t1: o.location = (0, 0, -60); continue
-        u = (tj - t0) / (t1 - t0); o.location = (lerp(xa, xb, u), SW_Y, wz + 0.003); r_ = 0.05 + 0.16 * age; o.scale = (r_, r_, 1.0)
+        u = (tj - t0) / (t1 - t0); o.location = (lerp(xa, xb, u), SW_Y, wz + 0.003); r_ = 0.03 + 0.09 * age; o.scale = (r_, r_, 1.0)
         M_RIPW.diffuse_color = (1, 1, 1, 1)

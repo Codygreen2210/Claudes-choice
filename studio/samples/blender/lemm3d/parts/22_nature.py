@@ -58,12 +58,12 @@ def tundra_mat(name):
     c2 = mixc(nt, ramp_v(nt, mid, 0.6, 0.68), c1, (0.3, 0.29, 0.22))                           # pale lichen patches
     c3 = mixc(nt, ramp_v(nt, fine, 0.6, 0.7), c2, (0.05, 0.035, 0.02))                         # peat showing through
     c4 = mixc(nt, ramp_v(nt, tnoise(nt, co, 2.5, 4.0), 0.66, 0.72), c3, (0.32, 0.09, 0.03))     # rusty bearberry
-    mic = tnoise(nt, co, 55.0, 6.0); vo = nt.nodes.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 260.0; nt.links.new(co, vo.inputs['Vector'])
+    mic = tnoise(nt, co, 140.0, 8.0, 0.6); vo = nt.nodes.new('ShaderNodeTexVoronoi'); vo.inputs['Scale'].default_value = 260.0; nt.links.new(co, vo.inputs['Vector'])
     c5 = mixc(nt, ramp_v(nt, mic, 0.35, 0.7), math_c(nt, c4, 0.7), math_c(nt, c4, 1.25))                 # moss and lichen speckle up close
     c6 = mixc(nt, ramp_v(nt, tnoise(nt, co, 23.0, 5.0), 0.62, 0.68), c5, (0.38, 0.37, 0.3))              # little pale lichen crusts
     nt.links.new(c6, b.inputs['Base Color'])
-    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.9; bp.inputs['Distance'].default_value = 0.012
-    hb = math_(nt, 'ADD', math_(nt, 'ADD', fine, math_(nt, 'MULTIPLY', mic, 0.5)), math_(nt, 'MULTIPLY', vo.outputs['Distance'], -0.25))
+    bp = nt.nodes.new('ShaderNodeBump'); bp.inputs['Strength'].default_value = 0.55; bp.inputs['Distance'].default_value = 0.006
+    hb = math_(nt, 'ADD', math_(nt, 'MULTIPLY', fine, 0.6), math_(nt, 'ADD', math_(nt, 'MULTIPLY', mic, 0.8), math_(nt, 'MULTIPLY', vo.outputs['Distance'], -0.04)))
     nt.links.new(hb, bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
     return m
 M_TUNDRA = tundra_mat('tundra')
