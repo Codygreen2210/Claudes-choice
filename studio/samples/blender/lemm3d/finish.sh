@@ -17,7 +17,7 @@ noise=alls=46:allf=t:enable='$RW',\
 rgbashift=rh=9:bh=-9:enable='$RW',\
 drawbox=x=0:y='mod(t*2600,1920)':w=iw:h=70:color=white@0.25:t=fill:enable='$RW',\
 drawbox=x=0:y='mod(t*1700+700,1920)':w=iw:h=26:color=white@0.35:t=fill:enable='$RW',\
-drawtext=fontfile=$F:text='◀◀ REWIND':fontsize=72:fontcolor=white:borderw=4:bordercolor=black@0.6:x=70:y=330:enable='$RW'" \
-  -c:v libx264 -crf 16 -preset medium -pix_fmt yuv420p $d/pic.mp4
+drawtext=fontfile=$F:text='◀◀ REWIND':fontsize=72:fontcolor=white:borderw=4:bordercolor=black@0.6:x=70:y=1460:enable='$RW'" \
+  -c:v libx264 -crf 17 -maxrate 15M -bufsize 30M -preset medium -pix_fmt yuv420p $d/pic.mp4
 ffmpeg -y -loglevel error -i $d/pic.mp4 -i $d/mix.wav -c:v copy -c:a aac -b:a 192k $d/final.mp4
 echo "final: $d/final.mp4"
