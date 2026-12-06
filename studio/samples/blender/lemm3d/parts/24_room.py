@@ -206,6 +206,7 @@ box('rb_lab', (0.26, 0.002, 0.06), (0.0, -0.33, 0.04), M_PAPER, parent=RB); type
 # ---- room light: a dim cold bulb and the light the screen throws back into the room
 RBULB = light_at('r_bulb', 'POINT', RL(-0.4, 3.0, 2.9), RL(-0.4, 3.0, 0.0), 7, (0.7, 0.8, 1.0), 0.15)
 RSPILL = light_at('r_spill', 'AREA', RL(0, 0.35, SCR_Z + SCR_H / 2), RL(0, 3.0, 1.0), 14, (0.9, 0.85, 0.75), 1.5)
+RFILL = light_at('r_fill', 'AREA', RL(0.0, 2.3, 3.0), RL(0.0, 2.3, 0.0), 200, (0.62, 0.72, 0.95), 4.5)   # a dim cold fill so a whip between stations never goes fully black
 bpy.context.view_layer.update()
 def aim(lt, p, q): lt.location = p; lt.rotation_mode = 'QUATERNION'; lt.rotation_quaternion = (q - p).to_track_quat('-Z', 'Y')
 aim(LAMPL, DK.matrix_world @ Vector((0.55, 0.12, DKZ + 0.32)), DK.matrix_world @ Vector((-0.1, -0.05, DKZ)))
@@ -215,4 +216,4 @@ for o in S.objects:
     if o.type == 'LIGHT':
         try: o.visible_camera = False
         except Exception: pass
-RM += [PJL, LAMPL, TVL, RBULB, RSPILL]
+RM += [PJL, LAMPL, TVL, RBULB, RSPILL, RFILL]

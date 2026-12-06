@@ -1109,6 +1109,7 @@ box('rb_lab', (0.26, 0.002, 0.06), (0.0, -0.33, 0.04), M_PAPER, parent=RB); type
 # ---- room light: a dim cold bulb and the light the screen throws back into the room
 RBULB = light_at('r_bulb', 'POINT', RL(-0.4, 3.0, 2.9), RL(-0.4, 3.0, 0.0), 7, (0.7, 0.8, 1.0), 0.15)
 RSPILL = light_at('r_spill', 'AREA', RL(0, 0.35, SCR_Z + SCR_H / 2), RL(0, 3.0, 1.0), 14, (0.9, 0.85, 0.75), 1.5)
+RFILL = light_at('r_fill', 'AREA', RL(0.0, 2.3, 3.0), RL(0.0, 2.3, 0.0), 200, (0.62, 0.72, 0.95), 4.5)   # a dim cold fill so a whip between stations never goes fully black
 bpy.context.view_layer.update()
 def aim(lt, p, q): lt.location = p; lt.rotation_mode = 'QUATERNION'; lt.rotation_quaternion = (q - p).to_track_quat('-Z', 'Y')
 aim(LAMPL, DK.matrix_world @ Vector((0.55, 0.12, DKZ + 0.32)), DK.matrix_world @ Vector((-0.1, -0.05, DKZ)))
@@ -1118,7 +1119,7 @@ for o in S.objects:
     if o.type == 'LIGHT':
         try: o.visible_camera = False
         except Exception: pass
-RM += [PJL, LAMPL, TVL, RBULB, RSPILL]
+RM += [PJL, LAMPL, TVL, RBULB, RSPILL, RFILL]
 # ================================================================ the actors outdoors: the lone lemming at the edge (frame one and the last frame), the old film camera
 # behind it, a stream of lemmings pouring off the cliff (the myth), lemmings popping out of burrows and spreading out (the truth), one swimming the river
 if not LEMPOSE: lemming_collections()
@@ -1290,6 +1291,7 @@ CK = [
 ]
 for j in range(9): a_ = R(-110 + 70 * j / 8); CK.append(key(T_FZ0 + 0.25 + 1.45 * j / 8, orbit(a_), tuple(_bc), 30))      # bullet time round the frozen fall
 CK += [
+    key(13.65, (E0 + 2.2, -1.2, HZ + 1.3), (MEADOW.x, MEADOW.y, HZ + 0.2), 30),                     # rise up over the edge first (never through the cliff)
     key(14.2, (MEADOW.x + 1.5, MEADOW.y + 1.6, HZ + 1.1), (MEADOW.x, MEADOW.y, HZ - 0.1), 28),  # the meadow: they come out of their burrows and spread
     key(15.9, (MEADOW.x + 1.2, MEADOW.y + 1.3, HZ + 0.9), (MEADOW.x - 0.2, MEADOW.y - 0.2, HZ - 0.1), 30),
     key(16.9, (RX0 - 0.5, -2.2, CAM_RIVER_Z - 0.3), CWT, 60),                                   # the river: one swims across
@@ -1324,7 +1326,7 @@ def camera(t):
 
 T_ROOM_ON, T_ROOM_OFF = 20.1, 38.95
 STATION = [light_at('st_board', 'SPOT', RL(-1.4, 2.4, 2.9), BDW(0.0, 0.0), 0.0, (1.0, 0.92, 0.8), 0.1), light_at('st_recon', 'SPOT', RL(0.9, 4.5, 2.9), RTW, 0.0, (1.0, 0.9, 0.78), 0.1)]
-for lt in STATION: lt.data.spot_size = R(55); lt.data.spot_blend = 0.7
+for lt in STATION: lt.data.spot_size = R(55); lt.data.spot_blend = 0.7; lt.visible_camera = False
 RM += STATION
 NIGHT_E = {lt.name: lt.data.energy for lt in RM if lt.type == 'LIGHT'}
 
@@ -1334,7 +1336,7 @@ def room_frame(t):
     for o in RM: o.hide_render = not on
     if not on: return
     for o in (TTL + RBL): o.hide_render = False
-    STATION[0].data.energy = 260 * smooth(24.8, 25.4, t); STATION[1].data.energy = 300 * smooth(27.9, 28.4, t)
+    STATION[0].data.energy = 260 * smooth(24.5, 25.0, t); STATION[1].data.energy = 300 * smooth(27.5, 28.0, t)
     for k, pv in enumerate(PJREELS): pv.rotation_euler = (0, R(90), t * (3.0 + k))
     FILMV_FAC.inputs[1].default_value = 0.85 + 0.15 * wob(t, 18.0, 2.0)
     FILMV_MAP.inputs['Location'].default_value = (h1(int(t * 24)) * 3, 0, h1(int(t * 24) + 7) * 3)
