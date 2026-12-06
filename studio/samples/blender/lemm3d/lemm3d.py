@@ -727,9 +727,10 @@ def rock_mat(name):
     nt.links.new(math_(nt, 'ADD', wv.outputs['Fac'], tnoise(nt, co, 6.0, 8.0)), bp.inputs['Height']); nt.links.new(bp.outputs['Normal'], b.inputs['Normal'])
     return m
 M_ROCK = rock_mat('cliffrock')
-M_FOAM = mat('foam', (0.9, 0.92, 0.93), 0.6, alpha=0.85); M_FOAM.blend_method = 'BLEND'
+M_FOAM = mat('foam', (0.82, 0.86, 0.88), 0.6, alpha=0.5); M_FOAM.blend_method = 'BLEND'
 _fn = M_FOAM.node_tree; _fb = _fn.nodes['Principled BSDF']; FOAM_MAP = _fn.nodes.new('ShaderNodeMapping'); _fn.links.new(coord(_fn, 'Object'), FOAM_MAP.inputs['Vector'])
-_fn.links.new(ramp_v(_fn, tnoise(_fn, FOAM_MAP.outputs['Vector'], 1.6, 6.0, 1.0), 0.45, 0.62), _fb.inputs['Alpha'])
+_fsc = _fn.nodes.new('ShaderNodeMapping'); _fsc.inputs['Scale'].default_value = (3.0, 0.6, 1.0); _fn.links.new(FOAM_MAP.outputs['Vector'], _fsc.inputs['Vector'])
+_fn.links.new(math_(_fn, 'MULTIPLY', ramp_v(_fn, tnoise(_fn, _fsc.outputs['Vector'], 2.5, 8.0, 2.5), 0.5, 0.75), 0.55), _fb.inputs['Alpha'])
 M_RIVER = mat('riverw', (0.015, 0.025, 0.025), 0.1, trans=0.3, ior=1.33, coat=0.15)
 _rn = M_RIVER.node_tree; _rb = _rn.nodes['Principled BSDF']; RIVER_MAP = _rn.nodes.new('ShaderNodeMapping'); _rn.links.new(coord(_rn, 'Object'), RIVER_MAP.inputs['Vector'])
 RIVER_MAP.inputs['Scale'].default_value = (2.0, 0.6, 2.0)
@@ -894,8 +895,8 @@ def scatter(o, density, seed, dens_attr=None, smin=0.6, smax=1.3):
 def dens_group(o, fn):
     vg = o.vertex_groups.new(name='dens')
     for v in o.data.vertices: vg.add([v.index], clamp(fn(v.co.x, v.co.y, v.co.z), 0.0, 1.0), 'REPLACE')
-LEM_TRAIL = lambda x, y: abs(y - 0.55 - 0.35 * math.sin(x * 0.5)) < 0.9 and x > -7.5     # a worn run where the lemmings pour to the edge
-dens_group(PATCH[0], lambda x, y, z: 0.12 if LEM_TRAIL(x, y) else 0.12 + 0.88 * (1 - smooth(-2.2, -0.6, x - edge(y))))
+LEM_TRAIL = lambda x, y: abs(y - 0.62 - 0.3 * math.sin(x * 0.5)) < 0.75 and x > -8.5     # a worn run where the lemmings pour to the edge
+dens_group(PATCH[0], lambda x, y, z: 0.015 if LEM_TRAIL(x, y) else 0.12 + 0.88 * (1 - smooth(-2.2, -0.6, x - edge(y))))
 dens_group(PATCH[1], lambda x, y, z: 0.55 + 0.45 * smooth(1.5, 4.0, (Vector((x, y)) - MEADOW).length))
 dens_group(PATCH[2], lambda x, y, z: smooth(RIVER_W / 2 + 0.1, RIVER_W / 2 + 0.5, abs(x - river_x(y))))
 dens_group(LAND, lambda x, y, z: 0.0 if in_fine(x, y) else 1.0)

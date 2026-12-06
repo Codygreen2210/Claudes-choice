@@ -1,23 +1,24 @@
-Title: Salem NEVER Burned a Witch (The Truth Is Worse) 😳
+Title: Disney Fooled the World About Lemmings
 
 Description:
-Everyone pictures the Salem witch trials with flames at the stake. But in 1692 not one person in Salem was burned.
+Lemmings are famous for one thing: running off cliffs in huge groups, following each other to their deaths. Millions of people believe it. It isn't true.
 
-It started with two girls, Betty Parris (9) and Abigail Williams (11). They screamed, twisted on the floor and said witches were hurting them. Soon more than 200 people were accused. In court the girls said they could see the witches' ghosts attacking them, and the judges believed it. Thirty people were found guilty.
+When lemming numbers explode (every few years), big groups spread out looking for food and a new home. Some drown by accident trying to cross rivers and lakes. But they don't jump on purpose.
 
-Under English law, witches were hanged, not burned. Nineteen people died on Gallows Hill.
+So where did the myth come from? A 1958 Disney nature documentary called White Wilderness. It won the Oscar for best documentary. The lemming scene was filmed in Alberta, Canada, where these lemmings don't live in the wild. The crew brought the animals in, spun them on turntables to make a "stampede," then drove them off a riverbank into the river while the cameras rolled. The film called it the Arctic Ocean.
 
-And one old farmer got something even worse. Giles Corey would not say guilty or not guilty, so they laid him down and piled heavy stones on him. For two days they asked again and again. Legend says his only answer was "more weight." Three days later, his wife Martha was hanged too.
+It wasn't exposed until 1982, when a CBC report (The Fifth Estate, "Cruel Camera") looked into the footage.
 
-Follow for more museum mysteries.
-#salemwitchtrials #history #shorts
+So the next time someone calls you a lemming... remember, even the lemmings were framed.
+
+#lemmings #disney #history #shorts
 
 Sources:
-- History.com, Were witches burned at the stake during the Salem witch trials? (19 hanged under English law; Giles Corey pressed to death with heavy stones after refusing to enter a plea; the burning myth comes from European witch hunts): https://www.history.com/news/were-witches-burned-at-the-stake-during-the-salem-witch-trials
-- Smithsonian, A brief history of the Salem witch trials (Betty Parris, 9, and Abigail Williams, 11, began having fits in January 1692; more than 200 accused): https://www.smithsonianmag.com/history/a-brief-history-of-the-salem-witch-trials-175162489/
-- Wikipedia, Salem witch trials (more than 200 accused; 30 found guilty; 19 hanged): https://en.wikipedia.org/wiki/Salem_witch_trials
-- Wikipedia, Giles Corey (pressed for two days; asked three times to plead, answered "more weight"; wife Martha hanged three days later, Sept. 22, 1692): https://en.wikipedia.org/wiki/Giles_Corey
-- Oxford University Press blog (the "more weight" last words can't be confirmed): https://blog.oup.com/2015/10/death-giles-cory/
-- Library of Congress, The crushing death of Giles Corey (Ann Putnam said Corey's specter appeared to her): https://blogs.loc.gov/law/2020/10/the-crushing-death-of-giles-corey-of-salem-1692/
+- Snopes, Did Disney fake lemming suicide for the nature documentary White Wilderness? (filmed in Alberta, not lemming habitat; lemmings brought in; turntables; herded off a cliff into the Bow River; the narration's "mass suicide" claim): https://www.snopes.com/disney/films/lemmings.asp
+- Wikipedia, White Wilderness (film) (1958 Disney True-Life Adventure; won the Academy Award for Best Documentary Feature; lemming scene filmed at the Bow River near Canmore, Alberta; turntables; shoved off a cliff; exposed in CBC's The Fifth Estate "Cruel Camera," 1982): https://en.wikipedia.org/wiki/White_Wilderness_(film)
+- Britannica, Do lemmings really commit mass suicide? (population booms every three or four years; groups set out for a new home; some drown crossing water): https://www.britannica.com/story/do-lemmings-really-commit-mass-suicide
+- IMDb, The Fifth Estate, "Cruel Camera" (aired May 5, 1982): https://www.imdb.com/title/tt3173882
 
-Tags: salem witch trials, salem witches, were witches burned at salem, salem 1692, giles corey, more weight, gallows hill, witch trials, witch burning myth, history myths, history facts, weird history, museum mysteries, history unfoldz, history shorts, shorts
+Tags: lemmings, lemming myth, do lemmings jump off cliffs, disney lemmings, white wilderness, disney fake documentary, lemming suicide myth, animal myths, history myths, nature documentary, disney history, weird history, history facts, museum mysteries, history unfoldz, history shorts, shorts
+
+Pinned comment (post it as the first comment, then pin it in YouTube Studio): What other things did you grow up believing that turned out to be completely false?
