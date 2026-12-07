@@ -1304,6 +1304,7 @@ def arm_down(s_):
     fingers(s_, 0.3)
 
 # ================================================================ the nine shots, frame by frame (hard cuts between shots; first person except the reconstruction)
+LEAN = 25.0                                                         # degrees of forward bend when he reaches for the latch
 BOAT_QUAY = Vector((XE + 5.35, 0.6))
 def eyes(t, amt=1.0):
     """a person's head: slow sway and breathing (metres)"""
@@ -1333,7 +1334,7 @@ def weather(storm):
         oc.wave_scale = 1.6; oc.choppiness = 1.25
 
 def frame(f):
-    t = f / FPS; k = shot_of(t); u = t - SH[k]
+    t = f / FPS; k = shot_of(t); u = t - SH[k]; CAM.data.clip_start = 0.03
     sea_time(t); surf_frame(t); sky_drift(t)
     S.view_settings.exposure = 0.0; weather(k == 6)
     show(BOAT_PARTS, k in (0, 1)); show(WEST, k in (5, 6, 7)); figs_frame(t, k == 6); WAVE.hide_render = k != 6
@@ -1359,18 +1360,23 @@ def frame(f):
         spray_frame(t, [(Vector((XE + 4.8, -4.6, 0.2)), 3.3, 0.4, 0.55), (Vector((XE + 4.6, 5.0, 0.2)), 4.4, 2.1, 0.6), (Vector((RE_E - 1.0, -12.0, 0.3)), 5.1, 1.0, 1.0)])
     elif k == 2:                                                       # ---- 3: across the yard; the hand on the latch; the door swings in; step into the lobby
         k_walk = smooth(0.0, 1.35, u); k_in = smooth(2.35, 3.55, u)
-        cp = Vector((BX1 + 2.4, DOOR_Y - 0.35, G0 + 1.64)).lerp(Vector((BX1 + 0.62, DOOR_Y - 0.1, G0 + 1.64)), k_walk).lerp(Vector((BX1 - 1.15, DOOR_Y, FL + 1.64)), k_in)
+        cp = Vector((BX1 + 2.4, DOOR_Y - 0.35, G0 + 1.64)).lerp(Vector((BX1 + 0.36, DOOR_Y + 0.1, G0 + 1.64)), k_walk).lerp(Vector((BX1 - 1.15, DOOR_Y, FL + 1.64)), k_in)
+        # (the stop point is close and in line with the latch so the arm reaches it; at BX1 + 0.62 it fell 0.3-0.8 m short)
         cp += walk_bob(u) * (1 - smooth(1.2, 1.5, u)) + walk_bob(u) * smooth(2.3, 2.5, u) * (1 - smooth(3.4, 3.6, u))
-        ang = R(78) * smooth(1.55, 2.75, u); door_open(ang); bpy.context.view_layer.update()
+        ang = R(78) * smooth(1.65, 2.85, u); door_open(ang); bpy.context.view_layer.update()
         latch_w = DOOR.matrix_world @ LATCH_P
-        tg = Vector((BX1, DOOR_Y + 0.2, G0 + 1.2)).lerp(Vector((LOB_X0, KDOOR_Y + 0.1, FL + 1.3)), smooth(1.9, 3.3, u))
+        tg = Vector((BX1, DOOR_Y + 0.2, G0 + 1.47)).lerp(Vector((LOB_X0, KDOOR_Y + 0.1, FL + 1.3)), smooth(1.9, 3.3, u))
         look_h(cp, tg, 22, 6, t, 0.8)
-        fpv(); arm_down('L')
-        kh = smooth(0.75, 1.45, u) * (1 - smooth(2.15, 2.6, u))
+        kh = smooth(0.75, 1.4, u) * (1 - smooth(1.8, 2.2, u))
+        fpv(spine=LEAN * kh, eye_back=lerp(0.04, -0.07, kh)); arm_down('L')   # reach for the latch: lean in and slide the body under the camera
+        CAM.data.clip_start = lerp(0.03, 0.26, smooth(0.0, 0.3, kh))   # the game trick: clip the collar and neck right under the eyes, keep the hand
+        kh = smooth(0.75, 1.4, u) * (1 - smooth(1.8, 2.2, u))
         if kh > 0.01:
             dr = (DOOR.matrix_world.to_3x3() @ Vector((1, 0, 0))).normalized()           # out of the door face
-            place_hand('R', latch_w + dr * 0.03, (-dr * 0.25 + Vector((0, -1.0, 0.15))).normalized(), -dr, w_rot=kh)
-            fingers('R', lerp(0.3, 0.75, kh), thumb=0.3)
+            rt_ = (CAM.matrix_world.to_3x3() @ Vector((1, 0, 0))); rt_ = (rt_ - dr * rt_.dot(dr)).normalized()   # your right, along the door face
+            # a real grip on an upright pull: fingers reach in round the bar, palm turned to it, THUMB ON TOP (it was palm-flat with the pinky up)
+            place_hand('R', latch_w + dr * 0.035 + rt_ * 0.028, (-dr * 0.8 - rt_ * 0.35 + Vector((0, 0, -0.12))).normalized(), -rt_, w_rot=kh)
+            fingers('R', lerp(0.25, 0.85, kh), thumb=lerp(0.2, 0.5, kh))
             if kh < 0.99:
                 O_, e_, c_ = HAND['R']; hold_ = TGT['handR'].location.copy(); arm_down('R'); dn_ = TGT['handR'].location.copy()
                 TGT['handR'].location = dn_.lerp(hold_, kh); c_.influence = kh
