@@ -30,6 +30,7 @@ Connect these in the new profile (Settings → Connectors) to get the same reach
 
 ### Posted / built (never rebuild a posted video)
 - Learjet (Greenacres, FL), AF447, Jesus de Miguel soccer, Six Flags Goliath: posted.
+- Flannan Isles keepers (horror cutscene, `blender/flan3d`): scheduled on Metricool for 2026-12-07 4:00 pm (post 457756237). Never rebuild it. Upload copies must be under 100 MB (GitHub cap): re-encode at ~6.9 Mb/s.
 - Nepal helicopter: first upload stuck at 0 views (owner set it Private); a re-cut (opens on the strike, hook TOO CLOSE) was scheduled on Metricool for 2026-11-03 8:20 pm.
 - Grizzly (Bella Coola, Jennifer Balcarras 48 and Selah Reed 20): built, v2 with the new furry skinned bear, review file at `~/vt/n36/grizzly/grizzly_review.mp4` (session machine only). **Not scheduled**; the owner never okayed it. Title/description/tags are in the chat; rebuild them from `web/grizzly/lines.json` if needed.
 
