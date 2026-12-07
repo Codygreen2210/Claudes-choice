@@ -38,12 +38,12 @@ _rs2 = np.random.RandomState(13)
 def scribble(nm_, x0, x1, y, side):
     pts = []; n = int((x1 - x0) / 0.004)
     for i in range(n):
-        x = x0 + (x1 - x0) * i / n; pts.append((side * x, -y + 0.0016 * math.sin(i * 2.3 + _rs2.rand() * 3) + 0.0009 * _rs2.randn(), pz(x) + 0.0003))
+        x = x0 + (x1 - x0) * i / n; pts.append((side * x, y + 0.0016 * math.sin(i * 2.3 + _rs2.rand() * 3) + 0.0009 * _rs2.randn(), pz(x) + 0.0003))
     inn(tube(nm_, pts, 0.00045, M_INK, LOGB, seg=4))
 for k in range(12):
     y = PH / 2 - 0.035 - k * 0.019; xs = 0.02; xe = PW * (0.55 + 0.35 * _rs2.rand())
     scribble(f'lscL{k}', xs, xe, y, -1)
-words('logdate', '13th December 1900', F_INK, 0.017, (0.022, PH / 2 - 0.03, pz(0.1)), (0, 0, 0), M_INK, LOGB); inn(bpy.data.objects['logdate'])
+words('logdate', '13th December 1900', F_INK, 0.017, (0.022, PH / 2 - 0.03, 0.0325), (0, 0, 0), M_INK, LOGB)   # above the page curl (it sank into it); inn(bpy.data.objects['logdate'])
 for k in range(3):
     y = PH / 2 - 0.035 - (k + 1) * 0.019; scribble(f'lscR{k}', 0.02, PW * (0.8 - 0.15 * k), y, 1)
 # ---- the slate on the north wall, right of the dresser

@@ -127,9 +127,9 @@ def frame(f):
         bpy.context.view_layer.update()
         bk = LOGB.matrix_world @ Vector((0.06, 0.03, 0.0)); sl = SLATE.matrix_world @ Vector((0.0, 0.02, 0.0))
         ts = word_t(7, 8) - SH[5]                                       # "...the last notes on the slate"
-        c0 = bk + Vector((0.05, -0.62, 0.68)); c1 = bk + Vector((0.12, -0.5, 0.62)); c2 = sl + Vector((-0.35, -1.05, 0.08))
-        cp = c0.lerp(c1, smooth(0.0, ts - 0.8, u)).lerp(c2, smooth(ts - 0.8, ts + 1.6, u))
-        tg = toward(cp, bk, sl, smooth(ts - 0.9, ts + 0.9, u))
+        c0 = bk + Vector((0.03, -0.42, 0.52)); c1 = bk + Vector((0.08, -0.34, 0.46)); c2 = sl + Vector((-0.35, -1.05, 0.08))
+        cp = c0.lerp(c1, smooth(0.0, ts - 1.4, u)).lerp(c2, smooth(ts - 1.4, ts + 2.2, u))
+        tg = toward(cp, bk, sl, smooth(ts - 1.5, ts + 1.7, u))
         look_h(cp, tg, lerp(30, 34, smooth(ts + 1.0, dur, u)), 3.2, t, 0.45); sea_at(0, 0)
     elif k == 6:                                                       # ---- 7: down onto the west landing; the twisted railing; the block; the torn rope; the sea
         ys = 6.2 - 4.8 * smooth(0.0, 2.3, u); p0 = Vector((wstair_x(ys) + 0.15, ys, wstair_z(ys) + 1.63))
@@ -137,7 +137,7 @@ def frame(f):
         cp = p0.lerp(p1, smooth(1.7, 2.6, u)) + walk_bob(u) * (1 - smooth(3.9, 4.3, u))
         r_t = Vector((X_EDGE + 0.4, -1.1, WL_Z + 0.75)); b_t = BLOCK.location + Vector((0, 0, 0.1)); s_t = Vector((X_EDGE - 45.0, -9.0, 1.5)); o_t = BUOY_ROPE + Vector((0, 0, -0.1))
         tw = word_t(8, 15) - SH[6]; tbu = word_t(8, 25) - SH[6]; tto = word_t(8, 38) - SH[6]   # "weighing", "life buoy", "torn away"
-        tg = toward(cp, toward(cp, toward(cp, r_t, b_t, smooth(tw - 1.0, tw + 0.8, u)), o_t, smooth(tbu - 1.0, tbu + 0.6, u)), s_t, smooth(tto - 0.6, tto + 1.6, u))
+        tg = toward(cp, toward(cp, toward(cp, r_t, b_t, smooth(tw - 1.0, tw + 0.8, u)), o_t, smooth(tbu - 1.6, tbu + 1.0, u)), s_t, smooth(tto - 1.0, tto + 2.2, u))
         look_h(cp, tg, 21, 9, t, 1.0); sea_at(X_EDGE - 40, -2)
         spray_frame(t, [(Vector((X_EDGE - 2.5, -3.0, 0.4)), 3.6, 0.6, 1.15), (Vector((X_EDGE - 3.0, 3.5, 0.4)), 4.3, 2.5, 1.0), (Vector((X_EDGE - 2.0, -9.0, 0.4)), 5.0, 1.2, 1.2),
                         (Vector((X_EDGE - 1.5, 9.0, 0.4)), 4.6, 3.6, 0.9)])
@@ -152,13 +152,13 @@ def frame(f):
         wave_frame(fx, amp, lean)
         spray_frame(t, [(Vector((X_EDGE - 2.5, -3.0, 0.4)), 3.1, 0.6, 1.3), (Vector((X_EDGE - 3.0, 3.5, 0.4)), 3.8, 2.5, 1.2), (Vector((X_EDGE - 2.0, -9.0, 0.4)), 4.4, 1.2, 1.3),
                         (Vector((X_EDGE - 1.5, 9.0, 0.4)), 4.1, 3.6, 1.1)])
-    elif k == 8:                                                       # ---- 9: the island from the sea in the storm, slowly circling, the tower dark (the theories)
-        S.view_settings.exposure = -0.55
-        kk = smooth(0.0, dur, u); a_ = lerp(R(196), R(164), kk); rr = lerp(95.0, 80.0, kk)      # close enough that the sea tile reaches the island
-        cp = Vector((TW.x + rr * math.cos(a_), TW.y + rr * math.sin(a_), lerp(9.0, 15.0, kk)))
-        tg = Vector((TW.x, TW.y, G0 + lerp(4.0, 10.0, kk)))
-        look(cp + shake(t, 0.06, 9.0, 0.5), tg, lerp(26, 34, kk), 16)
-        sea_at((cp.x + TW.x) / 2, (cp.y + TW.y) / 2)
+    elif k == 8:                                                       # ---- 9: high over the west landing in the storm, drifting in, the tower dark (the theories)
+        S.view_settings.exposure = -0.75
+        kk = smooth(0.0, dur, u)
+        cp = Vector((XW - 34.0, -44.0, 34.0)).lerp(Vector((XW - 26.0, -30.0, 27.0)), kk)        # high off the south-west, drifting in over the west landing
+        tg = Vector((XW - 5.0, -2.0, 6.0)).lerp(Vector((XW - 3.0, 0.0, 9.0)), kk)    # the landing low in frame, the dark tower above it
+        look(cp + shake(t, 0.03, 9.0, 0.5), tg, lerp(24, 30, kk), 16)
+        sea_at(XW - 30, -15)
         spray_frame(t, [(Vector((X_EDGE - 2.5, -3.0, 0.4)), 3.1, 0.6, 1.6), (Vector((X_EDGE - 3.0, 3.5, 0.4)), 3.8, 2.5, 1.5), (Vector((X_EDGE - 2.0, -9.0, 0.4)), 4.4, 1.2, 1.6),
                         (Vector((X_EDGE - 1.5, 9.0, 0.4)), 4.1, 3.6, 1.4)])
     elif k == 9:                                                       # ---- 10: from the top of the west steps: the empty sea, then turn back to the tower
