@@ -1,0 +1,16 @@
+cores 4
+00:00.476  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 2016 -> 2016
+frame 2017 -> 2017
+frame 2018 -> 2018
+frame 2019 -> 2019
+frame 2020 -> 2020
+frame 2021 -> 2021
+frame 2022 -> 2022
+frame 2023 -> 2023
+frame 2024 -> 2024
+frame 2025 -> 2025
+frame 2026 -> 2026
+frame 2027 -> 2027
+rendered 12 frames
+chunk 2016-2028 in 565 s
