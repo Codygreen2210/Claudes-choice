@@ -19,7 +19,7 @@ def interior(on):
 def weather(storm):
     if storm:
         set_fog((0.3, 0.34, 0.38), 170.0); SKYB.inputs['Strength'].default_value = 0.62; bg_.inputs['Strength'].default_value = 0.5
-        oc.wave_scale = 2.3; oc.choppiness = 1.45
+        oc.wave_scale = 1.9; oc.choppiness = 1.35
     else:
         set_fog(FOG_COL, 330.0); SKYB.inputs['Strength'].default_value = 1.0; bg_.inputs['Strength'].default_value = 0.9
         oc.wave_scale = 1.6; oc.choppiness = 1.25

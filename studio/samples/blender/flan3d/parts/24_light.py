@@ -219,6 +219,6 @@ for p in _wp:
         for k in range(4): bm_.faces.new((prev[k], prev[(k + 1) % 4], a_[(k + 1) % 4], a_[k]))
     prev = a_
 _me = bpy.data.meshes.new('wsretain'); bm_.to_mesh(_me); bm_.free(); keep(obj('wsretain', _me, M_DRESS))
-keep(box('wlink', (3.0, 3.2, 0.4), Vector((wstair_x(WS_Y0) + 0.3, WS_Y0 - 1.2, WL_Z - 0.2)), M_STEP))
+keep(box('wlink', (3.0, 3.2, 0.4), Vector((wstair_x(WS_Y0) + 0.3, WS_Y0 - 1.2, WL_Z - 0.215)), M_STEP))
 WTOP = WSTEP_PTS[-1]
 print('station: yard', round(G0, 2), 'steps', len(STEP_PTS), 'west steps', len(WSTEP_PTS), 'west top', WTOP)

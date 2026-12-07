@@ -389,8 +389,8 @@ _turf = ramp(_nt, math_(_nt, 'ADD', math_(_nt, 'MULTIPLY', _tn, 0.7), math_(_nt,
              [(0.3, (0.11, 0.13, 0.08)), (0.5, (0.20, 0.22, 0.13)), (0.62, (0.25, 0.24, 0.17)), (0.8, (0.16, 0.18, 0.12))])
 _flat = ramp_v(_nt, math_(_nt, 'ADD', _nz.outputs['Z'], math_(_nt, 'MULTIPLY', _tn2, 0.12)), 0.78, 0.9)
 _col = mixc(_nt, _flat, _rock, _turf)
-_wet = ramp_v(_nt, math_(_nt, 'ADD', _pz.outputs['Z'], math_(_nt, 'MULTIPLY', _tn, 2.0)), 5.5, 2.0)
-_col = mixc(_nt, math_(_nt, 'MULTIPLY', _wet, 0.65), _col, (0.03, 0.035, 0.04))
+_wet = ramp_v(_nt, math_(_nt, 'ADD', _pz.outputs['Z'], math_(_nt, 'MULTIPLY', _tn, 1.2)), 3.2, 0.8)
+_col = mixc(_nt, math_(_nt, 'MULTIPLY', _wet, 0.5), _col, (0.045, 0.05, 0.055))
 _nt.links.new(_col, _b.inputs['Base Color'])
 _rr = next((l.from_socket for l in _nt.links if l.to_socket == _b.inputs['Roughness']), None)
 _rgh = math_(_nt, 'MAXIMUM', math_(_nt, 'SUBTRACT', _rr if _rr else 0.8, math_(_nt, 'MULTIPLY', _wet, 0.55)), 0.18)
@@ -694,7 +694,7 @@ for p in _wp:
         for k in range(4): bm_.faces.new((prev[k], prev[(k + 1) % 4], a_[(k + 1) % 4], a_[k]))
     prev = a_
 _me = bpy.data.meshes.new('wsretain'); bm_.to_mesh(_me); bm_.free(); keep(obj('wsretain', _me, M_DRESS))
-keep(box('wlink', (3.0, 3.2, 0.4), Vector((wstair_x(WS_Y0) + 0.3, WS_Y0 - 1.2, WL_Z - 0.2)), M_STEP))
+keep(box('wlink', (3.0, 3.2, 0.4), Vector((wstair_x(WS_Y0) + 0.3, WS_Y0 - 1.2, WL_Z - 0.215)), M_STEP))
 WTOP = WSTEP_PTS[-1]
 print('station: yard', round(G0, 2), 'steps', len(STEP_PTS), 'west steps', len(WSTEP_PTS), 'west top', WTOP)
 
@@ -1320,7 +1320,7 @@ def interior(on):
 def weather(storm):
     if storm:
         set_fog((0.3, 0.34, 0.38), 170.0); SKYB.inputs['Strength'].default_value = 0.62; bg_.inputs['Strength'].default_value = 0.5
-        oc.wave_scale = 2.3; oc.choppiness = 1.45
+        oc.wave_scale = 1.9; oc.choppiness = 1.35
     else:
         set_fog(FOG_COL, 330.0); SKYB.inputs['Strength'].default_value = 1.0; bg_.inputs['Strength'].default_value = 0.9
         oc.wave_scale = 1.6; oc.choppiness = 1.25
