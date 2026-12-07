@@ -43,7 +43,8 @@ def frame(f):
         boat_set(BOAT_QUAY, math.pi / 2, t, 0.45); bpy.context.view_layer.update(); fl_ = BOAT.location.z + 0.38
         rise = smooth(0.35, 1.55, u)
         cp = Vector((XE + 5.25, 0.45, fl_ + 1.6)).lerp(Vector((XE + 3.75, 0.35, QUAY_Z + 1.63)), rise) + Vector((-0.35 * smooth(2.4, 4.6, u), 0, 0))
-        down = cp + Vector((-1.5, -0.1, -1.7)); upv                     # always a step ahead of you, never straight down (straight down made the view spin) = Vector((XE - 20.0, 0.6, 16.0)); tow = Vector((TW.x, TW.y, G0 + 9.0))
+        down = cp + Vector((-1.5, -0.1, -1.7))                          # always a step ahead of you, never straight down (straight down made the view spin)
+        upv = Vector((XE - 20.0, 0.6, 16.0)); tow = Vector((TW.x, TW.y, G0 + 9.0))
         tg = down.lerp(upv, smooth(1.3, 2.7, u)).lerp(tow, smooth(2.6, 3.9, u) * 0.55)
         sea_at(cp.x + 20, cp.y); look_h(cp, tg, 22, 9, t, 1.0)
         cp += Vector((0, 0, -0.05 * math.sin(math.pi * smooth(0.35, 0.9, u)) - 0.04 * math.sin(math.pi * smooth(0.95, 1.55, u))))   # the two steps up
