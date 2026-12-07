@@ -13,6 +13,10 @@ def look_h(cp, tgt, lens, fstop, t, amt=1.0, focus=None, up=None, roll=0.0):
 def walk_bob(u, spd=1.0):
     return Vector((0, 0, 0.018 * abs(math.sin(u * 5.2 * spd)) - 0.009)) + Vector((0.006 * math.sin(u * 2.6 * spd), 0, 0))
 def slerp_t(a_, b_, k): return a_.lerp(b_, k)
+def toward(cp, a_, b_, k):
+    """turn the head from looking at a_ to looking at b_: blend the directions, not the points (a near point blended with a far one whips the view round)"""
+    da = (Vector(a_) - cp); db = (Vector(b_) - cp); d_ = da.normalized().slerp(db.normalized(), k) if da.normalized().dot(db.normalized()) > -0.99 else da.normalized().lerp(db.normalized(), k).normalized()
+    return cp + d_ * lerp(da.length, db.length, k)
 def interior(on):
     show(INSIDE, on); show(WINLT + [DOORLT, INFILL], on)
     for p_ in PANES: p_.data.materials[0] = M_WCLEAR if on else M_WGLASS
@@ -45,7 +49,7 @@ def frame(f):
         cp = Vector((XE + 5.25, 0.45, fl_ + 1.6)).lerp(Vector((XE + 3.75, 0.35, QUAY_Z + 1.63)), rise) + Vector((-0.35 * smooth(2.4, 4.6, u), 0, 0))
         down = cp + Vector((-1.5, -0.1, -1.7))                          # always a step ahead of you, never straight down (straight down made the view spin)
         upv = Vector((XE - 20.0, 0.6, 16.0)); tow = Vector((TW.x, TW.y, G0 + 9.0))
-        tg = down.lerp(upv, smooth(1.3, 2.7, u)).lerp(tow, smooth(2.6, 3.9, u) * 0.55)
+        tg = toward(cp, toward(cp, down, upv, smooth(1.1, 3.0, u)), tow, smooth(2.7, 4.2, u) * 0.55)
         sea_at(cp.x + 20, cp.y); look_h(cp, tg, 22, 9, t, 1.0)
         cp += Vector((0, 0, -0.05 * math.sin(math.pi * smooth(0.35, 0.9, u)) - 0.04 * math.sin(math.pi * smooth(0.95, 1.55, u))))   # the two steps up
         spray_frame(t, [(Vector((XE + 4.8, -4.6, 0.2)), 3.3, 0.4, 0.55), (Vector((XE + 4.6, 5.0, 0.2)), 4.4, 2.1, 0.6), (Vector((RE_E - 1.0, -12.0, 0.3)), 5.1, 1.0, 1.0)])
@@ -87,7 +91,7 @@ def frame(f):
         cp = p0.lerp(p1, smooth(1.7, 2.6, u)) + walk_bob(u) * (1 - smooth(3.9, 4.3, u))
         r_t = Vector((X_EDGE + 0.4, -1.1, WL_Z + 0.75)); b_t = BLOCK.location + Vector((0, 0, 0.1)); s_t = Vector((X_EDGE - 45.0, -9.0, 1.5))
         tw = word_t(5, 13) - SH[5]                                      # "A stone weighing..."
-        tg = r_t.lerp(b_t, smooth(tw - 0.6, tw + 0.5, u)).lerp(s_t, smooth(5.1, 7.2, u))
+        tg = toward(cp, toward(cp, r_t, b_t, smooth(tw - 0.6, tw + 0.5, u)), s_t, smooth(5.0, 6.9, u))
         look_h(cp, tg, 21, 9, t, 1.0); sea_at(X_EDGE - 40, -2)
         spray_frame(t, [(Vector((X_EDGE - 2.5, -3.0, 0.4)), 3.6, 0.6, 1.15), (Vector((X_EDGE - 3.0, 3.5, 0.4)), 4.3, 2.5, 1.0), (Vector((X_EDGE - 2.0, -9.0, 0.4)), 5.0, 1.2, 1.2),
                         (Vector((X_EDGE - 1.5, 9.0, 0.4)), 4.6, 3.6, 0.9)])

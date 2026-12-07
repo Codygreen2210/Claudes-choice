@@ -864,7 +864,7 @@ print('inside built', len(INSIDE))
 
 # ================================================================ the coat: one ordinary man's jacket (brown herringbone tweed, horn buttons) hanging by its
 # collar loop on the third peg. Built as a loft (the body), two hanging sleeves, collar, lapels, a button stand and pocket flaps. A faint draft sways it.
-M_TWEED = mat('tweed', (0.12, 0.085, 0.06), 0.95, sheen=0.8)
+M_TWEED = mat('tweed', (0.12, 0.085, 0.06), 0.95, sheen=0.3)
 _cn = M_TWEED.node_tree; _cb = bsdf(M_TWEED); _ctc = coord(_cn, 'Object')
 _csx = sepz(_cn, _ctc)
 _hb = math_(_cn, 'SIGN', math_(_cn, 'SINE', math_(_cn, 'MULTIPLY', _csx.outputs['X'], 2 * math.pi / 0.03)))       # herringbone: diagonal twill that flips every 15 mm
@@ -923,8 +923,11 @@ def _sleeve(sg):
     return o
 SLEEVES = [inn(_sleeve(-1)), inn(_sleeve(1))]
 # collar: a rolled band round the top; lapels down the front; the button stand with four horn buttons; pocket flaps
-inn(tube('collar', [(0.08 * math.cos(a_), c_back(0.03) + 0.015 + 0.035 * max(0.0, math.sin(a_)), -0.04 - 0.075 * max(0.0, math.sin(a_)) ** 1.5) for a_ in np.linspace(R(-10), R(190), 18)],
-         lambda s: 0.011 + 0.004 * math.sin(s * math.pi), M_TWEED, COAT, seg=10))     # it lies down round the neck and dips to meet the lapels
+_cy0 = c_back(0.03) + 0.012; _cyf = c_back(0.075) + c_depth(0.075) + 0.006
+_cpts = [(-0.058, _cyf, c_z(0.085)), (-0.075, lerp(_cy0, _cyf, 0.55), -0.06), (-0.082, _cy0, -0.04)] + \
+        [(0.082 * math.cos(a_), _cy0 - 0.008 * math.sin(a_), -0.034 + 0.012 * math.sin(a_)) for a_ in np.linspace(math.pi * 0.9, math.pi * 0.1, 9)] + \
+        [(0.082, _cy0, -0.04), (0.075, lerp(_cy0, _cyf, 0.55), -0.06), (0.058, _cyf, c_z(0.085))]
+inn(tube('collar', _cpts, 0.012, M_TWEED, COAT, seg=10))      # stands up behind the neck, then runs down the front into the lapels (open at the throat)
 for sg in (-1, 1):                                                         # lapels: tweed flaps folded back from the collar to the top button, a notch at the top
     pts = [(0.0, 0.07), (0.06, 0.075), (0.095, 0.1), (0.1, 0.15), (0.085, 0.23), (0.045, 0.32), (0.018, 0.36)]
     vs = []; fs = []
@@ -1314,6 +1317,10 @@ def look_h(cp, tgt, lens, fstop, t, amt=1.0, focus=None, up=None, roll=0.0):
 def walk_bob(u, spd=1.0):
     return Vector((0, 0, 0.018 * abs(math.sin(u * 5.2 * spd)) - 0.009)) + Vector((0.006 * math.sin(u * 2.6 * spd), 0, 0))
 def slerp_t(a_, b_, k): return a_.lerp(b_, k)
+def toward(cp, a_, b_, k):
+    """turn the head from looking at a_ to looking at b_: blend the directions, not the points (a near point blended with a far one whips the view round)"""
+    da = (Vector(a_) - cp); db = (Vector(b_) - cp); d_ = da.normalized().slerp(db.normalized(), k) if da.normalized().dot(db.normalized()) > -0.99 else da.normalized().lerp(db.normalized(), k).normalized()
+    return cp + d_ * lerp(da.length, db.length, k)
 def interior(on):
     show(INSIDE, on); show(WINLT + [DOORLT, INFILL], on)
     for p_ in PANES: p_.data.materials[0] = M_WCLEAR if on else M_WGLASS
@@ -1346,7 +1353,7 @@ def frame(f):
         cp = Vector((XE + 5.25, 0.45, fl_ + 1.6)).lerp(Vector((XE + 3.75, 0.35, QUAY_Z + 1.63)), rise) + Vector((-0.35 * smooth(2.4, 4.6, u), 0, 0))
         down = cp + Vector((-1.5, -0.1, -1.7))                          # always a step ahead of you, never straight down (straight down made the view spin)
         upv = Vector((XE - 20.0, 0.6, 16.0)); tow = Vector((TW.x, TW.y, G0 + 9.0))
-        tg = down.lerp(upv, smooth(1.3, 2.7, u)).lerp(tow, smooth(2.6, 3.9, u) * 0.55)
+        tg = toward(cp, toward(cp, down, upv, smooth(1.1, 3.0, u)), tow, smooth(2.7, 4.2, u) * 0.55)
         sea_at(cp.x + 20, cp.y); look_h(cp, tg, 22, 9, t, 1.0)
         cp += Vector((0, 0, -0.05 * math.sin(math.pi * smooth(0.35, 0.9, u)) - 0.04 * math.sin(math.pi * smooth(0.95, 1.55, u))))   # the two steps up
         spray_frame(t, [(Vector((XE + 4.8, -4.6, 0.2)), 3.3, 0.4, 0.55), (Vector((XE + 4.6, 5.0, 0.2)), 4.4, 2.1, 0.6), (Vector((RE_E - 1.0, -12.0, 0.3)), 5.1, 1.0, 1.0)])
@@ -1388,7 +1395,7 @@ def frame(f):
         cp = p0.lerp(p1, smooth(1.7, 2.6, u)) + walk_bob(u) * (1 - smooth(3.9, 4.3, u))
         r_t = Vector((X_EDGE + 0.4, -1.1, WL_Z + 0.75)); b_t = BLOCK.location + Vector((0, 0, 0.1)); s_t = Vector((X_EDGE - 45.0, -9.0, 1.5))
         tw = word_t(5, 13) - SH[5]                                      # "A stone weighing..."
-        tg = r_t.lerp(b_t, smooth(tw - 0.6, tw + 0.5, u)).lerp(s_t, smooth(5.1, 7.2, u))
+        tg = toward(cp, toward(cp, r_t, b_t, smooth(tw - 0.6, tw + 0.5, u)), s_t, smooth(5.0, 6.9, u))
         look_h(cp, tg, 21, 9, t, 1.0); sea_at(X_EDGE - 40, -2)
         spray_frame(t, [(Vector((X_EDGE - 2.5, -3.0, 0.4)), 3.6, 0.6, 1.15), (Vector((X_EDGE - 3.0, 3.5, 0.4)), 4.3, 2.5, 1.0), (Vector((X_EDGE - 2.0, -9.0, 0.4)), 5.0, 1.2, 1.2),
                         (Vector((X_EDGE - 1.5, 9.0, 0.4)), 4.6, 3.6, 0.9)])
