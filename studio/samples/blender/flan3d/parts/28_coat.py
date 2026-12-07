@@ -1,12 +1,12 @@
 
 # ================================================================ the coat: one ordinary man's jacket (brown herringbone tweed, horn buttons) hanging by its
 # collar loop on the third peg. Built as a loft (the body), two hanging sleeves, collar, lapels, a button stand and pocket flaps. A faint draft sways it.
-M_TWEED = mat('tweed', (0.12, 0.085, 0.06), 0.9, sheen=0.25)
+M_TWEED = mat('tweed', (0.12, 0.085, 0.06), 0.95, sheen=0.8)
 _cn = M_TWEED.node_tree; _cb = bsdf(M_TWEED); _ctc = coord(_cn, 'Object')
 _csx = sepz(_cn, _ctc)
-_hb = math_(_cn, 'SIGN', math_(_cn, 'SINE', math_(_cn, 'MULTIPLY', _csx.outputs['X'], 2 * math.pi / 0.016)))       # herringbone: diagonal twill that flips every 8 mm
+_hb = math_(_cn, 'SIGN', math_(_cn, 'SINE', math_(_cn, 'MULTIPLY', _csx.outputs['X'], 2 * math.pi / 0.03)))       # herringbone: diagonal twill that flips every 15 mm
 _diag = math_(_cn, 'ADD', math_(_cn, 'MULTIPLY', _csx.outputs['X'], _hb), _csx.outputs['Z'])
-_tw = math_(_cn, 'ABSOLUTE', math_(_cn, 'SINE', math_(_cn, 'MULTIPLY', _diag, 2 * math.pi / 0.0035)))
+_tw = math_(_cn, 'ABSOLUTE', math_(_cn, 'SINE', math_(_cn, 'MULTIPLY', _diag, 2 * math.pi / 0.006)))
 _fl = tnoise(_cn, _ctc, 90.0, 4.0, 0.0); _fl2 = tnoise(_cn, _ctc, 6.0, 3.0, 0.0)
 _tc = mixc(_cn, _tw, (0.022, 0.016, 0.012), (0.06, 0.043, 0.03))
 _tc = mixc(_cn, math_(_cn, 'MULTIPLY', ramp_v(_cn, _fl, 0.66, 0.74), 0.5), _tc, (0.1, 0.075, 0.055))                      # flecks
@@ -16,8 +16,8 @@ _tc = mixc(_cn, math_(_cn, 'MULTIPLY', _tw, 0.6), _tc, (0.085, 0.064, 0.046))   
 _cn.links.new(_tc, _cb.inputs['Base Color'])
 _wm = _cn.nodes.new('ShaderNodeMapping'); _wm.inputs['Scale'].default_value = (1.0, 1.0, 0.18); _cn.links.new(_ctc, _wm.inputs['Vector'])
 _wr = tnoise(_cn, _wm.outputs[0], 28.0, 5.0, 0.8)                                             # creases: long soft wrinkles hanging down
-_cbm = _cn.nodes.new('ShaderNodeBump'); _cbm.inputs['Strength'].default_value = 0.9; _cbm.inputs['Distance'].default_value = 0.0015
-_cn.links.new(math_(_cn, 'ADD', math_(_cn, 'ADD', _tw, math_(_cn, 'MULTIPLY', _fl, 0.5)), math_(_cn, 'MULTIPLY', _wr, 6.0)), _cbm.inputs['Height']); _cn.links.new(_cbm.outputs['Normal'], _cb.inputs['Normal'])
+_cbm = _cn.nodes.new('ShaderNodeBump'); _cbm.inputs['Strength'].default_value = 0.45; _cbm.inputs['Distance'].default_value = 0.0015
+_cn.links.new(math_(_cn, 'ADD', math_(_cn, 'ADD', _tw, math_(_cn, 'MULTIPLY', _fl, 0.5)), math_(_cn, 'MULTIPLY', _wr, 1.6)), _cbm.inputs['Height']); _cn.links.new(_cbm.outputs['Normal'], _cb.inputs['Normal'])
 M_LINING = mat('lining', (0.22, 0.17, 0.12), 0.5, sheen=0.3)
 M_HORN = mat('horn', (0.05, 0.035, 0.025), 0.3, coat=0.5)
 
@@ -60,8 +60,8 @@ def _sleeve(sg):
     return o
 SLEEVES = [inn(_sleeve(-1)), inn(_sleeve(1))]
 # collar: a rolled band round the top; lapels down the front; the button stand with four horn buttons; pocket flaps
-inn(tube('collar', [(0.085 * math.cos(a_), c_back(0.03) + 0.02 + 0.07 * max(0.0, math.sin(a_)), -0.045 - 0.03 * max(0.0, math.sin(a_))) for a_ in np.linspace(R(-15), R(195), 18)],
-         0.014, M_TWEED, COAT, seg=10))
+inn(tube('collar', [(0.08 * math.cos(a_), c_back(0.03) + 0.015 + 0.035 * max(0.0, math.sin(a_)), -0.04 - 0.075 * max(0.0, math.sin(a_)) ** 1.5) for a_ in np.linspace(R(-10), R(190), 18)],
+         lambda s: 0.011 + 0.004 * math.sin(s * math.pi), M_TWEED, COAT, seg=10))     # it lies down round the neck and dips to meet the lapels
 for sg in (-1, 1):                                                         # lapels: tweed flaps folded back from the collar to the top button, a notch at the top
     pts = [(0.0, 0.07), (0.06, 0.075), (0.095, 0.1), (0.1, 0.15), (0.085, 0.23), (0.045, 0.32), (0.018, 0.36)]
     vs = []; fs = []

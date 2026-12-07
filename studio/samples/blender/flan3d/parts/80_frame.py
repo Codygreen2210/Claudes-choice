@@ -43,7 +43,7 @@ def frame(f):
         boat_set(BOAT_QUAY, math.pi / 2, t, 0.45); bpy.context.view_layer.update(); fl_ = BOAT.location.z + 0.38
         rise = smooth(0.35, 1.55, u)
         cp = Vector((XE + 5.25, 0.45, fl_ + 1.6)).lerp(Vector((XE + 3.75, 0.35, QUAY_Z + 1.63)), rise) + Vector((-0.35 * smooth(2.4, 4.6, u), 0, 0))
-        down = Vector((XE + 4.1, 0.3, QUAY_Z - 0.2)); upv = Vector((XE - 20.0, 0.6, 16.0)); tow = Vector((TW.x, TW.y, G0 + 9.0))
+        down = cp + Vector((-1.5, -0.1, -1.7)); upv                     # always a step ahead of you, never straight down (straight down made the view spin) = Vector((XE - 20.0, 0.6, 16.0)); tow = Vector((TW.x, TW.y, G0 + 9.0))
         tg = down.lerp(upv, smooth(1.3, 2.7, u)).lerp(tow, smooth(2.6, 3.9, u) * 0.55)
         sea_at(cp.x + 20, cp.y); look_h(cp, tg, 22, 9, t, 1.0)
         cp += Vector((0, 0, -0.05 * math.sin(math.pi * smooth(0.35, 0.9, u)) - 0.04 * math.sin(math.pi * smooth(0.95, 1.55, u))))   # the two steps up
@@ -86,7 +86,7 @@ def frame(f):
         cp = p0.lerp(p1, smooth(1.7, 2.6, u)) + walk_bob(u) * (1 - smooth(3.9, 4.3, u))
         r_t = Vector((X_EDGE + 0.4, -1.1, WL_Z + 0.75)); b_t = BLOCK.location + Vector((0, 0, 0.1)); s_t = Vector((X_EDGE - 45.0, -9.0, 1.5))
         tw = word_t(5, 13) - SH[5]                                      # "A stone weighing..."
-        tg = r_t.lerp(b_t, smooth(tw - 0.6, tw + 0.5, u)).lerp(s_t, smooth(5.4, 6.9, u))
+        tg = r_t.lerp(b_t, smooth(tw - 0.6, tw + 0.5, u)).lerp(s_t, smooth(5.1, 7.2, u))
         look_h(cp, tg, 21, 9, t, 1.0); sea_at(X_EDGE - 40, -2)
         spray_frame(t, [(Vector((X_EDGE - 2.5, -3.0, 0.4)), 3.6, 0.6, 1.15), (Vector((X_EDGE - 3.0, 3.5, 0.4)), 4.3, 2.5, 1.0), (Vector((X_EDGE - 2.0, -9.0, 0.4)), 5.0, 1.2, 1.2),
                         (Vector((X_EDGE - 1.5, 9.0, 0.4)), 4.6, 3.6, 0.9)])
