@@ -6167,12 +6167,11 @@ elif name == 'lemm3d':
     at(WIND, 39.0, -20, dur=END - 39.0, off=1.0); at(SURF, 39.2, -21, dur=END - 39.2); at(GULL, 40.4, -27, dur=1.4)
     at(SQK, 41.0, -21, dur=0.6); at(SHUT, T_FRAMED + 0.05, -11, peak=True); put('impact', T_FRAMED + 0.06, -17, seed=3)
 elif name == 'flan3d':
-    # The Flannan Isles, 1900, first person (nine shots, hard cuts). Restrained, per the brief: no music on the first beat, then a very low
-    # drone. The boat: heavy wind, water slapping the hull, timber creak, the oars. The quay: a bump, boots on wet stone, rope, wind. The door: latch,
-    # a long creak, boots on boards, the storm muffled behind; the kitchen: room tone, a gust on the walls, one timber creak. The coat: music almost gone,
-    # a soft fabric stir, wind on the walls. The west landing: the wind rises, the railing rattles and bangs, the sea roars below. The
-    # reconstruction: a deep ocean rumble and rising wind into one big crash, hard cut to quiet. The empty island: soft wind, a low note.
-    # The coat again: near silence, and nothing at all after the last word.
+    # The Flannan Isles, 1900, first person, eleven shots, played like a horror game cutscene (owner, 2026-12-07: "almost horror... much more
+    # eerie"). A low horror bed under everything (a dark pad, sub rumbles, bowed metal), thunder on every lightning flash the picture has, a
+    # metal groan rising into each reveal and a gong sting on it, the stopped clock as one reversed tick into silence, a slow heartbeat on the
+    # log and on the coat. Real sounds stay: the boat, the quay, the latch and the long door creak, boots, the storm muffled by thick walls,
+    # the railing banging at the west landing, the wave. Nothing at all after the last word.
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'senses'))
     from sfxlib import Lib as _Lib
     from scipy.signal import resample_poly as _rs
@@ -6194,7 +6193,7 @@ elif name == 'flan3d':
     def at(sub, t, db, dur=None, off=0.0, pan=0.0, rev=False, lp=None, hp=None, mus=False):
         try: (M.mu if mus else M.fx_)(clip(sub, dur, off, rev, lp, hp), t, db, pan)
         except LookupError as e_: print('no sound:', e_)
-    def bed(sub, t0, t1, db, lp=None, off=0.0, pan=0.0, swell=None, fade=0.03):
+    def bed(sub, t0, t1, db, lp=None, off=0.0, pan=0.0, swell=None, fade=0.03, mus=False):
         """a long ambience from t0 to t1 (looped if the file is short), with soft ends and an optional level curve"""
         try: x = LB.load(src(sub))
         except LookupError as e_: print('no sound:', e_); return
@@ -6203,55 +6202,86 @@ elif name == 'flan3d':
         if lp: x = S.lp(x, lp)
         e_ = M.env(n, fade, fade)                                      # hard edges: the sound cuts with the picture
         if swell is not None: e_ = e_ * np.interp(np.arange(n) / SR, np.linspace(0, n / SR, len(swell)), swell)
-        M.fx_(x * e_, t0, db, pan)
-    SH = [0.0, B[1] - 0.12, B[2] - 0.05, B[3] - 0.05, B[4] - 0.05, B[5] - 0.05, B[6] - 0.05, B[7] - 0.05, B[8] - 0.05, D]
-    VEND = json.load(open(sys.argv[2]))['voice'][-1][1]
+        (M.mu if mus else M.fx_)(x * e_, t0, db, pan)
+    TMJ = json.load(open(sys.argv[2])); VO_ = TMJ['voice']; VEND = VO_[-1][1]
+    LN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'samples', 'blender', 'flan3d', 'lines.json')))
+    def wt(i, k):
+        """when line i's word k starts (same spread as the picture's word_t)"""
+        w = LN[i].split(); ww = [len(x.strip('.,?!')) + 2.0 for x in w]; a_, b_ = VO_[i]
+        return a_ + (b_ - a_) * sum(ww[:k]) / sum(ww)
+    LINES_ = [0, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12]
+    SH = [0.0] + [B[l] - 0.05 for l in LINES_[1:]] + [D]; SH[1] = B[2] - 0.12
+    STRIKES = [(SH[0] + 3.2, 1.0), (SH[1] + 6.5, 0.8), (wt(5, 29), 0.9), (wt(7, 29), 0.8), (SH[6] + 2.0, 0.8), (wt(8, 25), 0.7),
+               (SH[7] + 1.2, 1.0), (SH[7] + 4.0, 0.7), (SH[8] + 0.8, 1.0), (SH[8] + 4.6, 0.9), (SH[8] + 8.0, 1.0), (SH[9] + 2.5, 0.6)]   # = the picture's flashes
     WIND = 'WINDDsgn_Wind, Rush, Whoosh, Long x5 01'; STORM = 'WINDDsgn_EXT, Eye Of The Storm'; SURF = 'Ocean Waves Surf On Rocks Close'; SURF2 = 'Ocean Waves Surf Close 2'
     LAP = 'water lapping against harbour wall and ship hull 02'; LAP2 = 'WATRWave_Water Lapping against port'; CREAK = 'Creepy Door, Slow Creak_03'
     DOOR = 'DOORCreak_Wooden Door, Opening and Closing 09'; LATCH = 'Cabin,frontdoor,deadbolt,lock,latch,thick,open,hyper'; STEP = 'PM_SDNG_Single_Step_Footstep_46'
-    STEP2 = 'PM_SDNG_Single_Step_Footstep_19'; WSTEP = 'wooden floor 1 loop'; TICK = 'CLOCKTick_InsJ_Clock-07_Ticking_Single-01'; RATTLE = 'METLMvmt_Metal Rattle 11'
+    STEP2 = 'PM_SDNG_Single_Step_Footstep_19'; WSTEP = 'wooden floor 1 loop'; RATTLE = 'METLMvmt_Metal Rattle 11'
     RUMBLE = 'THUN_Interior Thunder Rumble_JF_INT Storm_01'; WHIT = 'Bluezone_BC0298_designed_water_impact_006'; CLOTH = 'Scrape_Cloth_10'; ROPE = 'AMBNaut_Atmos, EXT Marina'
-    SPLASH = 'GS projectile splash 004'; GULL = 'countryside quiet forest bird gull call'; WOOD = 'WOODImpt_Drops20_InMotionAudio'
-    M.music_drop = 6.0; M.lufs = -13.6; M.fx_under = 9.0; M.air = 0.0; M._cta_done = True       # no subscribe ding (the brief: end on silence)
-    # ---- the music: nothing for the first beat, then a very low drone that thickens at the landing and the wave, thins after, gone at the last word
-    M.drone(1.6, SH[3], root=31, db=-30); M.drone(SH[3], SH[5], root=31, db=-31)
-    M.drone(SH[5], SH[7], root=29, db=-27); M.strings([41, 48, 53], SH[5] + 1.0, SH[6], -36, c0=200, c1=700); M.strings([40, 47, 52, 55], SH[6], SH[7], -33, c0=250, c1=1100)
-    M.drone(SH[7], SH[8], root=31, db=-31); M.drone(SH[8], VEND + 0.1, root=31, db=-36)
-    # ---- 1: the boat
-    bed(STORM, 0.0, SH[1] + 0.05, -17, swell=[0.8, 1.0, 0.9, 1.0]); bed(WIND, 0.0, SH[1], -22, off=3.0); bed(LAP, 0.0, SH[1], -16); bed(SURF, 0.0, SH[1], -24)
-    for k in range(5):
-        t_ = 0.35 + k / 0.55
-        at(WOOD, t_, -24, pan=-0.4); at(WOOD, t_ + 0.04, -26, pan=0.4); at(SPLASH, t_ + 0.25, -27, dur=0.5)       # the oars bite
-    at(CREAK, 0.9, -27, dur=1.2); at(CREAK, 4.2, -28, dur=1.0, off=1.5); at(LAP2, 2.4, -20, dur=1.5); at(GULL, 5.4, -33, dur=1.0)
-    # ---- 2: the quay
-    at(WOOD, SH[1] + 0.06, -17); at(LAP2, SH[1], -19, dur=4.5); bed(STORM, SH[1], SH[2], -19, off=8.0); bed(SURF2, SH[1], SH[2], -22); bed(WIND, SH[1], SH[2], -24, off=9.0)
+    SPLASH = 'GS projectile splash 004'; WOOD = 'WOODImpt_Drops20_InMotionAudio'
+    CRACK = 'STORM_Texas Rain Thunder Initial Crash Boom Storm 01'; DIST = 'THUN_InsJ_Thunder_Distant_01'
+    PAD = 'ambience very heavy-hearted aggressive suspenceful drone type pad'; LOWR = 'Super Low Rumbles, Apocalypse, Underwater, Groans'
+    BOWED = 'Note Howl Metallic Bowed Reverb Eerie Single 06'; GROAN = 'DSGNRise_Cinematic Metallic Riser, Trailer, Designed Groan_JF_Haunted Metal Vol 2_08'
+    STING = 'DSGNDron_Gong, Drone, Stinger 28'; HEART = 'Heart_Beat_02'; RCLOCK = 'CLOCKTick_ClockMultiReverseReverb58'; HORN = 'Cinematic Horn Braam, Epic, Cinematic, Dark, Instrument, Huge-32'
+    FLARE = 'steampunk_weapon_flare_shot_explosion_003'
+    M.music_drop = 3.0; M.lufs = -14.0; M.fx_under = 8.0; M.air = 0.0; M._cta_done = True       # no subscribe ding (end on silence)
+    # ---- the horror bed: a dark pad under the whole film, sub rumble that rises outside, a low drone; thinning to almost nothing at the end
+    bed(PAD, 0.0, SH[10], -24, mus=True, swell=[0.5, 0.8, 0.7, 0.9, 0.8, 1.0, 1.0, 1.1, 0.9, 0.7]); bed(PAD, SH[10], VEND + 0.1, -30, mus=True, off=40.0)
+    bed(LOWR, 0.0, SH[3], -26, mus=True); bed(LOWR, SH[6], SH[9], -22, mus=True, off=20.0, swell=[0.7, 1.0, 1.2, 1.1])
+    M.drone(1.0, SH[6], root=29, db=-31); M.drone(SH[6], SH[9], root=28, db=-28); M.drone(SH[9], VEND, root=29, db=-33)
+    M.strings([40, 41, 47], SH[3] + 0.5, SH[5], -40, c0=150, c1=500); M.strings([39, 40, 46, 47], SH[7], SH[9], -36, c0=200, c1=900)   # a dissonant cluster
+    for t_ in (SH[0] + 6.0, SH[3] + 3.0, SH[6] + 5.0, SH[9] + 1.5): at(BOWED, t_, -27, mus=True)        # a bowed-metal howl now and then
+    # ---- thunder with every flash (the crack close outside, a dull boom inside)
+    for t0, s_ in STRIKES:
+        inside = SH[3] <= t0 < SH[6] or t0 >= SH[10]
+        if inside: at(RUMBLE, t0 + 0.15, -16 + 6 * (s_ - 1), dur=4.0, lp=500)
+        else: at(CRACK, t0 + 0.05, -12 + 6 * (s_ - 1), dur=5.0); at(DIST, t0 + 1.2, -20, dur=4.0, lp=900)
+    # ---- the reveals: a metal groan rises in, a gong sting lands on the word
+    for t_, db in ((wt(1, 14), -15), (wt(5, 29), -13), (wt(7, 29), -15), (wt(8, 38), -16), (wt(11, 10), -17), (wt(12, 4), -18)):
+        at(GROAN, t_ - 2.6, -22, dur=2.6)
+        try: M.solo_(clip(STING, 5.5), t_ - 0.02, db)                  # the sting rides over the hush
+        except LookupError as e_: print('no sound:', e_)
+        M.shape(t_ - 1.7, t_ - 0.05, -8, 0.35)                         # the room drops away just before it (horror needs the contrast)
+    # ---- 1: the boat (wind, water on the hull, oars, creaks)
+    bed(STORM, 0.0, SH[1] + 0.05, -18, swell=[0.8, 1.0, 0.9, 1.0]); bed(WIND, 0.0, SH[1], -22, off=3.0); bed(LAP, 0.0, SH[1], -16); bed(SURF, 0.0, SH[1], -24)
+    k = 0
+    while 0.35 + k / 0.55 < SH[1] - 0.5:
+        t_ = 0.35 + k / 0.55; at(WOOD, t_, -24, pan=-0.4); at(WOOD, t_ + 0.04, -26, pan=0.4); at(SPLASH, t_ + 0.25, -27, dur=0.5); k += 1   # the oars bite
+    for t_ in (0.9, 4.2, 8.5, 12.0): at(CREAK, t_, -27, dur=1.1, off=1.5 if t_ > 1 else 0.0)
+    at(LAP2, 2.4, -20, dur=1.5)
+    # ---- 2: the quay: the horn, the rocket, nothing answers but the wind
+    at(WOOD, SH[1] + 0.06, -17); at(LAP2, SH[1], -19, dur=4.5); bed(STORM, SH[1], SH[2], -19, off=8.0); bed(SURF2, SH[1], SH[2], -22); bed(WIND, SH[1], SH[2], -22, off=9.0)
     at(STEP, SH[1] + 0.85, -14); at(STEP2, SH[1] + 1.6, -15); at(STEP, SH[1] + 2.5, -19); at(STEP2, SH[1] + 3.0, -20)
-    at(ROPE, SH[1] + 0.3, -26, dur=3.5); at(CREAK, SH[1] + 1.2, -29, dur=0.9, off=0.5)
-    # ---- 3: the yard, the latch, the door, inside
-    bed(STORM, SH[2], SH[2] + 3.0, -20, off=14.0); bed(STORM, SH[2] + 2.8, SH[3], -24, lp=700, off=17.0); bed(SURF, SH[2], SH[3], -27, lp=1500)
+    at(HORN, wt(2, 16) - 0.1, -22, dur=3.0, lp=700)                    # the ship's horn, far behind you
+    at(FLARE, wt(2, 20), -24, dur=2.5, lp=2500)                         # the rocket
+    at(WIND, wt(2, 32) - 0.3, -18, dur=3.0, off=14.0)                        # "...the only thing that answers is the wind"
+    # ---- 3: the yard, the latch, the long door creak, inside (the storm falls away behind the walls)
+    bed(STORM, SH[2], SH[2] + 3.0, -20, off=14.0); bed(STORM, SH[2] + 2.8, SH[3], -25, lp=600, off=17.0); bed(SURF, SH[2], SH[3], -27, lp=1500)
     for k in range(3): at(STEP if k % 2 else STEP2, SH[2] + 0.15 + 0.45 * k, -17)
-    at(LATCH, SH[2] + 1.42, -15, dur=0.8); at(DOOR, SH[2] + 1.55, -16, dur=1.6)
-    at(WSTEP, SH[2] + 2.45, -19, dur=1.2)
-    # ---- 4: the kitchen (room tone: the storm through thick walls, a faint clock, one creak)
-    bed(STORM, SH[3], SH[5], -27, lp=380, off=21.0); bed(SURF, SH[3], SH[5], -31, lp=500, off=5.0)
-    at(WIND, SH[3] + 0.8, -31, dur=3.5, lp=500, off=6.0)                                  # a gust leaning on the walls (no clock: nobody says it was running)
-    at(CREAK, SH[3] + 2.6, -31, dur=0.8, off=2.0)
-    # ---- 5: the coat (the music nearly out; a soft stir of cloth; wind on the walls)
-    at(CLOTH, SH[4] + 1.5, -31, dur=0.8); at(CLOTH, SH[4] + 5.0, -32, dur=0.7); at(WIND, SH[4] + 3.0, -30, dur=4.0, lp=600, off=12.0)
-    M.shape(SH[4] + 0.3, SH[5] - 0.2, -2.5, 0.6)
-    # ---- 6: the west landing: wind rises sharply, the railing bangs, the sea roars below
-    bed(STORM, SH[5], SH[6], -15, off=26.0, swell=[0.5, 0.9, 1.0, 1.0]); bed(WIND, SH[5], SH[6], -20, off=15.0); bed(SURF, SH[5], SH[6], -16, off=7.0); bed(SURF2, SH[5], SH[6], -19, off=2.0)
-    for k in range(5): at(STEP if k % 2 else STEP2, SH[5] + 0.15 + 0.45 * k, -17)
-    for k, t_ in enumerate((1.3, 2.9, 3.6, 5.1, 6.6)): at(RATTLE, SH[5] + t_, -21 - (k % 2) * 2, dur=0.8, pan=-0.3)
-    for t_ in (0.6, 3.0, 5.4): at(WHIT, SH[5] + t_ + 0.5, -24, dur=1.2, lp=2500)                    # the bursts of spray below
-    # ---- 7: the reconstruction: a deep ocean rumble, rising wind, one big crash, cut
-    bed(STORM, SH[6], SH[7] + 0.02, -13, off=33.0, swell=[0.6, 0.8, 1.0, 1.2]); bed(SURF, SH[6], SH[7], -17, off=12.0)
-    at(RUMBLE, SH[6], -15, dur=SH[7] - SH[6] + 0.02, lp=400); at(RUMBLE, SH[6] + 3.5, -16, dur=SH[7] - SH[6] - 3.5 + 0.02, lp=300, off=2.0)
-    at(WHIT, SH[7] - 0.55, -9, dur=0.6); at(SURF, SH[7] - 0.6, -10, dur=0.6, off=1.0); at(RUMBLE, SH[7] - 0.5, -10, dur=0.55, lp=250)
-    # ---- 8: after: soft wind, the sea far down, a low note
-    bed(WIND, SH[7] + 0.03, SH[8], -24, off=20.0); bed(SURF2, SH[7] + 0.03, SH[8], -27, off=9.0); at(GULL, SH[7] + 2.5, -36, dur=1.0)
-    # ---- 9: the coat: near silence; nothing after the question
-    bed(STORM, SH[8], VEND + 0.25, -36, lp=300, off=40.0); at(CLOTH, SH[8] + 1.0, -35, dur=0.6)
+    at(LATCH, SH[2] + 1.42, -15, dur=0.8); at(CREAK, SH[2] + 1.6, -15, dur=2.6); at(DOOR, SH[2] + 1.65, -21, dur=1.6)
+    at(WSTEP, SH[2] + 2.45, -20, dur=1.2)
+    # ---- 4-6: inside: the storm through thick walls, creaks; the clock: one reversed tick into silence; heartbeat on the log
+    bed(STORM, SH[3], SH[6], -27, lp=350, off=21.0); bed(SURF, SH[3], SH[6], -31, lp=450, off=5.0)
+    at(CREAK, SH[3] + 2.0, -29, dur=0.8, off=2.0); at(CREAK, SH[4] + 3.0, -30, dur=0.9, off=0.5); at(CREAK, SH[5] + 1.0, -31, dur=0.8, off=1.2)
+    at(RCLOCK, wt(5, 18) - 1.6, -22, dur=1.8)                            # time running backwards into the stopped clock
+    at(CLOTH, SH[4] + 1.5, -30, dur=0.8); at(CLOTH, SH[4] + 5.0, -31, dur=0.7)
+    at(HEART, SH[5] + 0.5, -21, dur=SH[6] - SH[5] - 0.6)
+    for t_ in (SH[3] + 1.0, SH[5] + 0.3): at(WSTEP, t_, -24, dur=0.9)
+    # ---- 7: the west landing: wind rises, the railing bangs, the sea roars below
+    bed(STORM, SH[6], SH[7], -15, off=26.0, swell=[0.5, 0.9, 1.0, 1.0]); bed(WIND, SH[6], SH[7], -20, off=15.0); bed(SURF, SH[6], SH[7], -16, off=7.0); bed(SURF2, SH[6], SH[7], -19, off=2.0)
+    for k in range(5): at(STEP if k % 2 else STEP2, SH[6] + 0.15 + 0.45 * k, -17)
+    for k, t_ in enumerate((1.3, 2.9, 3.6, 5.1, 6.6, 8.2, 9.9)): at(RATTLE, SH[6] + t_, -21 - (k % 2) * 2, dur=0.8, pan=-0.3)
+    for t_ in (0.6, 3.0, 5.4, 8.0, 10.2): at(WHIT, SH[6] + t_ + 0.5, -24, dur=1.2, lp=2500)
+    # ---- 8: the reconstruction: a deep ocean rumble, rising wind, one big crash, cut
+    bed(STORM, SH[7], SH[8] + 0.02, -13, off=33.0, swell=[0.6, 0.8, 1.0, 1.2]); bed(SURF, SH[7], SH[8], -17, off=12.0)
+    at(RUMBLE, SH[7], -15, dur=SH[8] - SH[7] + 0.02, lp=400)
+    at(WHIT, SH[8] - 0.55, -9, dur=0.6); at(SURF, SH[8] - 0.6, -10, dur=0.6, off=1.0); at(RUMBLE, SH[8] - 0.5, -10, dur=0.55, lp=250)
+    # ---- 9: the island from the sea in the storm (the theories): the storm all round, low and heavy
+    bed(STORM, SH[8], SH[9], -15, off=50.0); bed(SURF2, SH[8], SH[9], -18, off=4.0); bed(WIND, SH[8], SH[9], -20, off=30.0)
+    # ---- 10: after: soft wind, the sea far down
+    bed(WIND, SH[9] + 0.03, SH[10], -24, off=20.0); bed(SURF2, SH[9] + 0.03, SH[10], -27, off=9.0)
+    # ---- 11: the coat: near silence, a slow heartbeat; nothing after the question
+    bed(STORM, SH[10], VEND + 0.25, -36, lp=300, off=40.0); at(CLOTH, SH[10] + 1.0, -34, dur=0.6); at(HEART, SH[10] + 0.4, -24, dur=VEND - SH[10] - 0.6)
     M.shape(VEND + 0.05, END + 0.5, -60, 0.15)
 elif name == 'boat':
     # Tanker hits the docked riverboat in New Orleans (one continuous shot). Tanker drone and its horn, bow wave rush, the dock crowd and

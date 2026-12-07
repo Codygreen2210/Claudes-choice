@@ -23,6 +23,13 @@ for zz, nm_ in ((0.55, 'lo'), (1.05, 'hi')):
 for k, y in enumerate(np.linspace(RY0, RY1, 8)):
     wst(tube(f'rpost{k}', [rail_pt(y, 0.0, False)] + [rail_pt(y, zz) for zz in (0.3, 0.55, 0.8, 1.05)], 0.028, M_RUST, seg=8))
     wst(box(f'rfoot{k}', (0.18, 0.18, 0.06), rail_pt(y, 0.0, False) + Vector((0, 0, 0.03)), M_RUST))
+# where the life buoy hung: its lashing on the top rail, snapped, the frayed ends blowing (the buoy itself torn away, 110 ft above the sea)
+BUOY_ROPE = rail_pt(1.75, 1.05, False)
+wst(tube('buoyknot', [BUOY_ROPE + Vector((0.035 * math.cos(a_), 0.012 * math.sin(a_ * 3), 0.035 * math.sin(a_))) for a_ in np.linspace(0, 4 * math.pi, 30)], 0.009, M_ROPE, seg=6))
+BUOY_ENDS = []
+for j in range(4):
+    BUOY_ENDS.append(wst(tube(f'buoyend{j}', [BUOY_ROPE + Vector((0.0, 0.01 * j, -0.03)), BUOY_ROPE + Vector((-0.04 - 0.02 * j, 0.03 * j - 0.03, -0.14)), BUOY_ROPE + Vector((-0.07 - 0.03 * j, 0.05 * j - 0.06, -0.24 - 0.03 * j))],
+                         0.006 - 0.001 * j, M_ROPE, seg=5)))
 # the crane platform's rail: a square round the plinth, one side bent over flat
 for k, (a_, b_) in enumerate(((Vector((-1.25, -1.25)), Vector((1.25, -1.25))), (Vector((1.25, -1.25)), Vector((1.25, 1.25))), (Vector((1.25, 1.25)), Vector((-1.25, 1.25))),
                                (Vector((-1.25, 1.25)), Vector((-1.25, -1.25))))):

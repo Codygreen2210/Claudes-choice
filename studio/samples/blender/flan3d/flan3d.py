@@ -241,10 +241,14 @@ def word_t(i, k, end=False):
     """time line i's word k starts (or ends), spread over the line by word length"""
     w = SP_[i].split(); wt = [len(x.strip('.,?!')) + 2.0 for x in w]; a_, b_ = VO[i]
     return a_ + (b_ - a_) * sum(wt[:k + (1 if end else 0)]) / sum(wt)
-# the nine shots (hard cuts); shot k runs SH[k]..SH[k+1]
-SH = [0.0, B[1] - 0.12, B[2] - 0.05, B[3] - 0.05, B[4] - 0.05, B[5] - 0.05, B[6] - 0.05, B[7] - 0.05, B[8] - 0.05, TOTAL]
+# the eleven shots (hard cuts); shot k starts at its first narration line and runs SH[k]..SH[k+1]
+#  0 boat (lines 0-1)  1 quay (2-3)  2 door (4)  3 kitchen (5)  4 pegs (6)  5 log and slate (7)  6 west landing (8)  7 reconstruction: the wave (9)
+#  8 reconstruction: the island in the storm, the theories (10)  9 the empty sea from the west steps (11)  10 the coat, close (12)
+SHOT_LINES = [0, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12]; NSH = len(SHOT_LINES)
+SH = [0.0] + [B[l] - 0.05 for l in SHOT_LINES[1:]] + [TOTAL]; SH[1] = B[2] - 0.12
+RECON = (7, 8)
 def shot_of(t):
-    for k in range(8, -1, -1):
+    for k in range(NSH - 1, -1, -1):
         if t >= SH[k]: return k
     return 0
 T_BLACK = VO[-1][1] + 1.35                              # the coat holds, then black
@@ -862,6 +866,65 @@ INFILL = light_at('infill', 'AREA', Vector((-4.2, 2.0, CEIL - 0.1)), Vector((-4.
 INFILL.visible_camera = False
 print('inside built', len(INSIDE))
 
+# ================================================================ the log and the slate. The keepers' log lies open on the kitchen table: the last page is headed
+# 13th December 1900 (the last log entries, NRS), a few lines of ink, then nothing. The slate hangs on the north wall by the dresser: the 15th,
+# 9 a.m., and the words Muirhead quoted from it ("the lamp was cleaned. The fountain full. Blinds on the windows etc."). Fonts: OFL (assets/).
+F_INK = bpy.data.fonts.load(asset('CrimsonPro-Italic.ttf')); F_CHALK = bpy.data.fonts.load(asset('NothingYouCouldDo-Regular.ttf'))
+M_PAGE = noisy(mat('page', (0.78, 0.72, 0.58), 0.75), 30.0, 0.12, 0.05)
+M_INK = mat('ink', (0.03, 0.025, 0.04), 0.4)
+M_LCOVER = noisy(mat('logcover', (0.12, 0.05, 0.035), 0.55, coat=0.2), 25.0, 0.2, 0.1)
+M_SLATE = noisy(mat('slate', (0.035, 0.04, 0.045), 0.7), 18.0, 0.25, 0.15)
+M_CHALK = mat('chalk', (0.75, 0.75, 0.72), 0.9)
+M_RULE = mat('rule', (0.35, 0.42, 0.55), 0.6)
+def words(nm_, txt, font, size, loc, rot, m_, parent=None, sp=1.0):
+    cu = bpy.data.curves.new(nm_, 'FONT'); cu.body = txt; cu.font = font; cu.size = size; cu.space_line = sp; cu.align_x = 'LEFT'
+    o = bpy.data.objects.new(nm_, cu); S.collection.objects.link(o); o.location = loc; o.rotation_euler = rot; o.data.materials.append(m_)
+    if parent: o.parent = parent
+    return o
+# ---- the log book, open, spine along x; page space: x across the spread, y down the page (towards you), z up
+LOGB = empty('logbook', loc=TB + Vector((-0.5, -0.28, 0.777))); LOGB.rotation_euler = (0, 0, R(-6)); inn(LOGB)
+PW, PH = 0.21, 0.3
+def _page(nm_, sg):
+    vs = []; fs = []; nu, nv = 14, 6
+    for j in range(nv + 1):
+        for i in range(nu + 1):
+            x = sg * PW * i / nu; y = (j / nv - 0.5) * PH; z = 0.012 + 0.018 * math.sin(math.pi * min(i / nu * 1.6, 1.0)) * (1 - 0.6 * i / nu)   # pages curl up from the spine
+            vs.append((x, y, z))
+    for j in range(nv):
+        for i in range(nu): a0 = j * (nu + 1) + i; fs.append((a0, a0 + 1, a0 + nu + 2, a0 + nu + 1) if sg > 0 else (a0, a0 + nu + 1, a0 + nu + 2, a0 + 1))
+    return inn(mesh(nm_, vs, fs, M_PAGE, LOGB))
+_page('pageL', -1); _page('pageR', 1)
+inn(box('logcov', (2 * PW + 0.03, PH + 0.03, 0.01), (0, 0, 0.004), M_LCOVER, parent=LOGB))
+for k in range(4): inn(box(f'logleaf{k}', (2 * PW - 0.01, PH - 0.006, 0.0025), (0, 0, 0.011 - 0.002 * k), M_PAGE, parent=LOGB))   # page edges
+def pz(x): return 0.012 + 0.018 * math.sin(math.pi * min(abs(x) / PW * 1.6, 1.0)) * (1 - 0.6 * abs(x) / PW) + 0.0012
+for k in range(13):                                                     # faint ruled lines on the right-hand page
+    y = PH / 2 - 0.035 - k * 0.019
+    inn(tube(f'lrule{k}', [(0.012 + PW * s_, -y, pz(0.012 + PW * s_)) for s_ in np.linspace(0.0, 0.9, 8)], 0.00035, M_RULE, LOGB, seg=4))
+# left page: earlier days, full (handwriting too small to read: wavy ink strokes); right page: the 13th, three lines, then blank
+_rs2 = np.random.RandomState(13)
+def scribble(nm_, x0, x1, y, side):
+    pts = []; n = int((x1 - x0) / 0.004)
+    for i in range(n):
+        x = x0 + (x1 - x0) * i / n; pts.append((side * x, -y + 0.0016 * math.sin(i * 2.3 + _rs2.rand() * 3) + 0.0009 * _rs2.randn(), pz(x) + 0.0003))
+    inn(tube(nm_, pts, 0.00045, M_INK, LOGB, seg=4))
+for k in range(12):
+    y = PH / 2 - 0.035 - k * 0.019; xs = 0.02; xe = PW * (0.55 + 0.35 * _rs2.rand())
+    scribble(f'lscL{k}', xs, xe, y, -1)
+words('logdate', '13th December 1900', F_INK, 0.017, (0.022, PH / 2 - 0.03, pz(0.1)), (0, 0, 0), M_INK, LOGB); inn(bpy.data.objects['logdate'])
+for k in range(3):
+    y = PH / 2 - 0.035 - (k + 1) * 0.019; scribble(f'lscR{k}', 0.02, PW * (0.8 - 0.15 * k), y, 1)
+# ---- the slate on the north wall, right of the dresser
+SLATE_P = Vector((-2.85, IY1 - 0.035, FL + 1.42))                   # plain wall between the last kitchen window and the lobby partition
+SLATE = empty('slate', loc=SLATE_P); SLATE.rotation_euler = (R(90), R(1.5), 0); inn(SLATE)  # slate space: x across, y up, z out of the wall (towards -y world)
+inn(box('slateboard', (0.44, 0.32, 0.012), (0, 0, 0), M_SLATE, parent=SLATE))
+for nm_, sz, lc in (('sfT', (0.5, 0.035, 0.022), (0, 0.178, 0)), ('sfB', (0.5, 0.035, 0.022), (0, -0.178, 0)), ('sfL', (0.035, 0.32, 0.022), (-0.235, 0, 0)), ('sfR', (0.035, 0.32, 0.022), (0.235, 0, 0))):
+    inn(box(nm_, sz, lc, M_DWOOD, parent=SLATE))
+inn(tube('slatecord', [(-0.15, 0.19, 0.0), (0.0, 0.29, 0.003), (0.15, 0.19, 0.0)], 0.0025, M_ROPE if 'M_ROPE' in globals() else M_DWOOD, SLATE, seg=6))
+_sl = words('slatetxt', '15th Dec.   9 a.m.\nBar.  ~~~   Ther.  ~~\nWind  ~~~~\nLamp cleaned.\nFountain full.\nBlinds on windows', F_CHALK, 0.028,
+            (-0.195, 0.12, 0.0075), (0, 0, 0), M_CHALK, SLATE, sp=1.05); inn(_sl)
+inn(box('chalkstick', (0.05, 0.009, 0.009), (0.12, -0.19, 0.012), M_CHALK, parent=SLATE))
+inn(box('chalkledge', (0.46, 0.03, 0.012), (0, -0.2, 0.012), M_DWOOD, parent=SLATE))
+
 # ================================================================ the coat: one ordinary man's jacket (brown herringbone tweed, horn buttons) hanging by its
 # collar loop on the third peg. Built as a loft (the body), two hanging sleeves, collar, lapels, a button stand and pocket flaps. A faint draft sways it.
 M_TWEED = mat('tweed', (0.12, 0.085, 0.06), 0.95, sheen=0.3)
@@ -922,21 +985,50 @@ def _sleeve(sg):
     o.data.materials.append(M_LINING); sl = o.modifiers.new('thick', 'SOLIDIFY'); sl.thickness = 0.005; sl.offset = 1.0; subsurf(o, 1)
     return o
 SLEEVES = [inn(_sleeve(-1)), inn(_sleeve(1))]
-# collar: a rolled band round the top; lapels down the front; the button stand with four horn buttons; pocket flaps
-_cy0 = c_back(0.03) + 0.012; _cyf = c_back(0.075) + c_depth(0.075) + 0.006
-_cpts = [(-0.058, _cyf, c_z(0.085)), (-0.075, lerp(_cy0, _cyf, 0.55), -0.06), (-0.082, _cy0, -0.04)] + \
-        [(0.082 * math.cos(a_), _cy0 - 0.008 * math.sin(a_), -0.034 + 0.012 * math.sin(a_)) for a_ in np.linspace(math.pi * 0.9, math.pi * 0.1, 9)] + \
-        [(0.082, _cy0, -0.04), (0.075, lerp(_cy0, _cyf, 0.55), -0.06), (0.058, _cyf, c_z(0.085))]
-inn(tube('collar', _cpts, 0.012, M_TWEED, COAT, seg=10))      # stands up behind the neck, then runs down the front into the lapels (open at the throat)
-for sg in (-1, 1):                                                         # lapels: tweed flaps folded back from the collar to the top button, a notch at the top
-    pts = [(0.0, 0.07), (0.06, 0.075), (0.095, 0.1), (0.1, 0.15), (0.085, 0.23), (0.045, 0.32), (0.018, 0.36)]
-    vs = []; fs = []
-    for k, (xx, v) in enumerate(pts):
-        y0 = c_back(v) + c_depth(v) * (1 - (xx / c_w(v)) ** 2.6) ** 0.5 + c_fold(sg * xx / c_w(v), v) + 0.004
-        vs += [(sg * 0.012, y0 + 0.003, c_z(v)), (sg * xx, y0 + 0.008, c_z(v))] if k else [(sg * 0.012, y0, c_z(v)), (sg * 0.03, y0, c_z(v))]
-    for k in range(len(pts) - 1): fs.append((2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2) if sg > 0 else (2 * k, 2 * k + 2, 2 * k + 3, 2 * k + 1))
-    lp = mesh(f'lapel{sg}', vs, fs, M_TWEED, COAT); sl = lp.modifiers.new('t', 'SOLIDIFY'); sl.thickness = 0.004; sl.offset = 1.0; inn(lp)
-    inn(tube(f'lapedge{sg}', [(sg * xx, c_back(v) + c_depth(v) * (1 - (xx / c_w(v)) ** 2.6) ** 0.5 + c_fold(sg * xx / c_w(v), v) + 0.011, c_z(v)) for xx, v in pts[1:]], 0.0035, M_TWEED, COAT, seg=6))
+for sg in (-1, 1):                                                         # cuff buttons near each sleeve end
+    for j in range(3):
+        v = 0.13 + 0.68 * (0.92 - 0.03 * j); x = sg * (c_w(0.16) + 0.015 - 0.03 * 0.92 + 0.01 * math.sin(0.92 * 5)); y = c_back(v) + c_depth(v) * 0.55 + 0.05 * 0.92 + 0.06
+        inn(prim('cylinder', f'cuffbtn{sg}{j}', M_HORN, COAT, loc=(x, y, c_z(v) + 0.02), rot=(R(90), 0, 0), vertices=12, radius=0.007, depth=0.004))
+# collar and lapels: ONE continuous piece (the old tube collar and flat lapel flaps left holes where they met). Two splines run round the
+# neckline -- the roll line (inner edge) and the outer edge -- from the top button up the left front, round the back of the neck and down the
+# right; the piece is lofted between them with a rounded roll in the middle, laid on the body surface, with a notch where lapel meets collar.
+def yF(x, v): return c_back(v) + c_depth(v) * max(0.0, 1 - abs(x / c_w(v)) ** 2.6) ** 0.5 + c_fold(x / c_w(v), v)
+def _cr(pts, n):
+    """Catmull-Rom through pts, n samples"""
+    P_ = [Vector(pts[0])] + [Vector(p_) for p_ in pts] + [Vector(pts[-1])]; out = []
+    for i in range(n):
+        s_ = i / (n - 1) * (len(pts) - 1); j = min(int(s_), len(pts) - 2); t_ = s_ - j
+        p0, p1, p2, p3 = P_[j], P_[j + 1], P_[j + 2], P_[j + 3]
+        out.append(0.5 * ((2 * p1) + (-p0 + p2) * t_ + (2 * p0 - 5 * p1 + 4 * p2 - p3) * t_ ** 2 + (-p0 + 3 * p1 - 3 * p2 + p3) * t_ ** 3))
+    return out
+_IN = [(0.013, 0.37, 0.006), (0.024, 0.26, 0.01), (0.04, 0.15, 0.014), (0.048, 0.105, 0.016), (0.053, 0.08, 0.017), (0.058, 0.05, 0.016)]
+_OUT = [(0.017, 0.37, 0.004), (0.092, 0.24, 0.005), (0.104, 0.135, 0.006), (0.074, 0.108, 0.007), (0.094, 0.08, 0.006), (0.092, 0.045, 0.006)]
+def _side(spec, sg): return [(sg * x, yF(sg * x, v) + lift, c_z(v)) for x, v, lift in spec]
+_bi = (0.0, c_back(0.0) + 0.016, c_z(0.0) + 0.012); _bo = (0.0, c_back(0.02) + 0.004, c_z(0.045))
+_sbi = (0.048, c_back(0.01) + 0.02, c_z(0.02)); _sbo = (0.085, c_back(0.03) + 0.012, c_z(0.05))    # round the side of the neck
+CIN = _cr(_side(_IN, -1) + [(-_sbi[0], _sbi[1], _sbi[2]), _bi, _sbi] + _side(_IN[::-1], 1), 90)
+COUT = _cr(_side(_OUT, -1) + [(-_sbo[0], _sbo[1], _sbo[2]), _bo, _sbo] + _side(_OUT[::-1], 1), 90)
+def _collar():
+    vs = []; fs = []; NC = 5
+    for i, (pi_, po_) in enumerate(zip(CIN, COUT)):
+        nrm = Vector((0, 1, 0.35)).normalized(); wdt = (po_ - pi_).length
+        for j in range(NC + 1):
+            k_ = j / NC; p_ = pi_.lerp(po_, k_) + nrm * (0.011 * math.sin(math.pi * k_) ** 0.7 * min(1.0, wdt / 0.03))   # the roll: a soft rounded fold
+            vs.append(tuple(p_))
+    for i in range(len(CIN) - 1):
+        for j in range(NC): a0 = i * (NC + 1) + j; fs.append((a0, a0 + 1, a0 + NC + 2, a0 + NC + 1))
+    o = mesh('collar', vs, fs, M_TWEED, COAT); sl = o.modifiers.new('t', 'SOLIDIFY'); sl.thickness = 0.004; sl.offset = -1.0; subsurf(o, 1); return o
+inn(_collar())
+inn(tube('collarstitch', [p_.lerp(q_, 0.82) + Vector((0, 0.0045, 0.002)) for p_, q_ in zip(CIN[3:-3], COUT[3:-3])], 0.0014, mat('thread', (0.2, 0.155, 0.11), 0.8), COAT, seg=4))   # top-stitching near the edge
+# (no piping cord on the roll line: it read as a rope loop)
+# the neck opening is closed with lining (it showed through as a hole), and a buttonhole in the left lapel
+_nk = [Vector((0.05 * math.cos(a_), c_back(0.015) + 0.022 + 0.016 * math.sin(a_), c_z(0.012))) for a_ in np.linspace(0, 2 * math.pi, 25)[:-1]]
+inn(mesh('neckfill', [tuple(p_) for p_ in _nk] + [(0.0, c_back(0.015) + 0.02, c_z(0.02))], [(i, (i + 1) % 24, 24) for i in range(24)], M_LINING, COAT))
+_bh = Vector((-0.07, yF(-0.07, 0.16) + 0.012, c_z(0.16)))
+inn(tube('lapelhole', [_bh + Vector((-0.009, 0, 0.003)), _bh + Vector((0.009, 0, -0.003))], 0.0016, mat('bhole', (0.03, 0.022, 0.016), 0.9), COAT, seg=5))
+# a breast welt pocket on the left, and three small cuff buttons on each sleeve
+_bp = Vector((-0.12, yF(-0.12, 0.3) + 0.004, c_z(0.3)))
+inn(box('breastwelt', (0.1, 0.006, 0.018), _bp, M_TWEED, parent=COAT, bv=0.002, rot=(0, R(-6), 0)))
 inn(tube('placket', [(0.0, c_back(v) + c_depth(v) + 0.006, c_z(v)) for v in np.linspace(0.34, 0.99, 12)], 0.012, M_TWEED, COAT, seg=8))
 BUTTONS = []
 for k, v in enumerate((0.38, 0.5, 0.62, 0.74)):
@@ -1027,6 +1119,13 @@ for zz, nm_ in ((0.55, 'lo'), (1.05, 'hi')):
 for k, y in enumerate(np.linspace(RY0, RY1, 8)):
     wst(tube(f'rpost{k}', [rail_pt(y, 0.0, False)] + [rail_pt(y, zz) for zz in (0.3, 0.55, 0.8, 1.05)], 0.028, M_RUST, seg=8))
     wst(box(f'rfoot{k}', (0.18, 0.18, 0.06), rail_pt(y, 0.0, False) + Vector((0, 0, 0.03)), M_RUST))
+# where the life buoy hung: its lashing on the top rail, snapped, the frayed ends blowing (the buoy itself torn away, 110 ft above the sea)
+BUOY_ROPE = rail_pt(1.75, 1.05, False)
+wst(tube('buoyknot', [BUOY_ROPE + Vector((0.035 * math.cos(a_), 0.012 * math.sin(a_ * 3), 0.035 * math.sin(a_))) for a_ in np.linspace(0, 4 * math.pi, 30)], 0.009, M_ROPE, seg=6))
+BUOY_ENDS = []
+for j in range(4):
+    BUOY_ENDS.append(wst(tube(f'buoyend{j}', [BUOY_ROPE + Vector((0.0, 0.01 * j, -0.03)), BUOY_ROPE + Vector((-0.04 - 0.02 * j, 0.03 * j - 0.03, -0.14)), BUOY_ROPE + Vector((-0.07 - 0.03 * j, 0.05 * j - 0.06, -0.24 - 0.03 * j))],
+                         0.006 - 0.001 * j, M_ROPE, seg=5)))
 # the crane platform's rail: a square round the plinth, one side bent over flat
 for k, (a_, b_) in enumerate(((Vector((-1.25, -1.25)), Vector((1.25, -1.25))), (Vector((1.25, -1.25)), Vector((1.25, 1.25))), (Vector((1.25, 1.25)), Vector((-1.25, 1.25))),
                                (Vector((-1.25, 1.25)), Vector((-1.25, -1.25))))):
@@ -1303,7 +1402,7 @@ def arm_down(s_):
     TGT['hand' + s_].location = (RIG.matrix_world @ HIP0) + rt * (0.24 * sg) + Vector((0, 0, -0.02)) + fh * 0.05
     fingers(s_, 0.3)
 
-# ================================================================ the nine shots, frame by frame (hard cuts between shots; first person except the reconstruction)
+# ================================================================ the eleven shots, frame by frame (hard cuts between shots; first person except the reconstruction)
 LEAN = 25.0                                                         # degrees of forward bend when he reaches for the latch
 BOAT_QUAY = Vector((XE + 5.35, 0.6))
 def eyes(t, amt=1.0):
@@ -1319,43 +1418,75 @@ def walk_bob(u, spd=1.0):
     return Vector((0, 0, 0.018 * abs(math.sin(u * 5.2 * spd)) - 0.009)) + Vector((0.006 * math.sin(u * 2.6 * spd), 0, 0))
 def slerp_t(a_, b_, k): return a_.lerp(b_, k)
 def toward(cp, a_, b_, k):
-    """turn the head from looking at a_ to looking at b_: blend the directions, not the points (a near point blended with a far one whips the view round)"""
-    da = (Vector(a_) - cp); db = (Vector(b_) - cp); d_ = da.normalized().slerp(db.normalized(), k) if da.normalized().dot(db.normalized()) > -0.99 else da.normalized().lerp(db.normalized(), k).normalized()
-    return cp + d_ * lerp(da.length, db.length, k)
+    """turn the head from looking at a_ to looking at b_ the way a person does: yaw and pitch each turn smoothly (shortest way round).
+    (Blending points whipped the view; a straight slerp between a steep look down and a far look across swung through straight down and spun.)"""
+    da = (Vector(a_) - cp); db = (Vector(b_) - cp)
+    ya, yb = math.atan2(da.y, da.x), math.atan2(db.y, db.x); dy = (yb - ya + math.pi) % (2 * math.pi) - math.pi
+    pa, pb = math.atan2(da.z, da.xy.length), math.atan2(db.z, db.xy.length)
+    yw, pt = ya + dy * k, lerp(pa, pb, k); L_ = lerp(da.length, db.length, k)
+    return cp + Vector((math.cos(pt) * math.cos(yw), math.cos(pt) * math.sin(yw), math.sin(pt))) * L_
 def interior(on):
     show(INSIDE, on); show(WINLT + [DOORLT, INFILL], on)
     for p_ in PANES: p_.data.materials[0] = M_WCLEAR if on else M_WGLASS
 def weather(storm):
     if storm:
-        set_fog((0.3, 0.34, 0.38), 170.0); SKYB.inputs['Strength'].default_value = 0.62; bg_.inputs['Strength'].default_value = 0.5
+        set_fog((0.26, 0.3, 0.34), 140.0); SKYB.inputs['Strength'].default_value = 0.5; bg_.inputs['Strength'].default_value = 0.42
         oc.wave_scale = 1.9; oc.choppiness = 1.35
     else:
-        set_fog(FOG_COL, 330.0); SKYB.inputs['Strength'].default_value = 1.0; bg_.inputs['Strength'].default_value = 0.9
+        set_fog(FOG_COL, 230.0); SKYB.inputs['Strength'].default_value = 0.8; bg_.inputs['Strength'].default_value = 0.72   # horror: thicker murk, a duller sky
         oc.wave_scale = 1.6; oc.choppiness = 1.25
 
+# ---- horror look: lightning. A cold sun from high in the west that flashes (a double strike that dies away), and the sky with it;
+# inside, the same flash comes through the windows. Strikes are spread through the outside shots and a few land on reveals inside.
+LTN = bpy.data.lights.new('lightning', 'SUN'); LTN.energy = 0.0; LTN.color = (0.75, 0.82, 1.0); LTN.angle = R(8)
+LTN_O = bpy.data.objects.new('lightning', LTN); S.collection.objects.link(LTN_O); LTN_O.rotation_euler = (R(35), R(-25), R(80))
+WINLT_E = [w_.data.energy for w_ in WINLT]
+def strikes():
+    """(time, strength) of each flash: a few in the sky outside, and on the reveals inside (all three men are gone; then... nothing)"""
+    st = [(SH[0] + 3.2, 1.0), (SH[1] + 6.5, 0.8), (word_t(5, 29), 0.9), (word_t(7, 29), 0.8), (SH[6] + 2.0, 0.8), (word_t(8, 25), 0.7)]
+    st += [(SH[7] + 1.2, 1.0), (SH[7] + 4.0, 0.7), (SH[8] + 0.8, 1.0), (SH[8] + 4.6, 0.9), (SH[8] + 8.0, 1.0), (SH[9] + 2.5, 0.6)]
+    return st
+STRIKES = None
+def flash(t):
+    global STRIKES
+    if STRIKES is None: STRIKES = strikes()
+    v = 0.0
+    for t0, s_ in STRIKES:
+        d = t - t0
+        if 0 <= d < 1.2: v += s_ * (math.exp(-d / 0.06) + 0.7 * math.exp(-max(0.0, d - 0.16) / 0.09) * (d > 0.16) + 0.25 * math.exp(-max(0.0, d - 0.42) / 0.2) * (d > 0.42))
+    return v
+def horror_light(t, inside):
+    fl = flash(t)
+    LTN.energy = 0.0 if inside else 9.0 * fl
+    SKYB.inputs['Strength'].default_value *= (1.0 + 2.2 * fl); bg_.inputs['Strength'].default_value *= (1.0 + 1.5 * fl)
+    for w_, e0 in zip(WINLT, WINLT_E): w_.data.energy = e0 * (0.55 + 5.0 * fl) if inside else e0
+    return fl
+
 def frame(f):
-    t = f / FPS; k = shot_of(t); u = t - SH[k]; CAM.data.clip_start = 0.03
+    t = f / FPS; k = shot_of(t); u = t - SH[k]; CAM.data.clip_start = 0.03; dur = SH[k + 1] - SH[k]
     sea_time(t); surf_frame(t); sky_drift(t)
-    S.view_settings.exposure = 0.0; weather(k == 6)
-    show(BOAT_PARTS, k in (0, 1)); show(WEST, k in (5, 6, 7)); figs_frame(t, k == 6); WAVE.hide_render = k != 6
-    interior(k in (2, 3, 4, 8)); door_open(R(78) if k in (3, 4, 8) else 0.0); coat_draft(t, 1.0)
-    fpv(hide=True); SPRAY.hide_render = k not in (0, 1, 5, 6, 7)
+    S.view_settings.exposure = -0.3; weather(k in RECON)
+    inside = k in (3, 4, 5, 10); horror_light(t, inside)
+    show(BOAT_PARTS, k in (0, 1)); show(WEST, k in (6, 7, 8, 9)); figs_frame(t, k == 7); WAVE.hide_render = k != 7
+    interior(k in (2,) + (3, 4, 5, 10)); door_open(R(78) if inside else 0.0); coat_draft(t, 1.0)
+    fpv(hide=True); SPRAY.hide_render = k not in (0, 1, 6, 7, 8, 9)
     if k == 0:                                                         # ---- 1: rowing in towards the east landing, the dark tower up the gully
-        p = Vector((XE + 46.0, 6.0)).lerp(Vector((XE + 33.0, 2.6)), u / (SH[1] - SH[0])); hd = math.atan2(-0.27, -1.0)
+        p = Vector((XE + 46.0, 6.0)).lerp(Vector((XE + 33.0, 2.6)), u / dur); hd = math.atan2(-0.27, -1.0)
         boat_set(p, hd, t); bpy.context.view_layer.update()
         cp = BOAT.matrix_world @ BOAT_EYE; up = (BOAT.matrix_world.to_3x3() @ Vector((0, 0, 1))).lerp(Vector((0, 0, 1)), 0.55).normalized()
-        tg = Vector((XE - 18.0, 0.0, 17.0)).lerp(Vector((TW.x, TW.y, G0 + 8.0)), smooth(2.0, 6.5, u) * 0.35)
-        sea_at(cp.x - 45, cp.y); look_h(cp, tg, 24, 11, t, 1.4, up=up)
+        tg = Vector((XE - 18.0, 0.0, 17.0)).lerp(Vector((TW.x, TW.y, G0 + 8.0)), smooth(2.0, dur - 2.0, u) * 0.45)
+        sea_at(cp.x - 45, cp.y); look_h(cp, tg, lerp(24, 30, smooth(4.0, dur, u)), 11, t, 1.4, up=up)       # a slow creep in on the dark tower
         spray_frame(t, [(Vector((RE_E - 1.0, -9.0, 0.3)), 4.1, 0.0, 1.0), (Vector((RE_E + 1.0, 8.0, 0.3)), 5.3, 1.7, 0.9), (Vector((RE_E - 2.0, 15.0, 0.3)), 6.2, 3.1, 1.1),
                         (Vector((RE_E + 2.0, -16.0, 0.3)), 4.7, 2.2, 0.8)])
-    elif k == 1:                                                       # ---- 2: step up onto the quay; boots and wet stone; look up the empty steps to the tower
+    elif k == 1:                                                       # ---- 2: step up onto the quay; look up the empty steps to the dark tower; hold
         boat_set(BOAT_QUAY, math.pi / 2, t, 0.45); bpy.context.view_layer.update(); fl_ = BOAT.location.z + 0.38
         rise = smooth(0.35, 1.55, u)
         cp = Vector((XE + 5.25, 0.45, fl_ + 1.6)).lerp(Vector((XE + 3.75, 0.35, QUAY_Z + 1.63)), rise) + Vector((-0.35 * smooth(2.4, 4.6, u), 0, 0))
         down = cp + Vector((-1.5, -0.1, -1.7))                          # always a step ahead of you, never straight down (straight down made the view spin)
-        upv = Vector((XE - 20.0, 0.6, 16.0)); tow = Vector((TW.x, TW.y, G0 + 9.0))
-        tg = toward(cp, toward(cp, down, upv, smooth(1.1, 3.0, u)), tow, smooth(2.7, 4.2, u) * 0.55)
-        sea_at(cp.x + 20, cp.y); look_h(cp, tg, 22, 9, t, 1.0)
+        upv = Vector((XE - 20.0, 0.6, 16.0)); tow = Vector((TW.x, TW.y, G0 + 9.0)); lan = Vector((TW.x, TW.y, G0 + 16.0))
+        tl_ = word_t(3, 5) - SH[1]                                      # "...saw the light was dark": eyes up to the lantern
+        tg = toward(cp, toward(cp, toward(cp, down, upv, smooth(1.1, 3.0, u)), tow, smooth(2.7, 4.2, u) * 0.55), lan, smooth(tl_ - 1.2, tl_ + 1.0, u) * 0.6)
+        sea_at(cp.x + 20, cp.y); look_h(cp, tg, lerp(22, 27, smooth(4.5, dur, u)), 9, t, 1.0)
         cp += Vector((0, 0, -0.05 * math.sin(math.pi * smooth(0.35, 0.9, u)) - 0.04 * math.sin(math.pi * smooth(0.95, 1.55, u))))   # the two steps up
         spray_frame(t, [(Vector((XE + 4.8, -4.6, 0.2)), 3.3, 0.4, 0.55), (Vector((XE + 4.6, 5.0, 0.2)), 4.4, 2.1, 0.6), (Vector((RE_E - 1.0, -12.0, 0.3)), 5.1, 1.0, 1.0)])
     elif k == 2:                                                       # ---- 3: across the yard; the hand on the latch; the door swings in; step into the lobby
@@ -1370,7 +1501,6 @@ def frame(f):
         kh = smooth(0.75, 1.4, u) * (1 - smooth(1.8, 2.2, u))
         fpv(spine=LEAN * kh, eye_back=lerp(0.04, -0.07, kh)); arm_down('L')   # reach for the latch: lean in and slide the body under the camera
         CAM.data.clip_start = lerp(0.03, 0.26, smooth(0.0, 0.3, kh))   # the game trick: clip the collar and neck right under the eyes, keep the hand
-        kh = smooth(0.75, 1.4, u) * (1 - smooth(1.8, 2.2, u))
         if kh > 0.01:
             dr = (DOOR.matrix_world.to_3x3() @ Vector((1, 0, 0))).normalized()           # out of the door face
             rt_ = (CAM.matrix_world.to_3x3() @ Vector((1, 0, 0))); rt_ = (rt_ - dr * rt_.dot(dr)).normalized()   # your right, along the door face
@@ -1382,53 +1512,71 @@ def frame(f):
                 TGT['handR'].location = dn_.lerp(hold_, kh); c_.influence = kh
         else: arm_down('R')
         sea_at(BX1 + 60, DOOR_Y)
-    elif k == 3:                                                       # ---- 4: the kitchen: tidy, the lamps ready, the empty chair
-        S.view_settings.exposure = 0.8
-        cp = Vector((LOB_X0 - 0.1, KDOOR_Y - 0.05, FL + 1.62)).lerp(Vector((LOB_X0 - 0.75, KDOOR_Y - 0.2, FL + 1.6)), smooth(0.0, SH[4] - SH[3], u))
-        a0 = Vector((KIT_X0 + 0.6, RANGE_Y - 0.4, FL + 0.95)); a1 = DR + Vector((0.55, -0.12, 1.02)); a2 = CHAIRS[3].location + Vector((-0.3, -0.1, 0.65))
-        tl = word_t(3, 5) - SH[3]; tb = word_t(3, 10) - SH[3]
-        tg = a0.lerp(a1, smooth(tl - 0.9, tl + 0.4, u)).lerp(a2, smooth(tb - 0.4, tb + 0.9, u))
-        look_h(cp, tg, 21, 4.5, t, 0.7); sea_at(TB.x, TB.y)
+    elif k == 3:                                                       # ---- 4: the kitchen: quiet; the lamps ready; the stopped clock; the empty chair
+        S.view_settings.exposure = 0.25
+        cp = Vector((LOB_X0 - 0.1, KDOOR_Y - 0.05, FL + 1.62)).lerp(Vector((LOB_X0 - 0.95, KDOOR_Y - 0.25, FL + 1.6)), smooth(0.0, dur, u))
+        a0 = Vector((KIT_X0 + 0.6, RANGE_Y - 0.4, FL + 0.95)); a1 = DR + Vector((0.55, -0.12, 1.02)); a3 = CLK + Vector((0, -0.08, 0)); a2 = CHAIRS[3].location + Vector((-0.3, -0.1, 0.65))
+        tl = word_t(5, 9) - SH[3]; tc = word_t(5, 18) - SH[3]; tb = word_t(5, 29) - SH[3]
+        tg = toward(cp, toward(cp, toward(cp, a0, a1, smooth(tl - 0.9, tl + 0.5, u)), a3, smooth(tc - 0.9, tc + 0.6, u)), a2, smooth(tb - 0.7, tb + 0.9, u))
+        look_h(cp, tg, lerp(21, 26, smooth(tc - 0.9, tc + 0.6, u) * (1 - smooth(tb - 0.7, tb + 0.9, u))), 4.5, t, 0.7); sea_at(TB.x, TB.y)
     elif k == 4:                                                       # ---- 5: the peg rail: two empty pegs, one coat; push in and hold
-        S.view_settings.exposure = 0.8
-        kk = smooth(0.4, 6.2, u)
+        S.view_settings.exposure = 0.25
+        kk = smooth(0.4, dur - 0.8, u)
         cp = Vector((-0.3, IY1 - 2.5, FL + 1.6)).lerp(Vector((PEGS[2].x + 0.03, IY1 - 1.2, FL + 1.56)), kk)
         tg = Vector((-0.45, IY1, FL + 1.45)).lerp(Vector((PEGS[2].x, IY1 - 0.12, FL + 1.32)), kk)
         look_h(cp, tg, lerp(24, 30, kk), lerp(5.6, 3.5, kk), t, 0.5); sea_at(0, 0)
-    elif k == 5:                                                       # ---- 6: down onto the west landing; the twisted railing; the block; the sea
+    elif k == 5:                                                       # ---- 6: the log open on the table (13th December, then blank); up to the slate on the wall
+        S.view_settings.exposure = 0.3
+        bpy.context.view_layer.update()
+        bk = LOGB.matrix_world @ Vector((0.06, 0.03, 0.0)); sl = SLATE.matrix_world @ Vector((0.0, 0.02, 0.0))
+        ts = word_t(7, 8) - SH[5]                                       # "...the last notes on the slate"
+        c0 = bk + Vector((0.05, -0.62, 0.68)); c1 = bk + Vector((0.12, -0.5, 0.62)); c2 = sl + Vector((-0.35, -1.05, 0.08))
+        cp = c0.lerp(c1, smooth(0.0, ts - 0.8, u)).lerp(c2, smooth(ts - 0.8, ts + 1.6, u))
+        tg = toward(cp, bk, sl, smooth(ts - 0.9, ts + 0.9, u))
+        look_h(cp, tg, lerp(30, 34, smooth(ts + 1.0, dur, u)), 3.2, t, 0.45); sea_at(0, 0)
+    elif k == 6:                                                       # ---- 7: down onto the west landing; the twisted railing; the block; the torn rope; the sea
         ys = 6.2 - 4.8 * smooth(0.0, 2.3, u); p0 = Vector((wstair_x(ys) + 0.15, ys, wstair_z(ys) + 1.63))
         p1 = Vector((XW - 0.2, 0.6, WL_Z + 1.63)).lerp(Vector((XW - 1.1, -0.2, WL_Z + 1.63)), smooth(2.6, 4.2, u))
         cp = p0.lerp(p1, smooth(1.7, 2.6, u)) + walk_bob(u) * (1 - smooth(3.9, 4.3, u))
-        r_t = Vector((X_EDGE + 0.4, -1.1, WL_Z + 0.75)); b_t = BLOCK.location + Vector((0, 0, 0.1)); s_t = Vector((X_EDGE - 45.0, -9.0, 1.5))
-        tw = word_t(5, 13) - SH[5]                                      # "A stone weighing..."
-        tg = toward(cp, toward(cp, r_t, b_t, smooth(tw - 1.0, tw + 0.8, u)), s_t, smooth(5.0, 6.9, u))
+        r_t = Vector((X_EDGE + 0.4, -1.1, WL_Z + 0.75)); b_t = BLOCK.location + Vector((0, 0, 0.1)); s_t = Vector((X_EDGE - 45.0, -9.0, 1.5)); o_t = BUOY_ROPE + Vector((0, 0, -0.1))
+        tw = word_t(8, 15) - SH[6]; tbu = word_t(8, 25) - SH[6]; tto = word_t(8, 38) - SH[6]   # "weighing", "life buoy", "torn away"
+        tg = toward(cp, toward(cp, toward(cp, r_t, b_t, smooth(tw - 1.0, tw + 0.8, u)), o_t, smooth(tbu - 1.0, tbu + 0.6, u)), s_t, smooth(tto - 0.6, tto + 1.6, u))
         look_h(cp, tg, 21, 9, t, 1.0); sea_at(X_EDGE - 40, -2)
         spray_frame(t, [(Vector((X_EDGE - 2.5, -3.0, 0.4)), 3.6, 0.6, 1.15), (Vector((X_EDGE - 3.0, 3.5, 0.4)), 4.3, 2.5, 1.0), (Vector((X_EDGE - 2.0, -9.0, 0.4)), 5.0, 1.2, 1.2),
                         (Vector((X_EDGE - 1.5, 9.0, 0.4)), 4.6, 3.6, 0.9)])
-    elif k == 6:                                                       # ---- 7: the reconstruction: outside, far, three small figures; a huge wave builds; cut
-        S.view_settings.exposure = -0.15
-        kk = smooth(0.0, SH[7] - SH[6], u)
+    elif k == 7:                                                       # ---- 8: the reconstruction: outside, far, three small figures; a huge wave builds; cut
+        S.view_settings.exposure = -0.5
+        kk = smooth(0.0, dur, u)
         cp = Vector((XW - 9.0, 30.0, 27.0)).lerp(Vector((XW - 7.0, 21.0, 22.0)), kk)
         tg = Vector((XW - 14.0, -16.0, 2.0)).lerp(Vector((XW - 7.0, -6.0, 5.0)), kk)
         look(cp + shake(t, 0.01, 7.0, 0.4), tg, lerp(30, 38, kk), 11)
         sea_at(XW - 45, -6)
-        fx = lerp(150.0, 34.0, smooth(0.0, SH[7] - SH[6], u) ** 0.9); amp = lerp(3.0, 15.5, smooth(0.5, SH[7] - SH[6] - 0.3, u)); lean = smooth(SH[7] - SH[6] - 2.8, SH[7] - SH[6], u) * 0.7
+        fx = lerp(150.0, 34.0, smooth(0.0, dur, u) ** 0.9); amp = lerp(3.0, 15.5, smooth(0.5, dur - 0.3, u)); lean = smooth(dur - 2.8, dur, u) * 0.7
         wave_frame(fx, amp, lean)
         spray_frame(t, [(Vector((X_EDGE - 2.5, -3.0, 0.4)), 3.1, 0.6, 1.3), (Vector((X_EDGE - 3.0, 3.5, 0.4)), 3.8, 2.5, 1.2), (Vector((X_EDGE - 2.0, -9.0, 0.4)), 4.4, 1.2, 1.3),
                         (Vector((X_EDGE - 1.5, 9.0, 0.4)), 4.1, 3.6, 1.1)])
-    elif k == 7:                                                       # ---- 8: from the top of the west steps: the empty sea, then turn back to the tower
+    elif k == 8:                                                       # ---- 9: the island from the sea in the storm, slowly circling, the tower dark (the theories)
+        S.view_settings.exposure = -0.55
+        kk = smooth(0.0, dur, u); a_ = lerp(R(196), R(164), kk); rr = lerp(95.0, 80.0, kk)      # close enough that the sea tile reaches the island
+        cp = Vector((TW.x + rr * math.cos(a_), TW.y + rr * math.sin(a_), lerp(9.0, 15.0, kk)))
+        tg = Vector((TW.x, TW.y, G0 + lerp(4.0, 10.0, kk)))
+        look(cp + shake(t, 0.06, 9.0, 0.5), tg, lerp(26, 34, kk), 16)
+        sea_at((cp.x + TW.x) / 2, (cp.y + TW.y) / 2)
+        spray_frame(t, [(Vector((X_EDGE - 2.5, -3.0, 0.4)), 3.1, 0.6, 1.6), (Vector((X_EDGE - 3.0, 3.5, 0.4)), 3.8, 2.5, 1.5), (Vector((X_EDGE - 2.0, -9.0, 0.4)), 4.4, 1.2, 1.6),
+                        (Vector((X_EDGE - 1.5, 9.0, 0.4)), 4.1, 3.6, 1.4)])
+    elif k == 9:                                                       # ---- 10: from the top of the west steps: the empty sea, then turn back to the tower
         cp = WTOP + Vector((0.7, -0.6, 1.64))
         a_s = math.atan2(-25.0, -60.0); a_t = math.atan2(TW.y - cp.y, TW.x - cp.x)
         if a_t < a_s: a_t += 2 * math.pi
-        kk = smooth(0.6, 4.9, u); a_ = lerp(a_s, a_t, kk)
+        kk = smooth(0.6, dur - 0.4, u); a_ = lerp(a_s, a_t, kk)
         dist = lerp(60.0, (Vector((TW.x, TW.y)) - cp.xy).length, kk)
-        tz = lerp(cp.z - 14.0, G0 + 10.0, smooth(1.5, 4.9, u))
+        tz = lerp(cp.z - 14.0, G0 + 10.0, smooth(1.5, dur - 0.4, u))
         tg = Vector((cp.x + dist * math.cos(a_), cp.y + dist * math.sin(a_), tz))
         look_h(cp, tg, lerp(22, 26, kk), 11, t, 0.8); sea_at(cp.x - 40, cp.y - 20)
         spray_frame(t, [(Vector((X_EDGE - 2.5, -3.0, 0.4)), 5.0, 0.6, 0.8), (Vector((X_EDGE - 2.0, 14.0, 0.4)), 6.3, 2.5, 0.8)])
-    else:                                                              # ---- 9: the coat, close; a very slow push; hold; black
-        S.view_settings.exposure = 0.8
-        kk = smooth(0.0, TOTAL - SH[8], u)
+    else:                                                              # ---- 11: the coat, close; a very slow push; hold; black
+        S.view_settings.exposure = 0.2
+        kk = smooth(0.0, dur, u)
         cp = Vector((PEGS[2].x + 0.05, IY1 - 1.12, FL + 1.5)).lerp(Vector((PEGS[2].x + 0.02, IY1 - 0.86, FL + 1.47)), kk)
         look_h(cp, Vector((PEGS[2].x, IY1 - 0.1, FL + 1.36)), 35, 2.8, t, 0.25); sea_at(0, 0)
         coat_draft(t, 0.6)

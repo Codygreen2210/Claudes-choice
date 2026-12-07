@@ -7,10 +7,14 @@ def word_t(i, k, end=False):
     """time line i's word k starts (or ends), spread over the line by word length"""
     w = SP_[i].split(); wt = [len(x.strip('.,?!')) + 2.0 for x in w]; a_, b_ = VO[i]
     return a_ + (b_ - a_) * sum(wt[:k + (1 if end else 0)]) / sum(wt)
-# the nine shots (hard cuts); shot k runs SH[k]..SH[k+1]
-SH = [0.0, B[1] - 0.12, B[2] - 0.05, B[3] - 0.05, B[4] - 0.05, B[5] - 0.05, B[6] - 0.05, B[7] - 0.05, B[8] - 0.05, TOTAL]
+# the eleven shots (hard cuts); shot k starts at its first narration line and runs SH[k]..SH[k+1]
+#  0 boat (lines 0-1)  1 quay (2-3)  2 door (4)  3 kitchen (5)  4 pegs (6)  5 log and slate (7)  6 west landing (8)  7 reconstruction: the wave (9)
+#  8 reconstruction: the island in the storm, the theories (10)  9 the empty sea from the west steps (11)  10 the coat, close (12)
+SHOT_LINES = [0, 2, 4, 5, 6, 7, 8, 9, 10, 11, 12]; NSH = len(SHOT_LINES)
+SH = [0.0] + [B[l] - 0.05 for l in SHOT_LINES[1:]] + [TOTAL]; SH[1] = B[2] - 0.12
+RECON = (7, 8)
 def shot_of(t):
-    for k in range(8, -1, -1):
+    for k in range(NSH - 1, -1, -1):
         if t >= SH[k]: return k
     return 0
 T_BLACK = VO[-1][1] + 1.35                              # the coat holds, then black
