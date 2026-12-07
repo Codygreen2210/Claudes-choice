@@ -1,0 +1,5 @@
+cores 4
+00:00.712  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1068 -> 1068
+rendered 1 frames
+chunk 1068-1069 in 239 s
