@@ -91,7 +91,7 @@ def frame(f):
         cp = p0.lerp(p1, smooth(1.7, 2.6, u)) + walk_bob(u) * (1 - smooth(3.9, 4.3, u))
         r_t = Vector((X_EDGE + 0.4, -1.1, WL_Z + 0.75)); b_t = BLOCK.location + Vector((0, 0, 0.1)); s_t = Vector((X_EDGE - 45.0, -9.0, 1.5))
         tw = word_t(5, 13) - SH[5]                                      # "A stone weighing..."
-        tg = toward(cp, toward(cp, r_t, b_t, smooth(tw - 0.6, tw + 0.5, u)), s_t, smooth(5.0, 6.9, u))
+        tg = toward(cp, toward(cp, r_t, b_t, smooth(tw - 1.0, tw + 0.8, u)), s_t, smooth(5.0, 6.9, u))
         look_h(cp, tg, 21, 9, t, 1.0); sea_at(X_EDGE - 40, -2)
         spray_frame(t, [(Vector((X_EDGE - 2.5, -3.0, 0.4)), 3.6, 0.6, 1.15), (Vector((X_EDGE - 3.0, 3.5, 0.4)), 4.3, 2.5, 1.0), (Vector((X_EDGE - 2.0, -9.0, 0.4)), 5.0, 1.2, 1.2),
                         (Vector((X_EDGE - 1.5, 9.0, 0.4)), 4.6, 3.6, 0.9)])
