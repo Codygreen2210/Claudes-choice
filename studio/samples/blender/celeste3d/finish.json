@@ -1,5 +1,5 @@
 {
- "hook": "FLANNAN ISLES, SCOTLAND, 1900",
+ "hook": "ATLANTIC OCEAN, 1872",
  "hookEnd": false,
  "layout": {
   "hookY": 330,
@@ -18,19 +18,24 @@
   "x": 540,
   "maxW": 900,
   "hot": [
-   "wrong.",
-   "wind.",
-   "dark",
-   "alone.",
+   "drifting",
+   "steering.",
+   "deck.",
+   "Celeste.",
+   "smashed.",
+   "ran.",
+   "sinking.",
+   "child",
+   "sword.",
    "gone.",
-   "coat",
    "nothing.",
-   "twisted,",
-   "torn",
-   "wave",
-   "ghost",
-   "missing.",
-   "coat?"
+   "murder.",
+   "blood,",
+   "explode.",
+   "squid.",
+   "again.",
+   "snapped.",
+   "sank?"
   ]
  },
  "subButton": false

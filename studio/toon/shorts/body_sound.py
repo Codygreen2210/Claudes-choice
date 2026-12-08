@@ -87,10 +87,10 @@ def ring(t, dur, db=-13):
     M.fx_(S.bp(x, 1200, 6000) * env(n, 0.01, 0.05), t, db)
 
 
-HYPE = ('ele', 'g9', 'foot', 'cramp', 'robot', 'stone', 'torn', 'cabin', 'crush', 'penny', 'hole', 'sunz', 'boat', 'glass', 'fork', 'egg', 'grape', 'fryer3d', 'pyr3d', 'rome3d', 'emu3d', 'peig3d', 'halifax3d', 'whale3d', 'maiden3d', 'viking3d', 'pilgrim3d', 'sword3d', 'hope3d', 'bull3d', 'speed3d', 'bridle3d', 'guillo3d', 'mort3d', 'teeth3d', 'plague3d', 'globe3d', 'salem3d', 'glad3d', 'lemm3d', 'flan3d')                 # fun science Shorts: the upbeat bed (kit.hype_score) instead of the light one
-(M.swishes if name != 'flan3d' else (lambda *a: None))(-18)
-(M.light_score if name not in HYPE else (lambda **k: None))(key={'hiccup': 62, 'yawn': 57, 'diarrhea': 59, 'gum': 64, 'dream': 55, 'twitch': 61, 'greenpoop': 58, 'fart': 63, 'regum': 64, 'candy': 57, 'flu': 59, 'clocks': 62, 'turkey': 60, 'octopus': 55, 'tattoo': 58, 'digest': 62, 'bored': 57, 'ocean': 60, 'scared': 55, 'spider': 58, 'sneeze': 57, 'ice': 56, 'nosleep': 55, 'lightning': 54, 'knuckles': 59, 'pepper': 57, 'bat': 53, 'water': 60, 'contacts': 56, 'lava': 52, 'blackhole': 50, 'quicksand': 57, 'avalanche': 52, 'mold': 60, 'elevator': 55, 'sink': 57, 'bleach': 56, 'gum3d': 62, 'diesel': 55, 'plane': 53, 'estop': 55, 'yellowstone': 52, 'heartstop': 50, 'afterdeath': 48, 'dogchoc': 57, 'choke': 53, 'grease': 55, 'fryer': 54, 'energy': 56, 'cola': 57, 'monoxide': 53, 'starve': 52, 'brokenheart': 50, 'bruise': 58, 'screens': 57, 'moon': 52, 'sled': 55, 'jet': 50, 'af447': 48, 'tackle': 50, 'coaster': 52, 'heli': 50, 'grizzly': 50, 'campbell': 50, 'campbellx': 50, 'acid': 52, 'clock': 48, 'ele': 57, 'g9': 57, 'foot': 55, 'cramp': 53, 'robot': 57, 'stone': 50, 'torn': 45, 'cabin': 50, 'crush': 45, 'penny': 55, 'hole': 50, 'sunz': 45, 'boat': 50, 'glass': 52, 'fork': 54, 'egg': 55, 'grape': 53, 'fryer3d': 52, 'pyr3d': 57, 'rome3d': 50, 'emu3d': 55, 'peig3d': 52, 'halifax3d': 50, 'whale3d': 45, 'maiden3d': 50, 'viking3d': 50, 'pilgrim3d': 53, 'sword3d': 50, 'hope3d': 50, 'bull3d': 50, 'speed3d': 50, 'bridle3d': 50, 'guillo3d': 50, 'mort3d': 48, 'teeth3d': 50, 'plague3d': 45, 'globe3d': 50, 'salem3d': 45, 'glad3d': 50, 'lemm3d': 45, 'flan3d': 45}[name], db=-21)
-reveal = {'hiccup': 4, 'yawn': 4, 'diarrhea': 6, 'gum': 5, 'dream': 3, 'twitch': 3, 'greenpoop': 6, 'fart': 3, 'regum': 5, 'candy': 5, 'flu': 5, 'clocks': 5, 'turkey': 5, 'octopus': 4, 'tattoo': 5, 'digest': 7, 'bored': 5, 'ocean': 7, 'scared': 8, 'spider': 7, 'sneeze': 6, 'ice': 5, 'nosleep': 7, 'lightning': 6, 'knuckles': 7, 'pepper': 7, 'bat': 6, 'water': 6, 'contacts': 6, 'lava': 5, 'blackhole': 6, 'quicksand': 5, 'avalanche': 8, 'mold': 8, 'elevator': 7, 'sink': 3, 'bleach': 7, 'gum3d': 7, 'diesel': 7, 'plane': 8, 'estop': 8, 'yellowstone': 8, 'heartstop': 5, 'afterdeath': 8, 'dogchoc': 6, 'choke': 5, 'grease': 4, 'fryer': 4, 'energy': 5, 'cola': 4, 'monoxide': 5, 'starve': 5, 'brokenheart': 4, 'bruise': 4, 'screens': 6, 'moon': 7, 'sled': 6, 'jet': 7, 'af447': 9, 'tackle': 5, 'coaster': 7, 'heli': 7, 'grizzly': 8, 'campbell': 12, 'campbellx': 11, 'acid': 8, 'clock': 9, 'ele': 11, 'g9': 10, 'foot': 4, 'cramp': 4, 'robot': 6, 'stone': 7, 'torn': 7, 'cabin': 7, 'crush': 8, 'penny': 11, 'hole': 9, 'sunz': 7, 'boat': 12, 'glass': 9, 'fork': 7, 'egg': 6, 'grape': 5, 'fryer3d': 6, 'pyr3d': 7, 'rome3d': 7, 'emu3d': 7, 'peig3d': 7, 'halifax3d': 6, 'whale3d': 8, 'maiden3d': 7, 'viking3d': 7, 'pilgrim3d': 7, 'sword3d': 7, 'hope3d': 7, 'bull3d': 7, 'speed3d': 12, 'bridle3d': 7, 'guillo3d': 7, 'mort3d': 7, 'teeth3d': 9, 'plague3d': 8, 'globe3d': 10, 'salem3d': 5, 'glad3d': 6, 'lemm3d': 6, 'flan3d': 8}[name]
+HYPE = ('ele', 'g9', 'foot', 'cramp', 'robot', 'stone', 'torn', 'cabin', 'crush', 'penny', 'hole', 'sunz', 'boat', 'glass', 'fork', 'egg', 'grape', 'fryer3d', 'pyr3d', 'rome3d', 'emu3d', 'peig3d', 'halifax3d', 'whale3d', 'maiden3d', 'viking3d', 'pilgrim3d', 'sword3d', 'hope3d', 'bull3d', 'speed3d', 'bridle3d', 'guillo3d', 'mort3d', 'teeth3d', 'plague3d', 'globe3d', 'salem3d', 'glad3d', 'lemm3d', 'flan3d', 'celeste3d')                 # fun science Shorts: the upbeat bed (kit.hype_score) instead of the light one
+(M.swishes if name not in ('flan3d', 'celeste3d') else (lambda *a: None))(-18)
+(M.light_score if name not in HYPE else (lambda **k: None))(key={'hiccup': 62, 'yawn': 57, 'diarrhea': 59, 'gum': 64, 'dream': 55, 'twitch': 61, 'greenpoop': 58, 'fart': 63, 'regum': 64, 'candy': 57, 'flu': 59, 'clocks': 62, 'turkey': 60, 'octopus': 55, 'tattoo': 58, 'digest': 62, 'bored': 57, 'ocean': 60, 'scared': 55, 'spider': 58, 'sneeze': 57, 'ice': 56, 'nosleep': 55, 'lightning': 54, 'knuckles': 59, 'pepper': 57, 'bat': 53, 'water': 60, 'contacts': 56, 'lava': 52, 'blackhole': 50, 'quicksand': 57, 'avalanche': 52, 'mold': 60, 'elevator': 55, 'sink': 57, 'bleach': 56, 'gum3d': 62, 'diesel': 55, 'plane': 53, 'estop': 55, 'yellowstone': 52, 'heartstop': 50, 'afterdeath': 48, 'dogchoc': 57, 'choke': 53, 'grease': 55, 'fryer': 54, 'energy': 56, 'cola': 57, 'monoxide': 53, 'starve': 52, 'brokenheart': 50, 'bruise': 58, 'screens': 57, 'moon': 52, 'sled': 55, 'jet': 50, 'af447': 48, 'tackle': 50, 'coaster': 52, 'heli': 50, 'grizzly': 50, 'campbell': 50, 'campbellx': 50, 'acid': 52, 'clock': 48, 'ele': 57, 'g9': 57, 'foot': 55, 'cramp': 53, 'robot': 57, 'stone': 50, 'torn': 45, 'cabin': 50, 'crush': 45, 'penny': 55, 'hole': 50, 'sunz': 45, 'boat': 50, 'glass': 52, 'fork': 54, 'egg': 55, 'grape': 53, 'fryer3d': 52, 'pyr3d': 57, 'rome3d': 50, 'emu3d': 55, 'peig3d': 52, 'halifax3d': 50, 'whale3d': 45, 'maiden3d': 50, 'viking3d': 50, 'pilgrim3d': 53, 'sword3d': 50, 'hope3d': 50, 'bull3d': 50, 'speed3d': 50, 'bridle3d': 50, 'guillo3d': 50, 'mort3d': 48, 'teeth3d': 50, 'plague3d': 45, 'globe3d': 50, 'salem3d': 45, 'glad3d': 50, 'lemm3d': 45, 'flan3d': 45, 'celeste3d': 45}[name], db=-21)
+reveal = {'hiccup': 4, 'yawn': 4, 'diarrhea': 6, 'gum': 5, 'dream': 3, 'twitch': 3, 'greenpoop': 6, 'fart': 3, 'regum': 5, 'candy': 5, 'flu': 5, 'clocks': 5, 'turkey': 5, 'octopus': 4, 'tattoo': 5, 'digest': 7, 'bored': 5, 'ocean': 7, 'scared': 8, 'spider': 7, 'sneeze': 6, 'ice': 5, 'nosleep': 7, 'lightning': 6, 'knuckles': 7, 'pepper': 7, 'bat': 6, 'water': 6, 'contacts': 6, 'lava': 5, 'blackhole': 6, 'quicksand': 5, 'avalanche': 8, 'mold': 8, 'elevator': 7, 'sink': 3, 'bleach': 7, 'gum3d': 7, 'diesel': 7, 'plane': 8, 'estop': 8, 'yellowstone': 8, 'heartstop': 5, 'afterdeath': 8, 'dogchoc': 6, 'choke': 5, 'grease': 4, 'fryer': 4, 'energy': 5, 'cola': 4, 'monoxide': 5, 'starve': 5, 'brokenheart': 4, 'bruise': 4, 'screens': 6, 'moon': 7, 'sled': 6, 'jet': 7, 'af447': 9, 'tackle': 5, 'coaster': 7, 'heli': 7, 'grizzly': 8, 'campbell': 12, 'campbellx': 11, 'acid': 8, 'clock': 9, 'ele': 11, 'g9': 10, 'foot': 4, 'cramp': 4, 'robot': 6, 'stone': 7, 'torn': 7, 'cabin': 7, 'crush': 8, 'penny': 11, 'hole': 9, 'sunz': 7, 'boat': 12, 'glass': 9, 'fork': 7, 'egg': 6, 'grape': 5, 'fryer3d': 6, 'pyr3d': 7, 'rome3d': 7, 'emu3d': 7, 'peig3d': 7, 'halifax3d': 6, 'whale3d': 8, 'maiden3d': 7, 'viking3d': 7, 'pilgrim3d': 7, 'sword3d': 7, 'hope3d': 7, 'bull3d': 7, 'speed3d': 12, 'bridle3d': 7, 'guillo3d': 7, 'mort3d': 7, 'teeth3d': 9, 'plague3d': 8, 'globe3d': 10, 'salem3d': 5, 'glad3d': 6, 'lemm3d': 6, 'flan3d': 8, 'celeste3d': 8}[name]
 
 if name == 'hiccup':
     hic(0.0); hic(2.0, -8)
@@ -6283,6 +6283,121 @@ elif name == 'flan3d':
     # ---- 11: the coat: near silence, a slow heartbeat; nothing after the question
     bed(STORM, SH[10], VEND + 0.25, -36, lp=300, off=40.0); at(CLOTH, SH[10] + 1.0, -34, dur=0.6); at(HEART, SH[10] + 0.4, -24, dur=VEND - SH[10] - 0.6)
     M.shape(VEND + 0.05, END + 0.5, -60, 0.15)
+elif name == 'celeste3d':
+    # The Mary Celeste, 4 December 1872, first person (one of the Dei Gratia's men), twelve shots, played like a horror game cutscene.
+    # A dark bed under everything (pad, sub rumble, bowed metal, a dissonant string cluster), the ship always alive around you (sails
+    # flogging, rigging whistling, the hull and the timbers creaking, water slapping the hull), a groan rising into each reveal and a
+    # gong sting on it; the child's cabin gets a music box, far away and slowed; the night reconstruction gets the gale, rain and thunder
+    # on every flash. Nothing at all after the last word.
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'senses'))
+    from sfxlib import Lib as _Lib
+    from scipy.signal import resample_poly as _rs
+    LB = _Lib(); END = D
+    def src(sub):
+        c = [e for e in LB.items if sub.lower() in e['src'].lower()]
+        if not c: raise LookupError(sub)
+        return sorted(c, key=lambda e: e['src'])[0]
+    def clip(sub, dur=None, off=0.0, rev=False, lp=None, hp=None, rate=1.0):
+        x = LB.load(src(sub)); a0 = int(off * 48000); x = x[a0:] if a0 < len(x) - 2400 else x
+        if dur:
+            n = min(len(x), int(dur * 48000 * rate)); fo = min(n, 4800); x = x[:n] * np.r_[np.ones(max(0, n - fo)), np.linspace(1, 0, fo)][:, None]
+            fi = min(n, 960); x[:fi] *= np.linspace(0, 1, fi)[:, None]
+        if rev: x = x[::-1]
+        y = _rs(x, int(147 * 100 / rate), 16000, axis=0).T if rate != 1.0 else _rs(x, 147, 160, axis=0).T
+        if lp: y = S.lp(y, lp)
+        if hp: y = S.hp(y, hp)
+        return y
+    def at(sub, t, db, dur=None, off=0.0, pan=0.0, rev=False, lp=None, hp=None, mus=False, rate=1.0):
+        try: (M.mu if mus else M.fx_)(clip(sub, dur, off, rev, lp, hp, rate), t, db, pan)
+        except LookupError as e_: print('no sound:', e_)
+    def bed(sub, t0, t1, db, lp=None, off=0.0, pan=0.0, swell=None, fade=0.03, mus=False, hp=None):
+        try: x = LB.load(src(sub))
+        except LookupError as e_: print('no sound:', e_); return
+        x = _rs(x, 147, 160, axis=0).T; n = int((t1 - t0) * SR); a0 = int(off * SR) % max(1, x.shape[1] - 1)
+        x = np.concatenate([x[:, a0:]] + [x] * (n // max(1, x.shape[1]) + 2), axis=1)[:, :n]
+        if lp: x = S.lp(x, lp)
+        if hp: x = S.hp(x, hp)
+        e_ = M.env(n, fade, fade)
+        if swell is not None: e_ = e_ * np.interp(np.arange(n) / SR, np.linspace(0, n / SR, len(swell)), swell)
+        (M.mu if mus else M.fx_)(x * e_, t0, db, pan)
+    TMJ = json.load(open(sys.argv[2])); VO_ = TMJ['voice']; VEND = VO_[-1][1]
+    LN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'samples', 'blender', 'celeste3d', 'lines.json')))
+    def wt(i, k):
+        w = LN[i].split(); ww = [len(x.strip('.,?!')) + 2.0 for x in w]; a_, b_ = VO_[i]
+        return a_ + (b_ - a_) * sum(ww[:k]) / sum(ww)
+    SH = [0.0, B[2] - 0.12, B[3] - 0.05, B[4] - 0.05, B[5] - 0.05, B[6] - 0.05, VO_[6][1] + 0.55, wt(7, 4) - 0.12, B[9] - 0.05, B[10] - 0.05, B[11] - 0.05, B[12] - 0.05, D]
+    STRIKES = [(SH[9] + 0.9, 1.0), (SH[9] + 3.9, 0.8), (SH[9] + 7.2, 1.0), (SH[9] + 9.4, 0.7), (SH[10] + 1.4, 0.9), (SH[10] + 3.9, 0.6)]   # = the picture's flashes
+    DECK = 'PM_COSTAL_SPAIN_11 Marina'; WIRES = '38 Wind_hurricane_wires_whistle'; OCEAN = 'Ocean Waves 2017 Kauai Night Waves'; FAR = 'Distant Ocean Waves - Loop'
+    LAP = 'water lapping against harbour wall and ship hull 02'; LAP2 = 'WATRWave_Water Lapping against port'; BOW = 'Boat,Bow Wash,Ferry,Midship'
+    TIMBER = 'Old wood floor_creak_creaking_slow_back and forth_04'; CREAK = 'Creepy Door, Slow Creak_03'; WIND = 'WINDDsgn_Wind, Rush, Whoosh, Long x5 01'
+    STORM = 'WINDDsgn_EXT, Eye Of The Storm'; RAIN = 'PM_ECR_6 Rain, City, Medium'; RAINW = 'RAINInt_Heavy Rain on Window'
+    STEP = 'PM_SDNG_Single_Step_Footstep_46'; STEP2 = 'PM_SDNG_Single_Step_Footstep_19'; WSTEP = 'wooden floor 1 loop'
+    WOOD = 'WOODImpt_Drops20_InMotionAudio'; SPLASH = 'GS projectile splash 004'; SLOSH = 'WATRLap_Small Waves sloshing onto Rock Slabs'; CASK = 'OBJCont_Flask,wood,canteen'
+    GLASS = 'GLASMvmt_Whoosh Glass Crystal Fragments Sharp Shards Dry 05'; SWORD = 'Sword Ring Scrape Gleam 02'; CHAIN = 'METAL CHAIN Old Barn, Manipulation, Clinking 04'
+    MBOX = 'SBmb_Music Box B 028'; HEART = 'Heart_Beat_02'; CLOTH = 'Scrape_Cloth_10'; FLAG = 'Wind, School, Choppy, Strong, Wet, Flagpole'
+    CRACK = 'STORM_Texas Rain Thunder Initial Crash Boom Storm 01'; DIST = 'THUN_InsJ_Thunder_Distant_01'; RUMBLE = 'THUN_Interior Thunder Rumble_JF_INT Storm_01'
+    PAD = 'ambience very heavy-hearted aggressive suspenceful drone type pad'; LOWR = 'Super Low Rumbles, Apocalypse, Underwater, Groans'
+    BOWED = 'Note Howl Metallic Bowed Reverb Eerie Single 06'; GROAN = 'DSGNRise_Cinematic Metallic Riser, Trailer, Designed Groan_JF_Haunted Metal Vol 2_08'
+    STING = 'DSGNDron_Gong, Drone, Stinger 28'; WAIL = 'DSGNRise_Cinematic Metallic Riser, Trailer, Designed Eerie Wail'
+    M.music_drop = 3.0; M.lufs = -14.0; M.fx_under = 8.0; M.air = 0.0; M._cta_done = True
+    # ---- the horror bed
+    bed(PAD, 0.0, SH[11], -24, mus=True, swell=[0.5, 0.8, 0.7, 0.9, 0.8, 1.0, 1.0, 1.1, 0.9, 0.7]); bed(PAD, SH[11], VEND + 0.1, -29, mus=True, off=40.0)
+    bed(LOWR, 0.0, SH[2], -27, mus=True); bed(LOWR, SH[9], SH[11], -21, mus=True, off=20.0, swell=[0.7, 1.0, 1.2, 1.1])
+    M.drone(1.0, SH[9], root=29, db=-31); M.drone(SH[9], SH[11], root=28, db=-27); M.drone(SH[11], VEND, root=29, db=-32)
+    M.strings([40, 41, 47], SH[2] + 0.5, SH[5], -40, c0=150, c1=500); M.strings([39, 40, 46, 47], SH[5], SH[9], -37, c0=200, c1=900)
+    for t_ in (SH[0] + 7.0, SH[2] + 3.0, SH[5] + 2.0, SH[7] + 5.0, SH[11] + 2.0): at(BOWED, t_, -27, mus=True)
+    # ---- thunder on every flash
+    for t0, s_ in STRIKES: at(CRACK, t0 + 0.05, -11 + 6 * (s_ - 1), dur=5.0); at(DIST, t0 + 1.2, -19, dur=4.0, lp=900)
+    # ---- the reveals: a groan rises in, the room drops away, a gong sting lands on the word
+    for t_, db in ((wt(1, 13), -15), (wt(4, 33), -17), (wt(6, 30), -13), (wt(8, 27), -14), (wt(11, 11), -17), (wt(12, 25), -16)):
+        at(GROAN, t_ - 2.6, -22, dur=2.6)
+        try: M.solo_(clip(STING, 5.5), t_ - 0.02, db)
+        except LookupError as e_: print('no sound:', e_)
+        M.shape(t_ - 1.7, t_ - 0.05, -8, 0.35)
+    # ---- 1: on the Dei Gratia's bow: the sea, her bow wash, wind in her rigging, the far ship's sails flogging (faint); the telescope draws out
+    bed(OCEAN, 0.0, SH[1], -17, swell=[0.9, 1.0, 1.0, 0.8]); bed(BOW, 0.0, SH[1], -24, lp=1800); bed(WIRES, 0.0, SH[1], -28); bed(WIND, 0.0, SH[1], -23, off=3.0)
+    for t_ in (0.4, 5.2, 9.0): at(TIMBER, t_, -27, dur=2.5, off=t_)
+    at(CLOTH, wt(1, 7), -22, dur=0.8)                                    # the telescope out of its case
+    bed(FLAG, wt(1, 0), SH[1], -32, lp=2500)                             # her sails flogging, far off
+    # ---- 2: the boat: oars, water on the planks; her hull looming; the stern creaking over us
+    bed(LAP, SH[1], SH[2], -17); bed(OCEAN, SH[1], SH[2], -21, off=20.0); bed(WIRES, SH[1], SH[2], -29, off=10.0)
+    k = 0
+    while SH[1] + 0.35 + k / 0.55 < SH[2] - 1.5:
+        t_ = SH[1] + 0.35 + k / 0.55; at(WOOD, t_, -23, pan=-0.4); at(WOOD, t_ + 0.04, -25, pan=0.4); at(SPLASH, t_ + 0.25, -26, dur=0.5); k += 1
+    bed(DECK, SH[1] + 4.0, SH[2], -24, swell=[0.2, 0.7, 1.0]); at(CREAK, SH[1] + 5.5, -24, dur=1.6, off=0.5); at(TIMBER, SH[1] + 7.5, -22, dur=2.4)
+    # ---- 3-8, 12: aboard (daylight): the ship alive round you, the deck ambience, timbers, rigging; inside, the same muffled
+    for a_, b_, inside in ((SH[2], SH[3], False), (SH[3], SH[4], False), (SH[4], SH[5], True), (SH[5], SH[6], True), (SH[6], SH[7], False), (SH[7], SH[9], True), (SH[11], VEND + 0.2, False)):
+        if inside:
+            bed(DECK, a_, b_, -30, lp=600, off=a_); bed(OCEAN, a_, b_, -30, lp=500, off=a_); bed(TIMBER, a_, b_, -24, off=a_ * 0.7)
+        else:
+            bed(DECK, a_, b_, -18, off=a_); bed(WIRES, a_, b_, -27, off=a_); bed(LAP2, a_, b_, -24, off=a_); bed(FLAG, a_, b_, -29, lp=3000, off=a_)
+    # 3: steps on the deck, the creak, the glass under your boot at the binnacle
+    for k in range(3): at(STEP if k % 2 else STEP2, SH[2] + 0.2 + 0.5 * k, -19)
+    at(TIMBER, wt(3, 5) - 0.2, -17, dur=2.4); at(CREAK, wt(3, 16), -23, dur=1.2); at(GLASS, wt(3, 28) - 0.15, -20, dur=1.2)
+    # 4: the hold below: water slopping round the barrels, a cask knocking; the rod
+    bed(SLOSH, SH[3], wt(4, 18), -18, lp=1800); at(CASK, SH[3] + 1.5, -22, dur=2.5); at(WOOD, SH[3] + 3.6, -24, lp=900); at(WOOD, SH[3] + 5.2, -26, lp=900)
+    at(LOWR, SH[3], -25, dur=wt(4, 18) - SH[3], mus=True)
+    # 5: the galley: water over the floor, the lantern swinging (its chain), a pot ticking against its hook
+    bed(SLOSH, SH[4], SH[5], -24, lp=1200, off=6.0); at(CHAIN, SH[4] + 0.8, -27, dur=2.0); at(CHAIN, SH[4] + 3.4, -28, dur=1.5)
+    for k in range(3): at(STEP if k % 2 else STEP2, SH[4] + 0.15 + 0.45 * k, -21)
+    # 6: the cabin: a heartbeat; a music box far off, slowed down (the child's); the lamp chain; the sword's ring on the reveal
+    at(HEART, SH[5] + 0.4, -22, dur=SH[6] - SH[5] - 0.4); at(MBOX, SH[5] + 1.0, -27, dur=5.5, lp=2500, mus=True, rate=0.8)
+    at(CHAIN, SH[5] + 2.5, -30, dur=1.5); at(SWORD, wt(6, 30) - 0.05, -23, dur=1.5)
+    # 7: the empty chocks: a gust, the slack lashing knocking
+    at(WIND, SH[6], -22, dur=1.8, off=6.0); at(WOOD, SH[6] + 0.4, -24); at(WOOD, SH[6] + 1.1, -27)
+    # 8-9: the desk, the slate, nothing; the sword on the table: the heartbeat again, the lamp, a long low breath of the hull
+    at(CHAIN, SH[7] + 1.0, -29, dur=1.8); at(HEART, wt(8, 0), -23, dur=SH[9] - wt(8, 0) - 0.4); at(TIMBER, wt(8, 20), -20, dur=2.6)
+    at(SWORD, SH[8] + 0.6, -26, dur=1.4, lp=4000)
+    # ---- 10-11: the night: the gale, rain, the hull labouring, the sails thrashing; oars; the line creaking taut; then the yawl alone, quieter, darker
+    bed(STORM, SH[9], SH[11] + 0.03, -14, off=33.0, swell=[0.6, 0.9, 1.0, 1.0, 0.8]); bed(RAIN, SH[9], SH[11] + 0.03, -19); bed(OCEAN, SH[9], SH[11], -16, off=40.0)
+    bed(FLAG, SH[9], SH[10], -22, lp=4000); at(CREAK, SH[9] + 2.0, -22, dur=1.5); at(TIMBER, SH[9] + 4.5, -20, dur=2.5)
+    k = 0
+    while SH[9] + 3.0 + k / 0.5 < SH[11] - 0.8:
+        t_ = SH[9] + 3.0 + k / 0.5; at(WOOD, t_, -27, pan=-0.3); at(SPLASH, t_ + 0.25, -28, dur=0.5); k += 1
+    at(WAIL, SH[10] - 1.0, -25, dur=4.0, mus=True)
+    # ---- 12: the stern, daylight again, quiet: the rope creaking on the taffrail, the sea; then nothing after the question
+    at(CREAK, SH[11] + 1.0, -25, dur=1.4, off=1.0); at(TIMBER, SH[11] + 3.5, -24, dur=2.4); at(HEART, SH[11] + 0.4, -25, dur=VEND - SH[11] - 0.6)
+    M.shape(VEND + 0.05, END + 0.5, -60, 0.15)
 elif name == 'boat':
     # Tanker hits the docked riverboat in New Orleans (one continuous shot). Tanker drone and its horn, bow wave rush, the dock crowd and
     # suitcase wheels, a riser into the hit (steel crunch, glass, splash), the dining room (dishes rattle, water pouring in, groans as she
@@ -6516,7 +6631,7 @@ def cut_sound(t, i=0):
         fold(t)
 
 
-for i in (range(1, len(B)) if name != 'flan3d' else []):
+for i in (range(1, len(B)) if name not in ('flan3d', 'celeste3d') else []):
     if name not in ('boat', 'glass', 'fork', 'egg', 'grape', 'fryer3d', 'pyr3d', 'rome3d', 'emu3d', 'peig3d', 'halifax3d', 'whale3d', 'maiden3d'): cut_sound(B[i], i)            # one-shot Shorts have no cuts
     k = 1
     while k * 3.5 < DUR[i] - 0.4:
@@ -6524,7 +6639,7 @@ for i in (range(1, len(B)) if name != 'flan3d' else []):
         k += 1
 
 rt = B[reveal] + DUR[reveal] * 0.6
-if name != 'flan3d': chime(rt, -19)                                    # brand chime, kept under the voice
-(M.shape if name != 'flan3d' else (lambda *a: None))(rt - 0.4, rt + 0.1, -4, 0.2)              # small dip before the reveal; the bed stays steady otherwise
+if name not in ('flan3d', 'celeste3d'): chime(rt, -19)                                    # brand chime, kept under the voice
+(M.shape if name not in ('flan3d', 'celeste3d') else (lambda *a: None))(rt - 0.4, rt + 0.1, -4, 0.2)              # small dip before the reveal; the bed stays steady otherwise
 M.finish(sys.argv[3], sys.argv[4])
 print('ok', name)
