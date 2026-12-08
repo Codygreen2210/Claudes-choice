@@ -1071,7 +1071,7 @@ ic(inst(PR_CHAIR, 'cchair1', Vector((SKY_X + 0.6, 0.95, CAB_FL + 0.06)), (R(0), 
 CHAIR_TIP = ic(inst(PR_CHAIR, 'cchair2', Vector((SKY_X + 1.3, -0.3, CAB_FL + 0.06 + 0.22)), (R(82), 0, R(70))))   # one chair knocked over
 F_CHALK = bpy.data.fonts.load(asset('NothingYouCouldDo-Regular.ttf')); F_INK = bpy.data.fonts.load(asset('CrimsonPro-Italic.ttf'))
 M_SLATE = noisy(mat('slate', (0.035, 0.04, 0.045), 0.7), 18.0, 0.25, 0.15); M_CHALK = mat('chalk', (0.75, 0.75, 0.72), 0.9)
-M_PAGE = noisy(mat('page', (0.72, 0.66, 0.52), 0.75), 30.0, 0.12, 0.05); M_INK = mat('ink', (0.03, 0.025, 0.04), 0.4)
+M_PAGE = noisy(mat('page', (0.42, 0.38, 0.3), 0.75), 30.0, 0.12, 0.05); M_INK = mat('ink', (0.03, 0.025, 0.04), 0.4)
 def words(nm_, txt, font, size, loc, rot, m_, parent=None, sp=1.0, align='LEFT'):
     cu = bpy.data.curves.new(nm_, 'FONT'); cu.body = txt; cu.font = font; cu.size = size; cu.space_line = sp; cu.align_x = align
     o = bpy.data.objects.new(nm_, cu); S.collection.objects.link(o); o.location = loc; o.rotation_euler = rot; o.data.materials.append(m_)
@@ -1116,8 +1116,22 @@ SEXT_CASE = open_case('sextcase', DESK + Vector((-0.25, 0.08, 0.025)), (0.34, 0.
 CHRON_CASE = open_case('chroncase', DESK + Vector((0.35, 0.06, 0.025)), (0.2, 0.2, 0.16), -100, _chron_hollow)
 for k in range(5): ic(box(f'chart{k}', (0.6 - 0.05 * k, 0.45, 0.002), DESK + Vector((0.0, 0.32, 0.03 + 0.002 * k)) + Vector((0.05 * k - 0.1, 0, 0)), M_PAGE, rot=(0, 0, R(8 * k - 10)))) if k < 1 else None
 # the sword drawn, laid on the table for the court's eyes (shot 8 only): the blade with dark stains (the court later found them not to be blood)
-SWORD_TBL = ic(inst(PR_SWORD, 'swordtbl', TBL + Vector((-0.1, 0.05, 0.03)), (R(90), 0, R(-12))))
-SWORD_TBL.hide_render = True
+SWORD_TBL = ic(inst(PR_SWORD, 'swordtbl', TBL + Vector((0.45, -0.22, 0.03)), (R(90), 0, R(-8))))
+SWORD_TBL_PARTS = [SWORD_TBL] + list(SWORD_TBL.children_recursive)
+def sword_axis():
+    """the drawn sword's two ends (world), from its meshes' points"""
+    pts = []
+    for o in SWORD_TBL.children_recursive:
+        if o.type == 'MESH': pts += [o.matrix_world @ Vector(c) for c in o.bound_box]
+    c = sum(pts, Vector()) / len(pts); A = np.array([p - c for p in pts]); ev = np.linalg.eigh(A.T @ A)[1][:, -1]; d = Vector(ev)
+    ts = [(p - c).dot(d) for p in pts]; return c + d * min(ts), c + d * max(ts)
+# stains on the blade (dark, dried; the court's tests later found they were not blood)
+M_STAIN = mat('stain', (0.09, 0.04, 0.025), 0.55)
+bpy.context.view_layer.update(); _sa, _sb = sword_axis(); _rst = np.random.RandomState(12)
+for k in range(6):
+    p = _sa.lerp(_sb, 0.32 + 0.07 * k + _rst.uniform(-0.02, 0.02)); o = prim('uv_sphere', f'stain{k}', M_STAIN, loc=p + Vector((0, 0, 0.004)), segments=12, ring_count=6, radius=1.0)
+    o.scale = (_rst.uniform(0.006, 0.014), _rst.uniform(0.004, 0.009), 0.0015); o.rotation_euler.z = math.atan2((_sb - _sa).y, (_sb - _sa).x); o.parent = SWORD_TBL; o.matrix_parent_inverse = SWORD_TBL.matrix_world.inverted()
+SWORD_TBL_PARTS = [SWORD_TBL] + list(SWORD_TBL.children_recursive)
 # the lamp: a brass oil lamp hanging from the beam over the table; it swings as she rolls (it is out)
 LAMP = empty('lamp', loc=(SKY_X + 0.7, 0.3, CAB_TOP - 0.15)); ic(LAMP)
 tube('lampchain', [(0, 0, 0), (0, 0, -0.4)], 0.005, M_BRASS, LAMP, seg=5)
@@ -1128,14 +1142,15 @@ for k in range(6):
     ic(box(f'cstep{k}', (0.24, 0.8, 0.04), (CAB_X1 - 0.3 - k * 0.22, 0, CAB_TOP - 0.25 - (k + 1) * (CAB_TOP - 0.25 - CAB_FL) / 7), M_PANEL))
 for sd in (-1, 1): ic(box(f'cstring{sd}', (1.5, 0.04, 0.2), (CAB_X1 - 0.85, sd * 0.42, (CAB_TOP + CAB_FL) / 2 - 0.1), M_PANEL, rot=(0, R(-36), 0)))
 CAB_FILL = light_at('cabfill', 'AREA', Vector((SKY_X, 0, CAB_TOP + 0.1)), Vector((SKY_X, 0, CAB_FL)), 70.0, (0.75, 0.8, 0.9), 1.3); ic(CAB_FILL)
+CAB_DESK = light_at('cabdesk', 'AREA', Vector((-7.3, -0.6, CAB_FL + 1.9)), Vector((-7.6, -1.75, CAB_FL + 0.8)), 25.0, (0.75, 0.8, 0.9), 0.8); ic(CAB_DESK)
 CAB_FILL2 = light_at('cabfill2', 'AREA', Vector((-7.0, 0.5, CAB_FL + 1.8)), Vector((-11.5, 0.8, CAB_FL + 0.5)), 22.0, (0.7, 0.76, 0.86), 1.0); ic(CAB_FILL2)
 for o in SHIP_OBJS:
     if o.parent is None: o.parent = SHIP
 SHIP_PARTS = [SHIP] + list(SHIP.children_recursive)
-INSIDE_LIGHTS = [HOLD_LT, GAL_FILL, GAL_WIN, CAB_FILL, CAB_FILL2]
+INSIDE_LIGHTS = [HOLD_LT, GAL_FILL, GAL_WIN, CAB_FILL, CAB_FILL2, CAB_DESK]
 for _l in INSIDE_LIGHTS: _l.visible_camera = False; _l.visible_glossy = False
 def inside(which):
-    HOLD_LT.hide_render = which != 'hold'; GAL_FILL.hide_render = GAL_WIN.hide_render = which != 'galley'; CAB_FILL.hide_render = CAB_FILL2.hide_render = which != 'cabin'
+    HOLD_LT.hide_render = which != 'hold'; GAL_FILL.hide_render = GAL_WIN.hide_render = which != 'galley'; CAB_FILL.hide_render = CAB_FILL2.hide_render = CAB_DESK.hide_render = which != 'cabin'
 
 # ================================================================ the Dei Gratia's boat: a clinker-built rowing boat. You sit in the bow; the
 # stem post, the gunwales, a thwart and a coil of rope are in the bottom of the frame.
@@ -1292,7 +1307,7 @@ def tow_frame(a_, b_, slack, t, on=True, n=30):
     _retube(TOW, pts, 0.025, 6)
 # fumes: pale vapour sheets curling up out of the open fore hatch (the alcohol-fumes theory) - transparent, drifting
 M_FUME = bpy.data.materials.new('fume'); M_FUME.use_nodes = True; _mnt = M_FUME.node_tree; _mnt.nodes.remove(_mnt.nodes['Principled BSDF'])
-_mtr = _mnt.nodes.new('ShaderNodeBsdfTransparent'); _mem = _mnt.nodes.new('ShaderNodeEmission'); _mem.inputs['Color'].default_value = (0.55, 0.62, 0.6, 1); _mem.inputs['Strength'].default_value = 0.4
+_mtr = _mnt.nodes.new('ShaderNodeBsdfTransparent'); _mem = _mnt.nodes.new('ShaderNodeEmission'); _mem.inputs['Color'].default_value = (0.55, 0.62, 0.6, 1); _mem.inputs['Strength'].default_value = 0.9
 _mn = tnoise(_mnt, coord(_mnt, 'UV'), 3.0, 6.0, 1.5); _muv = sepz(_mnt, coord(_mnt, 'UV'))
 _mal = math_(_mnt, 'MULTIPLY', math_(_mnt, 'MULTIPLY', ramp_v(_mnt, _mn, 0.45, 0.75), math_(_mnt, 'SINE', math_(_mnt, 'MULTIPLY', _muv.outputs['X'], math.pi))), math_(_mnt, 'SUBTRACT', 1.0, _muv.outputs['Y']))
 _mal = math_(_mnt, 'MULTIPLY', _mal, objattr(_mnt, 'fa'))
@@ -1388,7 +1403,7 @@ def frame(f):
     ship_set(t, 1.8 if night else 1.0, SHIP_HEAD)
     show(OURS_PARTS, k == 0); show(BOAT_PARTS, k in (1, 9, 10)); crew_frame(t, k in (9, 10)); fume_frame(t, 0.0); tow_frame((0, 0, 0), (0, 0, 1), 0, t, on=False)
     TRAIL_O.hide_render = night; show(FRAY, not night)
-    SCOPE.hide_render = True; RAIN.hide_render = True; SWORD_TBL.hide_render = k != 8
+    SCOPE.hide_render = True; RAIN.hide_render = True; show(SWORD_TBL_PARTS, k == 8)
     inside({3: 'hold', 4: 'galley', 5: 'cabin', 7: 'cabin', 8: 'cabin'}.get(k, ''))
     bpy.context.view_layer.update()
     sl = math.atan2(math.sin(SHIP.rotation_euler.x), math.cos(SHIP.rotation_euler.x))
@@ -1456,13 +1471,12 @@ def frame(f):
         tp = word_t(7, 14) - SH[7]
         tg = chain(cp, [(d0, 0, 0), (d1, tp - 0.6, tp + 0.5), (sl_, ts - 1.3, ts + 1.4), (sp(SKY_X + 1.3, -0.3, CAB_FL + 0.5), tn + 0.4, dur)], t, u)
         sea_at(cp.x, cp.y); look_h(cp, tg, lerp(24, 33, smooth(ts - 1.2, ts + 1.6, u)) - 7 * smooth(tn, dur, u), 3.2, t, 0.45, up=deck_up(0.25))
-    elif k == 8:                                                       # ---- 9: the sword drawn on the table: the stains (not blood)
+    elif k == 8:                                                       # ---- 9: the sword drawn on the table: the stains (not blood); the camera slides down the blade
         S.view_settings.exposure = 0.5
-        bpy.context.view_layer.update(); sw = SWORD_TBL.matrix_world
-        a_ = sw @ Vector((0, 0, 0)); kk = smooth(0.0, dur, u)
-        cp = sp(SKY_X - 0.65, -0.55, CAB_FL + 1.08).lerp(sp(SKY_X + 0.25, -0.5, CAB_FL + 1.02), kk)
-        tg = sp(SKY_X - 0.45, 0.02, TBL.z + 0.04).lerp(sp(SKY_X + 0.35, -0.08, TBL.z + 0.04), kk)
-        sea_at(cp.x, cp.y); look_h(cp, tg, 40, 2.4, t, 0.3, up=deck_up(0.2))
+        bpy.context.view_layer.update(); a_, b_ = sword_axis()
+        kk = smooth(0.0, dur, u); c_ = a_.lerp(b_, lerp(0.2, 0.8, kk)); side = (b_ - a_).cross(Vector((0, 0, 1))).normalized()
+        cp = c_ + side * 0.32 + Vector((0, 0, 0.3)) - (b_ - a_).normalized() * 0.12
+        sea_at(cp.x, cp.y); look_h(cp, c_ + (b_ - a_).normalized() * 0.08, 34, 2.2, t, 0.3, up=deck_up(0.2))
     elif k == 9:                                                       # ---- 10: the night: fumes from the hatch; the yawl alongside; it falls astern on its line
         S.view_settings.exposure = 0.0
         tf = word_t(10, 2) - SH[9]; tb = word_t(10, 10) - SH[9]
@@ -1484,13 +1498,13 @@ def frame(f):
         crew_frame(t, True, row=0.25)
         bow = BOAT.matrix_world @ Vector((BL / 2, 0.0, 0.9)); fwd = (BOAT.matrix_world.to_3x3() @ Vector((1, 0, 0))).normalized()
         tow_frame(bow, bow + fwd * 9.0 + Vector((0, 0, -1.0)), 0.9, t)
-        cp = BOAT.matrix_world @ Vector((-5.5, 1.8, 1.4)); cp.z = max(cp.z, 0.9)
-        tg = (BOAT.matrix_world @ Vector((1.0, 0.0, 0.7))).lerp(BOAT.matrix_world @ Vector((14.0, 0.0, 1.5)), smooth(0.0, dur, u) * 0.6)
+        bh = BOAT.rotation_euler.z; fw = Vector((math.cos(bh), math.sin(bh), 0)); sd_ = Vector((-math.sin(bh), math.cos(bh), 0))
+        cp = BOAT.location.copy(); cp.z = 0.0; cp = cp - fw * 6.5 + sd_ * 2.2 + Vector((0, 0, 1.3 + 0.25 * math.sin(t * 0.9)))
+        tg = (BOAT.location + fw * 1.0 + Vector((0, 0, 0.6))).lerp(BOAT.location + fw * 16.0 + Vector((0, 0, 1.2)), smooth(0.0, dur, u) * 0.6)
         look(cp + shake(t, 0.05, 5.0, 0.7), tg, 26, 12); sea_at(cp.x, cp.y)
         rain_frame(t, True)
     else:                                                              # ---- 12: the stern: the rope over the taffrail, trailing in the sea to its frayed end; then the empty sea
         cp = aboard(-14.5, -1.05).lerp(aboard(-14.75, -1.0, 1.66), smooth(0.0, 3.0, u))
-        rp = [TRAIL_O.matrix_world @ v.co for v in TRAIL_O.data.vertices[::6]]
         near = sp(SHIP_X0 - 0.6, -0.95, 0.3); end = sp(SHIP_X0 - 0.35 - 26.0, -0.95 - 1.3 - 1.3, 0.0)
         mid = sp(SHIP_X0 - 0.35 - 11.0, -2.3, 0.0); sky = sp(SHIP_X0 - 120.0, -12.0, 4.0)
         tr = word_t(12, 9) - SH[11]; tsn = word_t(12, 22) - SH[11]; tq = word_t(12, 26) - SH[11]

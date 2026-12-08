@@ -77,7 +77,7 @@ def frame(f):
     ship_set(t, 1.8 if night else 1.0, SHIP_HEAD)
     show(OURS_PARTS, k == 0); show(BOAT_PARTS, k in (1, 9, 10)); crew_frame(t, k in (9, 10)); fume_frame(t, 0.0); tow_frame((0, 0, 0), (0, 0, 1), 0, t, on=False)
     TRAIL_O.hide_render = night; show(FRAY, not night)
-    SCOPE.hide_render = True; RAIN.hide_render = True; SWORD_TBL.hide_render = k != 8
+    SCOPE.hide_render = True; RAIN.hide_render = True; show(SWORD_TBL_PARTS, k == 8)
     inside({3: 'hold', 4: 'galley', 5: 'cabin', 7: 'cabin', 8: 'cabin'}.get(k, ''))
     bpy.context.view_layer.update()
     sl = math.atan2(math.sin(SHIP.rotation_euler.x), math.cos(SHIP.rotation_euler.x))
@@ -145,13 +145,12 @@ def frame(f):
         tp = word_t(7, 14) - SH[7]
         tg = chain(cp, [(d0, 0, 0), (d1, tp - 0.6, tp + 0.5), (sl_, ts - 1.3, ts + 1.4), (sp(SKY_X + 1.3, -0.3, CAB_FL + 0.5), tn + 0.4, dur)], t, u)
         sea_at(cp.x, cp.y); look_h(cp, tg, lerp(24, 33, smooth(ts - 1.2, ts + 1.6, u)) - 7 * smooth(tn, dur, u), 3.2, t, 0.45, up=deck_up(0.25))
-    elif k == 8:                                                       # ---- 9: the sword drawn on the table: the stains (not blood)
+    elif k == 8:                                                       # ---- 9: the sword drawn on the table: the stains (not blood); the camera slides down the blade
         S.view_settings.exposure = 0.5
-        bpy.context.view_layer.update(); sw = SWORD_TBL.matrix_world
-        a_ = sw @ Vector((0, 0, 0)); kk = smooth(0.0, dur, u)
-        cp = sp(SKY_X - 0.65, -0.55, CAB_FL + 1.08).lerp(sp(SKY_X + 0.25, -0.5, CAB_FL + 1.02), kk)
-        tg = sp(SKY_X - 0.45, 0.02, TBL.z + 0.04).lerp(sp(SKY_X + 0.35, -0.08, TBL.z + 0.04), kk)
-        sea_at(cp.x, cp.y); look_h(cp, tg, 40, 2.4, t, 0.3, up=deck_up(0.2))
+        bpy.context.view_layer.update(); a_, b_ = sword_axis()
+        kk = smooth(0.0, dur, u); c_ = a_.lerp(b_, lerp(0.2, 0.8, kk)); side = (b_ - a_).cross(Vector((0, 0, 1))).normalized()
+        cp = c_ + side * 0.32 + Vector((0, 0, 0.3)) - (b_ - a_).normalized() * 0.12
+        sea_at(cp.x, cp.y); look_h(cp, c_ + (b_ - a_).normalized() * 0.08, 34, 2.2, t, 0.3, up=deck_up(0.2))
     elif k == 9:                                                       # ---- 10: the night: fumes from the hatch; the yawl alongside; it falls astern on its line
         S.view_settings.exposure = 0.0
         tf = word_t(10, 2) - SH[9]; tb = word_t(10, 10) - SH[9]
@@ -173,13 +172,13 @@ def frame(f):
         crew_frame(t, True, row=0.25)
         bow = BOAT.matrix_world @ Vector((BL / 2, 0.0, 0.9)); fwd = (BOAT.matrix_world.to_3x3() @ Vector((1, 0, 0))).normalized()
         tow_frame(bow, bow + fwd * 9.0 + Vector((0, 0, -1.0)), 0.9, t)
-        cp = BOAT.matrix_world @ Vector((-5.5, 1.8, 1.4)); cp.z = max(cp.z, 0.9)
-        tg = (BOAT.matrix_world @ Vector((1.0, 0.0, 0.7))).lerp(BOAT.matrix_world @ Vector((14.0, 0.0, 1.5)), smooth(0.0, dur, u) * 0.6)
+        bh = BOAT.rotation_euler.z; fw = Vector((math.cos(bh), math.sin(bh), 0)); sd_ = Vector((-math.sin(bh), math.cos(bh), 0))
+        cp = BOAT.location.copy(); cp.z = 0.0; cp = cp - fw * 6.5 + sd_ * 2.2 + Vector((0, 0, 1.3 + 0.25 * math.sin(t * 0.9)))
+        tg = (BOAT.location + fw * 1.0 + Vector((0, 0, 0.6))).lerp(BOAT.location + fw * 16.0 + Vector((0, 0, 1.2)), smooth(0.0, dur, u) * 0.6)
         look(cp + shake(t, 0.05, 5.0, 0.7), tg, 26, 12); sea_at(cp.x, cp.y)
         rain_frame(t, True)
     else:                                                              # ---- 12: the stern: the rope over the taffrail, trailing in the sea to its frayed end; then the empty sea
         cp = aboard(-14.5, -1.05).lerp(aboard(-14.75, -1.0, 1.66), smooth(0.0, 3.0, u))
-        rp = [TRAIL_O.matrix_world @ v.co for v in TRAIL_O.data.vertices[::6]]
         near = sp(SHIP_X0 - 0.6, -0.95, 0.3); end = sp(SHIP_X0 - 0.35 - 26.0, -0.95 - 1.3 - 1.3, 0.0)
         mid = sp(SHIP_X0 - 0.35 - 11.0, -2.3, 0.0); sky = sp(SHIP_X0 - 120.0, -12.0, 4.0)
         tr = word_t(12, 9) - SH[11]; tsn = word_t(12, 22) - SH[11]; tq = word_t(12, 26) - SH[11]

@@ -154,7 +154,7 @@ def tow_frame(a_, b_, slack, t, on=True, n=30):
     _retube(TOW, pts, 0.025, 6)
 # fumes: pale vapour sheets curling up out of the open fore hatch (the alcohol-fumes theory) - transparent, drifting
 M_FUME = bpy.data.materials.new('fume'); M_FUME.use_nodes = True; _mnt = M_FUME.node_tree; _mnt.nodes.remove(_mnt.nodes['Principled BSDF'])
-_mtr = _mnt.nodes.new('ShaderNodeBsdfTransparent'); _mem = _mnt.nodes.new('ShaderNodeEmission'); _mem.inputs['Color'].default_value = (0.55, 0.62, 0.6, 1); _mem.inputs['Strength'].default_value = 0.4
+_mtr = _mnt.nodes.new('ShaderNodeBsdfTransparent'); _mem = _mnt.nodes.new('ShaderNodeEmission'); _mem.inputs['Color'].default_value = (0.55, 0.62, 0.6, 1); _mem.inputs['Strength'].default_value = 0.9
 _mn = tnoise(_mnt, coord(_mnt, 'UV'), 3.0, 6.0, 1.5); _muv = sepz(_mnt, coord(_mnt, 'UV'))
 _mal = math_(_mnt, 'MULTIPLY', math_(_mnt, 'MULTIPLY', ramp_v(_mnt, _mn, 0.45, 0.75), math_(_mnt, 'SINE', math_(_mnt, 'MULTIPLY', _muv.outputs['X'], math.pi))), math_(_mnt, 'SUBTRACT', 1.0, _muv.outputs['Y']))
 _mal = math_(_mnt, 'MULTIPLY', _mal, objattr(_mnt, 'fa'))
