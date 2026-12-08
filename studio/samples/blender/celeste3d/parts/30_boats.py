@@ -79,13 +79,12 @@ ours(spar('obowsprit', Vector((5.2, 0, 2.3)), Vector((14.0, 0, 4.4)), 0.22, 0.15
 ours(tube('obsp', [Vector((5.4, 0, 2.15)), Vector((14.0, 0, 3.3))], lambda s: lerp(0.22, 0.15, s), M_SPAR, seg=14))
 ours(tube('ostay', [Vector((13.5, 0, 3.25)), Vector((-2.0, 0, 30.0))], 0.03, M_TAR, seg=6))
 ours(tube('ostay2', [Vector((9.0, 0, 3.2)), Vector((-2.5, 0, 26.0))], 0.026, M_TAR, seg=6))
-ours(box('owindlass', (0.5, 2.4, 0.5), (3.3, 0, 1.45), M_WOODP, bv=0.04))
 _cv2 = []
 for k in range(150):
     a_ = k / 150 * 2 * math.pi * 4; r_ = 0.2 + 0.014 * (k // 38); _cv2.append(Vector((1.8 + r_ * math.cos(a_), -0.9 + r_ * math.sin(a_), 1.2 + 0.016 * (k // 38))))
 ours(tube('ocoil', _cv2, 0.017, M_ROPE, seg=6))
 OURS_PARTS = [OURS] + list(OURS.children_recursive)
-OURS_EYE = Vector((-1.6, -0.55, 2.85))
+OURS_EYE = Vector((-1.2, -1.9, 2.85))
 def ours_set(p, heading, t):
     OURS.location = Vector((p.x, p.y, 0.35 * math.sin(t * 0.95) + 0.12 * math.sin(t * 2.1 + 0.6)))
     OURS.rotation_euler = (R(4.5) * math.sin(t * 0.7 + 1.2), R(3.0) * math.sin(t * 0.95 + 0.3), heading)

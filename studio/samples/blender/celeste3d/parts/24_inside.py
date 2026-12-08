@@ -58,7 +58,7 @@ ig(box('stovetop', (0.8, 1.0, 0.04), STOVE_C + Vector((0, 0, 0.74)), M_CAST))
 for k in range(2): ig(lathe(f'stovering{k}', [(0.0, 0.0), (0.13, 0.0), (0.13, 0.015), (0.0, 0.015)], 20, M_CAST, None, loc=STOVE_C + Vector((-0.05, -0.2 + 0.4 * k, 0.76))))
 ig(box('stoverail', (0.03, 1.0, 0.03), STOVE_C + Vector((-0.42, 0, 0.82)), M_BRASS))
 ig(box('stovedoor', (0.02, 0.4, 0.3), STOVE_C + Vector((-0.38, -0.2, 0.32)), M_CAST))
-ig(tube('stovepipein', [STOVE_C + Vector((-0.1, 0.0, 0.74)), Vector((5.4, 0.6, FH_Z0 + FH_H))], 0.1, M_RUST, seg=12))
+ig(tube('stovepipein', [Vector((5.6, 0.6, STOVE_C.z + 0.74)), Vector((5.6, 0.6, FH_Z0 + FH_H))], 0.07, M_RUST, seg=12))
 PR_POT = proto('ph:brass_pot_01', height=0.22); PR_PLATE = proto('ph:carved_wooden_plate', height=0.03); PR_TEA = proto('ph:tea_set_01', height=0.16)
 PR_CRATE = proto('ph:wooden_crate_01', height=0.5); PR_LANT = proto('ph:wooden_lantern_01', height=0.32); PR_BUCK = proto('ph:wooden_bucket_02', height=0.3)
 SHELF_Y = FH_HW - FH_T - 0.17
@@ -150,7 +150,7 @@ mesh('toyhull', [(-0.14, 0, 0.0), (0.16, 0, 0.0), (-0.14, 0.05, 0.06), (0.16, 0.
 tube('toymast', [(0.0, 0.0, 0.05), (0.0, 0.0, 0.25)], 0.006, M_DWOOD, TOYB, seg=5)
 # the melodeon (a small reed organ) against the starboard side: case, lid open on the keys, pedals
 MEL = empty('melodeon', loc=(-11.3, -(CAB_HW - CAB_T - 0.3), CAB_FL + 0.06)); ic(MEL); MEL.rotation_euler = (0, 0, R(180))
-M_ROSE = pbr('ph:dark_wood', 2.5, 'rosewood', tint=(0.55, 0.3, 0.22), bump=0.4, boxp=True); bsdf(M_ROSE).inputs['Coat Weight'].default_value = 0.5
+M_ROSE = pbr('ph:dark_wood', 2.5, 'rosewood', tint=(0.5, 0.36, 0.28), bump=0.4, boxp=True, sat=0.6); bsdf(M_ROSE).inputs['Coat Weight'].default_value = 0.5
 box('melcase', (1.05, 0.45, 0.32), (0, 0, 0.72), M_ROSE, parent=MEL, bv=0.02)
 for sd in (-1, 1): box(f'melleg{sd}', (0.06, 0.4, 0.58), (sd * 0.46, 0.0, 0.29), M_ROSE, parent=MEL)
 box('melpedals', (0.6, 0.22, 0.05), (0, -0.12, 0.08), M_ROSE, parent=MEL, rot=(R(-20), 0, 0))
@@ -170,7 +170,7 @@ ic(box('ctable', (1.8, 0.95, 0.05), TBL, M_PANEL, bv=0.01))
 for k in range(2): ic(box(f'ctablefid{k}', (1.8, 0.02, 0.04), TBL + Vector((0, -0.47 + 0.94 * k, 0.04)), M_PANEL))
 ic(box('ctableleg', (0.14, 0.14, 0.72), TBL + Vector((0, 0, -0.37)), M_PANEL))
 PR_CHAIR = proto('ph:painted_wooden_chair_01', height=0.9)
-ic(inst(PR_CHAIR, 'cchair0', Vector((SKY_X - 0.4, -0.85, CAB_FL + 0.06)), (0, 0, R(5))))
+ic(inst(PR_CHAIR, 'cchair0', Vector((SKY_X - 0.4, 0.85, CAB_FL + 0.06)), (0, 0, R(185))))
 ic(inst(PR_CHAIR, 'cchair1', Vector((SKY_X + 0.6, 0.95, CAB_FL + 0.06)), (R(0), 0, R(200))))
 CHAIR_TIP = ic(inst(PR_CHAIR, 'cchair2', Vector((SKY_X + 1.3, -0.3, CAB_FL + 0.06 + 0.22)), (R(82), 0, R(70))))   # one chair knocked over
 F_CHALK = bpy.data.fonts.load(asset('NothingYouCouldDo-Regular.ttf')); F_INK = bpy.data.fonts.load(asset('CrimsonPro-Italic.ttf'))
@@ -246,12 +246,13 @@ for k in range(6):
     ic(box(f'cstep{k}', (0.24, 0.8, 0.04), (CAB_X1 - 0.3 - k * 0.22, 0, CAB_TOP - 0.25 - (k + 1) * (CAB_TOP - 0.25 - CAB_FL) / 7), M_PANEL))
 for sd in (-1, 1): ic(box(f'cstring{sd}', (1.5, 0.04, 0.2), (CAB_X1 - 0.85, sd * 0.42, (CAB_TOP + CAB_FL) / 2 - 0.1), M_PANEL, rot=(0, R(-36), 0)))
 CAB_FILL = light_at('cabfill', 'AREA', Vector((SKY_X, 0, CAB_TOP + 0.1)), Vector((SKY_X, 0, CAB_FL)), 70.0, (0.75, 0.8, 0.9), 1.3); ic(CAB_FILL)
+CAB_BUNK = light_at('cabbunk', 'AREA', Vector((-11.0, 0.1, CAB_FL + 0.35)), Vector((-11.4, 1.3, CAB_FL + 0.05)), 12.0, (0.75, 0.8, 0.9), 0.4); ic(CAB_BUNK)
 CAB_DESK = light_at('cabdesk', 'AREA', Vector((-7.3, -0.6, CAB_FL + 1.9)), Vector((-7.6, -1.75, CAB_FL + 0.8)), 25.0, (0.75, 0.8, 0.9), 0.8); ic(CAB_DESK)
 CAB_FILL2 = light_at('cabfill2', 'AREA', Vector((-7.0, 0.5, CAB_FL + 1.8)), Vector((-11.5, 0.8, CAB_FL + 0.5)), 22.0, (0.7, 0.76, 0.86), 1.0); ic(CAB_FILL2)
 for o in SHIP_OBJS:
     if o.parent is None: o.parent = SHIP
 SHIP_PARTS = [SHIP] + list(SHIP.children_recursive)
-INSIDE_LIGHTS = [HOLD_LT, GAL_FILL, GAL_WIN, CAB_FILL, CAB_FILL2, CAB_DESK]
+INSIDE_LIGHTS = [HOLD_LT, GAL_FILL, GAL_WIN, CAB_FILL, CAB_FILL2, CAB_DESK, CAB_BUNK]
 for _l in INSIDE_LIGHTS: _l.visible_camera = False; _l.visible_glossy = False
 def inside(which):
-    HOLD_LT.hide_render = which != 'hold'; GAL_FILL.hide_render = GAL_WIN.hide_render = which != 'galley'; CAB_FILL.hide_render = CAB_FILL2.hide_render = CAB_DESK.hide_render = which != 'cabin'
+    HOLD_LT.hide_render = which != 'hold'; GAL_FILL.hide_render = GAL_WIN.hide_render = which != 'galley'; CAB_FILL.hide_render = CAB_FILL2.hide_render = CAB_DESK.hide_render = CAB_BUNK.hide_render = which != 'cabin'
