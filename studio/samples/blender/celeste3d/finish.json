@@ -1,0 +1,37 @@
+{
+ "hook": "FLANNAN ISLES, SCOTLAND, 1900",
+ "hookEnd": false,
+ "layout": {
+  "hookY": 330,
+  "hookSize": 58,
+  "labelY": 410,
+  "labelScale": 0.9,
+  "subY": 880
+ },
+ "readouts": [],
+ "labels": [],
+ "cap": {
+  "size": 66,
+  "y": 1190,
+  "stroke": 9,
+  "case": "asis",
+  "x": 540,
+  "maxW": 900,
+  "hot": [
+   "wrong.",
+   "wind.",
+   "dark",
+   "alone.",
+   "gone.",
+   "coat",
+   "nothing.",
+   "twisted,",
+   "torn",
+   "wave",
+   "ghost",
+   "missing.",
+   "coat?"
+  ]
+ },
+ "subButton": false
+}
