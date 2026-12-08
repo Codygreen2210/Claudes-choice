@@ -969,20 +969,22 @@ for k, (x, y, rz, zz) in enumerate(((4.4, 1.25, 90, 0.0), (4.95, 1.25, 86, 0.0))
     ig(inst(PR_CRATE, f'gcrate{k}', Vector((x, y, FH_FLOOR + zz)), (0, 0, R(rz)), 0.8))
 ig(inst(PR_BARREL, 'gcask', Vector((5.0, -1.25, FH_FLOOR + 0.3)), (R(90), 0, 0), 0.85))
 ig(inst(PR_BARREL, 'gcask2', Vector((5.65, -1.3, FH_FLOOR)), (0, 0, R(15)), 0.85))
-M_SACK = pbr('ph:hessian_230', 2.0, 'sack', tint=(0.75, 0.68, 0.55), bump=1.0, boxp=True)
-for k, (x, y) in enumerate(((4.35, 0.45), (4.4, -0.05))):
-    sk = ig(prim('uv_sphere', f'gsack{k}', M_SACK, loc=(x, y, FH_FLOOR + 0.28), segments=16, ring_count=10, radius=1.0)); sk.scale = (0.25, 0.22, 0.3); subsurf(sk, 1)
+M_SACK = pbr('ph:hessian_230', 2.0, 'sack', tint=(0.5, 0.45, 0.36), bump=1.0, boxp=True, sat=0.7)
+for k, (x, y, rz) in enumerate(((4.35, 0.5, 10), (4.42, 0.02, -15))):                 # flour and bread sacks, slumped against the partition
+    sk = ig(box(f'gsack{k}', (0.34, 0.42, 0.55), (x, y, FH_FLOOR + 0.27), M_SACK, rot=(R(6), R(-8), R(rz)))); subsurf(sk, 2)
+    sk.data.vertices[0].co.z -= 0.05; sk.modifiers.new('tw', 'SIMPLE_DEFORM').deform_method = 'TAPER'; sk.modifiers['tw'].factor = -0.35
 GLANT = ig(inst(PR_LANT, 'glant', Vector((5.0, 0.0, FH_FLOOR + 1.45))))
 M_GWAT = mat('galleywater', (0.02, 0.022, 0.02), 0.04, ior=1.33); haze(M_GWAT)
 _gnt = M_GWAT.node_tree; _gbm = _gnt.nodes.new('ShaderNodeBump'); _gbm.inputs['Strength'].default_value = 0.2
 _gnt.links.new(tnoise(_gnt, coord(_gnt, 'Object'), 4.0, 4.0, 0.0), _gbm.inputs['Height']); _gnt.links.new(_gbm.outputs['Normal'], bsdf(M_GWAT).inputs['Normal'])
 GALW = ig(_water_grid('galwater', GX0 + 0.02, GX1 - 0.02, -FH_HW + FH_T + 0.02, FH_HW - FH_T - 0.02, 18, 16, M_GWAT))
 _GW0 = np.array([v.co[:] for v in GALW.data.vertices])
-GAL_FILL = light_at('galfill', 'AREA', Vector((4.5, -1.2, FH_FLOOR + 1.7)), Vector((5.6, 0.8, FH_FLOOR + 0.6)), 14.0, (0.75, 0.8, 0.9), 1.0); ig(GAL_FILL)
+GAL_FILL = light_at('galfill', 'AREA', Vector((4.6, -1.2, FH_FLOOR + 1.8)), Vector((5.6, 0.8, FH_FLOOR + 0.6)), 45.0, (0.75, 0.8, 0.9), 1.0); ig(GAL_FILL)
+GAL_WIN = light_at('galwin', 'AREA', Vector((5.7, -1.95, FH_FLOOR + 1.35)), Vector((5.6, 1.0, FH_FLOOR + 0.8)), 30.0, (0.78, 0.84, 0.92), 0.5); ig(GAL_WIN)
 
 # ---- the aft cabin: the captain's bunk aft to port, his daughter's things, the melodeon, the sword under the bunk; the table under the skylight with
 # the log slate and the log book; the chart desk with the empty instrument cases; a lamp swinging from the beam
-M_PANEL = pbr('ph:dark_wood', 1.8, 'panel', tint=(0.75, 0.62, 0.5), bump=0.6, boxp=True)
+M_PANEL = pbr('ph:dark_wood', 1.8, 'panel', tint=(0.7, 0.62, 0.55), bump=0.6, boxp=True, sat=0.55)
 M_CFLOOR = pbr('ph:old_wood_floor', 0.8, 'cabfloor', tint=(0.55, 0.5, 0.45), bump=0.8)
 M_BLANK = pbr('ph:wool_boucle', 3.0, 'blanket', tint=(0.35, 0.32, 0.3), bump=0.8)
 M_SHEET = noisy(mat('sheet', (0.55, 0.53, 0.48), 0.85, sheen=0.4), 30.0, 0.15, 0.05)
@@ -1125,15 +1127,15 @@ lathe('lampchim', [(0.035, -0.26), (0.04, -0.32), (0.055, -0.36), (0.04, -0.4), 
 for k in range(6):
     ic(box(f'cstep{k}', (0.24, 0.8, 0.04), (CAB_X1 - 0.3 - k * 0.22, 0, CAB_TOP - 0.25 - (k + 1) * (CAB_TOP - 0.25 - CAB_FL) / 7), M_PANEL))
 for sd in (-1, 1): ic(box(f'cstring{sd}', (1.5, 0.04, 0.2), (CAB_X1 - 0.85, sd * 0.42, (CAB_TOP + CAB_FL) / 2 - 0.1), M_PANEL, rot=(0, R(-36), 0)))
-CAB_FILL = light_at('cabfill', 'AREA', Vector((SKY_X, 0, CAB_TOP + 0.1)), Vector((SKY_X, 0, CAB_FL)), 30.0, (0.75, 0.8, 0.9), 1.3); ic(CAB_FILL)
-CAB_FILL2 = light_at('cabfill2', 'AREA', Vector((-7.0, 0.5, CAB_FL + 1.8)), Vector((-11.5, 0.8, CAB_FL + 0.5)), 6.0, (0.7, 0.76, 0.86), 1.0); ic(CAB_FILL2)
+CAB_FILL = light_at('cabfill', 'AREA', Vector((SKY_X, 0, CAB_TOP + 0.1)), Vector((SKY_X, 0, CAB_FL)), 70.0, (0.75, 0.8, 0.9), 1.3); ic(CAB_FILL)
+CAB_FILL2 = light_at('cabfill2', 'AREA', Vector((-7.0, 0.5, CAB_FL + 1.8)), Vector((-11.5, 0.8, CAB_FL + 0.5)), 22.0, (0.7, 0.76, 0.86), 1.0); ic(CAB_FILL2)
 for o in SHIP_OBJS:
     if o.parent is None: o.parent = SHIP
 SHIP_PARTS = [SHIP] + list(SHIP.children_recursive)
-INSIDE_LIGHTS = [HOLD_LT, GAL_FILL, CAB_FILL, CAB_FILL2]
+INSIDE_LIGHTS = [HOLD_LT, GAL_FILL, GAL_WIN, CAB_FILL, CAB_FILL2]
 for _l in INSIDE_LIGHTS: _l.visible_camera = False; _l.visible_glossy = False
 def inside(which):
-    HOLD_LT.hide_render = which != 'hold'; GAL_FILL.hide_render = which != 'galley'; CAB_FILL.hide_render = CAB_FILL2.hide_render = which != 'cabin'
+    HOLD_LT.hide_render = which != 'hold'; GAL_FILL.hide_render = GAL_WIN.hide_render = which != 'galley'; CAB_FILL.hide_render = CAB_FILL2.hide_render = which != 'cabin'
 
 # ================================================================ the Dei Gratia's boat: a clinker-built rowing boat. You sit in the bow; the
 # stem post, the gunwales, a thwart and a coil of rope are in the bottom of the frame.
@@ -1436,7 +1438,7 @@ def frame(f):
         sea_at(cp.x, cp.y); look_h(cp, tg, 20, 4.0, t, 0.6, up=deck_up(0.3))
     elif k == 5:                                                       # ---- 6: the captain's cabin: the bunk with the small hollow; her dress, her doll; the organ; the sword
         S.view_settings.exposure = 0.45
-        cp = sp(-8.1, -0.55, CAB_FL + 1.56).lerp(sp(-9.2, -0.25, CAB_FL + 1.5), smooth(0.0, dur, u))
+        cp = sp(-8.4, -1.15, CAB_FL + 1.55).lerp(sp(-9.8, -1.0, CAB_FL + 1.45), smooth(0.0, dur, u))
         a0 = sp(DENT[0], DENT[1], BK_Z + 0.2); a1 = sp(BK_X1 - 0.6, BK_Y0, BK_Z + 0.25); a2 = sp(-10.3, 0.95, CAB_FL + 0.2)
         a3 = sp(-11.3, -(CAB_HW - CAB_T - 0.35), CAB_FL + 0.85); a4 = SWORD_BED.matrix_world.translation + Vector((0, 0, 0.02))
         t1 = word_t(6, 13) - SH[5]; t2 = word_t(6, 16) - SH[5]; t3 = word_t(6, 22) - SH[5]; t4 = word_t(6, 26) - SH[5]

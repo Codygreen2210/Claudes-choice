@@ -127,7 +127,7 @@ def frame(f):
         sea_at(cp.x, cp.y); look_h(cp, tg, 20, 4.0, t, 0.6, up=deck_up(0.3))
     elif k == 5:                                                       # ---- 6: the captain's cabin: the bunk with the small hollow; her dress, her doll; the organ; the sword
         S.view_settings.exposure = 0.45
-        cp = sp(-8.1, -0.55, CAB_FL + 1.56).lerp(sp(-9.2, -0.25, CAB_FL + 1.5), smooth(0.0, dur, u))
+        cp = sp(-8.4, -1.15, CAB_FL + 1.55).lerp(sp(-9.8, -1.0, CAB_FL + 1.45), smooth(0.0, dur, u))
         a0 = sp(DENT[0], DENT[1], BK_Z + 0.2); a1 = sp(BK_X1 - 0.6, BK_Y0, BK_Z + 0.25); a2 = sp(-10.3, 0.95, CAB_FL + 0.2)
         a3 = sp(-11.3, -(CAB_HW - CAB_T - 0.35), CAB_FL + 0.85); a4 = SWORD_BED.matrix_world.translation + Vector((0, 0, 0.02))
         t1 = word_t(6, 13) - SH[5]; t2 = word_t(6, 16) - SH[5]; t3 = word_t(6, 22) - SH[5]; t4 = word_t(6, 26) - SH[5]
