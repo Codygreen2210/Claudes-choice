@@ -1045,7 +1045,7 @@ TOYB = empty('toyboat', loc=(-10.55, 1.25, CAB_FL + 0.06)); ic(TOYB); TOYB.rotat
 mesh('toyhull', [(-0.14, 0, 0.0), (0.16, 0, 0.0), (-0.14, 0.05, 0.06), (0.16, 0.0, 0.07), (-0.14, -0.05, 0.06)], [(0, 1, 3, 2), (0, 4, 3, 1), (0, 2, 4), (2, 3, 4)], M_BLOCK[3], TOYB, smooth_=False)
 tube('toymast', [(0.0, 0.0, 0.05), (0.0, 0.0, 0.25)], 0.006, M_DWOOD, TOYB, seg=5)
 # the melodeon (a small reed organ) against the starboard side: case, lid open on the keys, pedals
-MEL = empty('melodeon', loc=(-11.3, -(CAB_HW - CAB_T - 0.3), CAB_FL + 0.06)); ic(MEL); MEL.rotation_euler = (0, 0, R(180))
+MEL = empty('melodeon', loc=(CAB_X0 + CAB_T + 0.3, -0.35, CAB_FL + 0.06)); ic(MEL); MEL.rotation_euler = (0, 0, R(90))   # against the aft bulkhead, beside the bunk
 M_ROSE = pbr('ph:dark_wood', 2.5, 'rosewood', tint=(0.5, 0.36, 0.28), bump=0.4, boxp=True, sat=0.6); bsdf(M_ROSE).inputs['Coat Weight'].default_value = 0.5
 box('melcase', (1.05, 0.45, 0.32), (0, 0, 0.72), M_ROSE, parent=MEL, bv=0.02)
 for sd in (-1, 1): box(f'melleg{sd}', (0.06, 0.4, 0.58), (sd * 0.46, 0.0, 0.29), M_ROSE, parent=MEL)
@@ -1437,22 +1437,28 @@ def frame(f):
         S.view_settings.exposure = 0.45
         cp = sp(-8.6, -1.05, CAB_FL + 1.55).lerp(sp(-10.75, -0.75, CAB_FL + 1.35), smooth(0.0, dur, u))
         a0 = sp(DENT[0], DENT[1], BK_Z + 0.2); a1 = sp(BK_X1 - 0.6, BK_Y0, BK_Z + 0.25); a2 = sp(-10.3, 0.95, CAB_FL + 0.2)
-        a3 = sp(-11.3, -(CAB_HW - CAB_T - 0.35), CAB_FL + 0.85); a4 = SWORD_BED.matrix_world.translation + Vector((0, 0, 0.02))
-        t1 = word_t(6, 13) - SH[5]; t2 = word_t(6, 16) - SH[5]; t3 = word_t(6, 21) - SH[5]; t4 = word_t(6, 25) - SH[5]
-        tg = chain(cp, [(a0, 0, 0), (a1, t1 - 0.4, t1 + 0.4), (a2, t2 - 0.2, t2 + 0.6), (a3, t3 - 0.6, t3 + 0.3), (a4, t4 - 0.1, t4 + 0.9)], t, u)
+        a3 = MEL.matrix_world @ Vector((0, 0, 0.85)); a4 = SWORD_BED.matrix_world.translation + Vector((0, 0, 0.02))
+        t1 = word_t(6, 13) - SH[5]; t2 = word_t(6, 16) - SH[5]; t3 = word_t(6, 20) - SH[5]; t4 = word_t(6, 25) - SH[5]
+        tg = chain(cp, [(a0, 0, 0), (a1, t1 - 0.4, t1 + 0.4), (a2, t2 - 0.2, t2 + 0.6), (a3, t3 - 0.9, t3 + 0.5), (a4, t4 - 0.3, t4 + 1.0)], t, u)
         sea_at(cp.x, cp.y); look_h(cp, tg, lerp(22, 32, smooth(t4 - 0.1, t4 + 1.2, u)), 3.5, t, 0.5, up=deck_up(0.25))
     elif k == 6:                                                       # ---- 7: the main hatch: the empty chocks where the yawl sat, its lashings slack
         cp = aboard(MAIN_H[0] - 0.9, -2.45).lerp(aboard(MAIN_H[0] - 0.7, -2.2), smooth(0.0, dur, u))
         sea_at(cp.x, cp.y); look_h(cp, sp(MAIN_H[0], 0.25, MAIN_TOP + 0.25), 22, 6, t, 0.7, up=deck_up())
-    elif k == 7:                                                       # ---- 8: the chart desk: the open, empty instrument cases; then the slate on the table; then nothing
+    elif k == 7:                                                       # ---- 8: the chart desk: the open, empty instrument cases; (cut) the slate on the table; then nothing
         S.view_settings.exposure = 0.45
-        ts = word_t(8, 2) - SH[7]; tn = word_t(8, 17) - SH[7]
-        cA = sp(-7.35, -0.85, CAB_FL + 1.5); cB = sp(-9.55, -0.55, CAB_FL + 1.22); cC = sp(-9.1, -0.95, CAB_FL + 1.55)
-        cp = cA.lerp(cB, smooth(ts - 1.2, ts + 1.6, u)).lerp(cC, smooth(tn - 0.3, dur, u))
-        d0 = sp(DESK.x + 0.05, DESK.y + 0.05, DESK.z + 0.02); d1 = sp(DESK.x, DESK.y - 0.2, DESK.z + 0.35); sl_ = SLATE.matrix_world.translation
-        tp = word_t(7, 14) - SH[7]
-        tg = chain(cp, [(d0, 0, 0), (d1, tp - 0.6, tp + 0.5), (sl_, ts - 1.3, ts + 1.4), (sp(SKY_X + 1.3, -0.3, CAB_FL + 0.5), tn + 0.4, dur)], t, u)
-        sea_at(cp.x, cp.y); look_h(cp, tg, lerp(24, 33, smooth(ts - 1.2, ts + 1.6, u)) - 7 * smooth(tn, dur, u), 3.2, t, 0.45, up=deck_up(0.25))
+        TS = B[8] - 0.05
+        if t < TS:
+            cp = sp(-7.35, -0.85, CAB_FL + 1.5).lerp(sp(-7.45, -0.95, CAB_FL + 1.42), smooth(0.0, TS - SH[7], u))
+            d0 = sp(DESK.x + 0.05, DESK.y + 0.05, DESK.z + 0.02); d1 = sp(DESK.x, DESK.y - 0.2, DESK.z + 0.35)
+            tp = word_t(7, 14) - SH[7]
+            tg = chain(cp, [(d0, 0, 0), (d1, tp - 0.6, tp + 0.6)], t, u)
+            sea_at(cp.x, cp.y); look_h(cp, tg, 26, 3.2, t, 0.45, up=deck_up(0.25))
+        else:
+            u2 = t - TS; d2 = SH[8] - TS; tn = word_t(8, 17) - TS
+            cp = sp(-9.35, -0.75, CAB_FL + 1.32).lerp(sp(-9.6, -0.5, CAB_FL + 1.16), smooth(0.0, tn, u2)).lerp(sp(-9.1, -0.95, CAB_FL + 1.5), smooth(tn - 0.3, d2, u2))
+            sl_ = SLATE.matrix_world.translation
+            tg = chain(cp, [(sl_, 0, 0), (sp(SKY_X + 1.3, -0.3, CAB_FL + 0.5), tn + 0.4, d2)], t, u2)
+            sea_at(cp.x, cp.y); look_h(cp, tg, lerp(30, 36, smooth(0.0, tn, u2)) - 8 * smooth(tn, d2, u2), 3.2, t, 0.45, up=deck_up(0.25))
     elif k == 8:                                                       # ---- 9: the sword drawn on the table: the stains (not blood); the camera slides down the blade
         S.view_settings.exposure = 0.5
         bpy.context.view_layer.update(); a_, b_ = sword_axis()

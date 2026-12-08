@@ -148,7 +148,7 @@ TOYB = empty('toyboat', loc=(-10.55, 1.25, CAB_FL + 0.06)); ic(TOYB); TOYB.rotat
 mesh('toyhull', [(-0.14, 0, 0.0), (0.16, 0, 0.0), (-0.14, 0.05, 0.06), (0.16, 0.0, 0.07), (-0.14, -0.05, 0.06)], [(0, 1, 3, 2), (0, 4, 3, 1), (0, 2, 4), (2, 3, 4)], M_BLOCK[3], TOYB, smooth_=False)
 tube('toymast', [(0.0, 0.0, 0.05), (0.0, 0.0, 0.25)], 0.006, M_DWOOD, TOYB, seg=5)
 # the melodeon (a small reed organ) against the starboard side: case, lid open on the keys, pedals
-MEL = empty('melodeon', loc=(-11.3, -(CAB_HW - CAB_T - 0.3), CAB_FL + 0.06)); ic(MEL); MEL.rotation_euler = (0, 0, R(180))
+MEL = empty('melodeon', loc=(CAB_X0 + CAB_T + 0.3, -0.35, CAB_FL + 0.06)); ic(MEL); MEL.rotation_euler = (0, 0, R(90))   # against the aft bulkhead, beside the bunk
 M_ROSE = pbr('ph:dark_wood', 2.5, 'rosewood', tint=(0.5, 0.36, 0.28), bump=0.4, boxp=True, sat=0.6); bsdf(M_ROSE).inputs['Coat Weight'].default_value = 0.5
 box('melcase', (1.05, 0.45, 0.32), (0, 0, 0.72), M_ROSE, parent=MEL, bv=0.02)
 for sd in (-1, 1): box(f'melleg{sd}', (0.06, 0.4, 0.58), (sd * 0.46, 0.0, 0.29), M_ROSE, parent=MEL)
