@@ -507,7 +507,7 @@ def deck_mesh():
 DECK = deck_mesh()
 def dz_at(x, y):
     w = hb(x) - HULL_T + 0.02; return deck_z(x) + 0.13 * (1 - (y / max(w, 0.1)) ** 2) - 0.02
-def on_deck(x, y, h=0.0): return Vector((x, y, dz_at(x, y) + h))
+def on_deck(x, y, h=0.0): return Vector((x, y, dz_at(x, y) + h + 0.03))
 
 # ---- hatches: coamings; the main hatch closed (boards, a tarpaulin, battens); the fore and lazarette hatches open, covers lying beside them
 def coaming(nm_, r, h=0.42, t=0.12, m=M_WOODP):
@@ -576,7 +576,7 @@ FH_DOORLEAF = empty('fhdoor', loc=(FH_DOOR[0] + FH_DOOR[1] / 2, -FH_HW + 0.02, F
 _dl = box('fhdoorleaf', (FH_DOOR[1] - 0.04, 0.05, FH_DOOR[2] - 0.04), (-(FH_DOOR[1] - 0.04) / 2, 0, (FH_DOOR[2] - 0.04) / 2), M_WOODP, parent=FH_DOORLEAF)
 FH_DOORLEAF.rotation_euler.z = R(100)                                # standing open
 for k in range(2): ship(box(f'fhwinbar{k}', (0.03, 0.12, FH_WIN[2]), (FH_WIN[0] - 0.09 + 0.18 * k, -FH_HW + 0.03, FH_Z0 + FH_WIN[3] + FH_WIN[2] / 2), M_WOODP))
-STOVEPIPE = ship(tube('stovepipe', [Vector((5.6, 0.6, FH_Z0 + FH_H - 0.3)), Vector((5.6, 0.6, FH_Z0 + FH_H + 0.9))], 0.08, M_RUST, seg=12))
+STOVEPIPE = ship(tube('stovepipe', [Vector((5.6, 0.6, FH_Z0 + FH_H + 0.06)), Vector((5.6, 0.6, FH_Z0 + FH_H + 0.9))], 0.08, M_RUST, seg=12))
 ship(lathe('pipecap', [(0.0, 0.0), (0.22, 0.0), (0.12, 0.12), (0.0, 0.14)], 16, M_RUST, None, loc=(5.6, 0.6, FH_Z0 + FH_H + 0.95)))
 
 # ---- the aft cabin trunk: raised 1.35 m over the deck, its floor 0.95 m below; three small windows a side, a skylight, the companion at its forward end
@@ -801,12 +801,13 @@ for k, sd in enumerate((-1, 1)):
         bpy.data.objects['pumpbox'].rotation_euler = (R(90), 0, R(25))
         ship(box('pumpcap', (0.36, 0.36, 0.07), on_deck(PUMP_X - 0.45, sd * 1.2, 0.035), M_DWOOD, rot=(0, 0, R(30))))
 SOUND_P = on_deck(FORE_H[0] + 0.25, -1.45, 0.02)                    # the makeshift sounding rod, dropped on the deck by the open fore hatch, its line in a tangle
-ship(tube('soundrod', [SOUND_P + Vector((-0.6, -0.15, 0.01)), SOUND_P + Vector((0.6, 0.15, 0.01))], 0.02, M_RUST, seg=8))
+M_RODI = noisy(mat('rodiron', (0.22, 0.2, 0.18), 0.3, metal=0.8), 40.0, 0.4, 0.2)
+ship(tube('soundrod', [SOUND_P + Vector((-0.42, -0.4, 0.04)), SOUND_P + Vector((0.42, 0.4, 0.04))], 0.026, M_RUST, seg=10))
 ship(box('soundwet', (0.8, 0.04, 0.003), SOUND_P + Vector((0.25, 0.06, -0.012)), mat('wetmark', (0.06, 0.06, 0.06), 0.15), rot=(0, 0, R(14))))   # still wet up to 3.5 ft
 _sl = []
 for k in range(70):
     a_ = k / 70 * 2 * math.pi * 2.3; r_ = 0.16 + 0.05 * math.sin(k * 0.7)
-    _sl.append(SOUND_P + Vector((-0.75 + r_ * math.cos(a_) - 0.25, -0.2 + r_ * math.sin(a_), 0.008 + 0.006 * (k % 5))))
+    _sl.append(SOUND_P + Vector((-0.95 + r_ * math.cos(a_), 0.15 + r_ * math.sin(a_), 0.012 + 0.006 * (k % 5))))
 _sl.append(SOUND_P + Vector((-0.6, -0.15, 0.01)))
 ship(tube('soundline', _sl, 0.006, M_ROPE, seg=5))
 for k, (x, y) in enumerate(((4.0, 1.4), (-5.6, -1.7), (11.5, -1.6))):     # coils of rope on deck
@@ -954,7 +955,7 @@ ig(box('stovetop', (0.8, 1.0, 0.04), STOVE_C + Vector((0, 0, 0.74)), M_CAST))
 for k in range(2): ig(lathe(f'stovering{k}', [(0.0, 0.0), (0.13, 0.0), (0.13, 0.015), (0.0, 0.015)], 20, M_CAST, None, loc=STOVE_C + Vector((-0.05, -0.2 + 0.4 * k, 0.76))))
 ig(box('stoverail', (0.03, 1.0, 0.03), STOVE_C + Vector((-0.42, 0, 0.82)), M_BRASS))
 ig(box('stovedoor', (0.02, 0.4, 0.3), STOVE_C + Vector((-0.38, -0.2, 0.32)), M_CAST))
-ig(tube('stovepipein', [Vector((5.6, 0.6, STOVE_C.z + 0.74)), Vector((5.6, 0.6, FH_Z0 + FH_H))], 0.07, M_RUST, seg=12))
+ig(tube('stovepipein', [Vector((5.6, 0.6, STOVE_C.z + 0.74)), Vector((5.6, 0.6, FH_Z0 + FH_H))], 0.07, M_CAST, seg=12))
 PR_POT = proto('ph:brass_pot_01', height=0.22); PR_PLATE = proto('ph:carved_wooden_plate', height=0.03); PR_TEA = proto('ph:tea_set_01', height=0.16)
 PR_CRATE = proto('ph:wooden_crate_01', height=0.5); PR_LANT = proto('ph:wooden_lantern_01', height=0.32); PR_BUCK = proto('ph:wooden_bucket_02', height=0.3)
 SHELF_Y = FH_HW - FH_T - 0.17
@@ -969,9 +970,9 @@ for k, (x, y, rz, zz) in enumerate(((4.4, 1.25, 90, 0.0), (4.95, 1.25, 86, 0.0))
     ig(inst(PR_CRATE, f'gcrate{k}', Vector((x, y, FH_FLOOR + zz)), (0, 0, R(rz)), 0.8))
 ig(inst(PR_BARREL, 'gcask', Vector((5.0, -1.25, FH_FLOOR + 0.3)), (R(90), 0, 0), 0.85))
 ig(inst(PR_BARREL, 'gcask2', Vector((5.65, -1.3, FH_FLOOR)), (0, 0, R(15)), 0.85))
-M_SACK = pbr('ph:hessian_230', 2.0, 'sack', tint=(0.5, 0.45, 0.36), bump=1.0, boxp=True, sat=0.7)
+M_SACK = pbr('ph:hessian_230', 2.0, 'sack', tint=(0.3, 0.27, 0.22), bump=1.0, boxp=True, sat=0.6)
 for k, (x, y, rz) in enumerate(((4.35, 0.5, 10), (4.42, 0.02, -15))):                 # flour and bread sacks, slumped against the partition
-    sk = ig(box(f'gsack{k}', (0.34, 0.42, 0.55), (x, y, FH_FLOOR + 0.27), M_SACK, rot=(R(6), R(-8), R(rz)))); subsurf(sk, 2)
+    sk = ig(box(f'gsack{k}', (0.34, 0.42, 0.55), (x, y, FH_FLOOR + 0.27), M_SACK, rot=(R(6), R(-8), R(rz)))); subsurf(sk, 1)
     sk.data.vertices[0].co.z -= 0.05; sk.modifiers.new('tw', 'SIMPLE_DEFORM').deform_method = 'TAPER'; sk.modifiers['tw'].factor = -0.35
 GLANT = ig(inst(PR_LANT, 'glant', Vector((5.0, 0.0, FH_FLOOR + 1.45))))
 M_GWAT = mat('galleywater', (0.02, 0.022, 0.02), 0.04, ior=1.33); haze(M_GWAT)
@@ -997,7 +998,6 @@ for k in range(5): ic(box(f'cabbeam{k}', (0.12, 2 * CAB_HW, 0.14), (CAB_X0 + 0.6
 BK_X0, BK_X1 = CAB_X0 + 0.15, CAB_X0 + 2.15; BK_Y0, BK_Y1 = CAB_HW - CAB_T - 1.25, CAB_HW - CAB_T - 0.02; BK_Z = CAB_FL + 0.62
 ic(box('bunkbase', (BK_X1 - BK_X0, BK_Y1 - BK_Y0, 0.05), ((BK_X0 + BK_X1) / 2, (BK_Y0 + BK_Y1) / 2, BK_Z), M_PANEL))
 ic(box('bunkfront', (BK_X1 - BK_X0, 0.05, 0.42), ((BK_X0 + BK_X1) / 2, BK_Y0 + 0.025, BK_Z + 0.08), M_PANEL, bv=0.01))     # lee board
-ic(box('bunkskirt', (BK_X1 - BK_X0, 0.04, 0.3), ((BK_X0 + BK_X1) / 2, BK_Y0 + 0.025, CAB_FL + 0.47), M_PANEL))
 ic(box('bunkend', (0.05, BK_Y1 - BK_Y0, 0.9), (BK_X1 + 0.02, (BK_Y0 + BK_Y1) / 2, BK_Z + 0.3), M_PANEL))
 def _bedding(nm_, z0, thick, m, dent):
     nu, nv = 30, 18; vs = []; fs = []
@@ -1058,7 +1058,7 @@ for k in range(29):
 for k in range(4): lathe(f'melstop{k}', [(0.0, 0.0), (0.012, 0.0), (0.012, 0.03), (0.0, 0.035)], 10, M_IVORY, MEL, loc=(-0.3 + 0.2 * k, 0.05, 0.92)).rotation_euler = (R(-90), 0, 0)
 # the sword: sheathed, on the floor under the bunk (Deveau's 'sword under the bed')
 PR_SWORD = proto('ph:wooden_handle_saber', height=None)
-SWORD_BED = ic(inst(PR_SWORD, 'swordbed', Vector(((BK_X0 + BK_X1) / 2 + 0.1, BK_Y0 + 0.35, CAB_FL + 0.075)), (R(90), 0, R(4))))
+SWORD_BED = ic(inst(PR_SWORD, 'swordbed', Vector(((BK_X0 + BK_X1) / 2 + 0.25, BK_Y0 + 0.05, CAB_FL + 0.075)), (R(90), 0, R(-14))))   # half out from under the bunk
 ic(box('underbunk', (BK_X1 - BK_X0, BK_Y1 - BK_Y0 - 0.1, 0.02), ((BK_X0 + BK_X1) / 2, (BK_Y0 + BK_Y1) / 2 + 0.05, CAB_FL + 0.065), M_CFLOOR))
 # the table under the skylight (fixed to the deck), the log slate and the log book on it; chairs; the chart desk with the empty cases
 TBL = Vector((SKY_X, 0.0, CAB_FL + 0.76))
@@ -1094,9 +1094,9 @@ ic(box('desk', (1.4, 0.6, 0.05), DESK, M_PANEL, bv=0.01)); ic(box('deskbody', (1
 for i in range(4):
     for j in range(2): ic(box(f'pigeon{i}{j}', (0.32, 0.3, 0.02), DESK + Vector((-0.5 + 0.33 * i, -0.18, 0.25 + 0.22 * j)), M_PANEL))
 ic(box('pigeonback', (1.4, 0.02, 0.5), DESK + Vector((0, -0.32, 0.27)), M_PANEL))
-M_VELV = noisy(mat('velvet', (0.15, 0.03, 0.04), 0.9, sheen=0.8), 80.0, 0.2, 0.05)
+M_VELV = noisy(mat('velvet', (0.24, 0.025, 0.04), 0.8, sheen=0.9), 80.0, 0.2, 0.05)
 def open_case(nm_, c, size, lid_ang, hollow):
-    root = empty(nm_, loc=c); ic(root); root.rotation_euler = (0, 0, R(-15))
+    root = empty(nm_, loc=c); ic(root); root.rotation_euler = (0, 0, R(168))   # hinges towards the wall, open towards you
     w, d, h = size
     for k, (sz, lc) in enumerate((((w, 0.015, h), (0, d / 2, h / 2)), ((w, 0.015, h), (0, -d / 2, h / 2)), ((0.015, d, h), (w / 2, 0, h / 2)), ((0.015, d, h), (-w / 2, 0, h / 2)))):
         box(f'{nm_}w{k}', sz, lc, M_ROSE, parent=root)
@@ -1112,9 +1112,8 @@ def _sext_hollow(r):
 def _chron_hollow(r):
     tube(r.name + 'h1', [Vector((0.07 * math.cos(a_), 0.07 * math.sin(a_), 0.07)) for a_ in np.linspace(0, 2 * math.pi, 25)], 0.008, M_BRASS, r, seg=6, caps=False)   # the empty gimbal ring
     prim('cylinder', r.name + 'h2', mat(r.name + 'dk2', (0.04, 0.01, 0.012), 0.9), r, loc=(0, 0, 0.064), vertices=24, radius=0.065, depth=0.004)
-SEXT_CASE = open_case('sextcase', DESK + Vector((-0.25, 0.08, 0.025)), (0.34, 0.3, 0.13), -105, _sext_hollow)
-CHRON_CASE = open_case('chroncase', DESK + Vector((0.35, 0.06, 0.025)), (0.2, 0.2, 0.16), -100, _chron_hollow)
-for k in range(5): ic(box(f'chart{k}', (0.6 - 0.05 * k, 0.45, 0.002), DESK + Vector((0.0, 0.32, 0.03 + 0.002 * k)) + Vector((0.05 * k - 0.1, 0, 0)), M_PAGE, rot=(0, 0, R(8 * k - 10)))) if k < 1 else None
+SEXT_CASE = open_case('sextcase', DESK + Vector((-0.25, 0.08, 0.025)), (0.38, 0.34, 0.13), -115, _sext_hollow)
+CHRON_CASE = open_case('chroncase', DESK + Vector((0.35, 0.06, 0.025)), (0.24, 0.24, 0.16), -115, _chron_hollow)
 # the sword drawn, laid on the table for the court's eyes (shot 8 only): the blade with dark stains (the court later found them not to be blood)
 SWORD_TBL = ic(inst(PR_SWORD, 'swordtbl', TBL + Vector((0.45, -0.22, 0.03)), (R(90), 0, R(-8))))
 SWORD_TBL_PARTS = [SWORD_TBL] + list(SWORD_TBL.children_recursive)
@@ -1142,8 +1141,8 @@ for k in range(6):
     ic(box(f'cstep{k}', (0.24, 0.8, 0.04), (CAB_X1 - 0.3 - k * 0.22, 0, CAB_TOP - 0.25 - (k + 1) * (CAB_TOP - 0.25 - CAB_FL) / 7), M_PANEL))
 for sd in (-1, 1): ic(box(f'cstring{sd}', (1.5, 0.04, 0.2), (CAB_X1 - 0.85, sd * 0.42, (CAB_TOP + CAB_FL) / 2 - 0.1), M_PANEL, rot=(0, R(-36), 0)))
 CAB_FILL = light_at('cabfill', 'AREA', Vector((SKY_X, 0, CAB_TOP + 0.1)), Vector((SKY_X, 0, CAB_FL)), 70.0, (0.75, 0.8, 0.9), 1.3); ic(CAB_FILL)
-CAB_BUNK = light_at('cabbunk', 'AREA', Vector((-11.0, 0.1, CAB_FL + 0.35)), Vector((-11.4, 1.3, CAB_FL + 0.05)), 12.0, (0.75, 0.8, 0.9), 0.4); ic(CAB_BUNK)
-CAB_DESK = light_at('cabdesk', 'AREA', Vector((-7.3, -0.6, CAB_FL + 1.9)), Vector((-7.6, -1.75, CAB_FL + 0.8)), 25.0, (0.75, 0.8, 0.9), 0.8); ic(CAB_DESK)
+CAB_BUNK = light_at('cabbunk', 'AREA', Vector((-10.6, -0.2, CAB_FL + 0.5)), Vector((-11.2, 0.9, CAB_FL + 0.05)), 18.0, (0.75, 0.8, 0.9), 0.4); ic(CAB_BUNK)
+CAB_DESK = light_at('cabdesk', 'AREA', Vector((-7.3, -0.6, CAB_FL + 1.9)), Vector((-7.6, -1.75, CAB_FL + 0.8)), 45.0, (0.75, 0.8, 0.9), 0.8); ic(CAB_DESK)
 CAB_FILL2 = light_at('cabfill2', 'AREA', Vector((-7.0, 0.5, CAB_FL + 1.8)), Vector((-11.5, 0.8, CAB_FL + 0.5)), 22.0, (0.7, 0.76, 0.86), 1.0); ic(CAB_FILL2)
 for o in SHIP_OBJS:
     if o.parent is None: o.parent = SHIP
@@ -1244,25 +1243,7 @@ def ours_set(p, heading, t):
     OURS.rotation_euler = (R(4.5) * math.sin(t * 0.7 + 1.2), R(3.0) * math.sin(t * 0.95 + 0.3), heading)
 for o in OURS_PARTS: o.hide_render = True
 
-# ---- the telescope: a soft black ring in front of the lens (a disc of view, a vignette, a little lens fringe)
-M_SCOPE = bpy.data.materials.new('scope'); M_SCOPE.use_nodes = True; _cnt = M_SCOPE.node_tree; _cnt.nodes.remove(_cnt.nodes['Principled BSDF'])
-_cr = math_(_cnt, 'LENGTH', 0) if False else None
-_cv_ = _cnt.nodes.new('ShaderNodeVectorMath'); _cv_.operation = 'LENGTH'; _cnt.links.new(coord(_cnt, 'Object'), _cv_.inputs[0])
-_calpha = ramp_v(_cnt, _cv_.outputs['Value'], 0.86, 1.0)
-_cem = _cnt.nodes.new('ShaderNodeEmission'); _cem.inputs['Color'].default_value = (0, 0, 0, 1); _cem.inputs['Strength'].default_value = 0.0
-_ctr = _cnt.nodes.new('ShaderNodeBsdfTransparent'); _cmx = _cnt.nodes.new('ShaderNodeMixShader')
-_cnt.links.new(_calpha, _cmx.inputs['Fac']); _cnt.links.new(_ctr.outputs[0], _cmx.inputs[1]); _cnt.links.new(_cem.outputs[0], _cmx.inputs[2])
-_cnt.links.new(_cmx.outputs[0], _cnt.nodes['Material Output'].inputs['Surface'])
-SCOPE = prim('plane', 'scope', M_SCOPE, size=40.0); SCOPE.parent = CAM; SCOPE.hide_render = True
-SCOPE.visible_shadow = False; SCOPE.visible_diffuse = False; SCOPE.visible_glossy = False; SCOPE.visible_transmission = False
-def scope_set(on, lens, k=1.0):
-    """k 0..1: the ring closes in from outside the frame to a full telescope circle"""
-    SCOPE.hide_render = not on
-    if not on: return
-    d = 0.06; half_h = d * 18.0 / lens; half_w = half_h * 0.5625
-    r_ = lerp(half_h * 1.25, half_w * 0.97, k)
-    SCOPE.location = (0, 0, -d); SCOPE.scale = (r_, r_, 1.0)
-
+# (the telescope's ring is drawn in the finish, not in the scene)
 # ================================================================ the reconstruction (night, a gale): the yawl alongside, ten small figures, the line to the ship;
 # then the yawl alone, the line slack and parted
 M_OIL = mat('oilskin', (0.035, 0.035, 0.03), 0.28, coat=0.6); haze(M_OIL)
@@ -1403,7 +1384,7 @@ def frame(f):
     ship_set(t, 1.8 if night else 1.0, SHIP_HEAD)
     show(OURS_PARTS, k == 0); show(BOAT_PARTS, k in (1, 9, 10)); crew_frame(t, k in (9, 10)); fume_frame(t, 0.0); tow_frame((0, 0, 0), (0, 0, 1), 0, t, on=False)
     TRAIL_O.hide_render = night; show(FRAY, not night)
-    SCOPE.hide_render = True; RAIN.hide_render = True; show(SWORD_TBL_PARTS, k == 8)
+    RAIN.hide_render = True; show(SWORD_TBL_PARTS, k == 8)
     inside({3: 'hold', 4: 'galley', 5: 'cabin', 7: 'cabin', 8: 'cabin'}.get(k, ''))
     bpy.context.view_layer.update()
     sl = math.atan2(math.sin(SHIP.rotation_euler.x), math.cos(SHIP.rotation_euler.x))
@@ -1444,7 +1425,7 @@ def frame(f):
         a0 = sp(10.2, 0.1, HOLD_WL + 0.3); a1 = sp(10.6, 0.35, HOLD_WL); a2 = sp(SOUND_P.x + 0.1, SOUND_P.y + 0.05, SOUND_P.z)
         tr = word_t(4, 18) - SH[3]
         tg = chain(cp, [(a0, 0, 0), (a1, 1.0, 4.0), (a2, tr - 0.5, tr + 1.2)], t, u)
-        sea_at(cp.x, cp.y); look_h(cp, tg, lerp(24, 28, smooth(1.0, 4.0, u)) + 6 * smooth(tr - 0.5, tr + 1.2, u), 4.5, t, 0.6, up=deck_up(0.3))
+        sea_at(cp.x, cp.y); look_h(cp, tg, lerp(24, 28, smooth(1.0, 4.0, u)) + 12 * smooth(tr - 0.5, tr + 1.2, u), 4.5, t, 0.6, up=deck_up(0.3))
     elif k == 4:                                                       # ---- 5: the galley from its door: neat, stowed; the stores; water over the floor
         S.view_settings.exposure = 0.35
         cp = sp(4.5, -2.45, FH_FLOOR + 1.62).lerp(sp(4.5, -1.6, FH_FLOOR + 1.6), smooth(0.0, 2.2, u))
@@ -1457,16 +1438,16 @@ def frame(f):
         cp = sp(-8.6, -1.05, CAB_FL + 1.55).lerp(sp(-10.75, -0.75, CAB_FL + 1.35), smooth(0.0, dur, u))
         a0 = sp(DENT[0], DENT[1], BK_Z + 0.2); a1 = sp(BK_X1 - 0.6, BK_Y0, BK_Z + 0.25); a2 = sp(-10.3, 0.95, CAB_FL + 0.2)
         a3 = sp(-11.3, -(CAB_HW - CAB_T - 0.35), CAB_FL + 0.85); a4 = SWORD_BED.matrix_world.translation + Vector((0, 0, 0.02))
-        t1 = word_t(6, 13) - SH[5]; t2 = word_t(6, 16) - SH[5]; t3 = word_t(6, 22) - SH[5]; t4 = word_t(6, 26) - SH[5]
-        tg = chain(cp, [(a0, 0, 0), (a1, t1 - 0.4, t1 + 0.4), (a2, t2 - 0.2, t2 + 0.6), (a3, t3 - 0.7, t3 + 0.3), (a4, t4 - 0.2, t4 + 1.2)], t, u)
-        sea_at(cp.x, cp.y); look_h(cp, tg, lerp(22, 30, smooth(t4 - 0.2, t4 + 1.4, u)), 3.5, t, 0.5, up=deck_up(0.25))
+        t1 = word_t(6, 13) - SH[5]; t2 = word_t(6, 16) - SH[5]; t3 = word_t(6, 21) - SH[5]; t4 = word_t(6, 25) - SH[5]
+        tg = chain(cp, [(a0, 0, 0), (a1, t1 - 0.4, t1 + 0.4), (a2, t2 - 0.2, t2 + 0.6), (a3, t3 - 0.6, t3 + 0.3), (a4, t4 - 0.1, t4 + 0.9)], t, u)
+        sea_at(cp.x, cp.y); look_h(cp, tg, lerp(22, 32, smooth(t4 - 0.1, t4 + 1.2, u)), 3.5, t, 0.5, up=deck_up(0.25))
     elif k == 6:                                                       # ---- 7: the main hatch: the empty chocks where the yawl sat, its lashings slack
         cp = aboard(MAIN_H[0] - 0.9, -2.45).lerp(aboard(MAIN_H[0] - 0.7, -2.2), smooth(0.0, dur, u))
         sea_at(cp.x, cp.y); look_h(cp, sp(MAIN_H[0], 0.25, MAIN_TOP + 0.25), 22, 6, t, 0.7, up=deck_up())
     elif k == 7:                                                       # ---- 8: the chart desk: the open, empty instrument cases; then the slate on the table; then nothing
         S.view_settings.exposure = 0.45
         ts = word_t(8, 2) - SH[7]; tn = word_t(8, 17) - SH[7]
-        cA = sp(-7.45, -0.85, CAB_FL + 1.55); cB = sp(-9.55, -0.55, CAB_FL + 1.22); cC = sp(-9.1, -0.95, CAB_FL + 1.55)
+        cA = sp(-7.35, -0.85, CAB_FL + 1.5); cB = sp(-9.55, -0.55, CAB_FL + 1.22); cC = sp(-9.1, -0.95, CAB_FL + 1.55)
         cp = cA.lerp(cB, smooth(ts - 1.2, ts + 1.6, u)).lerp(cC, smooth(tn - 0.3, dur, u))
         d0 = sp(DESK.x + 0.05, DESK.y + 0.05, DESK.z + 0.02); d1 = sp(DESK.x, DESK.y - 0.2, DESK.z + 0.35); sl_ = SLATE.matrix_world.translation
         tp = word_t(7, 14) - SH[7]

@@ -90,25 +90,7 @@ def ours_set(p, heading, t):
     OURS.rotation_euler = (R(4.5) * math.sin(t * 0.7 + 1.2), R(3.0) * math.sin(t * 0.95 + 0.3), heading)
 for o in OURS_PARTS: o.hide_render = True
 
-# ---- the telescope: a soft black ring in front of the lens (a disc of view, a vignette, a little lens fringe)
-M_SCOPE = bpy.data.materials.new('scope'); M_SCOPE.use_nodes = True; _cnt = M_SCOPE.node_tree; _cnt.nodes.remove(_cnt.nodes['Principled BSDF'])
-_cr = math_(_cnt, 'LENGTH', 0) if False else None
-_cv_ = _cnt.nodes.new('ShaderNodeVectorMath'); _cv_.operation = 'LENGTH'; _cnt.links.new(coord(_cnt, 'Object'), _cv_.inputs[0])
-_calpha = ramp_v(_cnt, _cv_.outputs['Value'], 0.86, 1.0)
-_cem = _cnt.nodes.new('ShaderNodeEmission'); _cem.inputs['Color'].default_value = (0, 0, 0, 1); _cem.inputs['Strength'].default_value = 0.0
-_ctr = _cnt.nodes.new('ShaderNodeBsdfTransparent'); _cmx = _cnt.nodes.new('ShaderNodeMixShader')
-_cnt.links.new(_calpha, _cmx.inputs['Fac']); _cnt.links.new(_ctr.outputs[0], _cmx.inputs[1]); _cnt.links.new(_cem.outputs[0], _cmx.inputs[2])
-_cnt.links.new(_cmx.outputs[0], _cnt.nodes['Material Output'].inputs['Surface'])
-SCOPE = prim('plane', 'scope', M_SCOPE, size=40.0); SCOPE.parent = CAM; SCOPE.hide_render = True
-SCOPE.visible_shadow = False; SCOPE.visible_diffuse = False; SCOPE.visible_glossy = False; SCOPE.visible_transmission = False
-def scope_set(on, lens, k=1.0):
-    """k 0..1: the ring closes in from outside the frame to a full telescope circle"""
-    SCOPE.hide_render = not on
-    if not on: return
-    d = 0.06; half_h = d * 18.0 / lens; half_w = half_h * 0.5625
-    r_ = lerp(half_h * 1.25, half_w * 0.97, k)
-    SCOPE.location = (0, 0, -d); SCOPE.scale = (r_, r_, 1.0)
-
+# (the telescope's ring is drawn in the finish, not in the scene)
 # ================================================================ the reconstruction (night, a gale): the yawl alongside, ten small figures, the line to the ship;
 # then the yawl alone, the line slack and parted
 M_OIL = mat('oilskin', (0.035, 0.035, 0.03), 0.28, coat=0.6); haze(M_OIL)

@@ -77,7 +77,7 @@ def frame(f):
     ship_set(t, 1.8 if night else 1.0, SHIP_HEAD)
     show(OURS_PARTS, k == 0); show(BOAT_PARTS, k in (1, 9, 10)); crew_frame(t, k in (9, 10)); fume_frame(t, 0.0); tow_frame((0, 0, 0), (0, 0, 1), 0, t, on=False)
     TRAIL_O.hide_render = night; show(FRAY, not night)
-    SCOPE.hide_render = True; RAIN.hide_render = True; show(SWORD_TBL_PARTS, k == 8)
+    RAIN.hide_render = True; show(SWORD_TBL_PARTS, k == 8)
     inside({3: 'hold', 4: 'galley', 5: 'cabin', 7: 'cabin', 8: 'cabin'}.get(k, ''))
     bpy.context.view_layer.update()
     sl = math.atan2(math.sin(SHIP.rotation_euler.x), math.cos(SHIP.rotation_euler.x))
@@ -118,7 +118,7 @@ def frame(f):
         a0 = sp(10.2, 0.1, HOLD_WL + 0.3); a1 = sp(10.6, 0.35, HOLD_WL); a2 = sp(SOUND_P.x + 0.1, SOUND_P.y + 0.05, SOUND_P.z)
         tr = word_t(4, 18) - SH[3]
         tg = chain(cp, [(a0, 0, 0), (a1, 1.0, 4.0), (a2, tr - 0.5, tr + 1.2)], t, u)
-        sea_at(cp.x, cp.y); look_h(cp, tg, lerp(24, 28, smooth(1.0, 4.0, u)) + 6 * smooth(tr - 0.5, tr + 1.2, u), 4.5, t, 0.6, up=deck_up(0.3))
+        sea_at(cp.x, cp.y); look_h(cp, tg, lerp(24, 28, smooth(1.0, 4.0, u)) + 12 * smooth(tr - 0.5, tr + 1.2, u), 4.5, t, 0.6, up=deck_up(0.3))
     elif k == 4:                                                       # ---- 5: the galley from its door: neat, stowed; the stores; water over the floor
         S.view_settings.exposure = 0.35
         cp = sp(4.5, -2.45, FH_FLOOR + 1.62).lerp(sp(4.5, -1.6, FH_FLOOR + 1.6), smooth(0.0, 2.2, u))
@@ -131,16 +131,16 @@ def frame(f):
         cp = sp(-8.6, -1.05, CAB_FL + 1.55).lerp(sp(-10.75, -0.75, CAB_FL + 1.35), smooth(0.0, dur, u))
         a0 = sp(DENT[0], DENT[1], BK_Z + 0.2); a1 = sp(BK_X1 - 0.6, BK_Y0, BK_Z + 0.25); a2 = sp(-10.3, 0.95, CAB_FL + 0.2)
         a3 = sp(-11.3, -(CAB_HW - CAB_T - 0.35), CAB_FL + 0.85); a4 = SWORD_BED.matrix_world.translation + Vector((0, 0, 0.02))
-        t1 = word_t(6, 13) - SH[5]; t2 = word_t(6, 16) - SH[5]; t3 = word_t(6, 22) - SH[5]; t4 = word_t(6, 26) - SH[5]
-        tg = chain(cp, [(a0, 0, 0), (a1, t1 - 0.4, t1 + 0.4), (a2, t2 - 0.2, t2 + 0.6), (a3, t3 - 0.7, t3 + 0.3), (a4, t4 - 0.2, t4 + 1.2)], t, u)
-        sea_at(cp.x, cp.y); look_h(cp, tg, lerp(22, 30, smooth(t4 - 0.2, t4 + 1.4, u)), 3.5, t, 0.5, up=deck_up(0.25))
+        t1 = word_t(6, 13) - SH[5]; t2 = word_t(6, 16) - SH[5]; t3 = word_t(6, 21) - SH[5]; t4 = word_t(6, 25) - SH[5]
+        tg = chain(cp, [(a0, 0, 0), (a1, t1 - 0.4, t1 + 0.4), (a2, t2 - 0.2, t2 + 0.6), (a3, t3 - 0.6, t3 + 0.3), (a4, t4 - 0.1, t4 + 0.9)], t, u)
+        sea_at(cp.x, cp.y); look_h(cp, tg, lerp(22, 32, smooth(t4 - 0.1, t4 + 1.2, u)), 3.5, t, 0.5, up=deck_up(0.25))
     elif k == 6:                                                       # ---- 7: the main hatch: the empty chocks where the yawl sat, its lashings slack
         cp = aboard(MAIN_H[0] - 0.9, -2.45).lerp(aboard(MAIN_H[0] - 0.7, -2.2), smooth(0.0, dur, u))
         sea_at(cp.x, cp.y); look_h(cp, sp(MAIN_H[0], 0.25, MAIN_TOP + 0.25), 22, 6, t, 0.7, up=deck_up())
     elif k == 7:                                                       # ---- 8: the chart desk: the open, empty instrument cases; then the slate on the table; then nothing
         S.view_settings.exposure = 0.45
         ts = word_t(8, 2) - SH[7]; tn = word_t(8, 17) - SH[7]
-        cA = sp(-7.45, -0.85, CAB_FL + 1.55); cB = sp(-9.55, -0.55, CAB_FL + 1.22); cC = sp(-9.1, -0.95, CAB_FL + 1.55)
+        cA = sp(-7.35, -0.85, CAB_FL + 1.5); cB = sp(-9.55, -0.55, CAB_FL + 1.22); cC = sp(-9.1, -0.95, CAB_FL + 1.55)
         cp = cA.lerp(cB, smooth(ts - 1.2, ts + 1.6, u)).lerp(cC, smooth(tn - 0.3, dur, u))
         d0 = sp(DESK.x + 0.05, DESK.y + 0.05, DESK.z + 0.02); d1 = sp(DESK.x, DESK.y - 0.2, DESK.z + 0.35); sl_ = SLATE.matrix_world.translation
         tp = word_t(7, 14) - SH[7]

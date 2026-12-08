@@ -122,7 +122,7 @@ def deck_mesh():
 DECK = deck_mesh()
 def dz_at(x, y):
     w = hb(x) - HULL_T + 0.02; return deck_z(x) + 0.13 * (1 - (y / max(w, 0.1)) ** 2) - 0.02
-def on_deck(x, y, h=0.0): return Vector((x, y, dz_at(x, y) + h))
+def on_deck(x, y, h=0.0): return Vector((x, y, dz_at(x, y) + h + 0.03))
 
 # ---- hatches: coamings; the main hatch closed (boards, a tarpaulin, battens); the fore and lazarette hatches open, covers lying beside them
 def coaming(nm_, r, h=0.42, t=0.12, m=M_WOODP):
@@ -191,7 +191,7 @@ FH_DOORLEAF = empty('fhdoor', loc=(FH_DOOR[0] + FH_DOOR[1] / 2, -FH_HW + 0.02, F
 _dl = box('fhdoorleaf', (FH_DOOR[1] - 0.04, 0.05, FH_DOOR[2] - 0.04), (-(FH_DOOR[1] - 0.04) / 2, 0, (FH_DOOR[2] - 0.04) / 2), M_WOODP, parent=FH_DOORLEAF)
 FH_DOORLEAF.rotation_euler.z = R(100)                                # standing open
 for k in range(2): ship(box(f'fhwinbar{k}', (0.03, 0.12, FH_WIN[2]), (FH_WIN[0] - 0.09 + 0.18 * k, -FH_HW + 0.03, FH_Z0 + FH_WIN[3] + FH_WIN[2] / 2), M_WOODP))
-STOVEPIPE = ship(tube('stovepipe', [Vector((5.6, 0.6, FH_Z0 + FH_H - 0.3)), Vector((5.6, 0.6, FH_Z0 + FH_H + 0.9))], 0.08, M_RUST, seg=12))
+STOVEPIPE = ship(tube('stovepipe', [Vector((5.6, 0.6, FH_Z0 + FH_H + 0.06)), Vector((5.6, 0.6, FH_Z0 + FH_H + 0.9))], 0.08, M_RUST, seg=12))
 ship(lathe('pipecap', [(0.0, 0.0), (0.22, 0.0), (0.12, 0.12), (0.0, 0.14)], 16, M_RUST, None, loc=(5.6, 0.6, FH_Z0 + FH_H + 0.95)))
 
 # ---- the aft cabin trunk: raised 1.35 m over the deck, its floor 0.95 m below; three small windows a side, a skylight, the companion at its forward end
@@ -416,12 +416,13 @@ for k, sd in enumerate((-1, 1)):
         bpy.data.objects['pumpbox'].rotation_euler = (R(90), 0, R(25))
         ship(box('pumpcap', (0.36, 0.36, 0.07), on_deck(PUMP_X - 0.45, sd * 1.2, 0.035), M_DWOOD, rot=(0, 0, R(30))))
 SOUND_P = on_deck(FORE_H[0] + 0.25, -1.45, 0.02)                    # the makeshift sounding rod, dropped on the deck by the open fore hatch, its line in a tangle
-ship(tube('soundrod', [SOUND_P + Vector((-0.6, -0.15, 0.01)), SOUND_P + Vector((0.6, 0.15, 0.01))], 0.02, M_RUST, seg=8))
+M_RODI = noisy(mat('rodiron', (0.22, 0.2, 0.18), 0.3, metal=0.8), 40.0, 0.4, 0.2)
+ship(tube('soundrod', [SOUND_P + Vector((-0.42, -0.4, 0.04)), SOUND_P + Vector((0.42, 0.4, 0.04))], 0.026, M_RUST, seg=10))
 ship(box('soundwet', (0.8, 0.04, 0.003), SOUND_P + Vector((0.25, 0.06, -0.012)), mat('wetmark', (0.06, 0.06, 0.06), 0.15), rot=(0, 0, R(14))))   # still wet up to 3.5 ft
 _sl = []
 for k in range(70):
     a_ = k / 70 * 2 * math.pi * 2.3; r_ = 0.16 + 0.05 * math.sin(k * 0.7)
-    _sl.append(SOUND_P + Vector((-0.75 + r_ * math.cos(a_) - 0.25, -0.2 + r_ * math.sin(a_), 0.008 + 0.006 * (k % 5))))
+    _sl.append(SOUND_P + Vector((-0.95 + r_ * math.cos(a_), 0.15 + r_ * math.sin(a_), 0.012 + 0.006 * (k % 5))))
 _sl.append(SOUND_P + Vector((-0.6, -0.15, 0.01)))
 ship(tube('soundline', _sl, 0.006, M_ROPE, seg=5))
 for k, (x, y) in enumerate(((4.0, 1.4), (-5.6, -1.7), (11.5, -1.6))):     # coils of rope on deck
