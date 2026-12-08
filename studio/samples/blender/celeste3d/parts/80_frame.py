@@ -121,7 +121,7 @@ def frame(f):
         sea_at(cp.x, cp.y); look_h(cp, tg, lerp(24, 28, smooth(1.0, 4.0, u)) + 12 * smooth(tr - 0.5, tr + 1.2, u), 4.5, t, 0.6, up=deck_up(0.3))
     elif k == 4:                                                       # ---- 5: the galley from its door: neat, stowed; the stores; water over the floor
         S.view_settings.exposure = 0.35
-        cp = sp(4.5, -2.45, FH_FLOOR + 1.62).lerp(sp(4.5, -1.6, FH_FLOOR + 1.6), smooth(0.0, 2.2, u))
+        cp = sp(4.5, -2.4, FH_FLOOR + 1.3).lerp(sp(4.5, -1.5, FH_FLOOR + 1.38), smooth(0.0, 2.2, u))   # under the door head (it tops out at FH_Z0+1.75)
         a0 = sp(5.8, 0.55, FH_FLOOR + 0.85); a1 = sp(5.2, 1.35, FH_FLOOR + 1.15); a2 = sp(4.7, 1.1, FH_FLOOR + 0.45)
         tf = word_t(5, 11) - SH[4]
         tg = chain(cp, [(a0, 0, 0), (a1, 1.4, 2.6), (a2, tf - 0.6, tf + 0.9)], t, u)
@@ -156,6 +156,7 @@ def frame(f):
         S.view_settings.exposure = 0.5
         bpy.context.view_layer.update(); a_, b_ = sword_axis()
         kk = smooth(0.0, dur, u); c_ = a_.lerp(b_, lerp(0.2, 0.8, kk)); side = (b_ - a_).cross(Vector((0, 0, 1))).normalized()
+        if side.dot(c_ - SHIP.matrix_world @ TBL) < 0: side = -side         # from the table's edge, looking back across it at the slate
         cp = c_ + side * 0.32 + Vector((0, 0, 0.3)) - (b_ - a_).normalized() * 0.12
         sea_at(cp.x, cp.y); look_h(cp, c_ + (b_ - a_).normalized() * 0.08, 34, 2.2, t, 0.3, up=deck_up(0.2))
     elif k == 9:                                                       # ---- 10: the night: fumes from the hatch; the yawl alongside; it falls astern on its line

@@ -1115,7 +1115,12 @@ def _chron_hollow(r):
 SEXT_CASE = open_case('sextcase', DESK + Vector((-0.25, 0.08, 0.025)), (0.38, 0.34, 0.13), -115, _sext_hollow)
 CHRON_CASE = open_case('chroncase', DESK + Vector((0.35, 0.06, 0.025)), (0.24, 0.24, 0.16), -115, _chron_hollow)
 # the sword drawn, laid on the table for the court's eyes (shot 8 only): the blade with dark stains (the court later found them not to be blood)
-SWORD_TBL = ic(inst(PR_SWORD, 'swordtbl', TBL + Vector((0.45, -0.22, 0.03)), (R(90), 0, R(-8))))
+SWORD_TBL = ic(inst(PR_SWORD, 'swordtbl', TBL + Vector((-0.03, -0.38, 0.03)), (0, R(90), 0)))   # laid flat along the table's long side, forward of the slate and the chalk
+bpy.context.view_layer.update()
+_pinv = SWORD_TBL.parent.matrix_world.inverted() if SWORD_TBL.parent else Matrix()
+_zmin = min((_pinv @ (o.matrix_world @ Vector(c))).z for o in SWORD_TBL.children_recursive if o.type == 'MESH' for c in o.bound_box)
+SWORD_TBL.location.z += TBL.z + 0.025 + 0.002 - _zmin                      # resting on the top, not sunk into it
+bpy.context.view_layer.update()
 SWORD_TBL_PARTS = [SWORD_TBL] + list(SWORD_TBL.children_recursive)
 def sword_axis():
     """the drawn sword's two ends (world), from its meshes' points"""
@@ -1125,11 +1130,20 @@ def sword_axis():
     c = sum(pts, Vector()) / len(pts); A = np.array([p - c for p in pts]); ev = np.linalg.eigh(A.T @ A)[1][:, -1]; d = Vector(ev)
     ts = [(p - c).dot(d) for p in pts]; return c + d * min(ts), c + d * max(ts)
 # stains on the blade (dark, dried; the court's tests later found they were not blood)
-M_STAIN = mat('stain', (0.09, 0.04, 0.025), 0.55)
+M_STAIN = mat('stain', (0.075, 0.03, 0.016), 0.85)
 bpy.context.view_layer.update(); _sa, _sb = sword_axis(); _rst = np.random.RandomState(12)
-for k in range(6):
-    p = _sa.lerp(_sb, 0.32 + 0.07 * k + _rst.uniform(-0.02, 0.02)); o = prim('uv_sphere', f'stain{k}', M_STAIN, loc=p + Vector((0, 0, 0.004)), segments=12, ring_count=6, radius=1.0)
-    o.scale = (_rst.uniform(0.006, 0.014), _rst.uniform(0.004, 0.009), 0.0015); o.rotation_euler.z = math.atan2((_sb - _sa).y, (_sb - _sa).x); o.parent = SWORD_TBL; o.matrix_parent_inverse = SWORD_TBL.matrix_world.inverted()
+_dg = bpy.context.evaluated_depsgraph_get(); _ax = (_sb - _sa).normalized(); _sd = _ax.cross(Vector((0, 0, 1))).normalized(); _ns = 0
+_swn = {o.name for o in SWORD_TBL.children_recursive}
+for k in range(5):                                                  # five dried smears, each a few uneven blots across the blade's face
+    c0 = _sa.lerp(_sb, 0.24 + 0.09 * k + _rst.uniform(-0.03, 0.03))
+    for j in range(5):
+        p = c0 + _ax * _rst.uniform(-0.03, 0.03) + _sd * _rst.uniform(-0.03, 0.03)
+        _hit, _hl, _hn, _hi, _ho, _hm = S.ray_cast(_dg, p + Vector((0, 0, 0.2)), Vector((0, 0, -1)))
+        if not (_hit and _ho is not None and _ho.name in _swn): continue      # only where the ray lands on the blade
+        o = prim('uv_sphere', f'stain{_ns}', M_STAIN, loc=_hl + Vector((0, 0, 0.0005)), segments=10, ring_count=5, radius=1.0); _ns += 1
+        o.scale = (_rst.uniform(0.006, 0.018), _rst.uniform(0.003, 0.008), 0.0006)
+        o.rotation_euler.z = math.atan2(_ax.y, _ax.x) + _rst.uniform(-0.6, 0.6); o.parent = SWORD_TBL; o.matrix_parent_inverse = SWORD_TBL.matrix_world.inverted()
+print('stains', _ns)
 SWORD_TBL_PARTS = [SWORD_TBL] + list(SWORD_TBL.children_recursive)
 # the lamp: a brass oil lamp hanging from the beam over the table; it swings as she rolls (it is out)
 LAMP = empty('lamp', loc=(SKY_X + 0.7, 0.3, CAB_TOP - 0.15)); ic(LAMP)
@@ -1428,7 +1442,7 @@ def frame(f):
         sea_at(cp.x, cp.y); look_h(cp, tg, lerp(24, 28, smooth(1.0, 4.0, u)) + 12 * smooth(tr - 0.5, tr + 1.2, u), 4.5, t, 0.6, up=deck_up(0.3))
     elif k == 4:                                                       # ---- 5: the galley from its door: neat, stowed; the stores; water over the floor
         S.view_settings.exposure = 0.35
-        cp = sp(4.5, -2.45, FH_FLOOR + 1.62).lerp(sp(4.5, -1.6, FH_FLOOR + 1.6), smooth(0.0, 2.2, u))
+        cp = sp(4.5, -2.4, FH_FLOOR + 1.3).lerp(sp(4.5, -1.5, FH_FLOOR + 1.38), smooth(0.0, 2.2, u))   # under the door head (it tops out at FH_Z0+1.75)
         a0 = sp(5.8, 0.55, FH_FLOOR + 0.85); a1 = sp(5.2, 1.35, FH_FLOOR + 1.15); a2 = sp(4.7, 1.1, FH_FLOOR + 0.45)
         tf = word_t(5, 11) - SH[4]
         tg = chain(cp, [(a0, 0, 0), (a1, 1.4, 2.6), (a2, tf - 0.6, tf + 0.9)], t, u)
@@ -1463,6 +1477,7 @@ def frame(f):
         S.view_settings.exposure = 0.5
         bpy.context.view_layer.update(); a_, b_ = sword_axis()
         kk = smooth(0.0, dur, u); c_ = a_.lerp(b_, lerp(0.2, 0.8, kk)); side = (b_ - a_).cross(Vector((0, 0, 1))).normalized()
+        if side.dot(c_ - SHIP.matrix_world @ TBL) < 0: side = -side         # from the table's edge, looking back across it at the slate
         cp = c_ + side * 0.32 + Vector((0, 0, 0.3)) - (b_ - a_).normalized() * 0.12
         sea_at(cp.x, cp.y); look_h(cp, c_ + (b_ - a_).normalized() * 0.08, 34, 2.2, t, 0.3, up=deck_up(0.2))
     elif k == 9:                                                       # ---- 10: the night: fumes from the hatch; the yawl alongside; it falls astern on its line

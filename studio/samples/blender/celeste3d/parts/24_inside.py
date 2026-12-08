@@ -218,7 +218,12 @@ def _chron_hollow(r):
 SEXT_CASE = open_case('sextcase', DESK + Vector((-0.25, 0.08, 0.025)), (0.38, 0.34, 0.13), -115, _sext_hollow)
 CHRON_CASE = open_case('chroncase', DESK + Vector((0.35, 0.06, 0.025)), (0.24, 0.24, 0.16), -115, _chron_hollow)
 # the sword drawn, laid on the table for the court's eyes (shot 8 only): the blade with dark stains (the court later found them not to be blood)
-SWORD_TBL = ic(inst(PR_SWORD, 'swordtbl', TBL + Vector((0.45, -0.22, 0.03)), (R(90), 0, R(-8))))
+SWORD_TBL = ic(inst(PR_SWORD, 'swordtbl', TBL + Vector((-0.03, -0.38, 0.03)), (0, R(90), 0)))   # laid flat along the table's long side, forward of the slate and the chalk
+bpy.context.view_layer.update()
+_pinv = SWORD_TBL.parent.matrix_world.inverted() if SWORD_TBL.parent else Matrix()
+_zmin = min((_pinv @ (o.matrix_world @ Vector(c))).z for o in SWORD_TBL.children_recursive if o.type == 'MESH' for c in o.bound_box)
+SWORD_TBL.location.z += TBL.z + 0.025 + 0.002 - _zmin                      # resting on the top, not sunk into it
+bpy.context.view_layer.update()
 SWORD_TBL_PARTS = [SWORD_TBL] + list(SWORD_TBL.children_recursive)
 def sword_axis():
     """the drawn sword's two ends (world), from its meshes' points"""
@@ -228,11 +233,20 @@ def sword_axis():
     c = sum(pts, Vector()) / len(pts); A = np.array([p - c for p in pts]); ev = np.linalg.eigh(A.T @ A)[1][:, -1]; d = Vector(ev)
     ts = [(p - c).dot(d) for p in pts]; return c + d * min(ts), c + d * max(ts)
 # stains on the blade (dark, dried; the court's tests later found they were not blood)
-M_STAIN = mat('stain', (0.09, 0.04, 0.025), 0.55)
+M_STAIN = mat('stain', (0.075, 0.03, 0.016), 0.85)
 bpy.context.view_layer.update(); _sa, _sb = sword_axis(); _rst = np.random.RandomState(12)
-for k in range(6):
-    p = _sa.lerp(_sb, 0.32 + 0.07 * k + _rst.uniform(-0.02, 0.02)); o = prim('uv_sphere', f'stain{k}', M_STAIN, loc=p + Vector((0, 0, 0.004)), segments=12, ring_count=6, radius=1.0)
-    o.scale = (_rst.uniform(0.006, 0.014), _rst.uniform(0.004, 0.009), 0.0015); o.rotation_euler.z = math.atan2((_sb - _sa).y, (_sb - _sa).x); o.parent = SWORD_TBL; o.matrix_parent_inverse = SWORD_TBL.matrix_world.inverted()
+_dg = bpy.context.evaluated_depsgraph_get(); _ax = (_sb - _sa).normalized(); _sd = _ax.cross(Vector((0, 0, 1))).normalized(); _ns = 0
+_swn = {o.name for o in SWORD_TBL.children_recursive}
+for k in range(5):                                                  # five dried smears, each a few uneven blots across the blade's face
+    c0 = _sa.lerp(_sb, 0.24 + 0.09 * k + _rst.uniform(-0.03, 0.03))
+    for j in range(5):
+        p = c0 + _ax * _rst.uniform(-0.03, 0.03) + _sd * _rst.uniform(-0.03, 0.03)
+        _hit, _hl, _hn, _hi, _ho, _hm = S.ray_cast(_dg, p + Vector((0, 0, 0.2)), Vector((0, 0, -1)))
+        if not (_hit and _ho is not None and _ho.name in _swn): continue      # only where the ray lands on the blade
+        o = prim('uv_sphere', f'stain{_ns}', M_STAIN, loc=_hl + Vector((0, 0, 0.0005)), segments=10, ring_count=5, radius=1.0); _ns += 1
+        o.scale = (_rst.uniform(0.006, 0.018), _rst.uniform(0.003, 0.008), 0.0006)
+        o.rotation_euler.z = math.atan2(_ax.y, _ax.x) + _rst.uniform(-0.6, 0.6); o.parent = SWORD_TBL; o.matrix_parent_inverse = SWORD_TBL.matrix_world.inverted()
+print('stains', _ns)
 SWORD_TBL_PARTS = [SWORD_TBL] + list(SWORD_TBL.children_recursive)
 # the lamp: a brass oil lamp hanging from the beam over the table; it swings as she rolls (it is out)
 LAMP = empty('lamp', loc=(SKY_X + 0.7, 0.3, CAB_TOP - 0.15)); ic(LAMP)
