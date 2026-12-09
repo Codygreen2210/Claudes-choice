@@ -2,7 +2,7 @@
 if __name__ == '__main__':
     if a.blend: bpy.ops.wm.save_as_mainfile(filepath=a.blend)
     os.makedirs(a.out, exist_ok=True)
-    N_ = int(round(TOTAL * FPS))
+    N_ = int(round(TOTAL_FILM * FPS))
     if a.only: todo = [int(x) for x in a.only.split(',')]; names = todo
     elif REDO:
         job = a.f0 // REDO['ch']; todo = REDO['frames'][job::REDO['jobs']]; names = [a.f0 + i for i in range(len(todo))]

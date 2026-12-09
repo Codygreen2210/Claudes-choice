@@ -6436,7 +6436,26 @@ elif name == 'tacoma3d':
         if swell is not None: e_ = e_ * np.interp(np.arange(n) / SR, np.linspace(0, n / SR, len(swell)), swell)
         (M.mu if mus else M.fx_)(x * e_, t0, db, pan)
     TMJ = json.load(open(sys.argv[2])); VO_ = TMJ['voice']; VEND = VO_[-1][1]
-    LN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'samples', 'blender', 'tacoma3d', 'lines.json')))
+    _TD = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'samples', 'blender', 'tacoma3d')
+    LN = json.load(open(os.path.join(_TD, 'lines.json')))
+    # The picture is laid out on the first read (tacoma3d/times.json) and warped line by line onto the current read (the scene's
+    # read.json). The sound is placed on the same layout clock, then every time goes through W() onto the film, like the picture.
+    _DS = json.load(open(os.path.join(_TD, 'times.json'))); _dv = _DS['voice']
+    _ws = np.array([0.0] + [v for ab in _dv for v in ab] + [_dv[-1][1] + 1.6]); _wf = np.array([0.0] + [v for ab in VO_ for v in ab] + [VO_[-1][1] + 1.6])
+    W = lambda t_: float(np.interp(t_, _ws, _wf))
+    VO_ = _dv; B = _DS['starts']; END = float(_ws[-1])
+    _at0, _bed0 = at, bed
+    def at(sub, t, *aa, **kw): _at0(sub, W(t), *aa, **kw)
+    def bed(sub, t0, t1, *aa, **kw): _bed0(sub, W(t0), W(t1), *aa, **kw)
+    class _MW:                                                       # the mix calls the section makes, with their times warped
+        def __getattr__(s_, k): return getattr(M_, k)
+        def __setattr__(s_, k, v): setattr(M_, k, v)
+        def hype_score(s_, anchor=0.0, plan=(), **kw): M_.hype_score(anchor=W(anchor), plan=[(W(a_), W(b_), m_) for a_, b_, m_ in plan], **kw)
+        def drone(s_, t0, t1, **kw): M_.drone(W(t0), W(t1), **kw)
+        def strings(s_, notes, t0, t1, *aa, **kw): M_.strings(notes, W(t0), W(t1), *aa, **kw)
+        def pad(s_, notes, t0, t1, *aa, **kw): M_.pad(notes, W(t0), W(t1), *aa, **kw)
+        def shape(s_, t0, t1, *aa): M_.shape(W(t0), W(t1), *aa)
+    M_ = M; M = _MW()
     def wd(i, word, end=False):
         w = [x.strip('.,?!').lower() for x in LN[i].split()]; ww = [len(x) + 2.0 for x in LN[i].split()]; k = w.index(word); a_, b_ = VO_[i]
         return a_ + (b_ - a_) * sum(ww[:k + (1 if end else 0)]) / sum(ww)
@@ -6499,9 +6518,10 @@ elif name == 'tacoma3d':
     at(USPL, T_SPLASH + 0.5, -17, dur=2.5); bed(RAIN, T_SPLASH + 0.9, T_SPLASH + 6.5, -16, swell=[1.0, 0.9, 0.6, 0.3])
     M.shape(T_SNAP - 0.8, T_SNAP + 0.05, -6, 0.3)                                   # a held breath before the first rope goes
     M.shape(T_SPLASH - 1.0, T_SPLASH - 0.1, -5, 0.3)                                # and a dip so the hit lands
-    M.shape(T_SPLASH - 0.05, T_SPLASH + 2.2, 3.5, 0.2)                              # the hit and its spray, loud
-    M.shape(0.0, T_NOV, -4.5, 0.8)                                                  # summer sits under the gale
-    M.shape(T_DIAG + 1.5, T_DIVE - 0.5, -3.0, 0.8)                                  # the diagram is calmer than the collapse
+    M.shape(T_SPLASH - 0.05, T_SPLASH + 2.6, 5.5, 0.2)                              # the hit and its spray, loud
+    M.shape(0.0, T_NOV, -5.5, 0.8)                                                  # summer sits under the gale
+    M.shape(T_TWIST0, T_SNAP - 0.8, 3.0, 1.5)                                       # the twist builds louder than the calm parts
+    M.shape(T_DIAG + 1.5, T_DIVE - 0.5, -4.0, 0.8)                                  # the diagram is calmer than the collapse
     # ---- the diagram: steady wind (it rises with the flutter), the road groaning bigger each swing, the tearing apart
     bed(TURB, T_DIAG, T_DIVE + 0.5, -21, swell=[0.6, 0.7, 0.7, 0.8, 1.0, 1.3, 1.4, 0.8])
     t_ = T_FLUT + 0.6; k = 0
@@ -6511,6 +6531,7 @@ elif name == 'tacoma3d':
     # ---- under the water: the plunge, the muffled deep, slow bubbles, sea life quiet
     at(USPL, T_UNDER - 0.1, -15, dur=2.5); bed(UNDERA, T_UNDER, END + 0.5, -17); bed(BUBL, T_UNDER + 0.5, END + 0.5, -22)
     M.shape(T_UNDER, END + 0.5, -4.5, 0.8)
+    M = M_; B = M.B; END = M.D
 elif name == 'boat':
     # Tanker hits the docked riverboat in New Orleans (one continuous shot). Tanker drone and its horn, bow wave rush, the dock crowd and
     # suitcase wheels, a riser into the hit (steel crunch, glass, splash), the dining room (dishes rattle, water pouring in, groans as she

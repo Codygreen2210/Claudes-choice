@@ -15,6 +15,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def asset(n): return next(p_ for p_ in (os.path.join(HERE, n), os.path.join(HERE, 'assets', n), os.path.join('/root/vt/n38/g9', n), os.path.join('/root/vt/assets', n)) if os.path.exists(p_))
 TM = json.load(open(os.path.join(HERE, 'times.json'))); B, DUR = TM['starts'], TM['durs']; VO = TM['voice']
 TOTAL = VO[-1][1] + 1.6                                  # hold on the reef after the last line
+# The picture is laid out on the first read (times.json). A re-read of the narration (read.json) plays the same picture warped
+# line by line: each line's start and end land on the new read and the silences between lines stay 1:1 (owner, 2026-12-09:
+# the '...' pauses out and the speed evened, after the full render was done and checked).
+RD = json.load(open(os.path.join(HERE, 'read.json'))) if os.path.exists(os.path.join(HERE, 'read.json')) else None
+if RD:
+    _ws = np.array([0.0] + [v for ab in VO for v in ab] + [TOTAL]); _wd = np.array([0.0] + [v for ab in RD['voice'] for v in ab] + [RD['voice'][-1][1] + 1.6])
+    assert np.all(np.diff(_wd) > 0) and np.allclose(np.diff(_wd)[0::2], np.diff(_ws)[0::2]), 'read.json: gaps must match times.json'
+    def story_t(tf): return float(np.interp(tf, _wd, _ws))
+    TOTAL_FILM = float(_wd[-1])
+else:
+    def story_t(tf): return tf
+    TOTAL_FILM = TOTAL
 FPS = 30
 STRIDE = json.load(open(os.path.join(HERE, 'stride.json'))) if os.path.exists(os.path.join(HERE, 'stride.json')) else None
 REDO = json.load(open(os.path.join(HERE, 'redo.json'))) if os.path.exists(os.path.join(HERE, 'redo.json')) else None

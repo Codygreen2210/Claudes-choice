@@ -15,6 +15,18 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 def asset(n): return next(p_ for p_ in (os.path.join(HERE, n), os.path.join(HERE, 'assets', n), os.path.join('/root/vt/n38/g9', n), os.path.join('/root/vt/assets', n)) if os.path.exists(p_))
 TM = json.load(open(os.path.join(HERE, 'times.json'))); B, DUR = TM['starts'], TM['durs']; VO = TM['voice']
 TOTAL = VO[-1][1] + 1.6                                  # hold on the reef after the last line
+# The picture is laid out on the first read (times.json). A re-read of the narration (read.json) plays the same picture warped
+# line by line: each line's start and end land on the new read and the silences between lines stay 1:1 (owner, 2026-12-09:
+# the '...' pauses out and the speed evened, after the full render was done and checked).
+RD = json.load(open(os.path.join(HERE, 'read.json'))) if os.path.exists(os.path.join(HERE, 'read.json')) else None
+if RD:
+    _ws = np.array([0.0] + [v for ab in VO for v in ab] + [TOTAL]); _wd = np.array([0.0] + [v for ab in RD['voice'] for v in ab] + [RD['voice'][-1][1] + 1.6])
+    assert np.all(np.diff(_wd) > 0) and np.allclose(np.diff(_wd)[0::2], np.diff(_ws)[0::2]), 'read.json: gaps must match times.json'
+    def story_t(tf): return float(np.interp(tf, _wd, _ws))
+    TOTAL_FILM = float(_wd[-1])
+else:
+    def story_t(tf): return tf
+    TOTAL_FILM = TOTAL
 FPS = 30
 STRIDE = json.load(open(os.path.join(HERE, 'stride.json'))) if os.path.exists(os.path.join(HERE, 'stride.json')) else None
 REDO = json.load(open(os.path.join(HERE, 'redo.json'))) if os.path.exists(os.path.join(HERE, 'redo.json')) else None
@@ -1172,7 +1184,7 @@ def camera_at(t):
     return rig(t, cur)
 
 def frame(f):
-    t = f / FPS
+    t = story_t(f / FPS)                     # film time -> the picture's own clock (see read.json in the head)
     # weather: summer until the fade into November 7
     kn = smooth(T_NOV, T_NOV1, t)
     cp, ct, ln = camera_at(t); under = cp.z < -0.3
@@ -1251,7 +1263,7 @@ def frame_blur(f):
 # ================================================================ CAMCHECK=1: fly the camera through every frame; report frames where it comes within 0.3 m of a thing's box
 # (deck pieces are checked against the deck surface at the camera's x instead, since their boxes are huge)
 if os.environ.get('CAMCHECK'):
-    N_ = int(round(TOTAL * FPS)); hits = {}; prev = None; turns = []
+    N_ = int(round(TOTAL_FILM * FPS)); hits = {}; prev = None; turns = []
     for f in range(N_):
         frame(f); bpy.context.view_layer.update(); cp = CAM.matrix_world.translation.copy(); fw = CAM.matrix_world.to_3x3() @ Vector((0, 0, -1))
         if prev is not None:
@@ -1285,7 +1297,7 @@ if os.environ.get('CAMCHECK'):
 if __name__ == '__main__':
     if a.blend: bpy.ops.wm.save_as_mainfile(filepath=a.blend)
     os.makedirs(a.out, exist_ok=True)
-    N_ = int(round(TOTAL * FPS))
+    N_ = int(round(TOTAL_FILM * FPS))
     if a.only: todo = [int(x) for x in a.only.split(',')]; names = todo
     elif REDO:
         job = a.f0 // REDO['ch']; todo = REDO['frames'][job::REDO['jobs']]; names = [a.f0 + i for i in range(len(todo))]

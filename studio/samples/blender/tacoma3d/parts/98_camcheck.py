@@ -1,7 +1,7 @@
 # ================================================================ CAMCHECK=1: fly the camera through every frame; report frames where it comes within 0.3 m of a thing's box
 # (deck pieces are checked against the deck surface at the camera's x instead, since their boxes are huge)
 if os.environ.get('CAMCHECK'):
-    N_ = int(round(TOTAL * FPS)); hits = {}; prev = None; turns = []
+    N_ = int(round(TOTAL_FILM * FPS)); hits = {}; prev = None; turns = []
     for f in range(N_):
         frame(f); bpy.context.view_layer.update(); cp = CAM.matrix_world.translation.copy(); fw = CAM.matrix_world.to_3x3() @ Vector((0, 0, -1))
         if prev is not None:

@@ -99,7 +99,7 @@ def camera_at(t):
     return rig(t, cur)
 
 def frame(f):
-    t = f / FPS
+    t = story_t(f / FPS)                     # film time -> the picture's own clock (see read.json in the head)
     # weather: summer until the fade into November 7
     kn = smooth(T_NOV, T_NOV1, t)
     cp, ct, ln = camera_at(t); under = cp.z < -0.3
