@@ -1125,12 +1125,14 @@ def rig(t, n):
     if n == 0: u = smooth(0.0, 6.0, t); return V3(340, -16.5, 63.4).lerp(V3(322, -15.5, 66.5), u), V3(90, 0, 60.5), 75.0
     if n == 1: return V3(446, -27, 124) + V3(-1.5, 0.5, 0) * (t - 8), V3(-120, 0, 56), 45.0
     if n == 2: return V3(441, -27, 122) + V3(-1.0, 0.3, 0) * (t - 11), V3(200, 0, 60), 75.0
-    if n == 3: return V3(522, -212, 97) + V3(-3.0, 1.5, -0.4) * (t - 16), V3(320, 4, 63), 30.0
+    if n == 3:                                                                # the storm wide; then follow Coatsworth's car past the east tower
+        k = smooth(18.3, 20.3, t); pc = car_mat(CAR_C, max(t, T_CAR - 2.0)).translation
+        return V3(522, -212, 97) + V3(-3.0, 1.5, -0.4) * (t - 16), V3(320, 4, 63).lerp(pc + V3(0, 0, 1.0), k), lerp(30.0, 68.0, k)
     if n == 4:                                                                # riding beside the car, at the rear window: Tubby looking out
         Mc = car_mat(CAR_C, t); return Mc @ V3(-0.2, 3.0, 1.85), Mc @ V3(-0.85, 0.45, 1.35), 28.0
     if n == 5:                                                                # up behind the car, looking west down the road
         xc = coats_x(t); k = smooth(25.6, 31.0, t)
-        return V3(xc + 34, -3.6, DZ + 11).lerp(V3(298, -3.6, 73.0), k), V3(xc - 90, 0, DZ - 3).lerp(V3(120, 0, 55.5), k), 30.0
+        return V3(xc + 34, -3.6, DZ + 11).lerp(V3(302, -3.6, 84.0), k), V3(xc - 90, 0, DZ - 3).lerp(V3(-160, 0, 50.0), k), 30.0
     if n == 6:                                                                # beside the car: the slide, the door, the man
         Mc = car_mat(CAR_C, min(t, T_OUT + 2.5)); pc = Mc.translation; ms = man_state(max(t, T_OUT + 0.7))
         tg = (pc + V3(0.4, -1.4, 0.9)).lerp(ms[1].translation * 0.6 + pc * 0.4 + V3(0, 0, 0.8), smooth(T_OUT - 0.3, T_OUT + 0.9, t))
@@ -1152,16 +1154,17 @@ def rig(t, n):
         k = smooth(73.8, TOTAL, t); w1 = WRECK[1].location; w2 = WRECK[2].location
         return V3(140, -16, -46).lerp(V3(w2.x + 4, w2.y - 13, -49.5), k), V3(w1.x, w1.y, -53.5).lerp(V3(w2.x - 3, w2.y, -53.5), k), 24.0
 # handoffs: (rig from, rig to, t0, t1)
-HAND = [(0, 1, 4.6, 8.0), (1, 2, 10.0, 12.2), (2, 3, 13.8, 18.0), (3, 4, 20.4, 24.0), (4, 5, 25.4, 28.4), (5, 6, 33.3, 36.4), (6, 7, 40.0, 42.2),
-        (7, 8, 44.4, 47.0), (8, 9, 53.0, 56.2), (9, 10, 70.3, 70.31), (10, 11, 73.8, 73.81)]
+HAND = [(0, 1, 4.6, 8.0), (1, 2, 10.0, 12.2), (2, 3, 13.8, 18.0), (3, 4, 21.8, 24.2), (4, 5, 25.4, 28.4), (5, 6, 33.3, 36.4), (6, 7, 40.0, 42.2),
+        (7, 8, 44.4, 47.0, 9.0), (8, 9, 53.0, 56.2), (9, 10, 70.3, 70.31), (10, 11, 73.8, 73.81)]
 def camera_at(t):
     cur = 0
-    for (a_, b_, t0, t1) in HAND:
+    for (a_, b_, t0, t1, *lift) in HAND:
         if t < t0: break
         if t < t1:                                                      # move along a line, but turn the view by the shortest arc (no whip when a near target hands off to a far one)
             k = smooth(t0, t1, t); pa, ta, la = rig(t, a_); pb, tb, lb = rig(t, b_)
             p = pa.lerp(pb, k); fa = (ta - pa); fb = (tb - pb); da, db = fa.length, fb.length
             q = fa.normalized().rotation_difference(fb.normalized()); fw = Quaternion().slerp(q, k) @ fa.normalized()
+            if lift: p = p + V3(0, 0, lift[0] * math.sin(math.pi * k))         # arc up over the deck edge
             return p, p + fw * lerp(da, db, k), lerp(la, lb, k)
         cur = b_
     return rig(t, cur)
@@ -1178,7 +1181,7 @@ def frame(f):
     sea_set(t, kn); sea_at(cp.x, cp.y); under_show(t > T_DIVE - 1.0)
     # the motion of the road
     MOT['gal'] = lerp(1.45, 0.9, kn) * (1 - smooth(T_TWIST0 - 0.5, T_TWIST1 + 0.5, t)) + 0.12 * smooth(T_TWIST0, T_TWIST1, t)
-    MOT['tw_t0'] = T_TWIST0
+    MOT['tw_t0'] = word_of(6, 'rose') - TW_P / 4                               # at full tilt on "rose"
     tw = 0.52 * smooth(T_TWIST0, T_TWIST1 + 2.0, t)
     if t > T_DIAG: tw = lerp(0.52, 0.42, smooth(T_DIAG, T_DIAG + 2.0, t))                          # resonance: a steady rock
     if t > T_FLUT: tw = lerp(0.42, 1.25, smooth(T_FLUT + 0.5, word_of(11, 'apart') + 0.2, t))       # flutter: each twist bigger than the last
