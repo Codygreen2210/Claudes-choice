@@ -1,0 +1,8 @@
+ok ph kloofendal_48d_partly_cloudy_puresky 2k ['hdr']
+ok ph kloofendal_overcast_puresky 2k ['hdr']
+ok ph brushed_concrete 2k ['Diffuse', 'Rough', 'nor_gl', 'Displacement', 'AO', 'arm', 'gltf']
+ok ph aerial_asphalt_01 2k ['Diffuse', 'Rough', 'nor_gl', 'Displacement', 'AO', 'arm', 'gltf']
+ok ph green_metal_rust 2k ['Diffuse', 'Rough', 'nor_gl', 'Displacement', 'AO', 'arm', 'gltf']
+ok ph aerial_grass_rock 2k ['Diffuse', 'Rough', 'nor_gl', 'Displacement', 'AO', 'arm', 'gltf']
+ok ph coast_sand_05 2k ['Diffuse', 'Rough', 'nor_gl', 'Displacement', 'AO', 'arm', 'gltf']
+ok ph brown_mud 2k ['Diffuse', 'Rough', 'nor_gl', 'Displacement', 'AO', 'arm', 'gltf']
