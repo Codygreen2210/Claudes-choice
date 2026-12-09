@@ -2,7 +2,8 @@
 # (deck pieces are checked against the deck surface at the camera's x instead, since their boxes are huge)
 if os.environ.get('CAMCHECK'):
     N_ = int(round(TOTAL_FILM * FPS)); hits = {}; prev = None; turns = []
-    for f in range(N_):
+    _r = [int(x) for x in os.environ.get('CAMRANGE', f'0,{N_}').split(',')]           # CAMRANGE=f0,f1 checks just a stretch
+    for f in range(*_r):
         frame(f); bpy.context.view_layer.update(); cp = CAM.matrix_world.translation.copy(); fw = CAM.matrix_world.to_3x3() @ Vector((0, 0, -1))
         if prev is not None:
             a_ = math.degrees(prev.angle(fw)) if prev.length > 0 and fw.length > 0 else 0

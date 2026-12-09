@@ -82,7 +82,7 @@ def rig(t, n):
         k = smooth(73.8, TOTAL, t); w1 = WRECK[1].location; w2 = WRECK[2].location
         return V3(140, -16, -46).lerp(V3(w2.x + 4, w2.y - 13, -49.5), k), V3(w1.x, w1.y, -53.5).lerp(V3(w2.x - 3, w2.y, -53.5), k), 24.0
 # handoffs: (rig from, rig to, t0, t1[, lift][, 'pt' = both rigs look at the same thing: blend the target points so the aim stays on it])
-HAND = [(0, 1, 4.6, 8.0), (1, 2, 10.0, 12.2), (2, 3, 13.8, 18.0), (3, 4, 21.8, 24.2, 0.0, 'pt'), (4, 5, 25.4, 28.4), (5, 6, 33.3, 36.4), (6, 7, 40.0, 42.2),
+HAND = [(0, 1, 4.6, 8.0), (1, 2, 10.0, 12.2), (2, 3, 13.8, 18.0), (3, 4, 21.8, 24.2, 6.0, 'pt'), (4, 5, 25.4, 28.4), (5, 6, 33.3, 36.4), (6, 7, 40.0, 42.2),
         (7, 8, 44.4, 47.0, 9.0), (8, 9, 53.0, 56.2), (9, 10, 70.3, 70.31), (10, 11, 73.8, 73.81)]
 def camera_at(t):
     cur = 0
@@ -92,7 +92,12 @@ def camera_at(t):
             k = smooth(t0, t1, t); pa, ta, la = rig(t, a_); pb, tb, lb = rig(t, b_)
             p = pa.lerp(pb, k); fa = (ta - pa); fb = (tb - pb); da, db = fa.length, fb.length
             if lift and lift[0]: p = p + V3(0, 0, lift[0] * math.sin(math.pi * k))         # arc up over the deck edge
-            if len(lift) > 1 and lift[1] == 'pt': return p, ta.lerp(tb, k), lerp(la, lb, k)   # (turning by the arc let the aim drift off the car into the tower leg)
+            if len(lift) > 1 and lift[1] == 'pt':                      # (turning by the arc let the aim drift off the car into the tower leg)
+                # Orbit in on the target: the camera's bearing from the target turns by the arc and its distance shrinks evenly (in log),
+                # so the view turns at a steady rate. A straight line in swung the aim 6 deg a frame in the last few metres.
+                T_ = ta.lerp(tb, smooth(t0, t0 + 0.5 * (t1 - t0), t)); ua, ub = pa - T_, pb - T_
+                qo = ua.normalized().rotation_difference(ub.normalized()); u_ = Quaternion().slerp(qo, k) @ ua.normalized()
+                return T_ + u_ * math.exp(lerp(math.log(ua.length), math.log(ub.length), k)) + V3(0, 0, lift[0] * math.sin(math.pi * k)), T_, lerp(la, lb, k)   # lifted: it came in low beside the girder
             q = fa.normalized().rotation_difference(fb.normalized()); fw = Quaternion().slerp(q, k) @ fa.normalized()
             return p, p + fw * lerp(da, db, k), lerp(la, lb, k)
         cur = b_
