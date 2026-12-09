@@ -6,7 +6,8 @@
 set -e
 here=$(cd "$(dirname "$0")" && pwd); d=$1; cd $here/../..
 # the reconstruction (shots 9 and 10: lines 10 and 11) and the cut to black come from the timing
-read X0 X1 BK < <(python3 -c "import json; d=json.load(open('$d/times.json')); B=d['starts']; V=d['voice']; print(B[10]-0.05, B[12]-0.05, V[-1][1]+1.35)")
+read X0 X1 BK G0 G1 C1 < <(python3 -c "import json; d=json.load(open('$d/times.json')); B=d['starts']; V=d['voice']; print(B[10]-0.05, B[12]-0.05, V[-1][1]+1.35, B[5]-0.05, B[6]-0.05, V[6][1]+0.55)")
+# the galley and the cabin are lit low; lift them so the stores, the organ and the sword can be seen
 # the telescope: a soft black ring over the view from "the glass" until the cut to the boat (the picture zooms in under it)
 read T0 T1 < <(python3 -c "
 import json; d=json.load(open('$d/times.json')); V=d['voice'][1]; L=json.load(open('$here/lines.json'))[1].split(); w=[len(x.strip('.,?!'))+2.0 for x in L]
@@ -19,6 +20,8 @@ ffmpeg -loglevel error -i $d/shot.mp4 -vf vflip,scale=1080:1920 -f rawvideo -pix
 EX="between(t,$X0,$X1)"
 ffmpeg -y -loglevel error -i $d/pic0.mp4 -loop 1 -i $d/scope.png -filter_complex "\
 [1:v]format=rgba,fade=in:st=$T0:d=0.4:alpha=1[ring];[0:v][ring]overlay=0:0:shortest=1:enable='between(t,$T0,$T1)',\
+eq=gamma=1.5:brightness=0.02:enable='between(t,$G0,$G1)',\
+eq=gamma=1.35:enable='between(t,$G1,$C1)',\
 eq=saturation=0.6:contrast=1.14:gamma=0.92:brightness=-0.025,\
 colorbalance=rs=-0.05:gs=0.01:bs=0.07:rm=-0.02:bm=0.03,\
 vignette=angle=PI/4.2,\
