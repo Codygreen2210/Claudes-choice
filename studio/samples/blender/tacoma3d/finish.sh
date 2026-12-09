@@ -5,7 +5,10 @@
 set -e
 here=$(cd "$(dirname "$0")" && pwd); d=$1; cd $here/../..
 ffmpeg -loglevel error -i $d/shot.mp4 -vf vflip,scale=1080:1920 -f rawvideo -pix_fmt rgba -s 1080x1920 - | python3 qs_finish.py $d/pic0.mp4 $d/times.json $here/cap_lines.json --cfg $here/finish.json
+# the dive breaks the surface at frame 2166 (72.2 s): one frame shows the half-in seam, so blur and brighten the plunge for a few frames
 ffmpeg -y -loglevel error -i $d/pic0.mp4 -vf "\
+gblur=sigma=28:enable='between(t,72.12,72.28)',\
+eq=brightness=0.07:enable='between(t,72.12,72.28)',\
 eq=contrast=1.06:saturation=1.06:gamma=0.98,\
 vignette=angle=PI/5.5,\
 noise=alls=5:allf=t" \
