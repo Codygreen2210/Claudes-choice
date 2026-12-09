@@ -351,7 +351,7 @@ for p_ in SEA.data.polygons: p_.use_smooth = True
 bpy.context.view_layer.update(); _dg = bpy.context.evaluated_depsgraph_get()
 _sc = np.array([v.co[:] for v in SEA.evaluated_get(_dg).data.vertices]); SEA_OFF = Vector(((_sc[:, 0].min() + _sc[:, 0].max()) / 2, (_sc[:, 1].min() + _sc[:, 1].max()) / 2, 0))
 SEA_HALF = float(_sc[:, 0].max() - _sc[:, 0].min()) / 2 - 1.0
-_fv = [(0.0, 0.0, 0.0)]; _ff = []; _rings = [6, 20, 60, 160, 400, 1000, 2500, 9000]
+_fv = [(0.0, 0.0, 0.0)]; _ff = []; _rings = [6, 20, 60, 160, 400, 1000, 2500, 9000, 40000, 250000]   # (out to 250 km so no sky shows past its rim from under the water)
 for r_ in _rings:
     for k in range(96): a_ = 2 * math.pi * k / 96; _fv.append((r_ * math.cos(a_), r_ * math.sin(a_), 0.0))
 for k in range(96): _ff.append((0, 1 + k, 1 + (k + 1) % 96))
@@ -372,7 +372,10 @@ _wcap = math_(_fnt, 'MULTIPLY', math_(_fnt, 'MULTIPLY', ramp_v(_fnt, _w2, 0.62, 
 _fnt.links.new(mixc(_fnt, _wcap, (0.008, 0.026, 0.03), (0.62, 0.65, 0.66)), bsdf(M_FARSEA).inputs['Base Color'])
 _fnt.links.new(mixc(_fnt, _wcap, (0.16, 0.16, 0.16), (0.8, 0.8, 0.8)), bsdf(M_FARSEA).inputs['Roughness'])
 haze(M_FARSEA)
-FARSEA = mesh('farsea', _fv, _ff, M_FARSEA, smooth_=False)
+FARSEA = mesh('farsea', _fv, _ff, M_FARSEA, smooth_=False); FARSEA.visible_shadow = False
+M_UNDERSURF = emis('undersurf', (0.05, 0.18, 0.18), 1.0)                 # the surface seen from below: the same colour as the water
+UDOME = prim('uv_sphere', 'udome', M_UNDERSURF, segments=32, ring_count=16, radius=300.0); UDOME.hide_render = True    # under water nothing past 300 m shows
+for _a in ('visible_diffuse', 'visible_glossy', 'visible_transmission', 'visible_volume_scatter', 'visible_shadow'): setattr(UDOME, _a, False)
 SEA.hide_render = True                                                  # (the fine ocean tile showed its edge from up high: the shaded far sea does it all)
 def sea_at(x, y):
     FARSEA.location = (x, y, 0)
@@ -721,20 +724,24 @@ def car_show(c, on):
 
 # ---------------------------------------------------------------- Tubby: a buff cocker spaniel, head and front paws up on the rear window sill (left side)
 M_DOG = mat('dog', (0.55, 0.36, 0.17), 0.85, sheen=0.8); M_DOGEAR = mat('dogear', (0.42, 0.25, 0.11), 0.9, sheen=0.9); M_DOGD = mat('dogdark', (0.012, 0.01, 0.01), 0.25); M_DOGE = mat('dogeye', (0.02, 0.015, 0.01), 0.05, coat=1.0)
-DOG = empty('tubby', CAR_C, loc=(-1.0, 0.43, 1.17))
-_db = prim('uv_sphere', 'dogbody', M_DOG, DOG, loc=(0.0, 0.0, 0.12), segments=20, ring_count=12, radius=1.0, scale=(0.24, 0.14, 0.17))
-_dh = prim('uv_sphere', 'doghead', M_DOG, DOG, loc=(0.04, 0.1, 0.34), segments=20, ring_count=12, radius=1.0, scale=(0.105, 0.095, 0.1))
-_dm = prim('uv_sphere', 'dogmuzzle', M_DOG, DOG, loc=(0.06, 0.19, 0.305), segments=16, ring_count=10, radius=1.0, scale=(0.05, 0.085, 0.048))
-prim('uv_sphere', 'dognose', M_DOGD, DOG, loc=(0.06, 0.27, 0.325), segments=12, ring_count=8, radius=0.022)
+DOG = empty('tubby', CAR_C, loc=(-1.0, 0.36, 1.12))                   # sitting on the back seat, head at the open window (car's +y side)
+M_COLLAR = mat('collar', (0.6, 0.06, 0.05), 0.5); M_TONGUE = mat('tongue', (0.85, 0.35, 0.38), 0.35, coat=0.6)
+prim('uv_sphere', 'dogbody', M_DOG, DOG, loc=(0.0, -0.05, 0.12), segments=20, ring_count=12, radius=1.0, scale=(0.15, 0.2, 0.15))
+prim('uv_sphere', 'doghead', M_DOG, DOG, loc=(0.0, 0.16, 0.38), segments=22, ring_count=14, radius=1.0, scale=(0.09, 0.1, 0.1))
+prim('uv_sphere', 'dogmuzzle', M_DOG, DOG, loc=(0.0, 0.27, 0.35), segments=18, ring_count=10, radius=1.0, scale=(0.05, 0.08, 0.05))
+prim('uv_sphere', 'dognose', M_DOGD, DOG, loc=(0.0, 0.345, 0.37), segments=12, ring_count=8, radius=1.0, scale=(0.027, 0.02, 0.022))
+prim('uv_sphere', 'dogtongue', M_TONGUE, DOG, loc=(0.0, 0.3, 0.305), rot=(R(25), 0, 0), segments=12, ring_count=8, radius=1.0, scale=(0.025, 0.04, 0.008))
+prim('cylinder', 'dogcollar', M_COLLAR, DOG, loc=(0.0, 0.1, 0.27), rot=(R(-25), 0, 0), radius=0.072, depth=0.022, vertices=20)
 for s in (-1, 1):
-    prim('uv_sphere', f'dogear{s}', M_DOGEAR, DOG, loc=(0.04 + s * 0.095, 0.07, 0.25), rot=(R(-10), s * R(-8), 0), segments=14, ring_count=10, radius=1.0, scale=(0.03, 0.055, 0.15))
-    prim('uv_sphere', f'dogeye{s}', M_DOGE, DOG, loc=(0.04 + s * 0.045, 0.18, 0.37), segments=10, ring_count=6, radius=0.016)
-    prim('uv_sphere', f'dogpaw{s}', M_DOG, DOG, loc=(0.04 + s * 0.07, 0.2, 0.17), segments=12, ring_count=8, radius=1.0, scale=(0.035, 0.07, 0.035))
+    prim('uv_sphere', f'dogear{s}', M_DOGEAR, DOG, loc=(s * 0.085, 0.13, 0.31), rot=(R(-12), s * R(-6), 0), segments=16, ring_count=12, radius=1.0, scale=(0.028, 0.065, 0.135))
+    prim('uv_sphere', f'dogeye{s}', M_DOGE, DOG, loc=(s * 0.042, 0.245, 0.41), segments=12, ring_count=8, radius=0.015)
+    prim('uv_sphere', f'dogpaw{s}', M_DOG, DOG, loc=(s * 0.06, 0.26, 0.2), segments=12, ring_count=8, radius=1.0, scale=(0.035, 0.07, 0.035))
 DOG_PARTS = [DOG] + list(DOG.children_recursive)
 # a soft light inside Coatsworth's car so Tubby reads through the glass in the close ride-along
 DOGLT = bpy.data.objects.new('doglight', bpy.data.lights.new('doglight', 'POINT')); S.collection.objects.link(DOGLT); DOGLT.parent = CAR_C
 DOGLT.location = (-0.3, 0.0, 1.55); DOGLT.data.energy = 0.0; DOGLT.data.shadow_soft_size = 0.4; DOGLT.data.color = (1.0, 0.92, 0.8)
 DOGLT.visible_glossy = False
+_glr = bpy.data.objects['car_coats_glr1']; _glr.hide_render = True; CAR_PARTS['car_coats'].remove(_glr)      # his rear window (Tubby's side) is rolled down
 # ================================================================ Leonard Coatsworth: the house MakeHuman man in a dark 1940 suit and a felt hat. Poses are set on his rig and
 # BAKED into meshes (stand, reach, fall, crawl cycle); each frame swaps in the right one. He faces -Y in his own space.
 with bpy.data.libraries.load(asset('man.blend'), link=False) as (_src, _dst):
@@ -1017,7 +1024,14 @@ def _tops(o, n, rng):
         p_ = rng.choice(ups); pts.append(Mw @ p_.center)
     return pts
 _lr = random.Random(11)
-_an_proto = lathe('anem_proto', [(0.0, 0.0), (0.09, 0.0), (0.07, 0.25), (0.08, 0.45), (0.17, 0.55), (0.2, 0.62), (0.16, 0.7), (0.0, 0.72)], 16, M_ANEM)
+_an_proto = lathe('anem_proto', [(0.0, 0.0), (0.1, 0.0), (0.075, 0.25), (0.085, 0.45), (0.12, 0.52), (0.0, 0.54)], 14, M_ANEM)
+_cr = random.Random(5)                                                   # the plumose crown: a fluffy cluster of lobes on top
+_cb = bmesh.new(); _cb.from_mesh(_an_proto.data)
+for j in range(9):
+    a_c = 2 * math.pi * j / 9; r_c = 0.11 if j % 3 else 0.05; m_ = Matrix.Translation((r_c * math.cos(a_c), r_c * math.sin(a_c), 0.58 + 0.06 * (j % 2))) @ Matrix.Diagonal((1, 1, 0.85, 1))
+    bmesh.ops.create_icosphere(_cb, subdivisions=1, radius=0.09 + 0.02 * _cr.random(), matrix=m_)
+_cb.to_mesh(_an_proto.data); _cb.free()
+for p_ in _an_proto.data.polygons: p_.use_smooth = True
 for o in WRECK:
     for p in _tops(o, 130, _lr):
         a_ = bpy.data.objects.new('anem', _an_proto.data); S.collection.objects.link(a_); a_.location = p; sc = _lr.uniform(0.9, 2.2); a_.scale = (sc, sc, sc * _lr.uniform(1.0, 1.8))
@@ -1047,13 +1061,13 @@ def _retube(o, pts, r, seg):
     vs += [pts[0], pts[-1]]
     o.data.vertices.foreach_set('co', np.array(vs, dtype=np.float32).ravel()[:len(o.data.vertices) * 3]); o.data.update()
 FISH = []
-for i in range(14):
+for i in range(30):
     f_ = prim('uv_sphere', f'fish{i}', M_FISH, loc=(0, 0, -50), segments=14, ring_count=8, radius=1.0, scale=(0.28, 0.07, 0.11))
     prim('cone', f'fishtail{i}', M_FISH, f_, loc=(-0.3, 0, 0), rot=(0, R(90), 0), radius1=0.09, radius2=0.0, depth=0.14, vertices=8, scale=(1, 0.3, 1))
-    FISH.append((f_, _lr.uniform(0, 6.28), _lr.uniform(5, 18), _lr.uniform(-52, -46), _lr.uniform(0.15, 0.3)))
+    FISH.append((f_, _lr.uniform(0, 6.28), _lr.uniform(4, 14), _lr.uniform(-52, -45), _lr.uniform(0.15, 0.3)))
 def fish_frame(t):
     for (f_, ph, rad, z, w) in FISH:
-        a = ph + t * w; f_.location = (170 + rad * math.cos(a), rad * math.sin(a) * 0.6, z + 0.6 * math.sin(t * 0.5 + ph)); f_.rotation_euler = (0, 0, a + math.pi / 2)
+        a = ph + t * w; cx_ = WRECK[1].location.x + 12; f_.location = (cx_ + rad * math.cos(a), WRECK[1].location.y - 4 + rad * math.sin(a) * 0.6, z + 0.6 * math.sin(t * 0.5 + ph)); f_.rotation_euler = (0, 0, a + math.pi / 2)
 UNDER = WRECK + LIFE + [o for (o, *_r) in KELP] + [o for (o, *_r) in FISH] + [c for (o, *_r) in FISH for c in o.children] + [c for l in LIFE for c in l.children] + [BED]
 def under_show(on):
     for o in UNDER: o.hide_render = not on
@@ -1116,14 +1130,14 @@ def rig(t, n):
         Mc = car_mat(CAR_C, t); return Mc @ V3(-0.2, 3.0, 1.85), Mc @ V3(-0.85, 0.45, 1.35), 28.0
     if n == 5:                                                                # up behind the car, looking west down the road
         xc = coats_x(t); k = smooth(25.6, 31.0, t)
-        return V3(xc + 34, -9.5, DZ + 11).lerp(V3(298, -13.5, 73.0), k), V3(xc - 90, 0, DZ - 3).lerp(V3(120, 0, 55.5), k), 30.0
+        return V3(xc + 34, -3.6, DZ + 11).lerp(V3(298, -3.6, 73.0), k), V3(xc - 90, 0, DZ - 3).lerp(V3(120, 0, 55.5), k), 30.0
     if n == 6:                                                                # beside the car: the slide, the door, the man
-        Mc = car_mat(CAR_C, min(t, T_OUT + 2.5)); pc = Mc.translation; ms = man_state(t)
-        tg = pc + V3(0.4, -1.4, 0.9) if ms is None else (ms[1].translation * 0.6 + pc * 0.4 + V3(0, 0, 0.8))
+        Mc = car_mat(CAR_C, min(t, T_OUT + 2.5)); pc = Mc.translation; ms = man_state(max(t, T_OUT + 0.7))
+        tg = (pc + V3(0.4, -1.4, 0.9)).lerp(ms[1].translation * 0.6 + pc * 0.4 + V3(0, 0, 0.8), smooth(T_OUT - 0.3, T_OUT + 0.9, t))
         return pc + V3(-10.0, -4.2, 5.4), tg, 30.0                         # over the road (outside the girder it rose into the view)
     if n == 7:                                                                # behind him as he crawls, the east tower ahead
         ms = man_state(min(t, T_SNAP - 0.6)); pm = ms[1].translation if ms else V3(252, 1.6, DZ)
-        return pm + V3(-8.0, -2.6, 3.4), pm + V3(14.0, 0.8, 0.6), 28.0
+        return pm + V3(-5.2, -2.4, 2.2), pm + V3(10.0, 0.6, 0.2), 32.0
     if n == 8:                                                                # close on the ropes as they snap, then back for the whole 600 ft and the splash
         k = smooth(47.2, 51.0, t)
         return V3(292, -42, 71).lerp(V3(312, -152, 86), k), V3(245, 0, 63).lerp(V3(172, 0, 38), k), lerp(28.0, 24.0, k)
@@ -1133,20 +1147,22 @@ def rig(t, n):
         pts = [V3(WIND_X + 14.5, 0.0, DZ - 0.6), V3(110, -20, 38), V3(128, -30, 6), V3(136, -26, -16), V3(140, -16, -46)]
         seg = min(3, int(k * 4)); u = k * 4 - seg; p0 = pts[max(seg - 1, 0)]; p1 = pts[seg]; p2 = pts[seg + 1]; p3 = pts[min(seg + 2, 4)]
         u2 = u * u; u3 = u2 * u; p = 0.5 * ((2 * p1) + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u2 + (-p0 + 3 * p1 - 3 * p2 + p3) * u3)
-        return p, V3(XA, 0, DZ - 0.8).lerp(V3(WRECK[1].location.x, WRECK[1].location.y, -53), smooth(0.15, 0.7, k)), 26.0
+        return p, V3(XA, 0, DZ - 0.8).lerp(V3(WRECK[1].location.x, WRECK[1].location.y, -53), smooth(0.02, 0.85, k)), 26.0
     if n == 11:                                                               # gliding low along the wreck, the anemones close by
         k = smooth(73.8, TOTAL, t); w1 = WRECK[1].location; w2 = WRECK[2].location
         return V3(140, -16, -46).lerp(V3(w2.x + 4, w2.y - 13, -49.5), k), V3(w1.x, w1.y, -53.5).lerp(V3(w2.x - 3, w2.y, -53.5), k), 24.0
 # handoffs: (rig from, rig to, t0, t1)
-HAND = [(0, 1, 4.6, 8.0), (1, 2, 10.0, 12.2), (2, 3, 13.8, 18.0), (3, 4, 20.7, 23.6), (4, 5, 25.4, 28.0), (5, 6, 33.6, 36.0), (6, 7, 40.0, 42.2),
-        (7, 8, 43.4, 46.4), (8, 9, 53.0, 56.2), (9, 10, 70.3, 70.31), (10, 11, 73.8, 73.81)]
+HAND = [(0, 1, 4.6, 8.0), (1, 2, 10.0, 12.2), (2, 3, 13.8, 18.0), (3, 4, 20.4, 24.0), (4, 5, 25.4, 28.4), (5, 6, 33.3, 36.4), (6, 7, 40.0, 42.2),
+        (7, 8, 44.4, 47.0), (8, 9, 53.0, 56.2), (9, 10, 70.3, 70.31), (10, 11, 73.8, 73.81)]
 def camera_at(t):
     cur = 0
     for (a_, b_, t0, t1) in HAND:
         if t < t0: break
-        if t < t1:
+        if t < t1:                                                      # move along a line, but turn the view by the shortest arc (no whip when a near target hands off to a far one)
             k = smooth(t0, t1, t); pa, ta, la = rig(t, a_); pb, tb, lb = rig(t, b_)
-            return pa.lerp(pb, k), ta.lerp(tb, k), lerp(la, lb, k)
+            p = pa.lerp(pb, k); fa = (ta - pa); fb = (tb - pb); da, db = fa.length, fb.length
+            q = fa.normalized().rotation_difference(fb.normalized()); fw = Quaternion().slerp(q, k) @ fa.normalized()
+            return p, p + fw * lerp(da, db, k), lerp(la, lb, k)
         cur = b_
     return rig(t, cur)
 
@@ -1156,7 +1172,9 @@ def frame(f):
     kn = smooth(T_NOV, T_NOV1, t)
     cp, ct, ln = camera_at(t); under = cp.z < -0.3
     sky_set(kn, under)
-    if under: set_fog((0.04, 0.15, 0.15), 48.0)
+    if under: set_fog((0.05, 0.18, 0.18), 70.0)
+    FARSEA.material_slots[0].material = M_UNDERSURF if under else M_FARSEA
+    UDOME.hide_render = not under; UDOME.location = cp
     sea_set(t, kn); sea_at(cp.x, cp.y); under_show(t > T_DIVE - 1.0)
     # the motion of the road
     MOT['gal'] = lerp(1.45, 0.9, kn) * (1 - smooth(T_TWIST0 - 0.5, T_TWIST1 + 0.5, t)) + 0.12 * smooth(T_TWIST0, T_TWIST1, t)

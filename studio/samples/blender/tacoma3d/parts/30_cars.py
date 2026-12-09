@@ -73,17 +73,21 @@ def car_show(c, on):
 
 # ---------------------------------------------------------------- Tubby: a buff cocker spaniel, head and front paws up on the rear window sill (left side)
 M_DOG = mat('dog', (0.55, 0.36, 0.17), 0.85, sheen=0.8); M_DOGEAR = mat('dogear', (0.42, 0.25, 0.11), 0.9, sheen=0.9); M_DOGD = mat('dogdark', (0.012, 0.01, 0.01), 0.25); M_DOGE = mat('dogeye', (0.02, 0.015, 0.01), 0.05, coat=1.0)
-DOG = empty('tubby', CAR_C, loc=(-1.0, 0.43, 1.17))
-_db = prim('uv_sphere', 'dogbody', M_DOG, DOG, loc=(0.0, 0.0, 0.12), segments=20, ring_count=12, radius=1.0, scale=(0.24, 0.14, 0.17))
-_dh = prim('uv_sphere', 'doghead', M_DOG, DOG, loc=(0.04, 0.1, 0.34), segments=20, ring_count=12, radius=1.0, scale=(0.105, 0.095, 0.1))
-_dm = prim('uv_sphere', 'dogmuzzle', M_DOG, DOG, loc=(0.06, 0.19, 0.305), segments=16, ring_count=10, radius=1.0, scale=(0.05, 0.085, 0.048))
-prim('uv_sphere', 'dognose', M_DOGD, DOG, loc=(0.06, 0.27, 0.325), segments=12, ring_count=8, radius=0.022)
+DOG = empty('tubby', CAR_C, loc=(-1.0, 0.36, 1.12))                   # sitting on the back seat, head at the open window (car's +y side)
+M_COLLAR = mat('collar', (0.6, 0.06, 0.05), 0.5); M_TONGUE = mat('tongue', (0.85, 0.35, 0.38), 0.35, coat=0.6)
+prim('uv_sphere', 'dogbody', M_DOG, DOG, loc=(0.0, -0.05, 0.12), segments=20, ring_count=12, radius=1.0, scale=(0.15, 0.2, 0.15))
+prim('uv_sphere', 'doghead', M_DOG, DOG, loc=(0.0, 0.16, 0.38), segments=22, ring_count=14, radius=1.0, scale=(0.09, 0.1, 0.1))
+prim('uv_sphere', 'dogmuzzle', M_DOG, DOG, loc=(0.0, 0.27, 0.35), segments=18, ring_count=10, radius=1.0, scale=(0.05, 0.08, 0.05))
+prim('uv_sphere', 'dognose', M_DOGD, DOG, loc=(0.0, 0.345, 0.37), segments=12, ring_count=8, radius=1.0, scale=(0.027, 0.02, 0.022))
+prim('uv_sphere', 'dogtongue', M_TONGUE, DOG, loc=(0.0, 0.3, 0.305), rot=(R(25), 0, 0), segments=12, ring_count=8, radius=1.0, scale=(0.025, 0.04, 0.008))
+prim('cylinder', 'dogcollar', M_COLLAR, DOG, loc=(0.0, 0.1, 0.27), rot=(R(-25), 0, 0), radius=0.072, depth=0.022, vertices=20)
 for s in (-1, 1):
-    prim('uv_sphere', f'dogear{s}', M_DOGEAR, DOG, loc=(0.04 + s * 0.095, 0.07, 0.25), rot=(R(-10), s * R(-8), 0), segments=14, ring_count=10, radius=1.0, scale=(0.03, 0.055, 0.15))
-    prim('uv_sphere', f'dogeye{s}', M_DOGE, DOG, loc=(0.04 + s * 0.045, 0.18, 0.37), segments=10, ring_count=6, radius=0.016)
-    prim('uv_sphere', f'dogpaw{s}', M_DOG, DOG, loc=(0.04 + s * 0.07, 0.2, 0.17), segments=12, ring_count=8, radius=1.0, scale=(0.035, 0.07, 0.035))
+    prim('uv_sphere', f'dogear{s}', M_DOGEAR, DOG, loc=(s * 0.085, 0.13, 0.31), rot=(R(-12), s * R(-6), 0), segments=16, ring_count=12, radius=1.0, scale=(0.028, 0.065, 0.135))
+    prim('uv_sphere', f'dogeye{s}', M_DOGE, DOG, loc=(s * 0.042, 0.245, 0.41), segments=12, ring_count=8, radius=0.015)
+    prim('uv_sphere', f'dogpaw{s}', M_DOG, DOG, loc=(s * 0.06, 0.26, 0.2), segments=12, ring_count=8, radius=1.0, scale=(0.035, 0.07, 0.035))
 DOG_PARTS = [DOG] + list(DOG.children_recursive)
 # a soft light inside Coatsworth's car so Tubby reads through the glass in the close ride-along
 DOGLT = bpy.data.objects.new('doglight', bpy.data.lights.new('doglight', 'POINT')); S.collection.objects.link(DOGLT); DOGLT.parent = CAR_C
 DOGLT.location = (-0.3, 0.0, 1.55); DOGLT.data.energy = 0.0; DOGLT.data.shadow_soft_size = 0.4; DOGLT.data.color = (1.0, 0.92, 0.8)
 DOGLT.visible_glossy = False
+_glr = bpy.data.objects['car_coats_glr1']; _glr.hide_render = True; CAR_PARTS['car_coats'].remove(_glr)      # his rear window (Tubby's side) is rolled down

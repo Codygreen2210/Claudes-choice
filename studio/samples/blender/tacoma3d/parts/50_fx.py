@@ -152,7 +152,14 @@ def _tops(o, n, rng):
         p_ = rng.choice(ups); pts.append(Mw @ p_.center)
     return pts
 _lr = random.Random(11)
-_an_proto = lathe('anem_proto', [(0.0, 0.0), (0.09, 0.0), (0.07, 0.25), (0.08, 0.45), (0.17, 0.55), (0.2, 0.62), (0.16, 0.7), (0.0, 0.72)], 16, M_ANEM)
+_an_proto = lathe('anem_proto', [(0.0, 0.0), (0.1, 0.0), (0.075, 0.25), (0.085, 0.45), (0.12, 0.52), (0.0, 0.54)], 14, M_ANEM)
+_cr = random.Random(5)                                                   # the plumose crown: a fluffy cluster of lobes on top
+_cb = bmesh.new(); _cb.from_mesh(_an_proto.data)
+for j in range(9):
+    a_c = 2 * math.pi * j / 9; r_c = 0.11 if j % 3 else 0.05; m_ = Matrix.Translation((r_c * math.cos(a_c), r_c * math.sin(a_c), 0.58 + 0.06 * (j % 2))) @ Matrix.Diagonal((1, 1, 0.85, 1))
+    bmesh.ops.create_icosphere(_cb, subdivisions=1, radius=0.09 + 0.02 * _cr.random(), matrix=m_)
+_cb.to_mesh(_an_proto.data); _cb.free()
+for p_ in _an_proto.data.polygons: p_.use_smooth = True
 for o in WRECK:
     for p in _tops(o, 130, _lr):
         a_ = bpy.data.objects.new('anem', _an_proto.data); S.collection.objects.link(a_); a_.location = p; sc = _lr.uniform(0.9, 2.2); a_.scale = (sc, sc, sc * _lr.uniform(1.0, 1.8))
@@ -182,13 +189,13 @@ def _retube(o, pts, r, seg):
     vs += [pts[0], pts[-1]]
     o.data.vertices.foreach_set('co', np.array(vs, dtype=np.float32).ravel()[:len(o.data.vertices) * 3]); o.data.update()
 FISH = []
-for i in range(14):
+for i in range(30):
     f_ = prim('uv_sphere', f'fish{i}', M_FISH, loc=(0, 0, -50), segments=14, ring_count=8, radius=1.0, scale=(0.28, 0.07, 0.11))
     prim('cone', f'fishtail{i}', M_FISH, f_, loc=(-0.3, 0, 0), rot=(0, R(90), 0), radius1=0.09, radius2=0.0, depth=0.14, vertices=8, scale=(1, 0.3, 1))
-    FISH.append((f_, _lr.uniform(0, 6.28), _lr.uniform(5, 18), _lr.uniform(-52, -46), _lr.uniform(0.15, 0.3)))
+    FISH.append((f_, _lr.uniform(0, 6.28), _lr.uniform(4, 14), _lr.uniform(-52, -45), _lr.uniform(0.15, 0.3)))
 def fish_frame(t):
     for (f_, ph, rad, z, w) in FISH:
-        a = ph + t * w; f_.location = (170 + rad * math.cos(a), rad * math.sin(a) * 0.6, z + 0.6 * math.sin(t * 0.5 + ph)); f_.rotation_euler = (0, 0, a + math.pi / 2)
+        a = ph + t * w; cx_ = WRECK[1].location.x + 12; f_.location = (cx_ + rad * math.cos(a), WRECK[1].location.y - 4 + rad * math.sin(a) * 0.6, z + 0.6 * math.sin(t * 0.5 + ph)); f_.rotation_euler = (0, 0, a + math.pi / 2)
 UNDER = WRECK + LIFE + [o for (o, *_r) in KELP] + [o for (o, *_r) in FISH] + [c for (o, *_r) in FISH for c in o.children] + [c for l in LIFE for c in l.children] + [BED]
 def under_show(on):
     for o in UNDER: o.hide_render = not on

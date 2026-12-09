@@ -117,7 +117,7 @@ for p_ in SEA.data.polygons: p_.use_smooth = True
 bpy.context.view_layer.update(); _dg = bpy.context.evaluated_depsgraph_get()
 _sc = np.array([v.co[:] for v in SEA.evaluated_get(_dg).data.vertices]); SEA_OFF = Vector(((_sc[:, 0].min() + _sc[:, 0].max()) / 2, (_sc[:, 1].min() + _sc[:, 1].max()) / 2, 0))
 SEA_HALF = float(_sc[:, 0].max() - _sc[:, 0].min()) / 2 - 1.0
-_fv = [(0.0, 0.0, 0.0)]; _ff = []; _rings = [6, 20, 60, 160, 400, 1000, 2500, 9000]
+_fv = [(0.0, 0.0, 0.0)]; _ff = []; _rings = [6, 20, 60, 160, 400, 1000, 2500, 9000, 40000, 250000]   # (out to 250 km so no sky shows past its rim from under the water)
 for r_ in _rings:
     for k in range(96): a_ = 2 * math.pi * k / 96; _fv.append((r_ * math.cos(a_), r_ * math.sin(a_), 0.0))
 for k in range(96): _ff.append((0, 1 + k, 1 + (k + 1) % 96))
@@ -138,7 +138,10 @@ _wcap = math_(_fnt, 'MULTIPLY', math_(_fnt, 'MULTIPLY', ramp_v(_fnt, _w2, 0.62, 
 _fnt.links.new(mixc(_fnt, _wcap, (0.008, 0.026, 0.03), (0.62, 0.65, 0.66)), bsdf(M_FARSEA).inputs['Base Color'])
 _fnt.links.new(mixc(_fnt, _wcap, (0.16, 0.16, 0.16), (0.8, 0.8, 0.8)), bsdf(M_FARSEA).inputs['Roughness'])
 haze(M_FARSEA)
-FARSEA = mesh('farsea', _fv, _ff, M_FARSEA, smooth_=False)
+FARSEA = mesh('farsea', _fv, _ff, M_FARSEA, smooth_=False); FARSEA.visible_shadow = False
+M_UNDERSURF = emis('undersurf', (0.05, 0.18, 0.18), 1.0)                 # the surface seen from below: the same colour as the water
+UDOME = prim('uv_sphere', 'udome', M_UNDERSURF, segments=32, ring_count=16, radius=300.0); UDOME.hide_render = True    # under water nothing past 300 m shows
+for _a in ('visible_diffuse', 'visible_glossy', 'visible_transmission', 'visible_volume_scatter', 'visible_shadow'): setattr(UDOME, _a, False)
 SEA.hide_render = True                                                  # (the fine ocean tile showed its edge from up high: the shaded far sea does it all)
 def sea_at(x, y):
     FARSEA.location = (x, y, 0)
