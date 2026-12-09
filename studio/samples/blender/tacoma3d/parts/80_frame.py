@@ -53,13 +53,14 @@ def rig(t, n):
     if n == 1: return V3(446, -27, 124) + V3(-1.5, 0.5, 0) * (t - 8), V3(-120, 0, 56), 45.0
     if n == 2: return V3(441, -27, 122) + V3(-1.0, 0.3, 0) * (t - 11), V3(200, 0, 60), 75.0
     if n == 3:                                                                # the storm wide; then follow Coatsworth's car past the east tower
-        k = smooth(18.3, 20.3, t); pc = car_mat(CAR_C, max(t, T_CAR - 2.0)).translation
-        return V3(522, -212, 97) + V3(-3.0, 1.5, -0.4) * (t - 16), V3(320, 4, 63).lerp(pc + V3(0, 0, 1.0), k), lerp(30.0, 68.0, k)
+        k = smooth(18.0, 20.6, t); pc = car_mat(CAR_C, max(t, T_CAR - 2.0)).translation
+        p0 = V3(522, -212, 97) + V3(-3.0, 1.5, -0.4) * (t - 16)
+        return p0.lerp(V3(478, -118, 79), k), V3(320, 4, 63).lerp(pc + V3(0, 0, 1.0), smooth(17.6, 18.8, t)), lerp(30.0, 55.0, k)   # (off to the side so the tower never blocks him)
     if n == 4:                                                                # riding beside the car, at the rear window: Tubby looking out
         Mc = car_mat(CAR_C, t); return Mc @ V3(-0.2, 3.0, 1.85), Mc @ V3(-0.85, 0.45, 1.35), 28.0
     if n == 5:                                                                # up behind the car, looking west down the road
         xc = coats_x(t); k = smooth(25.6, 31.0, t)
-        return V3(xc + 34, -3.6, DZ + 11).lerp(V3(302, -3.6, 84.0), k), V3(xc - 90, 0, DZ - 3).lerp(V3(-160, 0, 50.0), k), 30.0
+        return V3(xc + 34, -3.6, DZ + 11).lerp(V3(336, 0.0, DZ + 4.6), k), V3(xc - 90, 0, DZ - 3).lerp(V3(80, 0, DZ + 0.3), k), lerp(30.0, 35.0, k)   # low down the road: it twists like a ribbon
     if n == 6:                                                                # beside the car: the slide, the door, the man
         Mc = car_mat(CAR_C, min(t, T_OUT + 2.5)); pc = Mc.translation; ms = man_state(max(t, T_OUT + 0.7))
         tg = (pc + V3(0.4, -1.4, 0.9)).lerp(ms[1].translation * 0.6 + pc * 0.4 + V3(0, 0, 0.8), smooth(T_OUT - 0.3, T_OUT + 0.9, t))
@@ -109,7 +110,7 @@ def frame(f):
     # the motion of the road
     MOT['gal'] = lerp(1.45, 0.9, kn) * (1 - smooth(T_TWIST0 - 0.5, T_TWIST1 + 0.5, t)) + 0.12 * smooth(T_TWIST0, T_TWIST1, t)
     MOT['tw_t0'] = word_of(6, 'rose') - TW_P / 4                               # at full tilt on "rose"
-    tw = 0.52 * smooth(T_TWIST0, T_TWIST1 + 2.0, t)
+    tw = 0.52 * smooth(T_TWIST0, T_TWIST0 + 2.2, t)
     if t > T_DIAG: tw = lerp(0.52, 0.42, smooth(T_DIAG, T_DIAG + 2.0, t))                          # resonance: a steady rock
     if t > T_FLUT: tw = lerp(0.42, 1.25, smooth(T_FLUT + 0.5, word_of(11, 'apart') + 0.2, t))       # flutter: each twist bigger than the last
     MOT['tw'] = tw
