@@ -1,0 +1,147 @@
+{
+ "hook": "TACOMA, WASHINGTON",
+ "hookEnd": false,
+ "layout": {
+  "hookY": 330,
+  "hookSize": 58,
+  "labelY": 410,
+  "labelScale": 0.9,
+  "subY": 880
+ },
+ "readouts": [
+  {
+   "keys": [
+    [
+     18.560642857142856,
+     12
+    ],
+    [
+     19.78481696428571,
+     42
+    ]
+   ],
+   "fmt": "WIND {:.0f} MPH",
+   "show": [
+    [
+     18.360642857142857,
+     25.554416666666665
+    ]
+   ],
+   "red": 40,
+   "x": 540,
+   "y": 520
+  }
+ ],
+ "labels": [
+  [
+   1,
+   0.823,
+   1.0,
+   "GALLOPING GERTIE"
+  ],
+  [
+   3,
+   0.0,
+   1.0,
+   "NOVEMBER 7, 1940"
+  ],
+  [
+   5,
+   0.0,
+   1.0,
+   "10:03 AM"
+  ],
+  [
+   8,
+   0.39,
+   1.0,
+   "500+ YARDS"
+  ],
+  [
+   9,
+   0.0,
+   0.332,
+   "11:02 AM"
+  ],
+  [
+   9,
+   0.341,
+   1.0,
+   "600 FT FELL 195 FT"
+  ],
+  [
+   10,
+   0.25,
+   0.69,
+   "RESONANCE?"
+  ],
+  [
+   10,
+   0.69,
+   1.0,
+   "NOT WHAT HAPPENED",
+   "red"
+  ],
+  [
+   11,
+   0.067,
+   0.308,
+   "SOLID STEEL SIDES"
+  ],
+  [
+   11,
+   0.308,
+   0.788,
+   "EACH TWIST BIGGER"
+  ],
+  [
+   11,
+   0.853,
+   1.0,
+   "FLUTTER",
+   "red"
+  ],
+  [
+   12,
+   0.719,
+   1.0,
+   "NOW A REEF"
+  ],
+  [
+   13,
+   0.0,
+   0.45,
+   "FOLLOW",
+   "red"
+  ]
+ ],
+ "cap": {
+  "size": 66,
+  "y": 1190,
+  "stroke": 9,
+  "case": "asis",
+  "x": 540,
+  "maxW": 900,
+  "hot": [
+   "waves",
+   "Gertie.",
+   "coaster.",
+   "hour.",
+   "Tubby",
+   "twist.",
+   "seconds.",
+   "down.",
+   "tower.",
+   "snapped...",
+   "it.",
+   "resonance,",
+   "happened.",
+   "sail.",
+   "flutter.",
+   "lost.",
+   "life.",
+   "pieces."
+  ]
+ },
+ "subButton": false
+}

@@ -87,10 +87,10 @@ def ring(t, dur, db=-13):
     M.fx_(S.bp(x, 1200, 6000) * env(n, 0.01, 0.05), t, db)
 
 
-HYPE = ('ele', 'g9', 'foot', 'cramp', 'robot', 'stone', 'torn', 'cabin', 'crush', 'penny', 'hole', 'sunz', 'boat', 'glass', 'fork', 'egg', 'grape', 'fryer3d', 'pyr3d', 'rome3d', 'emu3d', 'peig3d', 'halifax3d', 'whale3d', 'maiden3d', 'viking3d', 'pilgrim3d', 'sword3d', 'hope3d', 'bull3d', 'speed3d', 'bridle3d', 'guillo3d', 'mort3d', 'teeth3d', 'plague3d', 'globe3d', 'salem3d', 'glad3d', 'lemm3d', 'flan3d', 'celeste3d')                 # fun science Shorts: the upbeat bed (kit.hype_score) instead of the light one
-(M.swishes if name not in ('flan3d', 'celeste3d') else (lambda *a: None))(-18)
-(M.light_score if name not in HYPE else (lambda **k: None))(key={'hiccup': 62, 'yawn': 57, 'diarrhea': 59, 'gum': 64, 'dream': 55, 'twitch': 61, 'greenpoop': 58, 'fart': 63, 'regum': 64, 'candy': 57, 'flu': 59, 'clocks': 62, 'turkey': 60, 'octopus': 55, 'tattoo': 58, 'digest': 62, 'bored': 57, 'ocean': 60, 'scared': 55, 'spider': 58, 'sneeze': 57, 'ice': 56, 'nosleep': 55, 'lightning': 54, 'knuckles': 59, 'pepper': 57, 'bat': 53, 'water': 60, 'contacts': 56, 'lava': 52, 'blackhole': 50, 'quicksand': 57, 'avalanche': 52, 'mold': 60, 'elevator': 55, 'sink': 57, 'bleach': 56, 'gum3d': 62, 'diesel': 55, 'plane': 53, 'estop': 55, 'yellowstone': 52, 'heartstop': 50, 'afterdeath': 48, 'dogchoc': 57, 'choke': 53, 'grease': 55, 'fryer': 54, 'energy': 56, 'cola': 57, 'monoxide': 53, 'starve': 52, 'brokenheart': 50, 'bruise': 58, 'screens': 57, 'moon': 52, 'sled': 55, 'jet': 50, 'af447': 48, 'tackle': 50, 'coaster': 52, 'heli': 50, 'grizzly': 50, 'campbell': 50, 'campbellx': 50, 'acid': 52, 'clock': 48, 'ele': 57, 'g9': 57, 'foot': 55, 'cramp': 53, 'robot': 57, 'stone': 50, 'torn': 45, 'cabin': 50, 'crush': 45, 'penny': 55, 'hole': 50, 'sunz': 45, 'boat': 50, 'glass': 52, 'fork': 54, 'egg': 55, 'grape': 53, 'fryer3d': 52, 'pyr3d': 57, 'rome3d': 50, 'emu3d': 55, 'peig3d': 52, 'halifax3d': 50, 'whale3d': 45, 'maiden3d': 50, 'viking3d': 50, 'pilgrim3d': 53, 'sword3d': 50, 'hope3d': 50, 'bull3d': 50, 'speed3d': 50, 'bridle3d': 50, 'guillo3d': 50, 'mort3d': 48, 'teeth3d': 50, 'plague3d': 45, 'globe3d': 50, 'salem3d': 45, 'glad3d': 50, 'lemm3d': 45, 'flan3d': 45, 'celeste3d': 45}[name], db=-21)
-reveal = {'hiccup': 4, 'yawn': 4, 'diarrhea': 6, 'gum': 5, 'dream': 3, 'twitch': 3, 'greenpoop': 6, 'fart': 3, 'regum': 5, 'candy': 5, 'flu': 5, 'clocks': 5, 'turkey': 5, 'octopus': 4, 'tattoo': 5, 'digest': 7, 'bored': 5, 'ocean': 7, 'scared': 8, 'spider': 7, 'sneeze': 6, 'ice': 5, 'nosleep': 7, 'lightning': 6, 'knuckles': 7, 'pepper': 7, 'bat': 6, 'water': 6, 'contacts': 6, 'lava': 5, 'blackhole': 6, 'quicksand': 5, 'avalanche': 8, 'mold': 8, 'elevator': 7, 'sink': 3, 'bleach': 7, 'gum3d': 7, 'diesel': 7, 'plane': 8, 'estop': 8, 'yellowstone': 8, 'heartstop': 5, 'afterdeath': 8, 'dogchoc': 6, 'choke': 5, 'grease': 4, 'fryer': 4, 'energy': 5, 'cola': 4, 'monoxide': 5, 'starve': 5, 'brokenheart': 4, 'bruise': 4, 'screens': 6, 'moon': 7, 'sled': 6, 'jet': 7, 'af447': 9, 'tackle': 5, 'coaster': 7, 'heli': 7, 'grizzly': 8, 'campbell': 12, 'campbellx': 11, 'acid': 8, 'clock': 9, 'ele': 11, 'g9': 10, 'foot': 4, 'cramp': 4, 'robot': 6, 'stone': 7, 'torn': 7, 'cabin': 7, 'crush': 8, 'penny': 11, 'hole': 9, 'sunz': 7, 'boat': 12, 'glass': 9, 'fork': 7, 'egg': 6, 'grape': 5, 'fryer3d': 6, 'pyr3d': 7, 'rome3d': 7, 'emu3d': 7, 'peig3d': 7, 'halifax3d': 6, 'whale3d': 8, 'maiden3d': 7, 'viking3d': 7, 'pilgrim3d': 7, 'sword3d': 7, 'hope3d': 7, 'bull3d': 7, 'speed3d': 12, 'bridle3d': 7, 'guillo3d': 7, 'mort3d': 7, 'teeth3d': 9, 'plague3d': 8, 'globe3d': 10, 'salem3d': 5, 'glad3d': 6, 'lemm3d': 6, 'flan3d': 8, 'celeste3d': 8}[name]
+HYPE = ('ele', 'g9', 'foot', 'cramp', 'robot', 'stone', 'torn', 'cabin', 'crush', 'penny', 'hole', 'sunz', 'boat', 'glass', 'fork', 'egg', 'grape', 'fryer3d', 'pyr3d', 'rome3d', 'emu3d', 'peig3d', 'halifax3d', 'whale3d', 'maiden3d', 'viking3d', 'pilgrim3d', 'sword3d', 'hope3d', 'bull3d', 'speed3d', 'bridle3d', 'guillo3d', 'mort3d', 'teeth3d', 'plague3d', 'globe3d', 'salem3d', 'glad3d', 'lemm3d', 'flan3d', 'celeste3d', 'tacoma3d')                 # fun science Shorts: the upbeat bed (kit.hype_score) instead of the light one
+(M.swishes if name not in ('flan3d', 'celeste3d', 'tacoma3d') else (lambda *a: None))(-18)
+(M.light_score if name not in HYPE else (lambda **k: None))(key={'hiccup': 62, 'yawn': 57, 'diarrhea': 59, 'gum': 64, 'dream': 55, 'twitch': 61, 'greenpoop': 58, 'fart': 63, 'regum': 64, 'candy': 57, 'flu': 59, 'clocks': 62, 'turkey': 60, 'octopus': 55, 'tattoo': 58, 'digest': 62, 'bored': 57, 'ocean': 60, 'scared': 55, 'spider': 58, 'sneeze': 57, 'ice': 56, 'nosleep': 55, 'lightning': 54, 'knuckles': 59, 'pepper': 57, 'bat': 53, 'water': 60, 'contacts': 56, 'lava': 52, 'blackhole': 50, 'quicksand': 57, 'avalanche': 52, 'mold': 60, 'elevator': 55, 'sink': 57, 'bleach': 56, 'gum3d': 62, 'diesel': 55, 'plane': 53, 'estop': 55, 'yellowstone': 52, 'heartstop': 50, 'afterdeath': 48, 'dogchoc': 57, 'choke': 53, 'grease': 55, 'fryer': 54, 'energy': 56, 'cola': 57, 'monoxide': 53, 'starve': 52, 'brokenheart': 50, 'bruise': 58, 'screens': 57, 'moon': 52, 'sled': 55, 'jet': 50, 'af447': 48, 'tackle': 50, 'coaster': 52, 'heli': 50, 'grizzly': 50, 'campbell': 50, 'campbellx': 50, 'acid': 52, 'clock': 48, 'ele': 57, 'g9': 57, 'foot': 55, 'cramp': 53, 'robot': 57, 'stone': 50, 'torn': 45, 'cabin': 50, 'crush': 45, 'penny': 55, 'hole': 50, 'sunz': 45, 'boat': 50, 'glass': 52, 'fork': 54, 'egg': 55, 'grape': 53, 'fryer3d': 52, 'pyr3d': 57, 'rome3d': 50, 'emu3d': 55, 'peig3d': 52, 'halifax3d': 50, 'whale3d': 45, 'maiden3d': 50, 'viking3d': 50, 'pilgrim3d': 53, 'sword3d': 50, 'hope3d': 50, 'bull3d': 50, 'speed3d': 50, 'bridle3d': 50, 'guillo3d': 50, 'mort3d': 48, 'teeth3d': 50, 'plague3d': 45, 'globe3d': 50, 'salem3d': 45, 'glad3d': 50, 'lemm3d': 45, 'flan3d': 45, 'celeste3d': 45, 'tacoma3d': 50}[name], db=-21)
+reveal = {'hiccup': 4, 'yawn': 4, 'diarrhea': 6, 'gum': 5, 'dream': 3, 'twitch': 3, 'greenpoop': 6, 'fart': 3, 'regum': 5, 'candy': 5, 'flu': 5, 'clocks': 5, 'turkey': 5, 'octopus': 4, 'tattoo': 5, 'digest': 7, 'bored': 5, 'ocean': 7, 'scared': 8, 'spider': 7, 'sneeze': 6, 'ice': 5, 'nosleep': 7, 'lightning': 6, 'knuckles': 7, 'pepper': 7, 'bat': 6, 'water': 6, 'contacts': 6, 'lava': 5, 'blackhole': 6, 'quicksand': 5, 'avalanche': 8, 'mold': 8, 'elevator': 7, 'sink': 3, 'bleach': 7, 'gum3d': 7, 'diesel': 7, 'plane': 8, 'estop': 8, 'yellowstone': 8, 'heartstop': 5, 'afterdeath': 8, 'dogchoc': 6, 'choke': 5, 'grease': 4, 'fryer': 4, 'energy': 5, 'cola': 4, 'monoxide': 5, 'starve': 5, 'brokenheart': 4, 'bruise': 4, 'screens': 6, 'moon': 7, 'sled': 6, 'jet': 7, 'af447': 9, 'tackle': 5, 'coaster': 7, 'heli': 7, 'grizzly': 8, 'campbell': 12, 'campbellx': 11, 'acid': 8, 'clock': 9, 'ele': 11, 'g9': 10, 'foot': 4, 'cramp': 4, 'robot': 6, 'stone': 7, 'torn': 7, 'cabin': 7, 'crush': 8, 'penny': 11, 'hole': 9, 'sunz': 7, 'boat': 12, 'glass': 9, 'fork': 7, 'egg': 6, 'grape': 5, 'fryer3d': 6, 'pyr3d': 7, 'rome3d': 7, 'emu3d': 7, 'peig3d': 7, 'halifax3d': 6, 'whale3d': 8, 'maiden3d': 7, 'viking3d': 7, 'pilgrim3d': 7, 'sword3d': 7, 'hope3d': 7, 'bull3d': 7, 'speed3d': 12, 'bridle3d': 7, 'guillo3d': 7, 'mort3d': 7, 'teeth3d': 9, 'plague3d': 8, 'globe3d': 10, 'salem3d': 5, 'glad3d': 6, 'lemm3d': 6, 'flan3d': 8, 'celeste3d': 8, 'tacoma3d': 9}[name]
 
 if name == 'hiccup':
     hic(0.0); hic(2.0, -8)
@@ -6398,6 +6398,119 @@ elif name == 'celeste3d':
     # ---- 12: the stern, daylight again, quiet: the rope creaking on the taffrail, the sea; then nothing after the question
     at(CREAK, SH[11] + 1.0, -25, dur=1.4, off=1.0); at(TIMBER, SH[11] + 3.5, -24, dur=2.4); at(HEART, SH[11] + 0.4, -25, dur=VEND - SH[11] - 0.6)
     M.shape(VEND + 0.05, END + 0.5, -60, 0.15)
+elif name == 'tacoma3d':
+    # Galloping Gertie, one continuous shot. Summer: a light bouncy bed, a breeze, gulls, cars humming over the rolling road, the steel
+    # creaking with each wave. A tape-stop into November 7: the gale, the cables whistling, the road groaning on every twist (every 5 s),
+    # a low drone and strings climbing; the car, the dog's bark, the skid, the door, the fall, cloth scraping as he crawls, his heartbeat.
+    # 11:02: a whip crack for every rope that snaps, the steel tearing, the drop, a deep water hit and the spray coming back down.
+    # The diagram: the light bed again under a steady wind that grows with the flutter. Under the water: muffled, bubbles, a calm pad.
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'senses'))
+    from sfxlib import Lib as _Lib
+    from scipy.signal import resample_poly as _rs
+    LB = _Lib(); END = D
+    def src(sub):
+        c = [e for e in LB.items if sub.lower() in e['src'].lower()]
+        if not c: raise LookupError(sub)
+        return sorted(c, key=lambda e: e['src'])[0]
+    def clip(sub, dur=None, off=0.0, rev=False, lp=None, hp=None, rate=1.0):
+        x = LB.load(src(sub)); a0 = int(off * 48000); x = x[a0:] if a0 < len(x) - 2400 else x
+        if dur:
+            n = min(len(x), int(dur * 48000 * rate)); fo = min(n, 4800); x = x[:n] * np.r_[np.ones(max(0, n - fo)), np.linspace(1, 0, fo)][:, None]
+            fi = min(n, 960); x[:fi] *= np.linspace(0, 1, fi)[:, None]
+        if rev: x = x[::-1]
+        y = _rs(x, int(147 * 100 / rate), 16000, axis=0).T if rate != 1.0 else _rs(x, 147, 160, axis=0).T
+        if lp: y = S.lp(y, lp)
+        if hp: y = S.hp(y, hp)
+        return y
+    def at(sub, t, db, dur=None, off=0.0, pan=0.0, rev=False, lp=None, hp=None, mus=False, rate=1.0):
+        try: (M.mu if mus else M.fx_)(clip(sub, dur, off, rev, lp, hp, rate), t, db, pan)
+        except LookupError as e_: print('no sound:', e_)
+    def bed(sub, t0, t1, db, lp=None, off=0.0, pan=0.0, swell=None, fade=0.6, mus=False, hp=None):
+        try: x = LB.load(src(sub))
+        except LookupError as e_: print('no sound:', e_); return
+        x = _rs(x, 147, 160, axis=0).T; n = int((t1 - t0) * SR); a0 = int(off * SR) % max(1, x.shape[1] - 1)
+        x = np.concatenate([x[:, a0:]] + [x] * (n // max(1, x.shape[1]) + 2), axis=1)[:, :n]
+        if lp: x = S.lp(x, lp)
+        if hp: x = S.hp(x, hp)
+        e_ = M.env(n, fade, fade)
+        if swell is not None: e_ = e_ * np.interp(np.arange(n) / SR, np.linspace(0, n / SR, len(swell)), swell)
+        (M.mu if mus else M.fx_)(x * e_, t0, db, pan)
+    TMJ = json.load(open(sys.argv[2])); VO_ = TMJ['voice']; VEND = VO_[-1][1]
+    LN = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'samples', 'blender', 'tacoma3d', 'lines.json')))
+    def wd(i, word, end=False):
+        w = [x.strip('.,?!').lower() for x in LN[i].split()]; ww = [len(x) + 2.0 for x in LN[i].split()]; k = w.index(word); a_, b_ = VO_[i]
+        return a_ + (b_ - a_) * sum(ww[:k + (1 if end else 0)]) / sum(ww)
+    # the film's story clock (as in the scene)
+    T_NOV = B[3] - 0.9; T_CAR = VO_[4][0] - 1.0; T_TWIST0 = wd(5, 'whole') - 0.6; T_TWIST1 = VO_[6][0] + 0.6; T_SLIDE = VO_[7][0]; T_OUT = wd(7, 'got')
+    T_THROWN = wd(7, 'threw'); T_CRAWL = VO_[8][0] - 0.3; T_SNAP = wd(9, 'snapped') - 1.2; T_FALL = wd(9, 'fell') - 0.5; T_SPLASH = T_FALL + math.sqrt(2 * 59.4 / 9.81)
+    T_DIAG = VO_[10][0] - 1.6; T_FLUT = VO_[11][0]; T_DIVE = VO_[12][0] - 0.4; T_APART = wd(11, 'apart')
+    def cam_z(t):                                                    # the dive path (as the scene's rig 10) to find where we go under
+        k = min(1.0, max(0.0, (t - 70.3) / 3.5)); k = k * k * (3 - 2 * k)
+        P_ = [58.8, 38, 6, -16, -46]; seg = min(3, int(k * 4)); u = k * 4 - seg; p0 = P_[max(seg - 1, 0)]; p1 = P_[seg]; p2 = P_[seg + 1]; p3 = P_[min(seg + 2, 4)]
+        return 0.5 * ((2 * p1) + (-p0 + p2) * u + (2 * p0 - 5 * p1 + 4 * p2 - p3) * u * u + (-p0 + 3 * p1 - 3 * p2 + p3) * u ** 3)
+    T_UNDER = next(t / 100 for t in range(7030, 7400) if cam_z(t / 100) < 0)
+    print('tacoma times', dict(nov=round(T_NOV, 2), twist=round(T_TWIST0, 2), snap=round(T_SNAP, 2), splash=round(T_SPLASH, 2), under=round(T_UNDER, 2)))
+    BREEZE = '28 lake, high wind in tree tops, birds, daytime - QUAD XY LR'; GULLS = '205300 - Crazy Harbor Seagulls'; LAP = 'lake_waves_lapping_gentle_02'
+    CARR = 'VEHCar_Various Driving at Slow Speed 15 06'; CREAKH = 'DSGNRise_Tense Metallic Creaky Hits, Groan'; STRESS = 'MINE SHAFT Wood Metal Stress Very Long 06'
+    STORM = 'WINDDsgn_EXT, Eye Of The Storm'; GUSTS = 'Wind Gusts 2016 Lookout Snow - Biggest Gusts Long'; WIRES = '38 Wind_hurricane_wires_whistle'
+    SURF = 'Ocean Waves Surf Close 2'; TURB = 'WINDInt_Loop Weather Wind Whipping Constricted Flow Turbulent 01'
+    GROAN = 'DSGNRise_Cinematic Metallic Riser, Trailer, Designed Groan_JF_Haunted Metal Vol 2_08'; RISE = 'DSGNRise_Cinematic Metallic Riser, Trailer, Designed,_JF_Haunted Metal Vol 2_39'
+    DEEPHIT = 'DSGNTonl_Deep Metallic Hits, Epic, Sub, Bass'; RATTLE = 'DSGNRise_Deep Metallic Rattle, Tense, Epic'
+    BARK = 'ANMLDog_Dog Barks, Multiple, Indoors'; SKID = 'Skids_Tarmac_t3_exterior_skidding_wet_tires'; DOOR = 'VEHDoor_Car Foley Car Door Open and Close Exterior 04'
+    THUD = 'WOODImpt_Drops20_InMotionAudio'; CLOTH = 'Scrape_Cloth_10'; HEART = 'Heart_Beat_02'
+    WHIP = 'WEAPWhip_WHIP Snap Crack 05'; DEBRIS = 'METLCrsh_Drop Fall Metal Rattle Scrap Debris_06'; MDEB = 'Bluezone_BC0236_metal_debris_055'
+    CRACK = 'ice, surface cracking, fissure, fast, hard-003'; BLASTW = 'Whoosh,Sound Design,Blast,Watery,Crash'; WHIT = 'WATRImpt_Impact Water Deep Submerge Bubble Drown Ship Hit 05'
+    USPL = 'underwater_splash_large_06'; BOOM = 'STORM_Texas Rain Thunder Initial Crash Boom Storm 01'; LOWR = 'Super Low Rumbles, Apocalypse, Underwater, Groans'
+    RAIN = 'RAINInt_Heavy Rain on Window'; UNDERA = 'Ivo Vicic - Underwater textures/91'; BUBL = 'STFX Underwater Liquid very slow and low bubbles'
+    M.music_drop = 3.0; M.lufs = -14.0; M.fx_under = 7.0; M.air = 0.0; M._cta_done = True
+    # ---- music: a light bouncy bed for the summer (tape-stop into November), tension under the gale, the light bed again for the diagram, a calm pad below
+    M.hype_score(bpm=104, key=50, db=-22, anchor=0.0, plan=((0.0, T_NOV, 'light'), (T_NOV, T_DIAG + 1.5, 'stop'), (T_DIAG + 1.5, T_DIVE - 0.6, 'light'), (T_DIVE - 0.6, END + 1, 'stop')))
+    M.drone(T_NOV, T_SPLASH + 1.0, root=38, db=-27); M.strings([50, 53, 57], T_CAR, T_TWIST0, -36, c0=250, c1=700); M.strings([49, 50, 53, 56], T_TWIST0, T_SNAP + 0.5, -32, c0=300, c1=2200)
+    at(RISE, T_SNAP - 3.2, -21, dur=3.3, mus=True)
+    M.pad([38, 45, 50, 53, 57], T_SPLASH + 0.5, T_DIAG + 2.5, -31, bright=900)
+    M.pad([41, 48, 53, 57], T_DIVE - 0.4, END + 0.3, -24, bright=1300, a=1.5, r=1.0)
+    # ---- summer: breeze and gulls, water, the joyriders' cars, the steel creaking as each wave runs through
+    bed(BREEZE, 0.0, T_NOV + 1.0, -22); bed(GULLS, 0.0, T_NOV + 0.5, -31, lp=5000); bed(LAP, 0.0, T_NOV + 1.0, -28)
+    bed(CARR, 0.0, 15.0, -24, swell=[0.8, 1.0, 0.7, 0.9, 1.0, 0.8]); at(CARR, 9.5, -27, dur=5.0, off=12.0, pan=0.4)
+    for k in range(5): at(CREAKH, 0.8 + 3.0 * k, -28 - (k % 2) * 2, dur=2.2, lp=3500)
+    # ---- November 7: the gale, the cables whistling, rougher water
+    bed(STORM, T_NOV - 0.5, T_DIAG + 2.8, -17, off=20.0, swell=[0.6, 0.9, 1.0, 1.1, 1.1, 1.0, 1.0, 0.9]); bed(GUSTS, T_NOV, T_DIAG + 2.5, -20)
+    bed(WIRES, T_NOV + 0.5, T_DIAG + 0.5, -25); bed(SURF, T_NOV, T_DIAG, -25, lp=2500)
+    # Coatsworth's car: the engine from the tower to the stop, louder while we ride beside it; Tubby barks at the window
+    bed(CARR, T_CAR - 1.5, T_TWIST0 + 4.0, -20, off=30.0, swell=[0.4, 0.7, 1.3, 1.3, 1.0, 0.6, 0.3])
+    at(BARK, wd(4, 'tubby') + 0.15, -23, dur=1.1, lp=2600)
+    # the twist: the road groans at every swing (every 5 s), deep hits at the ends of the swing, concrete cracking
+    t_ = T_TWIST0 + 0.4; k = 0
+    while t_ < T_SNAP:
+        at(GROAN if k % 2 else STRESS, t_, -18 + min(4, k), dur=2.4, off=(k * 1.7) % 6)
+        at(DEEPHIT, t_ + 1.25, -24 + min(5, k), dur=1.6); t_ += 2.5; k += 1
+    for t2 in (T_TWIST1 + 0.7, T_TWIST1 + 3.1, T_SLIDE + 1.2, T_CRAWL + 1.5): at(CRACK, t2, -24, dur=1.0)
+    at(RATTLE, T_TWIST0 - 0.3, -24, dur=3.0)
+    # the slide, the door, the fall, the crawl (cloth on concrete), his heart
+    at(SKID, T_SLIDE + 0.2, -19, dur=2.4); at(SKID, T_SLIDE + 2.7, -23, dur=1.6, off=1.0)
+    at(DOOR, T_OUT - 0.55, -18, dur=1.0); at(BARK, T_OUT + 0.9, -26, dur=0.9, lp=1800, off=0.5)
+    at(THUD, T_THROWN + 0.45, -17); at(CLOTH, T_THROWN + 0.3, -22, dur=0.7)
+    for j in range(5): at(CLOTH, T_CRAWL + 0.6 + 0.85 * j, -24 - (j % 2) * 2, dur=0.6, off=0.2 * j)
+    at(HEART, T_THROWN - 0.5, -21, dur=T_SNAP - T_THROWN - 1.0)
+    # 11:02: a whip crack for each rope, east to west, then the steel tearing loose, the drop, the hit, the spray coming down
+    for j in range(12): at(WHIP, T_SNAP + 0.11 * j + 0.03, -17 - (j % 3) * 2, dur=0.6, pan=0.5 - 0.08 * j)
+    at(DEBRIS, T_FALL - 0.15, -14, dur=3.0); at(MDEB, T_FALL + 0.4, -18, dur=2.0); at(LOWR, T_FALL, -16, dur=4.0, mus=True)
+    at(BLASTW, T_SPLASH - 0.55, -13, dur=2.0); at(WHIT, T_SPLASH - 0.05, -6, dur=3.5); at(BOOM, T_SPLASH, -10, dur=4.5, lp=1500); at(LOWR, T_SPLASH + 0.2, -14, dur=5.0, mus=True, off=6.0)
+    at(USPL, T_SPLASH + 0.5, -17, dur=2.5); bed(RAIN, T_SPLASH + 0.9, T_SPLASH + 6.5, -16, swell=[1.0, 0.9, 0.6, 0.3])
+    M.shape(T_SNAP - 0.8, T_SNAP + 0.05, -6, 0.3)                                   # a held breath before the first rope goes
+    M.shape(T_SPLASH - 1.0, T_SPLASH - 0.1, -5, 0.3)                                # and a dip so the hit lands
+    M.shape(T_SPLASH - 0.05, T_SPLASH + 2.2, 3.5, 0.2)                              # the hit and its spray, loud
+    M.shape(0.0, T_NOV, -4.5, 0.8)                                                  # summer sits under the gale
+    M.shape(T_DIAG + 1.5, T_DIVE - 0.5, -3.0, 0.8)                                  # the diagram is calmer than the collapse
+    # ---- the diagram: steady wind (it rises with the flutter), the road groaning bigger each swing, the tearing apart
+    bed(TURB, T_DIAG, T_DIVE + 0.5, -21, swell=[0.6, 0.7, 0.7, 0.8, 1.0, 1.3, 1.4, 0.8])
+    t_ = T_FLUT + 0.6; k = 0
+    while t_ < T_APART:
+        at(GROAN if k % 2 else STRESS, t_, -24 + 1.5 * k, dur=2.2, off=(k * 2.3) % 6); t_ += 2.5; k += 1
+    at(DEBRIS, T_APART - 0.1, -17, dur=2.5); at(DEEPHIT, T_APART, -16, dur=2.0)
+    # ---- under the water: the plunge, the muffled deep, slow bubbles, sea life quiet
+    at(USPL, T_UNDER - 0.1, -15, dur=2.5); bed(UNDERA, T_UNDER, END + 0.5, -17); bed(BUBL, T_UNDER + 0.5, END + 0.5, -22)
+    M.shape(T_UNDER, END + 0.5, -4.5, 0.8)
 elif name == 'boat':
     # Tanker hits the docked riverboat in New Orleans (one continuous shot). Tanker drone and its horn, bow wave rush, the dock crowd and
     # suitcase wheels, a riser into the hit (steel crunch, glass, splash), the dining room (dishes rattle, water pouring in, groans as she
@@ -6631,7 +6744,7 @@ def cut_sound(t, i=0):
         fold(t)
 
 
-for i in (range(1, len(B)) if name not in ('flan3d', 'celeste3d') else []):
+for i in (range(1, len(B)) if name not in ('flan3d', 'celeste3d', 'tacoma3d') else []):
     if name not in ('boat', 'glass', 'fork', 'egg', 'grape', 'fryer3d', 'pyr3d', 'rome3d', 'emu3d', 'peig3d', 'halifax3d', 'whale3d', 'maiden3d'): cut_sound(B[i], i)            # one-shot Shorts have no cuts
     k = 1
     while k * 3.5 < DUR[i] - 0.4:
@@ -6639,7 +6752,7 @@ for i in (range(1, len(B)) if name not in ('flan3d', 'celeste3d') else []):
         k += 1
 
 rt = B[reveal] + DUR[reveal] * 0.6
-if name not in ('flan3d', 'celeste3d'): chime(rt, -19)                                    # brand chime, kept under the voice
-(M.shape if name not in ('flan3d', 'celeste3d') else (lambda *a: None))(rt - 0.4, rt + 0.1, -4, 0.2)              # small dip before the reveal; the bed stays steady otherwise
+if name not in ('flan3d', 'celeste3d', 'tacoma3d'): chime(rt, -19)                                    # brand chime, kept under the voice
+(M.shape if name not in ('flan3d', 'celeste3d', 'tacoma3d') else (lambda *a: None))(rt - 0.4, rt + 0.1, -4, 0.2)              # small dip before the reveal; the bed stays steady otherwise
 M.finish(sys.argv[3], sys.argv[4])
 print('ok', name)
