@@ -506,6 +506,13 @@
    "status": "built, sent 2026-11-28",
    "style": "2d-toon (hyped)",
    "scene": "studio/toon/shorts/iowablast.py"
+  },
+  {
+   "id": "loophist",
+   "title": "Why Every Roller Coaster Loop Is a Teardrop",
+   "status": "built",
+   "style": "toon2d-hype",
+   "scene": "studio/toon/shorts/loophist.py"
   }
  ]
 }
