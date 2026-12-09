@@ -1,0 +1,8 @@
+ph kloofendal_48d_partly_cloudy_puresky
+ph kloofendal_overcast_puresky
+ph brushed_concrete
+ph aerial_asphalt_01
+ph green_metal_rust
+ph aerial_grass_rock
+ph coast_sand_05
+ph brown_mud
