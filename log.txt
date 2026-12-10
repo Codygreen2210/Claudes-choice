@@ -1,0 +1,1 @@
+ok ph fire_hydrant 2k ['Diffuse', 'Rough', 'nor_gl', 'Displacement', 'AO', 'arm', 'Metal', 'gltf']
