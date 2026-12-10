@@ -1,0 +1,1 @@
+ok ph metal_trash_can 2k ['Diffuse', 'Rough', 'nor_gl', 'arm', 'Metal', 'gltf']
