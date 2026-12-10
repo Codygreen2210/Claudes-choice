@@ -1,0 +1,1 @@
+ok ph asphalt_02 2k ['Diffuse', 'Rough', 'nor_gl', 'Displacement', 'AO', 'arm', 'gltf']
