@@ -1,0 +1,1 @@
+ok ph office_notepads 2k ['Diffuse', 'Rough', 'nor_gl', 'arm', 'gltf']
