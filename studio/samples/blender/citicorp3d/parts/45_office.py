@@ -40,7 +40,7 @@ DESK = P.place('ph:metal_office_desk', loc=OW(1.35, -0.45, 0.0), rot_deg=90.0, h
 OFFICE += list(DESK.children_recursive)
 LAMP = P.place('ph:desk_lamp_arm_01', loc=OW(-0.95, -1.15, 0.0), rot_deg=-20.0, height=0.0, scale=1.0, name='o_lamp')
 LAMP.scale = (1, 1, 1); OFFICE.append(LAMP); OFFICE += list(LAMP.children_recursive)
-LAMP.location = OW(-0.82, -1.2, 1.2)
+LAMP.location = OW(1.75, -0.15, 0.765); LAMP.rotation_euler = (0, 0, R(200))     # standing on the desk by the phone
 NOTE = P.place('ph:office_notepads', loc=OW(1.6, -0.75, 0.765), rot_deg=15.0, name='o_notes'); OFFICE.append(NOTE); OFFICE += list(NOTE.children_recursive)
 # the rotary phone: a cream body, a dial, the cradle; the handset rides his left hand (BONE_AT) with a coiled cord back to the body
 M_PHONE = mat('phone', (0.78, 0.72, 0.58), 0.3, coat=0.6); M_DIAL = mat('dial', (0.9, 0.9, 0.88), 0.2, coat=0.5)

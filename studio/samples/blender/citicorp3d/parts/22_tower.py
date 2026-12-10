@@ -32,7 +32,7 @@ def skin_mat(name, roof=False):
     # x-ray: mix to clear, keeping a faint blue edge
     out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'); src = next(l.from_socket for l in nt.links if l.to_socket == out.inputs['Surface'])
     tr = nt.nodes.new('ShaderNodeBsdfTransparent'); lw = nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.2
-    edge = nt.nodes.new('ShaderNodeEmission'); edge.inputs['Color'].default_value = (0.45, 0.7, 1.0, 1); edge.inputs['Strength'].default_value = 0.6
+    edge = nt.nodes.new('ShaderNodeEmission'); edge.inputs['Color'].default_value = (0.45, 0.7, 1.0, 1); edge.inputs['Strength'].default_value = 1.1
     ghost = nt.nodes.new('ShaderNodeMixShader'); nt.links.new(math_(nt, 'MULTIPLY', lw.outputs['Facing'], 0.35), ghost.inputs['Fac']); nt.links.new(tr.outputs[0], ghost.inputs[1]); nt.links.new(edge.outputs[0], ghost.inputs[2])
     mx = nt.nodes.new('ShaderNodeMixShader'); nt.links.new(objattr(nt, 'xray'), mx.inputs['Fac']); nt.links.new(src, mx.inputs[1]); nt.links.new(ghost.outputs[0], mx.inputs[2])
     nt.links.new(mx.outputs[0], out.inputs['Surface'])
@@ -103,18 +103,19 @@ for i in range(NFL + 1):
     _lf.append((i0, i0 + 1, i0 + 2, i0 + 3))
 _msl = bpy.data.meshes.new('slabs'); _msl.from_pydata(_lv, [], _lf); _msl.update(); SLABS = obj('slabs', _msl, M_SLAB); SLABS['xray'] = 0.0
 for _a in ('visible_diffuse', 'visible_glossy', 'visible_transmission', 'visible_shadow'): setattr(SLABS, _a, False)
-CORE_UP = box('core_up', (17, 17, 200.0), (0, 0, Z0 + 100.0), M_CORE)
+CORE_UP = box('core_up', (17, 17, 190.0), (0, 0, Z0 + 95.0), M_CORE)        # (stops below the damper room)
 STEEL_SET = [STEEL, JOINTS_O, SLABS, CORE_UP]
 
 # ---------------------------------------------------------------- the damper in the crown: a 410-ton concrete block (8.8 x 8.8 x 2.4 m) on a film of oil,
 # held by two big pistons; a power cabinet with green lamps (red when the power fails)
 DAMP_C = V3(0, 3.0, 236.0)
-M_CONC = mat('damper', (0.5, 0.49, 0.46), 0.8); noisy(M_CONC, 3.0, 0.15, 0.1)
-M_OIL = mat('oil', (0.25, 0.16, 0.03), 0.02, coat=1.0); M_PIST = mat('piston', (0.75, 0.76, 0.78), 0.15, 1.0)
+M_CONC = pbr('ph:granite_wall', 0.9, 'damper', tint=(0.55, 0.55, 0.55), boxp=True, sat=0.0)
+M_OIL = mat('oil', (0.35, 0.2, 0.03), 0.02, coat=1.0, emit=(1.0, 0.6, 0.15), estr=0.6); M_PIST = mat('piston', (0.75, 0.76, 0.78), 0.15, 1.0)
 M_LAMPG = emis('lamp_g', (0.2, 1.0, 0.3), 6.0); M_LAMPR = emis('lamp_r', (1.0, 0.1, 0.05), 6.0); M_LAMPO = mat('lamp_off', (0.05, 0.05, 0.05), 0.3)
 M_CAB = mat('cabinet', (0.32, 0.35, 0.3), 0.5, 0.4); M_CABLE = mat('cable', (0.02, 0.02, 0.02), 0.5); M_CABLEG = emis('cable_glow', (0.3, 0.9, 1.0), 5.0)
-DAMP_ROOM = box('damp_floor', (20, 20, 0.6), DAMP_C - V3(0, 0, 1.75), M_CORE)
-OILP = box('oil', (10.4, 10.4, 0.08), DAMP_C - V3(0, 0, 1.4), M_OIL)
+M_DFLOOR = mat('dampfloor', (0.12, 0.13, 0.14), 0.6, 0.5)
+DAMP_ROOM = box('damp_floor', (20, 20, 0.6), DAMP_C - V3(0, 0, 1.75), M_DFLOOR)
+OILP = box('oil', (11.0, 11.0, 0.1), DAMP_C - V3(0, 0, 1.4), M_OIL)
 DAMPER = box('damper_block', (8.8, 8.8, 2.4), DAMP_C - V3(0, 0, 0.18), M_CONC, bv=0.05)
 PISTONS = []
 for s in (-1, 1):

@@ -107,9 +107,9 @@ def sky_set(ks, kn, alt=0.0):
     """ks = 0 clear .. 1 storm, kn = 0 day .. 1 night; alt = camera height (m) for the haze"""
     NIGHT_K[0] = kn
     _m1.inputs['Factor'].default_value = ks; _m2.inputs['Factor'].default_value = kn
-    _wbg.inputs['Strength'].default_value = lerp(lerp(1.0, 0.7, ks), 0.12, kn)
-    SUN.data.energy = lerp(lerp(3.3, 0.5, ks), 0.0, kn); SUN.data.angle = R(lerp(1.0, 20.0, ks))
-    day = tuple(lerp(a_, b_, ks) for a_, b_ in zip((0.66, 0.74, 0.84), (0.42, 0.45, 0.5)))
+    _wbg.inputs['Strength'].default_value = lerp(lerp(1.0, 0.42, ks), 0.12, kn)
+    SUN.data.energy = lerp(lerp(3.3, 0.2, ks), 0.0, kn); SUN.data.angle = R(lerp(1.0, 20.0, ks))
+    day = tuple(lerp(a_, b_, ks) for a_, b_ in zip((0.66, 0.74, 0.84), (0.24, 0.26, 0.29)))
     col = tuple(lerp(a_, b_, kn) for a_, b_ in zip(day, (0.015, 0.02, 0.035)))
     dist = lerp(lerp(3500.0, 1400.0, ks), 2200.0, kn)
     if alt > 600: dist = max(dist, alt * 7.0)

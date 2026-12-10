@@ -9,7 +9,7 @@ def tower_lean(a_):
 
 # ---------------------------------------------------------------- the hero joint: south face, tier 1, the left brace, part way down (2 m above the 11th office floor)
 HJ_T = 0.5625; _hp = face_pt(0, -TW * 0.97, Z0 + 2 * TIER); _hq = face_pt(0, 0.0, Z0 + TIER)
-HJ = _hp.lerp(_hq, HJ_T); HJ_D = (_hq - _hp).normalized(); HJ_N = V3(0, 1, 0); HJ_B = HJ_D.cross(HJ_N).normalized()
+HJ = _hp.lerp(_hq, HJ_T); HJ_D = (_hq - _hp).normalized(); HJ_N = V3(0, 1, 0); HJ_B = HJ_N.cross(HJ_D).normalized()          # (right-handed: a mirrored frame flips every normal)
 HJ_M = Matrix((HJ_D, HJ_B, HJ_N)).transposed().to_4x4(); HJ_M.translation = HJ                  # local x along the brace, z into the building
 FLOOR_Z = Z0 + 11 * FLH; CEIL_Z = FLOOR_Z + FLH
 print('hero joint', tuple(round(v, 2) for v in HJ), 'floor', FLOOR_Z)
@@ -30,9 +30,9 @@ for side in (-1, 1):
             b_ = prim('cylinder', 'bolt%d%d%d' % (i, int(j > 0), side), M_BOLT, HJROOT, loc=loc, radius=0.045, depth=0.05, vertices=6)
             if side < 0: BOLTS.append((b_, loc.copy(), V3(0, 0, -1)))
             HJ_PARTS.append(b_)
-WPLATE = box('hj_weldplate', (2.8, 1.3, 0.05), (0, 0, 0.78), M_PLATE, parent=HJROOT); HJ_PARTS.append(WPLATE)
+WPLATE = box('hj_weldplate', (1.7, 1.15, 0.05), (0, 0, 0.78), M_PLATE, parent=HJROOT); HJ_PARTS.append(WPLATE)
 BEADS = []
-for (sz, lc) in (((2.8, 0.05, 0.05), (0, 0.65, 0.8)), ((2.8, 0.05, 0.05), (0, -0.65, 0.8)), ((0.05, 1.3, 0.05), (1.4, 0, 0.8)), ((0.05, 1.3, 0.05), (-1.4, 0, 0.8))):
+for (sz, lc) in (((1.7, 0.03, 0.03), (0, 0.575, 0.8)), ((1.7, 0.03, 0.03), (0, -0.575, 0.8)), ((0.03, 1.15, 0.03), (0.85, 0, 0.8)), ((0.03, 1.15, 0.03), (-0.85, 0, 0.8))):
     BEADS.append(box('hj_bead', sz, lc, M_BEAD, parent=HJROOT))
 HJ_PARTS += BEADS
 def hero_frame(t, show_bolts_snap, plate_k):
@@ -48,8 +48,8 @@ def hero_frame(t, show_bolts_snap, plate_k):
     WPLATE.hide_render = plate_k <= 0.0
     for b_ in BEADS: b_.hide_render = plate_k <= 0.0
     glow = smooth(0.0, 0.15, plate_k) * (1 - smooth(0.6, 1.0, plate_k))
-    bsdf(M_BEAD).inputs['Emission Strength'].default_value = 30.0 * glow
-    bsdf(M_PLATE).inputs['Emission Strength'].default_value = 1.5 * glow
+    bsdf(M_BEAD).inputs['Emission Strength'].default_value = 2.5 * glow
+    bsdf(M_PLATE).inputs['Emission Strength'].default_value = 0.0
 
 # ---------------------------------------------------------------- the 11th floor inside (seen in the day at 'bolted', at night with the welder): floor, ceiling, desks, windows
 M_CARP2 = mat('carpet2', (0.16, 0.17, 0.19), 0.95, sheen=0.4); noisy(M_CARP2, 50.0, 0.12, 0.05)
@@ -76,7 +76,7 @@ for k, (dx, dy, rr) in enumerate(((-17.0, -16.5, 0.0), (-4.0, -17.0, 0.0), (6.0,
 for o in INSIDE: o.parent = o.parent or TOWER
 # the plywood box round the joint (night): two side walls and a low front, so the welding smoke and glare stay hidden from the tenants
 M_PLY = pbr('ph:plywood', 0.5, 'plywood', boxp=True)
-PLY = [box('ply_l', (0.04, 3.4, FLH - 0.05), (HJ.x - 2.6, -TW + 1.9, FLOOR_Z + FLH / 2), M_PLY), box('ply_r', (0.04, 2.6, FLH - 0.05), (HJ.x + 3.4, -TW + 2.6, FLOOR_Z + FLH / 2), M_PLY),
+PLY = [box('ply_l', (0.04, 3.4, FLH - 0.05), (HJ.x - 2.6, -TW + 1.9, FLOOR_Z + FLH / 2), M_PLY), box('ply_r', (0.04, 2.4, FLH - 0.05), (HJ.x + 3.4, -21.0, FLOOR_Z + FLH / 2), M_PLY),
        box('ply_f', (1.9, 0.04, FLH - 0.05), (HJ.x - 1.65, -TW + 3.6, FLOOR_Z + FLH / 2), M_PLY)]
 for o in PLY: o.parent = TOWER
 WORKLT = bpy.data.objects.new('worklight', bpy.data.lights.new('worklight', 'POINT')); S.collection.objects.link(WORKLT); WORKLT.parent = TOWER
@@ -95,7 +95,7 @@ prim('cone', 'torch_tip', M_CHROME, TORCH, loc=(0, -0.34, 0), rot=(R(-90), 0, 0)
 M_ARC = emis('arc', (0.75, 0.88, 1.0), 120.0)
 ARC = prim('uv_sphere', 'arc', M_ARC, TORCH, loc=(0, -0.37, 0), segments=12, ring_count=8, radius=0.02)
 M_SPARK = emis('spark', (1.0, 0.62, 0.18), 40.0)
-SPARKS = [prim('uv_sphere', 'spark%d' % i, M_SPARK, segments=6, ring_count=4, radius=0.012) for i in range(60)]
+SPARKS = [prim('uv_sphere', 'spark%d' % i, M_SPARK, segments=6, ring_count=4, radius=0.007) for i in range(60)]
 for o in SPARKS:
     for _a in ('visible_diffuse', 'visible_glossy', 'visible_shadow'): setattr(o, _a, False)
 WELD_SET = [WELDER, HOOD, TORCH, ARC, WORKLT] + list(HOOD.children) + list(TORCH.children) + SPARKS
@@ -107,18 +107,18 @@ def welder_frame(t, on):
     WELDER.data = MAN_BAKED[key]; WELDER.matrix_world = Mt
     HOOD.matrix_world = Mt @ BONE_AT[key]['head'] @ Matrix.Translation((0, 0.08, 0.02)) @ Matrix.Rotation(R(-90), 4, 'X')
     Mw = Mt @ BONE_AT[key]['wrist.R']
-    tip0 = HJROOT.matrix_world @ V3(-0.2, 0.0, 0.84)                       # the arc sits on the plate's edge
+    tip0 = HJROOT.matrix_world @ V3(-0.2, 0.575, 0.84)                    # the arc on the plate's top seam                       # the arc sits on the plate's edge
     hand = Mw.translation; dv = (tip0 - hand).normalized()
     TORCH.matrix_world = Matrix.Translation(hand) @ dv.to_track_quat('-Y', 'Z').to_matrix().to_4x4()
-    fl = 0.75 + 0.25 * abs(math.sin(t * 61.0)) * abs(math.sin(t * 23.0 + 1.0))
-    WORKLT.location = (TOWER.matrix_world.inverted() @ (tip0 + V3(0, 0.4, 0.2))); WORKLT.data.energy = 260.0 * fl
+    fl = 0.95 + 0.05 * math.sin(t * 61.0) * math.sin(t * 23.0 + 1.0)          # a slight shimmer only (no strobing: photosensitivity)
+    WORKLT.location = (TOWER.matrix_world.inverted() @ (tip0 + V3(0, 0.4, 0.2))); WORKLT.data.energy = 70.0 * fl
     tipw = TORCH.matrix_world @ V3(0, -0.37, 0)
     for i, sp in enumerate(SPARKS):
         life = 0.55 + 0.3 * h1(i); ph = (t / life + h1(i + 7)) % 1.0; u = ph * life
         v0 = V3((h1(i + 1) - 0.5) * 3.0, 0.6 + 1.6 * h1(i + 2), 0.6 + 1.8 * h1(i + 3))
         p = tipw + v0 * u + V3(0, 0, -4.9 * u * u)
         if p.z < FLOOR_Z + 0.02: p.z = FLOOR_Z + 0.02
-        sp.location = p; sp.scale = (1 + 3 * (1 - ph),) * 3
+        sp.location = p; sp.scale = (1 + 1.2 * (1 - ph),) * 3
 
 # ---------------------------------------------------------------- plates over 200+ joints (night): every joint gets a plate in a random order, glowing as it's welded
 M_JPL = mat('jplate', (0.38, 0.38, 0.4), 0.35, 0.85)

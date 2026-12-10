@@ -41,7 +41,8 @@ CAR_RUN = []
 for i, c in enumerate(CARS):
     if i < 8: CAR_RUN.append(('lex', _LEXL[i % 4], 70.0 + 47.0 * i + (13.0 if i % 2 else 0.0), lerp(11.0, 14.5, h1(i))))
     else: CAR_RUN.append(('st53', ST_Y0 + (-2.2 if i % 2 else 2.2), -260.0 + 58.0 * (i - 8), lerp(9.0, 12.0, h1(i + 5))))
-CAR_RUN[0] = ('lex', AV_X0 + 4.6, -40.0, 13.5)          # the cab that sweeps past the camera in the first second
+CAR_RUN[0] = ('lex', AV_X0 + 4.6, -66.0, 13.5)
+CAR_RUN[1] = ('lex', AV_X0 + 1.5, -30.0, 12.0)          # the cab that sweeps past the camera in the first second
 def car_mat(i, t):
     kind, lane, s0, v = CAR_RUN[i]
     if kind == 'lex':

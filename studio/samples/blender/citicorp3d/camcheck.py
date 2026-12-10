@@ -59,7 +59,7 @@ for f in range(f0, f1, step):
             continue
         Mi = o.matrix_world.inverted(); lp = Mi @ cp
         bb = o.bound_box; lo = V3(*[min(c[i] for c in bb) for i in range(3)]); hi = V3(*[max(c[i] for c in bb) for i in range(3)])
-        sc = max(o.matrix_world.to_scale()); pad = 0.3 / max(sc, 1e-6)
+        sc = max(abs(v) for v in o.matrix_world.to_scale()); pad = 0.3 / max(sc, 1e-6)
         if not all(lo[i] - pad < lp[i] < hi[i] + pad for i in range(3)): continue
         loc, nrm, idx, d = bvh_of(o).find_nearest(lp)
         if d is not None and d * sc < 0.25: hits.setdefault(o.name, []).append((f, round(t, 2)))

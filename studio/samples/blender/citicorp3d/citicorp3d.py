@@ -354,9 +354,9 @@ def sky_set(ks, kn, alt=0.0):
     """ks = 0 clear .. 1 storm, kn = 0 day .. 1 night; alt = camera height (m) for the haze"""
     NIGHT_K[0] = kn
     _m1.inputs['Factor'].default_value = ks; _m2.inputs['Factor'].default_value = kn
-    _wbg.inputs['Strength'].default_value = lerp(lerp(1.0, 0.7, ks), 0.12, kn)
-    SUN.data.energy = lerp(lerp(3.3, 0.5, ks), 0.0, kn); SUN.data.angle = R(lerp(1.0, 20.0, ks))
-    day = tuple(lerp(a_, b_, ks) for a_, b_ in zip((0.66, 0.74, 0.84), (0.42, 0.45, 0.5)))
+    _wbg.inputs['Strength'].default_value = lerp(lerp(1.0, 0.42, ks), 0.12, kn)
+    SUN.data.energy = lerp(lerp(3.3, 0.2, ks), 0.0, kn); SUN.data.angle = R(lerp(1.0, 20.0, ks))
+    day = tuple(lerp(a_, b_, ks) for a_, b_ in zip((0.66, 0.74, 0.84), (0.24, 0.26, 0.29)))
     col = tuple(lerp(a_, b_, kn) for a_, b_ in zip(day, (0.015, 0.02, 0.035)))
     dist = lerp(lerp(3500.0, 1400.0, ks), 2200.0, kn)
     if alt > 600: dist = max(dist, alt * 7.0)
@@ -523,7 +523,7 @@ def skin_mat(name, roof=False):
     # x-ray: mix to clear, keeping a faint blue edge
     out = next(n for n in nt.nodes if n.type == 'OUTPUT_MATERIAL'); src = next(l.from_socket for l in nt.links if l.to_socket == out.inputs['Surface'])
     tr = nt.nodes.new('ShaderNodeBsdfTransparent'); lw = nt.nodes.new('ShaderNodeLayerWeight'); lw.inputs['Blend'].default_value = 0.2
-    edge = nt.nodes.new('ShaderNodeEmission'); edge.inputs['Color'].default_value = (0.45, 0.7, 1.0, 1); edge.inputs['Strength'].default_value = 0.6
+    edge = nt.nodes.new('ShaderNodeEmission'); edge.inputs['Color'].default_value = (0.45, 0.7, 1.0, 1); edge.inputs['Strength'].default_value = 1.1
     ghost = nt.nodes.new('ShaderNodeMixShader'); nt.links.new(math_(nt, 'MULTIPLY', lw.outputs['Facing'], 0.35), ghost.inputs['Fac']); nt.links.new(tr.outputs[0], ghost.inputs[1]); nt.links.new(edge.outputs[0], ghost.inputs[2])
     mx = nt.nodes.new('ShaderNodeMixShader'); nt.links.new(objattr(nt, 'xray'), mx.inputs['Fac']); nt.links.new(src, mx.inputs[1]); nt.links.new(ghost.outputs[0], mx.inputs[2])
     nt.links.new(mx.outputs[0], out.inputs['Surface'])
@@ -594,18 +594,19 @@ for i in range(NFL + 1):
     _lf.append((i0, i0 + 1, i0 + 2, i0 + 3))
 _msl = bpy.data.meshes.new('slabs'); _msl.from_pydata(_lv, [], _lf); _msl.update(); SLABS = obj('slabs', _msl, M_SLAB); SLABS['xray'] = 0.0
 for _a in ('visible_diffuse', 'visible_glossy', 'visible_transmission', 'visible_shadow'): setattr(SLABS, _a, False)
-CORE_UP = box('core_up', (17, 17, 200.0), (0, 0, Z0 + 100.0), M_CORE)
+CORE_UP = box('core_up', (17, 17, 190.0), (0, 0, Z0 + 95.0), M_CORE)        # (stops below the damper room)
 STEEL_SET = [STEEL, JOINTS_O, SLABS, CORE_UP]
 
 # ---------------------------------------------------------------- the damper in the crown: a 410-ton concrete block (8.8 x 8.8 x 2.4 m) on a film of oil,
 # held by two big pistons; a power cabinet with green lamps (red when the power fails)
 DAMP_C = V3(0, 3.0, 236.0)
-M_CONC = mat('damper', (0.5, 0.49, 0.46), 0.8); noisy(M_CONC, 3.0, 0.15, 0.1)
-M_OIL = mat('oil', (0.25, 0.16, 0.03), 0.02, coat=1.0); M_PIST = mat('piston', (0.75, 0.76, 0.78), 0.15, 1.0)
+M_CONC = pbr('ph:granite_wall', 0.9, 'damper', tint=(0.55, 0.55, 0.55), boxp=True, sat=0.0)
+M_OIL = mat('oil', (0.35, 0.2, 0.03), 0.02, coat=1.0, emit=(1.0, 0.6, 0.15), estr=0.6); M_PIST = mat('piston', (0.75, 0.76, 0.78), 0.15, 1.0)
 M_LAMPG = emis('lamp_g', (0.2, 1.0, 0.3), 6.0); M_LAMPR = emis('lamp_r', (1.0, 0.1, 0.05), 6.0); M_LAMPO = mat('lamp_off', (0.05, 0.05, 0.05), 0.3)
 M_CAB = mat('cabinet', (0.32, 0.35, 0.3), 0.5, 0.4); M_CABLE = mat('cable', (0.02, 0.02, 0.02), 0.5); M_CABLEG = emis('cable_glow', (0.3, 0.9, 1.0), 5.0)
-DAMP_ROOM = box('damp_floor', (20, 20, 0.6), DAMP_C - V3(0, 0, 1.75), M_CORE)
-OILP = box('oil', (10.4, 10.4, 0.08), DAMP_C - V3(0, 0, 1.4), M_OIL)
+M_DFLOOR = mat('dampfloor', (0.12, 0.13, 0.14), 0.6, 0.5)
+DAMP_ROOM = box('damp_floor', (20, 20, 0.6), DAMP_C - V3(0, 0, 1.75), M_DFLOOR)
+OILP = box('oil', (11.0, 11.0, 0.1), DAMP_C - V3(0, 0, 1.4), M_OIL)
 DAMPER = box('damper_block', (8.8, 8.8, 2.4), DAMP_C - V3(0, 0, 0.18), M_CONC, bv=0.05)
 PISTONS = []
 for s in (-1, 1):
@@ -677,7 +678,8 @@ CAR_RUN = []
 for i, c in enumerate(CARS):
     if i < 8: CAR_RUN.append(('lex', _LEXL[i % 4], 70.0 + 47.0 * i + (13.0 if i % 2 else 0.0), lerp(11.0, 14.5, h1(i))))
     else: CAR_RUN.append(('st53', ST_Y0 + (-2.2 if i % 2 else 2.2), -260.0 + 58.0 * (i - 8), lerp(9.0, 12.0, h1(i + 5))))
-CAR_RUN[0] = ('lex', AV_X0 + 4.6, -40.0, 13.5)          # the cab that sweeps past the camera in the first second
+CAR_RUN[0] = ('lex', AV_X0 + 4.6, -66.0, 13.5)
+CAR_RUN[1] = ('lex', AV_X0 + 1.5, -30.0, 12.0)          # the cab that sweeps past the camera in the first second
 def car_mat(i, t):
     kind, lane, s0, v = CAR_RUN[i]
     if kind == 'lex':
@@ -839,7 +841,7 @@ DESK = P.place('ph:metal_office_desk', loc=OW(1.35, -0.45, 0.0), rot_deg=90.0, h
 OFFICE += list(DESK.children_recursive)
 LAMP = P.place('ph:desk_lamp_arm_01', loc=OW(-0.95, -1.15, 0.0), rot_deg=-20.0, height=0.0, scale=1.0, name='o_lamp')
 LAMP.scale = (1, 1, 1); OFFICE.append(LAMP); OFFICE += list(LAMP.children_recursive)
-LAMP.location = OW(-0.82, -1.2, 1.2)
+LAMP.location = OW(1.75, -0.15, 0.765); LAMP.rotation_euler = (0, 0, R(200))     # standing on the desk by the phone
 NOTE = P.place('ph:office_notepads', loc=OW(1.6, -0.75, 0.765), rot_deg=15.0, name='o_notes'); OFFICE.append(NOTE); OFFICE += list(NOTE.children_recursive)
 # the rotary phone: a cream body, a dial, the cradle; the handset rides his left hand (BONE_AT) with a coiled cord back to the body
 M_PHONE = mat('phone', (0.78, 0.72, 0.58), 0.3, coat=0.6); M_DIAL = mat('dial', (0.9, 0.9, 0.88), 0.2, coat=0.5)
@@ -884,7 +886,7 @@ def tower_lean(a_):
 
 # ---------------------------------------------------------------- the hero joint: south face, tier 1, the left brace, part way down (2 m above the 11th office floor)
 HJ_T = 0.5625; _hp = face_pt(0, -TW * 0.97, Z0 + 2 * TIER); _hq = face_pt(0, 0.0, Z0 + TIER)
-HJ = _hp.lerp(_hq, HJ_T); HJ_D = (_hq - _hp).normalized(); HJ_N = V3(0, 1, 0); HJ_B = HJ_D.cross(HJ_N).normalized()
+HJ = _hp.lerp(_hq, HJ_T); HJ_D = (_hq - _hp).normalized(); HJ_N = V3(0, 1, 0); HJ_B = HJ_N.cross(HJ_D).normalized()          # (right-handed: a mirrored frame flips every normal)
 HJ_M = Matrix((HJ_D, HJ_B, HJ_N)).transposed().to_4x4(); HJ_M.translation = HJ                  # local x along the brace, z into the building
 FLOOR_Z = Z0 + 11 * FLH; CEIL_Z = FLOOR_Z + FLH
 print('hero joint', tuple(round(v, 2) for v in HJ), 'floor', FLOOR_Z)
@@ -905,9 +907,9 @@ for side in (-1, 1):
             b_ = prim('cylinder', 'bolt%d%d%d' % (i, int(j > 0), side), M_BOLT, HJROOT, loc=loc, radius=0.045, depth=0.05, vertices=6)
             if side < 0: BOLTS.append((b_, loc.copy(), V3(0, 0, -1)))
             HJ_PARTS.append(b_)
-WPLATE = box('hj_weldplate', (2.8, 1.3, 0.05), (0, 0, 0.78), M_PLATE, parent=HJROOT); HJ_PARTS.append(WPLATE)
+WPLATE = box('hj_weldplate', (1.7, 1.15, 0.05), (0, 0, 0.78), M_PLATE, parent=HJROOT); HJ_PARTS.append(WPLATE)
 BEADS = []
-for (sz, lc) in (((2.8, 0.05, 0.05), (0, 0.65, 0.8)), ((2.8, 0.05, 0.05), (0, -0.65, 0.8)), ((0.05, 1.3, 0.05), (1.4, 0, 0.8)), ((0.05, 1.3, 0.05), (-1.4, 0, 0.8))):
+for (sz, lc) in (((1.7, 0.03, 0.03), (0, 0.575, 0.8)), ((1.7, 0.03, 0.03), (0, -0.575, 0.8)), ((0.03, 1.15, 0.03), (0.85, 0, 0.8)), ((0.03, 1.15, 0.03), (-0.85, 0, 0.8))):
     BEADS.append(box('hj_bead', sz, lc, M_BEAD, parent=HJROOT))
 HJ_PARTS += BEADS
 def hero_frame(t, show_bolts_snap, plate_k):
@@ -923,8 +925,8 @@ def hero_frame(t, show_bolts_snap, plate_k):
     WPLATE.hide_render = plate_k <= 0.0
     for b_ in BEADS: b_.hide_render = plate_k <= 0.0
     glow = smooth(0.0, 0.15, plate_k) * (1 - smooth(0.6, 1.0, plate_k))
-    bsdf(M_BEAD).inputs['Emission Strength'].default_value = 30.0 * glow
-    bsdf(M_PLATE).inputs['Emission Strength'].default_value = 1.5 * glow
+    bsdf(M_BEAD).inputs['Emission Strength'].default_value = 2.5 * glow
+    bsdf(M_PLATE).inputs['Emission Strength'].default_value = 0.0
 
 # ---------------------------------------------------------------- the 11th floor inside (seen in the day at 'bolted', at night with the welder): floor, ceiling, desks, windows
 M_CARP2 = mat('carpet2', (0.16, 0.17, 0.19), 0.95, sheen=0.4); noisy(M_CARP2, 50.0, 0.12, 0.05)
@@ -951,7 +953,7 @@ for k, (dx, dy, rr) in enumerate(((-17.0, -16.5, 0.0), (-4.0, -17.0, 0.0), (6.0,
 for o in INSIDE: o.parent = o.parent or TOWER
 # the plywood box round the joint (night): two side walls and a low front, so the welding smoke and glare stay hidden from the tenants
 M_PLY = pbr('ph:plywood', 0.5, 'plywood', boxp=True)
-PLY = [box('ply_l', (0.04, 3.4, FLH - 0.05), (HJ.x - 2.6, -TW + 1.9, FLOOR_Z + FLH / 2), M_PLY), box('ply_r', (0.04, 2.6, FLH - 0.05), (HJ.x + 3.4, -TW + 2.6, FLOOR_Z + FLH / 2), M_PLY),
+PLY = [box('ply_l', (0.04, 3.4, FLH - 0.05), (HJ.x - 2.6, -TW + 1.9, FLOOR_Z + FLH / 2), M_PLY), box('ply_r', (0.04, 2.4, FLH - 0.05), (HJ.x + 3.4, -21.0, FLOOR_Z + FLH / 2), M_PLY),
        box('ply_f', (1.9, 0.04, FLH - 0.05), (HJ.x - 1.65, -TW + 3.6, FLOOR_Z + FLH / 2), M_PLY)]
 for o in PLY: o.parent = TOWER
 WORKLT = bpy.data.objects.new('worklight', bpy.data.lights.new('worklight', 'POINT')); S.collection.objects.link(WORKLT); WORKLT.parent = TOWER
@@ -970,7 +972,7 @@ prim('cone', 'torch_tip', M_CHROME, TORCH, loc=(0, -0.34, 0), rot=(R(-90), 0, 0)
 M_ARC = emis('arc', (0.75, 0.88, 1.0), 120.0)
 ARC = prim('uv_sphere', 'arc', M_ARC, TORCH, loc=(0, -0.37, 0), segments=12, ring_count=8, radius=0.02)
 M_SPARK = emis('spark', (1.0, 0.62, 0.18), 40.0)
-SPARKS = [prim('uv_sphere', 'spark%d' % i, M_SPARK, segments=6, ring_count=4, radius=0.012) for i in range(60)]
+SPARKS = [prim('uv_sphere', 'spark%d' % i, M_SPARK, segments=6, ring_count=4, radius=0.007) for i in range(60)]
 for o in SPARKS:
     for _a in ('visible_diffuse', 'visible_glossy', 'visible_shadow'): setattr(o, _a, False)
 WELD_SET = [WELDER, HOOD, TORCH, ARC, WORKLT] + list(HOOD.children) + list(TORCH.children) + SPARKS
@@ -982,18 +984,18 @@ def welder_frame(t, on):
     WELDER.data = MAN_BAKED[key]; WELDER.matrix_world = Mt
     HOOD.matrix_world = Mt @ BONE_AT[key]['head'] @ Matrix.Translation((0, 0.08, 0.02)) @ Matrix.Rotation(R(-90), 4, 'X')
     Mw = Mt @ BONE_AT[key]['wrist.R']
-    tip0 = HJROOT.matrix_world @ V3(-0.2, 0.0, 0.84)                       # the arc sits on the plate's edge
+    tip0 = HJROOT.matrix_world @ V3(-0.2, 0.575, 0.84)                    # the arc on the plate's top seam                       # the arc sits on the plate's edge
     hand = Mw.translation; dv = (tip0 - hand).normalized()
     TORCH.matrix_world = Matrix.Translation(hand) @ dv.to_track_quat('-Y', 'Z').to_matrix().to_4x4()
-    fl = 0.75 + 0.25 * abs(math.sin(t * 61.0)) * abs(math.sin(t * 23.0 + 1.0))
-    WORKLT.location = (TOWER.matrix_world.inverted() @ (tip0 + V3(0, 0.4, 0.2))); WORKLT.data.energy = 260.0 * fl
+    fl = 0.95 + 0.05 * math.sin(t * 61.0) * math.sin(t * 23.0 + 1.0)          # a slight shimmer only (no strobing: photosensitivity)
+    WORKLT.location = (TOWER.matrix_world.inverted() @ (tip0 + V3(0, 0.4, 0.2))); WORKLT.data.energy = 70.0 * fl
     tipw = TORCH.matrix_world @ V3(0, -0.37, 0)
     for i, sp in enumerate(SPARKS):
         life = 0.55 + 0.3 * h1(i); ph = (t / life + h1(i + 7)) % 1.0; u = ph * life
         v0 = V3((h1(i + 1) - 0.5) * 3.0, 0.6 + 1.6 * h1(i + 2), 0.6 + 1.8 * h1(i + 3))
         p = tipw + v0 * u + V3(0, 0, -4.9 * u * u)
         if p.z < FLOOR_Z + 0.02: p.z = FLOOR_Z + 0.02
-        sp.location = p; sp.scale = (1 + 3 * (1 - ph),) * 3
+        sp.location = p; sp.scale = (1 + 1.2 * (1 - ph),) * 3
 
 # ---------------------------------------------------------------- plates over 200+ joints (night): every joint gets a plate in a random order, glowing as it's welded
 M_JPL = mat('jplate', (0.38, 0.38, 0.4), 0.35, 0.85)
@@ -1091,19 +1093,19 @@ PN = (BOARD.matrix_world.to_3x3() @ V3(0, 0, 1)).normalized()               # it
 HJO = HJ - V3(0, 0.95, 0)                                                    # the joint's outside face (bolts)
 KM = 1000.0
 CAMK = [
-    (0.0,  V3(-42.4, -52.0, 1.45), V3(-14.0, -10.0, 34.0), 21.0),            # at Lexington and 53rd: a cab sweeps past, the tower overhead
-    (1.6,  V3(-42.9, -55.0, 2.0),  V3(-10.0, -8.0, 55.0), 20.0),
-    (5.9,  V3(-51.0, -62.0, 7.0), V3(-2.0, -2.0, 120.0), 16.0),              # the whole tower on its stilts
+    (0.0,  V3(-42.9, -80.0, 1.5), V3(-36.0, -10.0, 17.0), 20.0),             # up Lexington: a cab coming straight at us, the tower's base ahead
+    (1.6,  V3(-43.2, -81.5, 2.2),  V3(-28.0, -8.0, 50.0), 19.0),
+    (5.9,  V3(-49.5, -70.0, 9.0), V3(-2.0, -2.0, 120.0), 16.0),              # the whole tower on its stilts
     (7.2,  V3(-51.5, -68.0, 6.0), V3(-8.0, -8.0, 70.0), 17.0),
     (9.7,  V3(-52.0, -80.0, 5.0),  V3(-16.0, -16.0, 22.0), 20.0),            # the church under the empty corner, a stilt at mid-side
     (10.6, V3(-56.0, -96.0, 12.0), V3(-8.0, -8.0, 50.0), 20.0),
     (13.6, V3(-190.0, -290.0, 95.0), V3(0.0, 0.0, 140.0), 26.0),            # back and up: the V braces light up tier by tier
     (14.6, V3(-185.0, -280.0, 115.0), V3(0.0, 0.0, 160.0), 26.0),
-    (16.9, V3(-12.0, -40.0, 247.0), V3(0.0, 3.0, 235.5), 32.0),              # the crown: the damper block on its oil
-    (18.85, V3(-9.0, -33.0, 245.0), V3(0.0, 3.0, 235.5), 32.0),
+    (16.9, V3(-8.0, -22.0, 241.0), V3(0.0, 3.0, 235.0), 30.0),              # the crown: the damper block on its oil
+    (18.85, V3(-6.0, -18.5, 240.0), V3(0.0, 3.0, 235.0), 30.0),
     (T_WHITE1, V3(-3.0, -12.0, 238.5), V3(0.0, 3.0, 235.5), 32.0),         # into the white
     (T_WHITE1 + 1e-3, PC + PN * 0.22, PC, 30.0),                             # out of the white: the paper on his board
-    (21.0, PC + PN * 0.55 + V3(0.25, 0.25, 0.0), PC, 30.0),
+    (21.0, OW(0.75, -1.05, 1.85), PC, 30.0),                                # (clear of his head)
     (23.4, OW(1.15, 0.95, 1.95), OW(0.05, -0.45, 1.3), 26.0),                # the engineer on the phone at his drafting board
     (24.9, OW(1.05, 0.8, 1.98), OW(0.0, -0.5, 1.25), 26.0),
     (26.3, PC + PN * 0.95 + V3(0.15, 0.2, 0.15), PC, 30.0),                  # down onto the drawing: the wind, the corner, his math
@@ -1112,18 +1114,18 @@ CAMK = [
     (T_WHITE2 + 1e-3, HJO + V3(1.6, -3.4, 0.9), HJO, 30.0),                  # out at the real joint, seen through the skin: the bolts
     (32.9, HJO + V3(1.0, -2.6, 0.6), HJO, 30.0),
     (34.6, HJO + V3(0.9, -2.9, 0.55), HJO, 30.0),                            # (the bolts snap)
-    (36.6, V3(-260.0, -380.0, 70.0), V3(0.0, 0.0, 130.0), 22.0, 'out'),    # out to the whole tower: it could topple
-    (37.4, V3(-255.0, -372.0, 72.0), V3(0.0, 0.0, 132.0), 22.0),
-    (39.0, V3(-13.0, -42.0, 248.0), V3(0.0, 3.0, 235.5), 32.0),              # the crown in the storm: the power fails
-    (42.5, V3(-10.0, -35.0, 246.0), V3(0.0, 3.0, 235.5), 32.0),
-    (45.2, V3(-26.0, -118.0, 130.0), V3(-4.0, -24.0, 105.0), 24.0),          # night falls
-    (46.6, V3(HJ.x + 11.0, -28.4, FLOOR_Z + 3.0), V3(HJ.x - 0.1, -21.5, FLOOR_Z + 1.5), 24.0),
-    (47.7, V3(HJ.x + 2.75, -23.05, FLOOR_Z + 2.15), V3(HJ.x - 0.1, -21.5, FLOOR_Z + 1.5), 22.0),   # inside, behind the plywood: the welder
-    (49.8, V3(HJ.x + 2.6, -22.95, FLOOR_Z + 2.05), V3(HJ.x - 0.15, -21.5, FLOOR_Z + 1.45), 22.0),
-    (50.7, V3(HJ.x + 11.0, -28.4, FLOOR_Z + 3.0), V3(HJ.x - 0.1, -21.5, FLOOR_Z + 1.5), 24.0),
-    (52.7, V3(-170.0, -320.0, 140.0), V3(0.0, 0.0, 140.0), 24.0, 'out'),    # plates going on all over the tower
+    (36.6, V3(-175.0, -255.0, 60.0), V3(0.0, 0.0, 130.0), 20.0, 'out'),    # out to the whole tower: it could topple
+    (37.4, V3(-170.0, -248.0, 62.0), V3(0.0, 0.0, 132.0), 20.0),
+    (39.0, V3(-9.0, -23.0, 241.5), V3(0.0, 3.0, 235.0), 30.0),              # the crown in the storm: the power fails
+    (42.5, V3(-7.0, -19.5, 240.5), V3(0.0, 3.0, 235.0), 30.0),
+    (44.8, V3(-26.0, -118.0, 130.0), V3(-4.0, -24.0, 105.0), 24.0),          # night falls
+    (46.6, V3(HJ.x + 9.0, -29.0, FLOOR_Z + 2.6), V3(HJ.x - 0.1, -22.0, FLOOR_Z + 1.6), 24.0),
+    (47.7, V3(HJ.x + 2.4, -21.6, FLOOR_Z + 1.95), V3(HJ.x - 0.1, -22.0, FLOOR_Z + 1.6), 24.0),   # inside, behind the plywood: the welder, side on
+    (49.8, V3(HJ.x + 2.2, -21.55, FLOOR_Z + 1.9), V3(HJ.x - 0.15, -22.0, FLOOR_Z + 1.6), 24.0),
+    (51.0, V3(HJ.x + 9.0, -29.0, FLOOR_Z + 2.6), V3(HJ.x - 0.1, -22.0, FLOOR_Z + 1.6), 24.0),
+    (53.0, V3(-170.0, -320.0, 140.0), V3(0.0, 0.0, 140.0), 24.0, 'out'),    # plates going on all over the tower
     (55.4, V3(0.0, -330.0 * KM, 950.0 * KM), V3(0.0, -280.0 * KM, 0.0), 24.0, 'log'),   # up to the whole coast: Ella coming north
-    (60.0, V3(10.0 * KM, -320.0 * KM, 930.0 * KM), V3(10.0 * KM, -270.0 * KM, 0.0), 24.0),
+    (59.8, V3(10.0 * KM, -320.0 * KM, 930.0 * KM), V3(10.0 * KM, -270.0 * KM, 0.0), 24.0),
     (62.7, V3(-150.0, -270.0, 105.0), V3(0.0, 0.0, 150.0), 22.0, 'log'),     # back down to the tower, standing
     (63.9, V3(-120.0, -230.0, 70.0), V3(-10.0, -10.0, 140.0), 21.0),
     (65.4, V3(-43.3, -31.0, 1.7), V3(-40.4, -26.0, 1.85), 24.0),              # the newsstand: no papers
@@ -1144,7 +1146,7 @@ def camera_at(t):
         za, zb = max(pa.z, 1.0), max(pb.z, 1.0); z = math.exp(lerp(math.log(za), math.log(zb), k)); u = (z - za) / (zb - za)
         p = V3(lerp(pa.x, pb.x, u), lerp(pa.y, pb.y, u), z)
         kd = u if zb > za else 1 - (1 - u)
-        fw = Quaternion().slerp(_ang(fa, fb), smooth(0.0, 1.0, k)) @ fa.normalized()
+        fw = Quaternion().slerp(_ang(fa, fb), k) @ fa.normalized()
         dist = math.exp(lerp(math.log(fa.length), math.log(fb.length), k))
         return p, p + fw * dist, lerp(la, lb, k)
     if mode == 'out':                                                   # pull straight back from a close subject: distance grows in log
@@ -1161,7 +1163,7 @@ for _i in range(int(TOTAL * 10) + 1):
     if _cp.z < 3000.0 and (_cp - OFF).length > 50.0:
         _q = _cp + (_ct - _cp).normalized() * min((_ct - _cp).length, 600.0)
         _sight.append((_cp, _q))
-for _k in range(6): _sight.append((V3(-40.6, -72.0, 1.45), V3(-20.0 + 8 * _k, -20.0, 279.0)))     # frame one: the whole tower over the street
+for _k in range(6): _sight.append((V3(-42.9, -80.0, 1.5), V3(-20.0 + 8 * _k, -20.0, 279.0)))     # frame one: the whole tower over the street
 CITY_BL = build_city(_sight)
 def white_k(t):
     w = 0.0

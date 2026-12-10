@@ -6,19 +6,19 @@ PN = (BOARD.matrix_world.to_3x3() @ V3(0, 0, 1)).normalized()               # it
 HJO = HJ - V3(0, 0.95, 0)                                                    # the joint's outside face (bolts)
 KM = 1000.0
 CAMK = [
-    (0.0,  V3(-42.4, -52.0, 1.45), V3(-14.0, -10.0, 34.0), 21.0),            # at Lexington and 53rd: a cab sweeps past, the tower overhead
-    (1.6,  V3(-42.9, -55.0, 2.0),  V3(-10.0, -8.0, 55.0), 20.0),
-    (5.9,  V3(-51.0, -62.0, 7.0), V3(-2.0, -2.0, 120.0), 16.0),              # the whole tower on its stilts
+    (0.0,  V3(-42.9, -80.0, 1.5), V3(-36.0, -10.0, 17.0), 20.0),             # up Lexington: a cab coming straight at us, the tower's base ahead
+    (1.6,  V3(-43.2, -81.5, 2.2),  V3(-28.0, -8.0, 50.0), 19.0),
+    (5.9,  V3(-49.5, -70.0, 9.0), V3(-2.0, -2.0, 120.0), 16.0),              # the whole tower on its stilts
     (7.2,  V3(-51.5, -68.0, 6.0), V3(-8.0, -8.0, 70.0), 17.0),
     (9.7,  V3(-52.0, -80.0, 5.0),  V3(-16.0, -16.0, 22.0), 20.0),            # the church under the empty corner, a stilt at mid-side
     (10.6, V3(-56.0, -96.0, 12.0), V3(-8.0, -8.0, 50.0), 20.0),
     (13.6, V3(-190.0, -290.0, 95.0), V3(0.0, 0.0, 140.0), 26.0),            # back and up: the V braces light up tier by tier
     (14.6, V3(-185.0, -280.0, 115.0), V3(0.0, 0.0, 160.0), 26.0),
-    (16.9, V3(-12.0, -40.0, 247.0), V3(0.0, 3.0, 235.5), 32.0),              # the crown: the damper block on its oil
-    (18.85, V3(-9.0, -33.0, 245.0), V3(0.0, 3.0, 235.5), 32.0),
+    (16.9, V3(-8.0, -22.0, 241.0), V3(0.0, 3.0, 235.0), 30.0),              # the crown: the damper block on its oil
+    (18.85, V3(-6.0, -18.5, 240.0), V3(0.0, 3.0, 235.0), 30.0),
     (T_WHITE1, V3(-3.0, -12.0, 238.5), V3(0.0, 3.0, 235.5), 32.0),         # into the white
     (T_WHITE1 + 1e-3, PC + PN * 0.22, PC, 30.0),                             # out of the white: the paper on his board
-    (21.0, PC + PN * 0.55 + V3(0.25, 0.25, 0.0), PC, 30.0),
+    (21.0, OW(0.75, -1.05, 1.85), PC, 30.0),                                # (clear of his head)
     (23.4, OW(1.15, 0.95, 1.95), OW(0.05, -0.45, 1.3), 26.0),                # the engineer on the phone at his drafting board
     (24.9, OW(1.05, 0.8, 1.98), OW(0.0, -0.5, 1.25), 26.0),
     (26.3, PC + PN * 0.95 + V3(0.15, 0.2, 0.15), PC, 30.0),                  # down onto the drawing: the wind, the corner, his math
@@ -27,18 +27,18 @@ CAMK = [
     (T_WHITE2 + 1e-3, HJO + V3(1.6, -3.4, 0.9), HJO, 30.0),                  # out at the real joint, seen through the skin: the bolts
     (32.9, HJO + V3(1.0, -2.6, 0.6), HJO, 30.0),
     (34.6, HJO + V3(0.9, -2.9, 0.55), HJO, 30.0),                            # (the bolts snap)
-    (36.6, V3(-260.0, -380.0, 70.0), V3(0.0, 0.0, 130.0), 22.0, 'out'),    # out to the whole tower: it could topple
-    (37.4, V3(-255.0, -372.0, 72.0), V3(0.0, 0.0, 132.0), 22.0),
-    (39.0, V3(-13.0, -42.0, 248.0), V3(0.0, 3.0, 235.5), 32.0),              # the crown in the storm: the power fails
-    (42.5, V3(-10.0, -35.0, 246.0), V3(0.0, 3.0, 235.5), 32.0),
-    (45.2, V3(-26.0, -118.0, 130.0), V3(-4.0, -24.0, 105.0), 24.0),          # night falls
-    (46.6, V3(HJ.x + 11.0, -28.4, FLOOR_Z + 3.0), V3(HJ.x - 0.1, -21.5, FLOOR_Z + 1.5), 24.0),
-    (47.7, V3(HJ.x + 2.75, -23.05, FLOOR_Z + 2.15), V3(HJ.x - 0.1, -21.5, FLOOR_Z + 1.5), 22.0),   # inside, behind the plywood: the welder
-    (49.8, V3(HJ.x + 2.6, -22.95, FLOOR_Z + 2.05), V3(HJ.x - 0.15, -21.5, FLOOR_Z + 1.45), 22.0),
-    (50.7, V3(HJ.x + 11.0, -28.4, FLOOR_Z + 3.0), V3(HJ.x - 0.1, -21.5, FLOOR_Z + 1.5), 24.0),
-    (52.7, V3(-170.0, -320.0, 140.0), V3(0.0, 0.0, 140.0), 24.0, 'out'),    # plates going on all over the tower
+    (36.6, V3(-175.0, -255.0, 60.0), V3(0.0, 0.0, 130.0), 20.0, 'out'),    # out to the whole tower: it could topple
+    (37.4, V3(-170.0, -248.0, 62.0), V3(0.0, 0.0, 132.0), 20.0),
+    (39.0, V3(-9.0, -23.0, 241.5), V3(0.0, 3.0, 235.0), 30.0),              # the crown in the storm: the power fails
+    (42.5, V3(-7.0, -19.5, 240.5), V3(0.0, 3.0, 235.0), 30.0),
+    (44.8, V3(-26.0, -118.0, 130.0), V3(-4.0, -24.0, 105.0), 24.0),          # night falls
+    (46.6, V3(HJ.x + 9.0, -29.0, FLOOR_Z + 2.6), V3(HJ.x - 0.1, -22.0, FLOOR_Z + 1.6), 24.0),
+    (47.7, V3(HJ.x + 2.4, -21.6, FLOOR_Z + 1.95), V3(HJ.x - 0.1, -22.0, FLOOR_Z + 1.6), 24.0),   # inside, behind the plywood: the welder, side on
+    (49.8, V3(HJ.x + 2.2, -21.55, FLOOR_Z + 1.9), V3(HJ.x - 0.15, -22.0, FLOOR_Z + 1.6), 24.0),
+    (51.0, V3(HJ.x + 9.0, -29.0, FLOOR_Z + 2.6), V3(HJ.x - 0.1, -22.0, FLOOR_Z + 1.6), 24.0),
+    (53.0, V3(-170.0, -320.0, 140.0), V3(0.0, 0.0, 140.0), 24.0, 'out'),    # plates going on all over the tower
     (55.4, V3(0.0, -330.0 * KM, 950.0 * KM), V3(0.0, -280.0 * KM, 0.0), 24.0, 'log'),   # up to the whole coast: Ella coming north
-    (60.0, V3(10.0 * KM, -320.0 * KM, 930.0 * KM), V3(10.0 * KM, -270.0 * KM, 0.0), 24.0),
+    (59.8, V3(10.0 * KM, -320.0 * KM, 930.0 * KM), V3(10.0 * KM, -270.0 * KM, 0.0), 24.0),
     (62.7, V3(-150.0, -270.0, 105.0), V3(0.0, 0.0, 150.0), 22.0, 'log'),     # back down to the tower, standing
     (63.9, V3(-120.0, -230.0, 70.0), V3(-10.0, -10.0, 140.0), 21.0),
     (65.4, V3(-43.3, -31.0, 1.7), V3(-40.4, -26.0, 1.85), 24.0),              # the newsstand: no papers
@@ -59,7 +59,7 @@ def camera_at(t):
         za, zb = max(pa.z, 1.0), max(pb.z, 1.0); z = math.exp(lerp(math.log(za), math.log(zb), k)); u = (z - za) / (zb - za)
         p = V3(lerp(pa.x, pb.x, u), lerp(pa.y, pb.y, u), z)
         kd = u if zb > za else 1 - (1 - u)
-        fw = Quaternion().slerp(_ang(fa, fb), smooth(0.0, 1.0, k)) @ fa.normalized()
+        fw = Quaternion().slerp(_ang(fa, fb), k) @ fa.normalized()
         dist = math.exp(lerp(math.log(fa.length), math.log(fb.length), k))
         return p, p + fw * dist, lerp(la, lb, k)
     if mode == 'out':                                                   # pull straight back from a close subject: distance grows in log
@@ -76,7 +76,7 @@ for _i in range(int(TOTAL * 10) + 1):
     if _cp.z < 3000.0 and (_cp - OFF).length > 50.0:
         _q = _cp + (_ct - _cp).normalized() * min((_ct - _cp).length, 600.0)
         _sight.append((_cp, _q))
-for _k in range(6): _sight.append((V3(-40.6, -72.0, 1.45), V3(-20.0 + 8 * _k, -20.0, 279.0)))     # frame one: the whole tower over the street
+for _k in range(6): _sight.append((V3(-42.9, -80.0, 1.5), V3(-20.0 + 8 * _k, -20.0, 279.0)))     # frame one: the whole tower over the street
 CITY_BL = build_city(_sight)
 def white_k(t):
     w = 0.0
