@@ -1,0 +1,1 @@
+ok ph portable_welding_cart 2k ['Diffuse', 'Rough', 'nor_gl', 'AO', 'arm', 'Metal', 'Alpha', 'gltf']
