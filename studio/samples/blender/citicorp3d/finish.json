@@ -1,0 +1,175 @@
+{
+ "hook": "NEW YORK CITY",
+ "hookEnd": false,
+ "layout": {
+  "hookY": 330,
+  "hookSize": 58,
+  "labelY": 410,
+  "labelScale": 0.9,
+  "subY": 880
+ },
+ "labels": [
+  [
+   0,
+   0.55,
+   1.0,
+   "9-STORY STILTS"
+  ],
+  [
+   1,
+   0.5,
+   1.0,
+   "ST. PETER'S CHURCH"
+  ],
+  [
+   2,
+   0.15,
+   1.0,
+   "V-SHAPED BRACES"
+  ],
+  [
+   3,
+   0.3,
+   1.0,
+   "400+ TON BLOCK"
+  ],
+  [
+   4,
+   0.0,
+   1.0,
+   "JUNE 1978"
+  ],
+  [
+   5,
+   0.1,
+   0.62,
+   "CORNER WINDS?"
+  ],
+  [
+   6,
+   0.0,
+   0.62,
+   "BOLTED, NOT WELDED",
+   "red"
+  ],
+  [
+   6,
+   0.62,
+   1.0,
+   "TO SAVE MONEY"
+  ],
+  [
+   7,
+   0.45,
+   1.0,
+   "WHAT COULD HAPPEN",
+   "red"
+  ],
+  [
+   8,
+   0.05,
+   0.55,
+   "POWER OUT"
+  ],
+  [
+   8,
+   0.58,
+   1.0,
+   "1 IN 16 EVERY YEAR",
+   "red"
+  ],
+  [
+   9,
+   0.0,
+   1.0,
+   "HIS OWN MISTAKE"
+  ],
+  [
+   10,
+   0.0,
+   0.48,
+   "8 PM TO 4 AM"
+  ],
+  [
+   10,
+   0.6,
+   1.0,
+   "200+ JOINTS"
+  ],
+  [
+   11,
+   0.0,
+   0.52,
+   "HURRICANE ELLA",
+   "red"
+  ],
+  [
+   11,
+   0.55,
+   1.0,
+   "EVACUATION PLANS"
+  ],
+  [
+   12,
+   0.0,
+   0.4,
+   "OUT TO SEA"
+  ],
+  [
+   12,
+   0.42,
+   0.72,
+   "DONE BY OCTOBER"
+  ],
+  [
+   12,
+   0.74,
+   1.0,
+   "STILL STANDING"
+  ],
+  [
+   13,
+   0.0,
+   1.0,
+   "SECRET UNTIL 1995"
+  ],
+  [
+   14,
+   0.0,
+   0.45,
+   "FOLLOW",
+   "red"
+  ]
+ ],
+ "cap": {
+  "size": 66,
+  "y": 1190,
+  "stroke": 9,
+  "case": "asis",
+  "x": 540,
+  "maxW": 900,
+  "hot": [
+   "skyscraper",
+   "stilts",
+   "church",
+   "V",
+   "tons",
+   "engineer",
+   "corners.",
+   "bolted",
+   "snap,",
+   "topple.",
+   "power",
+   "mistake.",
+   "plywood",
+   "Ella",
+   "secret",
+   "sea.",
+   "October,",
+   "today.",
+   "strike.",
+   "fell."
+  ]
+ },
+ "subButton": false
+}

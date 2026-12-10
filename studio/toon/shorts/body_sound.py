@@ -87,10 +87,10 @@ def ring(t, dur, db=-13):
     M.fx_(S.bp(x, 1200, 6000) * env(n, 0.01, 0.05), t, db)
 
 
-HYPE = ('ele', 'g9', 'foot', 'cramp', 'robot', 'stone', 'torn', 'cabin', 'crush', 'penny', 'hole', 'sunz', 'boat', 'glass', 'fork', 'egg', 'grape', 'fryer3d', 'pyr3d', 'rome3d', 'emu3d', 'peig3d', 'halifax3d', 'whale3d', 'maiden3d', 'viking3d', 'pilgrim3d', 'sword3d', 'hope3d', 'bull3d', 'speed3d', 'bridle3d', 'guillo3d', 'mort3d', 'teeth3d', 'plague3d', 'globe3d', 'salem3d', 'glad3d', 'lemm3d', 'flan3d', 'celeste3d', 'tacoma3d')                 # fun science Shorts: the upbeat bed (kit.hype_score) instead of the light one
-(M.swishes if name not in ('flan3d', 'celeste3d', 'tacoma3d') else (lambda *a: None))(-18)
-(M.light_score if name not in HYPE else (lambda **k: None))(key={'hiccup': 62, 'yawn': 57, 'diarrhea': 59, 'gum': 64, 'dream': 55, 'twitch': 61, 'greenpoop': 58, 'fart': 63, 'regum': 64, 'candy': 57, 'flu': 59, 'clocks': 62, 'turkey': 60, 'octopus': 55, 'tattoo': 58, 'digest': 62, 'bored': 57, 'ocean': 60, 'scared': 55, 'spider': 58, 'sneeze': 57, 'ice': 56, 'nosleep': 55, 'lightning': 54, 'knuckles': 59, 'pepper': 57, 'bat': 53, 'water': 60, 'contacts': 56, 'lava': 52, 'blackhole': 50, 'quicksand': 57, 'avalanche': 52, 'mold': 60, 'elevator': 55, 'sink': 57, 'bleach': 56, 'gum3d': 62, 'diesel': 55, 'plane': 53, 'estop': 55, 'yellowstone': 52, 'heartstop': 50, 'afterdeath': 48, 'dogchoc': 57, 'choke': 53, 'grease': 55, 'fryer': 54, 'energy': 56, 'cola': 57, 'monoxide': 53, 'starve': 52, 'brokenheart': 50, 'bruise': 58, 'screens': 57, 'moon': 52, 'sled': 55, 'jet': 50, 'af447': 48, 'tackle': 50, 'coaster': 52, 'heli': 50, 'grizzly': 50, 'campbell': 50, 'campbellx': 50, 'acid': 52, 'clock': 48, 'ele': 57, 'g9': 57, 'foot': 55, 'cramp': 53, 'robot': 57, 'stone': 50, 'torn': 45, 'cabin': 50, 'crush': 45, 'penny': 55, 'hole': 50, 'sunz': 45, 'boat': 50, 'glass': 52, 'fork': 54, 'egg': 55, 'grape': 53, 'fryer3d': 52, 'pyr3d': 57, 'rome3d': 50, 'emu3d': 55, 'peig3d': 52, 'halifax3d': 50, 'whale3d': 45, 'maiden3d': 50, 'viking3d': 50, 'pilgrim3d': 53, 'sword3d': 50, 'hope3d': 50, 'bull3d': 50, 'speed3d': 50, 'bridle3d': 50, 'guillo3d': 50, 'mort3d': 48, 'teeth3d': 50, 'plague3d': 45, 'globe3d': 50, 'salem3d': 45, 'glad3d': 50, 'lemm3d': 45, 'flan3d': 45, 'celeste3d': 45, 'tacoma3d': 50}[name], db=-21)
-reveal = {'hiccup': 4, 'yawn': 4, 'diarrhea': 6, 'gum': 5, 'dream': 3, 'twitch': 3, 'greenpoop': 6, 'fart': 3, 'regum': 5, 'candy': 5, 'flu': 5, 'clocks': 5, 'turkey': 5, 'octopus': 4, 'tattoo': 5, 'digest': 7, 'bored': 5, 'ocean': 7, 'scared': 8, 'spider': 7, 'sneeze': 6, 'ice': 5, 'nosleep': 7, 'lightning': 6, 'knuckles': 7, 'pepper': 7, 'bat': 6, 'water': 6, 'contacts': 6, 'lava': 5, 'blackhole': 6, 'quicksand': 5, 'avalanche': 8, 'mold': 8, 'elevator': 7, 'sink': 3, 'bleach': 7, 'gum3d': 7, 'diesel': 7, 'plane': 8, 'estop': 8, 'yellowstone': 8, 'heartstop': 5, 'afterdeath': 8, 'dogchoc': 6, 'choke': 5, 'grease': 4, 'fryer': 4, 'energy': 5, 'cola': 4, 'monoxide': 5, 'starve': 5, 'brokenheart': 4, 'bruise': 4, 'screens': 6, 'moon': 7, 'sled': 6, 'jet': 7, 'af447': 9, 'tackle': 5, 'coaster': 7, 'heli': 7, 'grizzly': 8, 'campbell': 12, 'campbellx': 11, 'acid': 8, 'clock': 9, 'ele': 11, 'g9': 10, 'foot': 4, 'cramp': 4, 'robot': 6, 'stone': 7, 'torn': 7, 'cabin': 7, 'crush': 8, 'penny': 11, 'hole': 9, 'sunz': 7, 'boat': 12, 'glass': 9, 'fork': 7, 'egg': 6, 'grape': 5, 'fryer3d': 6, 'pyr3d': 7, 'rome3d': 7, 'emu3d': 7, 'peig3d': 7, 'halifax3d': 6, 'whale3d': 8, 'maiden3d': 7, 'viking3d': 7, 'pilgrim3d': 7, 'sword3d': 7, 'hope3d': 7, 'bull3d': 7, 'speed3d': 12, 'bridle3d': 7, 'guillo3d': 7, 'mort3d': 7, 'teeth3d': 9, 'plague3d': 8, 'globe3d': 10, 'salem3d': 5, 'glad3d': 6, 'lemm3d': 6, 'flan3d': 8, 'celeste3d': 8, 'tacoma3d': 9}[name]
+HYPE = ('ele', 'g9', 'foot', 'cramp', 'robot', 'stone', 'torn', 'cabin', 'crush', 'penny', 'hole', 'sunz', 'boat', 'glass', 'fork', 'egg', 'grape', 'fryer3d', 'pyr3d', 'rome3d', 'emu3d', 'peig3d', 'halifax3d', 'whale3d', 'maiden3d', 'viking3d', 'pilgrim3d', 'sword3d', 'hope3d', 'bull3d', 'speed3d', 'bridle3d', 'guillo3d', 'mort3d', 'teeth3d', 'plague3d', 'globe3d', 'salem3d', 'glad3d', 'lemm3d', 'flan3d', 'celeste3d', 'tacoma3d', 'citicorp3d')                 # fun science Shorts: the upbeat bed (kit.hype_score) instead of the light one
+(M.swishes if name not in ('flan3d', 'celeste3d', 'tacoma3d', 'citicorp3d') else (lambda *a: None))(-18)
+(M.light_score if name not in HYPE else (lambda **k: None))(key={'hiccup': 62, 'yawn': 57, 'diarrhea': 59, 'gum': 64, 'dream': 55, 'twitch': 61, 'greenpoop': 58, 'fart': 63, 'regum': 64, 'candy': 57, 'flu': 59, 'clocks': 62, 'turkey': 60, 'octopus': 55, 'tattoo': 58, 'digest': 62, 'bored': 57, 'ocean': 60, 'scared': 55, 'spider': 58, 'sneeze': 57, 'ice': 56, 'nosleep': 55, 'lightning': 54, 'knuckles': 59, 'pepper': 57, 'bat': 53, 'water': 60, 'contacts': 56, 'lava': 52, 'blackhole': 50, 'quicksand': 57, 'avalanche': 52, 'mold': 60, 'elevator': 55, 'sink': 57, 'bleach': 56, 'gum3d': 62, 'diesel': 55, 'plane': 53, 'estop': 55, 'yellowstone': 52, 'heartstop': 50, 'afterdeath': 48, 'dogchoc': 57, 'choke': 53, 'grease': 55, 'fryer': 54, 'energy': 56, 'cola': 57, 'monoxide': 53, 'starve': 52, 'brokenheart': 50, 'bruise': 58, 'screens': 57, 'moon': 52, 'sled': 55, 'jet': 50, 'af447': 48, 'tackle': 50, 'coaster': 52, 'heli': 50, 'grizzly': 50, 'campbell': 50, 'campbellx': 50, 'acid': 52, 'clock': 48, 'ele': 57, 'g9': 57, 'foot': 55, 'cramp': 53, 'robot': 57, 'stone': 50, 'torn': 45, 'cabin': 50, 'crush': 45, 'penny': 55, 'hole': 50, 'sunz': 45, 'boat': 50, 'glass': 52, 'fork': 54, 'egg': 55, 'grape': 53, 'fryer3d': 52, 'pyr3d': 57, 'rome3d': 50, 'emu3d': 55, 'peig3d': 52, 'halifax3d': 50, 'whale3d': 45, 'maiden3d': 50, 'viking3d': 50, 'pilgrim3d': 53, 'sword3d': 50, 'hope3d': 50, 'bull3d': 50, 'speed3d': 50, 'bridle3d': 50, 'guillo3d': 50, 'mort3d': 48, 'teeth3d': 50, 'plague3d': 45, 'globe3d': 50, 'salem3d': 45, 'glad3d': 50, 'lemm3d': 45, 'flan3d': 45, 'celeste3d': 45, 'tacoma3d': 50, 'citicorp3d': 52}[name], db=-21)
+reveal = {'hiccup': 4, 'yawn': 4, 'diarrhea': 6, 'gum': 5, 'dream': 3, 'twitch': 3, 'greenpoop': 6, 'fart': 3, 'regum': 5, 'candy': 5, 'flu': 5, 'clocks': 5, 'turkey': 5, 'octopus': 4, 'tattoo': 5, 'digest': 7, 'bored': 5, 'ocean': 7, 'scared': 8, 'spider': 7, 'sneeze': 6, 'ice': 5, 'nosleep': 7, 'lightning': 6, 'knuckles': 7, 'pepper': 7, 'bat': 6, 'water': 6, 'contacts': 6, 'lava': 5, 'blackhole': 6, 'quicksand': 5, 'avalanche': 8, 'mold': 8, 'elevator': 7, 'sink': 3, 'bleach': 7, 'gum3d': 7, 'diesel': 7, 'plane': 8, 'estop': 8, 'yellowstone': 8, 'heartstop': 5, 'afterdeath': 8, 'dogchoc': 6, 'choke': 5, 'grease': 4, 'fryer': 4, 'energy': 5, 'cola': 4, 'monoxide': 5, 'starve': 5, 'brokenheart': 4, 'bruise': 4, 'screens': 6, 'moon': 7, 'sled': 6, 'jet': 7, 'af447': 9, 'tackle': 5, 'coaster': 7, 'heli': 7, 'grizzly': 8, 'campbell': 12, 'campbellx': 11, 'acid': 8, 'clock': 9, 'ele': 11, 'g9': 10, 'foot': 4, 'cramp': 4, 'robot': 6, 'stone': 7, 'torn': 7, 'cabin': 7, 'crush': 8, 'penny': 11, 'hole': 9, 'sunz': 7, 'boat': 12, 'glass': 9, 'fork': 7, 'egg': 6, 'grape': 5, 'fryer3d': 6, 'pyr3d': 7, 'rome3d': 7, 'emu3d': 7, 'peig3d': 7, 'halifax3d': 6, 'whale3d': 8, 'maiden3d': 7, 'viking3d': 7, 'pilgrim3d': 7, 'sword3d': 7, 'hope3d': 7, 'bull3d': 7, 'speed3d': 12, 'bridle3d': 7, 'guillo3d': 7, 'mort3d': 7, 'teeth3d': 9, 'plague3d': 8, 'globe3d': 10, 'salem3d': 5, 'glad3d': 6, 'lemm3d': 6, 'flan3d': 8, 'celeste3d': 8, 'tacoma3d': 9, 'citicorp3d': 9}[name]
 
 if name == 'hiccup':
     hic(0.0); hic(2.0, -8)
@@ -6532,6 +6532,115 @@ elif name == 'tacoma3d':
     at(USPL, T_UNDER - 0.1, -15, dur=2.5); bed(UNDERA, T_UNDER, END + 0.5, -17); bed(BUBL, T_UNDER + 0.5, END + 0.5, -22)
     M.shape(T_UNDER, END + 0.5, -4.5, 0.8)
     M = M_; B = M.B; END = M.D
+elif name == 'citicorp3d':
+    # Citicorp Center, one continuous shot. A Lexington Avenue street (traffic, a cab whooshing past, horns), a light bed under the
+    # tower and its braces; the damper's low hum in the crown. White-outs: a soft whoosh into the engineer's office (room tone, his
+    # phone line, pencil on paper) and back out at the joint. The bolts: metal creaks, a riser, the wind at the corner, pings as they
+    # snap, a deep groan as the tower could tip. The storm: thunder at the power cut, the damper powering down, rain. Night: city hum,
+    # the welding arc crackling behind the plywood, hits as plates go on. The climb to the coast: wind rushing, a drone and strings as
+    # Ella comes north; a resolve when she turns; street again, papers, a calm close.
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'senses'))
+    from sfxlib import Lib as _Lib
+    from scipy.signal import resample_poly as _rs
+    LB = _Lib(); END = D
+    def src(sub):
+        c = [e for e in LB.items if sub.lower() in e['src'].lower()]
+        if not c: raise LookupError(sub)
+        return sorted(c, key=lambda e: e['src'])[0]
+    def clip(sub, dur=None, off=0.0, rev=False, lp=None, hp=None, rate=1.0):
+        x = LB.load(src(sub)); a0 = int(off * 48000); x = x[a0:] if a0 < len(x) - 2400 else x
+        if dur:
+            n = min(len(x), int(dur * 48000 * rate)); fo = min(n, 4800); x = x[:n] * np.r_[np.ones(max(0, n - fo)), np.linspace(1, 0, fo)][:, None]
+            fi = min(n, 960); x[:fi] *= np.linspace(0, 1, fi)[:, None]
+        if rev: x = x[::-1]
+        y = _rs(x, int(147 * 100 / rate), 16000, axis=0).T if rate != 1.0 else _rs(x, 147, 160, axis=0).T
+        if lp: y = S.lp(y, lp)
+        if hp: y = S.hp(y, hp)
+        return y
+    def at(sub, t, db, dur=None, off=0.0, pan=0.0, rev=False, lp=None, hp=None, mus=False, rate=1.0):
+        try: (M.mu if mus else M.fx_)(clip(sub, dur, off, rev, lp, hp, rate), t, db, pan)
+        except LookupError as e_: print('no sound:', e_)
+    def bed(sub, t0, t1, db, lp=None, off=0.0, pan=0.0, swell=None, fade=0.6, mus=False, hp=None):
+        try: x = LB.load(src(sub))
+        except LookupError as e_: print('no sound:', e_); return
+        x = _rs(x, 147, 160, axis=0).T; n = int((t1 - t0) * SR); a0 = int(off * SR) % max(1, x.shape[1] - 1)
+        x = np.concatenate([x[:, a0:]] + [x] * (n // max(1, x.shape[1]) + 2), axis=1)[:, :n]
+        if lp: x = S.lp(x, lp)
+        if hp: x = S.hp(x, hp)
+        e_ = M.env(n, fade, fade)
+        if swell is not None: e_ = e_ * np.interp(np.arange(n) / SR, np.linspace(0, n / SR, len(swell)), swell)
+        (M.mu if mus else M.fx_)(x * e_, t0, db, pan)
+    TMJ = json.load(open(sys.argv[2])); VO_ = TMJ['voice']; B = TMJ['starts']
+    _TD = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'samples', 'blender', 'citicorp3d')
+    LN = json.load(open(os.path.join(_TD, 'lines.json'))); END = VO_[-1][1] + 1.6
+    def wd(i, word, nth=0, end=False):
+        w = [x.strip('.,?!').lower() for x in LN[i].split()]; ww = [len(x.strip('.,?!')) + 2.0 for x in LN[i].split()]; k = [j for j, x in enumerate(w) if x == word][nth]; a_, b_ = VO_[i]
+        return a_ + (b_ - a_) * sum(ww[:k + (1 if end else 0)]) / sum(ww)
+    # the scene's story clock (as in citicorp3d/parts/20_world.py)
+    T_W1 = 0.5 * (VO_[3][1] + VO_[4][0]); T_W2 = 0.5 * (VO_[5][1] + VO_[6][0]); T_GUST = VO_[7][0]; T_SNAP = wd(7, 'snap'); T_TOPPLE = wd(7, 'topple')
+    T_DARK = wd(8, 'power'); T_ODDS = wd(8, 'odds'); T_WELD = VO_[10][0]; T_PLATES = wd(10, 'plates'); T_RISE = VO_[10][1] + 0.1; T_ELLA = wd(11, 'ella')
+    T_EVAC = wd(11, 'secret'); T_TURN = VO_[12][0]; T_DIVE = wd(12, 'welding') - 0.4; T_STRIKE = VO_[13][0] - 0.4
+    print('citicorp times', dict(w1=round(T_W1, 2), w2=round(T_W2, 2), snap=round(T_SNAP, 2), dark=round(T_DARK, 2), rise=round(T_RISE, 2), turn=round(T_TURN, 2)))
+    STREET = 'AMBUrbn_Ambience, City, Madrid'; TRAFFIC = 'AMBTraf_Downtown Construction Traffic Light Walla 03'; HORNS = 'car protests ambient 08'
+    PASS = 'Dodge_Pass By_Movement-22'; WHOOSH = 'WINDDsgn_Wind, Rush, Whoosh, Long x5 01'; HUM = 'MACHAppl_Deep Fridge Hum, Buzz, Electric Tone, Deep'
+    ROOM = 'Room tone_Empty School_Dining hall, faint traffic'; RING = 'Antique Wooden Phone (1930) - USA Standard Ringing 01'; PICK = 'COMTelph_Antique Telephone Pick Up & Drop Ear Piece'
+    PENCIL = 'Writing With Pencil 04'; PAPER = 'A4 Printing Paper Rattle Page Turn Tail'; TYPE = 'Typewriter_t9_Halda_classroom_med_med_dist'
+    CREAKM = 'DSGNRise_Tense Metallic Creaky Hits, Groan'; STRESS = 'MINE SHAFT Wood Metal Stress Very Long 06'; RISER = 'DSGNRise_Cinematic Metallic Riser, Trailer, Designed,_JF_Haunted Metal Vol 2_39'
+    GROAN = 'DSGNRise_Cinematic Metallic Riser, Trailer, Designed Groan_JF_Haunted Metal Vol 2_08'; PING = 'MECHClik_Tools Metal Snapping'; METHIT = 'Bluezone_BC0251_heavy_metal_impact_metal_plate_medium'
+    DEEPHIT = 'DSGNTonl_Deep Metallic Hits, Epic, Sub, Bass'; GUSTS = 'Wind Gusts 2016 Lookout Snow - Biggest Gusts Long'; WIRES = '38 Wind_hurricane_wires_whistle'
+    STORM = 'WINDDsgn_EXT, Eye Of The Storm'; THUNDER = 'STORM_Texas Rain Thunder Initial Crash Boom Storm 01'; RAIN = 'RAINInt_Heavy Rain on Window'
+    PDOWN = 'Whoosh,Sound Design,Power Down,Groan,Choppy,Very High'; NIGHTC = 'AMBUrbn_City Nightlife Ext Street'; WELD = 'Arc Weld Electrical Sparks 3'; WELD2 = '70-Welding-Electric-Micro1'
+    SAW = 'METLFric_Steel Welding & Grinding, Machine, Industrial'; HURW = 'WINDTonl_Wind Strong Gusts Hurricane Vents Rattle 06'; LOWR = 'Super Low Rumbles, Apocalypse, Underwater, Groans'
+    BRAAM = 'DSGNBram_Braam Dystopian C'; NEWS = 'Newspaper Static Foley Rummage'; SIRENF = 'AMB_ValleySirensCoyotes'
+    M.music_drop = 3.0; M.lufs = -14.0; M.fx_under = 7.0; M.air = 0.0; M._cta_done = True
+    # ---- music: a light bed for the city and the tower; stop for the office; tension from the bolts through the storm; light again for
+    # the night welding; a drone and strings for Ella; a warm pad as she turns away; the light bed to close
+    M.hype_score(bpm=100, key=52, db=-22, anchor=0.0, plan=((0.0, T_W1 - 0.3, 'light'), (T_W1 - 0.3, T_W2 + 0.5, 'stop'), (T_W2 + 0.5, T_DARK + 0.4, 'build'),
+                                                          (T_DARK + 0.4, T_WELD - 0.5, 'stop'), (T_WELD - 0.5, T_RISE, 'light'), (T_RISE, T_TURN + 0.5, 'stop'),
+                                                          (T_TURN + 0.5, T_STRIKE, 'stop'), (T_STRIKE, END + 1, 'light')))
+    M.pad([40, 47, 52, 56], T_W1 - 0.2, T_W2 + 0.3, -30, bright=1100)                       # the office: a soft thinking pad
+    M.drone(T_W2, T_DARK + 2.0, root=40, db=-28); M.strings([52, 55, 59], T_GUST - 1.0, T_TOPPLE + 1.0, -32, c0=300, c1=1800)
+    M.strings([50, 53, 57, 60], T_DARK - 0.5, VO_[9][1], -33, c0=250, c1=1200)
+    M.drone(T_RISE, T_TURN + 1.0, root=38, db=-26); M.strings([50, 53, 57], T_RISE + 0.5, T_TURN + 0.2, -30, c0=300, c1=2400)
+    M.pad([45, 52, 57, 61, 64], T_TURN + 0.3, T_STRIKE + 0.5, -27, bright=1500, a=0.8, r=1.0)
+    at(BRAAM, T_ELLA - 0.2, -24, dur=2.5, mus=True)
+    # ---- the street: Lexington traffic, a cab sweeping past the camera, horns; the hum of the damper in the crown
+    bed(STREET, 0.0, T_W1, -24); bed(TRAFFIC, 0.0, T_W1, -26, off=5.0); at(HORNS, 2.0, -30, dur=4.0, lp=5000)
+    at(PASS, -0.15, -15, dur=2.2, pan=-0.3)
+    at(WHOOSH, VO_[2][0] - 0.3, -24, dur=2.0); at(CREAKM, VO_[2][0] + 1.0, -30, dur=2.0, lp=3000)
+    bed(HUM, VO_[3][0] - 0.5, T_W1, -24, lp=900)
+    at(WHOOSH, T_W1 - 0.5, -18, dur=1.2, off=3.0); at(WHOOSH, T_W2 - 0.5, -18, dur=1.2, off=6.0)
+    # ---- the office: room tone, a typewriter down the hall, the phone line, pencil and paper
+    bed(ROOM, T_W1 - 0.1, T_W2 + 0.2, -26); bed(TYPE, T_W1 + 0.5, T_W2, -36, lp=3500)
+    at(PICK, T_W1 + 0.15, -24, dur=1.2); at(PAPER, wd(5, 'wind') - 0.4, -24, dur=1.0); at(PENCIL, wd(5, 'checked') - 0.2, -20, dur=2.4)
+    # ---- the bolts: the tower's steel creaking, wind building at the corner, pings as the bolts snap, a deep groan as it could tip
+    bed(STREET, T_W2, T_GUST + 0.5, -30, lp=2000); bed(STRESS, T_W2 + 0.2, T_TOPPLE + 1.0, -26)
+    bed(GUSTS, T_GUST - 0.4, VO_[8][1], -19, swell=[0.3, 0.8, 1.0, 1.0, 0.9, 1.0, 1.0]); bed(WIRES, T_GUST, T_TOPPLE + 1.5, -27)
+    at(RISER, T_SNAP - 1.6, -22, dur=1.8, mus=True)
+    for j in range(8): at(PING, T_SNAP - 0.35 + 0.05 * (j % 7) + 0.02 * j, -17 - (j % 3) * 2, dur=0.5, pan=-0.4 + 0.1 * j)
+    at(METHIT, T_SNAP, -16, dur=1.4); at(GROAN, T_TOPPLE - 0.3, -16, dur=2.8); at(DEEPHIT, T_TOPPLE + 0.4, -16, dur=1.8)
+    # ---- the storm at the crown: wind, thunder at the power cut, the damper powering down, rain
+    bed(STORM, VO_[7][1] - 0.5, VO_[9][1] + 0.5, -18, off=12.0, swell=[0.5, 0.9, 1.0, 1.0, 0.8, 0.4]); bed(RAIN, VO_[8][0] - 0.2, VO_[9][1], -22, swell=[0.4, 1.0, 1.0, 0.6])
+    bed(HUM, VO_[8][0] - 0.5, T_DARK + 0.1, -22, lp=900)
+    at(THUNDER, T_DARK - 0.3, -10, dur=4.0); at(PDOWN, T_DARK - 0.05, -18, dur=1.6, lp=4000)
+    at(DEEPHIT, T_ODDS + 0.2, -20, dur=1.5)
+    # ---- night: the city hum, the welding behind the plywood, hits as the plates go on
+    bed(NIGHTC, VO_[9][0] - 0.2, T_RISE + 0.5, -28, lp=3000)
+    at(WHOOSH, VO_[10][0] - 0.6, -22, dur=1.4, off=9.0)
+    bed(WELD, T_WELD + 0.3, T_PLATES + 1.0, -19); bed(WELD2, T_WELD + 0.8, T_PLATES + 0.6, -24)
+    bed(SAW, T_PLATES - 0.2, T_RISE, -26, swell=[0.6, 1.0, 1.0, 0.5])
+    for j in range(9): at(METHIT, T_PLATES + 0.25 + 0.3 * j, -24 - (j % 3) * 2, dur=0.6, pan=-0.5 + 0.12 * j, lp=4000)
+    # ---- up to the coast: a rush of air on the climb, high wind, Ella coming north, sirens far off for the evacuation plans
+    at(WHOOSH, T_RISE - 0.1, -16, dur=2.5, off=1.0); bed(HURW, T_RISE + 0.5, T_TURN + 2.5, -20, swell=[0.4, 0.8, 1.0, 1.0, 0.6])
+    at(LOWR, T_ELLA - 0.5, -20, dur=4.0, mus=True); at(SIRENF, T_EVAC, -28, dur=3.5, lp=4000)
+    at(WHOOSH, T_DIVE - 0.2, -17, dur=2.4, off=4.0)
+    # ---- back on the street: traffic in daylight, the newsstand (papers rustle), a calm close
+    bed(STREET, T_DIVE + 1.0, END + 0.5, -24, off=20.0); bed(TRAFFIC, T_DIVE + 1.0, END + 0.5, -28, off=15.0)
+    at(NEWS, T_STRIKE + 0.6, -22, dur=2.0); at(PASS, VO_[14][0] - 0.5, -20, dur=2.0, pan=0.3)
+    M.shape(T_W1 - 0.2, T_W2 + 0.2, -3.0, 0.5)                                    # the office is quieter
+    M.shape(T_GUST, T_TOPPLE + 1.0, 3.0, 0.6)                                      # the bolts and the lean, louder
+    M.shape(T_DARK - 0.6, T_DARK - 0.15, -5.0, 0.2)                                # a held breath before the thunder
+    M.shape(VO_[9][0], VO_[9][1], -3.5, 0.5)                                       # he reports his own mistake: a quiet moment
 elif name == 'boat':
     # Tanker hits the docked riverboat in New Orleans (one continuous shot). Tanker drone and its horn, bow wave rush, the dock crowd and
     # suitcase wheels, a riser into the hit (steel crunch, glass, splash), the dining room (dishes rattle, water pouring in, groans as she
@@ -6765,7 +6874,7 @@ def cut_sound(t, i=0):
         fold(t)
 
 
-for i in (range(1, len(B)) if name not in ('flan3d', 'celeste3d', 'tacoma3d') else []):
+for i in (range(1, len(B)) if name not in ('flan3d', 'celeste3d', 'tacoma3d', 'citicorp3d') else []):
     if name not in ('boat', 'glass', 'fork', 'egg', 'grape', 'fryer3d', 'pyr3d', 'rome3d', 'emu3d', 'peig3d', 'halifax3d', 'whale3d', 'maiden3d'): cut_sound(B[i], i)            # one-shot Shorts have no cuts
     k = 1
     while k * 3.5 < DUR[i] - 0.4:
@@ -6773,7 +6882,7 @@ for i in (range(1, len(B)) if name not in ('flan3d', 'celeste3d', 'tacoma3d') el
         k += 1
 
 rt = B[reveal] + DUR[reveal] * 0.6
-if name not in ('flan3d', 'celeste3d', 'tacoma3d'): chime(rt, -19)                                    # brand chime, kept under the voice
-(M.shape if name not in ('flan3d', 'celeste3d', 'tacoma3d') else (lambda *a: None))(rt - 0.4, rt + 0.1, -4, 0.2)              # small dip before the reveal; the bed stays steady otherwise
+if name not in ('flan3d', 'celeste3d', 'tacoma3d', 'citicorp3d'): chime(rt, -19)                                    # brand chime, kept under the voice
+(M.shape if name not in ('flan3d', 'celeste3d', 'tacoma3d', 'citicorp3d') else (lambda *a: None))(rt - 0.4, rt + 0.1, -4, 0.2)              # small dip before the reveal; the bed stays steady otherwise
 M.finish(sys.argv[3], sys.argv[4])
 print('ok', name)
