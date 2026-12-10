@@ -1,0 +1,1 @@
+ok ph metal_office_desk 2k ['Diffuse', 'Rough', 'nor_gl', 'AO', 'arm', 'Metal', 'gltf']
