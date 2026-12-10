@@ -1,0 +1,1 @@
+ok ph granite_wall 2k ['Diffuse', 'Rough', 'nor_gl', 'Displacement', 'AO', 'arm', 'gltf']
