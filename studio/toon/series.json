@@ -513,6 +513,13 @@
    "status": "built",
    "style": "toon2d-hype",
    "scene": "studio/toon/shorts/loophist.py"
+  },
+  {
+   "id": "babycalm",
+   "title": "The 5 Minute Trick That Stops a Crying Baby",
+   "status": "built",
+   "style": "toon2d-hype",
+   "scene": "studio/toon/shorts/babycalm.py"
   }
  ]
 }
