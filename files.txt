@@ -1,0 +1,10 @@
+total 1224
+drwxr-xr-x 2 runner runner   4096 Dec 11 02:40 .
+drwxr-xr-x 4 runner runner   4096 Dec 11 02:40 ..
+-rw-r--r-- 1 runner runner 315075 Dec 11 02:40 clip_01400.mp4
+-rw-r--r-- 1 runner runner 473662 Dec 11 02:40 clip_01410.mp4
+-rw-r--r-- 1 runner runner 440996 Dec 11 02:40 clip_01420.mp4
+-rw-r--r-- 1 runner runner      0 Dec 11 02:40 files.txt
+-rw-r--r-- 1 runner runner    334 Dec 11 02:40 log_1400.txt
+-rw-r--r-- 1 runner runner    334 Dec 11 02:40 log_1410.txt
+-rw-r--r-- 1 runner runner    334 Dec 11 02:40 log_1420.txt
