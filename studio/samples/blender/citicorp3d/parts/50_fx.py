@@ -74,6 +74,7 @@ _desks = []
 for k, (dx, dy, rr) in enumerate(((-17.0, -16.5, 0.0), (-4.0, -17.0, 0.0), (6.0, -16.0, 10.0))):
     d_ = P.place('ph:metal_office_desk', loc=(dx, dy, FLOOR_Z), rot_deg=rr, height=0.76, name='in_desk%d' % k); INSIDE.append(d_); INSIDE += list(d_.children_recursive)
 for o in INSIDE: o.parent = o.parent or TOWER
+IN_WIN0 = next(o for o in INSIDE if o.name == 'in_win0')
 # the plywood box round the joint (night): two side walls and a low front, so the welding smoke and glare stay hidden from the tenants
 M_PLY = pbr('ph:plywood', 0.5, 'plywood', boxp=True)
 PLY = [box('ply_l', (0.04, 3.4, FLH - 0.05), (HJ.x - 2.6, -TW + 1.9, FLOOR_Z + FLH / 2), M_PLY), box('ply_r', (0.04, 2.4, FLH - 0.05), (HJ.x + 3.4, -21.0, FLOOR_Z + FLH / 2), M_PLY),

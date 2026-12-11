@@ -951,6 +951,7 @@ _desks = []
 for k, (dx, dy, rr) in enumerate(((-17.0, -16.5, 0.0), (-4.0, -17.0, 0.0), (6.0, -16.0, 10.0))):
     d_ = P.place('ph:metal_office_desk', loc=(dx, dy, FLOOR_Z), rot_deg=rr, height=0.76, name='in_desk%d' % k); INSIDE.append(d_); INSIDE += list(d_.children_recursive)
 for o in INSIDE: o.parent = o.parent or TOWER
+IN_WIN0 = next(o for o in INSIDE if o.name == 'in_win0')
 # the plywood box round the joint (night): two side walls and a low front, so the welding smoke and glare stay hidden from the tenants
 M_PLY = pbr('ph:plywood', 0.5, 'plywood', boxp=True)
 PLY = [box('ply_l', (0.04, 3.4, FLH - 0.05), (HJ.x - 2.6, -TW + 1.9, FLOOR_Z + FLH / 2), M_PLY), box('ply_r', (0.04, 2.4, FLH - 0.05), (HJ.x + 3.4, -21.0, FLOOR_Z + FLH / 2), M_PLY),
@@ -1207,6 +1208,9 @@ def frame(f):
     for o in HJ_PARTS: o.hide_render = not (T_WHITE2 - 0.1 < t < 52.0)
     in_on = 45.2 < t < 51.2 and not far
     for o in INSIDE: o.hide_render = not in_on
+    # the pass in and out through the south wall: open the wall near the camera so it never fills the frame
+    if 45.0 < t < 52.0 and -27.0 < cp.y < -22.6:
+        IN_WIN0.hide_render = True; BODY_T.hide_render = True
     welder_frame(t, 46.0 < t < 51.0)
     PL_PROG.outputs[0].default_value = lerp(-0.1, 1.12, smooth(T_PLATES - 0.3, 52.6, t))
     wind_frame(t, smooth(T_GUST - 0.3, T_GUST + 0.6, t) * (1 - smooth(36.6, 37.6, t)))

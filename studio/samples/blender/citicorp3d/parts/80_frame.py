@@ -120,6 +120,9 @@ def frame(f):
     for o in HJ_PARTS: o.hide_render = not (T_WHITE2 - 0.1 < t < 52.0)
     in_on = 45.2 < t < 51.2 and not far
     for o in INSIDE: o.hide_render = not in_on
+    # the pass in and out through the south wall: open the wall near the camera so it never fills the frame
+    if 45.0 < t < 52.0 and -27.0 < cp.y < -22.6:
+        IN_WIN0.hide_render = True; BODY_T.hide_render = True
     welder_frame(t, 46.0 < t < 51.0)
     PL_PROG.outputs[0].default_value = lerp(-0.1, 1.12, smooth(T_PLATES - 0.3, 52.6, t))
     wind_frame(t, smooth(T_GUST - 0.3, T_GUST + 0.6, t) * (1 - smooth(36.6, 37.6, t)))
