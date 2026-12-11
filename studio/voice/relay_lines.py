@@ -22,14 +22,17 @@ PRE, POST = 0.04, 0.07                                     # soft word starts an
 
 
 def stretch(y, f):
+    # WSOLA (repeats or drops whole pitch periods), not rubberband: rubberband's phase vocoder smeared the word tails
+    # and Cody heard it as an echo on the Citicorp read (Dec 2026)
     if abs(f - 1) < 1e-3: return y
-    with tempfile.TemporaryDirectory() as d:
-        sf.write(f'{d}/i.wav', y, sr)
-        subprocess.run(['ffmpeg', '-y', '-loglevel', 'error', '-i', f'{d}/i.wav', '-af',
-                        f'rubberband=tempo={1 / f:.5f}:pitch=1:transients=smooth:detector=soft:formant=preserved:pitchq=quality:window=standard',
-                        f'{d}/o.wav'], check=True)
-        z, _ = sf.read(f'{d}/o.wav')
-    return z
+    from audiotsm import wsola
+    from audiotsm.io.array import ArrayReader, ArrayWriter
+    mono = y if y.ndim == 1 else y.mean(1)
+    rd = ArrayReader(mono[None, :].astype(np.float64)); wr = ArrayWriter(1)
+    wsola(1, speed=1 / f, frame_length=int(0.025 * sr), synthesis_hop=int(0.0125 * sr)).run(rd, wr)
+    z = wr.data[0]; want = int(round(len(mono) * f))
+    z = np.pad(z, (0, max(0, want - len(z))))[:want]
+    return z if y.ndim == 1 else np.repeat(z[:, None], y.shape[1], 1)
 
 
 segs, A, B = [], [], []
