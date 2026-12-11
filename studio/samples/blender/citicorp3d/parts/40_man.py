@@ -52,7 +52,7 @@ def _copy_faces(src, faces, name, push):
     return o
 JACKET = _copy_faces(BODY, _jf, 'jacket', 0.03)
 _sl = JACKET.modifiers.new('thick', 'SOLIDIFY'); _sl.thickness = 0.004; _sl.offset = -1.0; subsurf(JACKET, 1)
-M_JACK = noisy(mat('coat', (0.15, 0.105, 0.065), 0.9, sheen=0.4), 300.0, 0.25, 0.05); JACKET.data.materials.append(M_JACK)
+M_JACK = noisy(mat('coat', (0.045, 0.05, 0.065), 0.85, sheen=0.25), 300.0, 0.25, 0.05); JACKET.data.materials.append(M_JACK)
 # shoes: his own feet painted as black leather (a pushed-out copy let skin show through on the insides)
 BODY.data.materials.append(mat('shoes', (0.022, 0.017, 0.013), 0.32, coat=0.5)); _shoe_i = len(BODY.data.materials) - 1
 for i in _bf: BODY.data.polygons[i].material_index = _shoe_i
