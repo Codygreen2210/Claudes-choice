@@ -66,8 +66,14 @@ def set_pose(d):
         b = PB[n]; b.rotation_mode = 'XYZ'; b.rotation_euler = d.get(n, (0, 0, 0))
 # front is -Y; legs swing forward with -X, arms forward with +X, L arm in with -Z (R with +Z)
 # (arm angles found by a search that puts the wrist at the target: phone at the left ear, right hand on the drafting board, both hands on the torch)
+# left arm: solved so the flat palm presses the handset's bar to his ear (palm 2.8 cm out from the bar, fingers up the bar), per head tilt k
+PHONE_ARM = {0.0: [1.4539, -0.6582, -0.4431, 1.6244, 0.2301, -0.4734, 0.488, 0.4826], 0.5: [1.4201, -0.6081, -0.4594, 1.6471, 0.2263, -0.4826, 0.4865, 0.4674], 1.0: [1.5337, -0.6658, -0.6284, 1.7103, 0.3254, -0.493, 0.479, 0.4598]}
+def _arm(k):
+    a, b = (0.0, 0.5) if k <= 0.5 else (0.5, 1.0); u = (k - a) / (b - a)
+    return [x + (y - x) * u for x, y in zip(PHONE_ARM[a], PHONE_ARM[b])]
 def p_phone(k=0.0):
-    return {'spine01': (0.22, 0, 0), 'upperarm01.L': (1.8, -0.6, -0.4), 'lowerarm01.L': (1.2, 0, 0), 'wrist.L': (0.0, 0.0, -0.3),
+    q = _arm(k)
+    return {'spine01': (0.22, 0, 0), 'upperarm01.L': tuple(q[0:3]), 'lowerarm01.L': (q[3], q[4], 0.0), 'wrist.L': tuple(q[5:8]),
             'upperarm01.R': (0.75, -0.6, -0.2), 'lowerarm01.R': (0.05 + 0.08 * k, 0, 0), 'wrist.R': (-0.4, 0, 0), 'head': (0.08 + 0.06 * k, 0, -0.06 * k)}
 def p_weld(k=0.0):
     return {'spine01': (0.05 + 0.03 * k, 0, 0), 'upperarm01.R': (1.5, 0.0, -0.4), 'lowerarm01.R': (0.05 * k, 0, 0), 'upperarm01.L': (1.2, 0.0, 0.4), 'lowerarm01.L': (0.4, 0, 0),

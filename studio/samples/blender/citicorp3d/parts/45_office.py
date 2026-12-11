@@ -58,9 +58,12 @@ for nm, sz, lc in (('hs_bar', (0.03, 0.03, 0.17), (0, 0, 0)), ('hs_ear', (0.06, 
 OFFICE.append(HANDSET)
 CORD = [None]
 def phone_frame(key, Mman):
-    Mw = Mman @ BONE_AT[key]['wrist.L']
-    # the handset in the palm: along the hand, earpiece up at the ear, mouthpiece toward the chin
-    HANDSET.matrix_world = Mw @ Matrix.Translation((0.0, 0.07, -0.03)) @ Matrix.Rotation(R(-70), 4, 'Y') @ Matrix.Rotation(R(90), 4, 'X')
+    Hm = Mman @ BONE_AT[key]['head']
+    # the handset rides his head (earpiece cap on the ear, mouthpiece in front of the chin); his left palm (PHONE_ARM) presses it on
+    ear = Hm @ V3(0.112, 0.062, -0.005); mo = Hm @ V3(0.085, -0.045, 0.105)
+    z = (ear - mo).normalized(); xh = Hm.col[0].xyz.normalized(); y = (xh - z * xh.dot(z)).normalized(); x = y.cross(z)
+    M = Matrix((x, y, z)).transposed().to_4x4(); M.translation = ear - z * 0.095
+    HANDSET.matrix_world = M
     a_ = PHONE_P + V3(-0.11, 0.0, 0.04); b_ = (HANDSET.matrix_world @ V3(0, 0, -0.12))
     pts = []
     for i in range(41):
