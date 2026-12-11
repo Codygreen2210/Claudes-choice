@@ -520,6 +520,13 @@
    "status": "built",
    "style": "toon2d-hype",
    "scene": "studio/toon/shorts/babycalm.py"
+  },
+  {
+   "id": "calbomb",
+   "title": "Scientists Set Your Food on Fire to Count Calories",
+   "status": "built",
+   "style": "toon2d-hype",
+   "scene": "studio/toon/shorts/calbomb.py"
   }
  ]
 }
