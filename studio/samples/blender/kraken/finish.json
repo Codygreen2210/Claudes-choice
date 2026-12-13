@@ -1,0 +1,210 @@
+{
+ "hook": "WHAT IF THE KRAKEN WAS REAL?",
+ "hookEnd": false,
+ "layout": {
+  "hookY": 330,
+  "hookSize": 58,
+  "labelY": 410,
+  "labelScale": 0.9,
+  "subY": 880
+ },
+ "labels": [
+  [
+   0,
+   0.55,
+   1.0,
+   "BIGGEST CRUISE SHIP"
+  ],
+  [
+   1,
+   0.0,
+   0.55,
+   "1752"
+  ],
+  [
+   1,
+   0.55,
+   1.0,
+   "\"AN ISLAND\""
+  ],
+  [
+   2,
+   0.0,
+   0.55,
+   "ARMS AROUND THE SHIP"
+  ],
+  [
+   2,
+   0.55,
+   1.0,
+   "WHIRLPOOL",
+   "red"
+  ],
+  [
+   3,
+   0.15,
+   1.0,
+   "GIANT SQUID"
+  ],
+  [
+   4,
+   0.0,
+   0.6,
+   "43 FEET"
+  ],
+  [
+   4,
+   0.6,
+   1.0,
+   "NEARLY 1 TON"
+  ],
+  [
+   5,
+   0.1,
+   1.0,
+   "BIGGEST EYES ON EARTH"
+  ],
+  [
+   6,
+   0.3,
+   1.0,
+   "LEGEND OF THE SEAS"
+  ],
+  [
+   7,
+   0.0,
+   0.4,
+   "1,196 FEET"
+  ],
+  [
+   7,
+   0.4,
+   0.65,
+   "20 DECKS"
+  ],
+  [
+   7,
+   0.65,
+   1.0,
+   "~10,000 PEOPLE"
+  ],
+  [
+   8,
+   0.3,
+   1.0,
+   "28 GIANT SQUID"
+  ],
+  [
+   9,
+   0.2,
+   1.0,
+   "x28"
+  ],
+  [
+   10,
+   0.0,
+   0.42,
+   "28x LONGER"
+  ],
+  [
+   10,
+   0.42,
+   0.72,
+   "28x WIDER"
+  ],
+  [
+   10,
+   0.72,
+   1.0,
+   "28x TALLER"
+  ],
+  [
+   11,
+   0.1,
+   1.0,
+   "20,000x HEAVIER",
+   "red"
+  ],
+  [
+   12,
+   0.0,
+   0.5,
+   "~20,000 TONS"
+  ],
+  [
+   12,
+   0.5,
+   1.0,
+   "= 120 BLUE WHALES"
+  ],
+  [
+   13,
+   0.2,
+   1.0,
+   "WRAPS THE WHOLE SHIP",
+   "red"
+  ],
+  [
+   14,
+   0.0,
+   0.3,
+   "THE TWIST",
+   "red"
+  ],
+  [
+   14,
+   0.3,
+   1.0,
+   "SPERM WHALES HUNT THEM"
+  ],
+  [
+   15,
+   0.0,
+   1.0,
+   "FOLLOW",
+   "red"
+  ]
+ ],
+ "cap": {
+  "size": 66,
+  "y": 1190,
+  "stroke": 9,
+  "case": "asis",
+  "x": 540,
+  "maxW": 900,
+  "hot": [
+   "Kraken",
+   "biggest",
+   "1752,",
+   "island.",
+   "wrap",
+   "whirlpool",
+   "giant",
+   "squid.",
+   "43",
+   "ton.",
+   "eyes",
+   "Legend",
+   "Seas,",
+   "1,200",
+   "20",
+   "10,000",
+   "28",
+   "bigger.",
+   "longer,",
+   "wider,",
+   "taller.",
+   "heavier.",
+   "20,000",
+   "120",
+   "whale",
+   "whales",
+   "whole",
+   "twist.",
+   "hunter.",
+   "Sperm",
+   "deep."
+  ]
+ },
+ "subButton": false
+}
