@@ -1,0 +1,3 @@
+cores 4
+rendered 10 frames
+chunk 120-130 in 135 s
