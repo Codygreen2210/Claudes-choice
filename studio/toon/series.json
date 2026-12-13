@@ -527,6 +527,13 @@
    "status": "built",
    "style": "toon2d-hype",
    "scene": "studio/toon/shorts/calbomb.py"
+  },
+  {
+   "id": "highbridge",
+   "title": "The Highest Bridge in the World",
+   "status": "built",
+   "style": "toon2d-hype",
+   "scene": "studio/toon/shorts/highbridge.py"
   }
  ]
 }
