@@ -627,7 +627,7 @@ def frame(f):
         for o in SPW_OBJS: o.hide_render = not whale_on
         if whale_on:
             wx = -46 + 7.4 * (t - W4) + 2.2 * max(0, t - 63.6)
-            SPW.location = C + V(-6 - 23 + 5.7 * (t - W4) + 1.0 * max(0, t - 63.3), 6.5, -5.2 + 0.4 * math.sin(0.8 * t))
+            SPW.location = C + V(-6 - 23 + 5.7 * (t - W4) - 0.6 * max(0, t - 63.3), 6.5, -5.2 - 3.0 * ss(62.5, 65.0, t) + 0.4 * math.sin(0.8 * t))
             SPW.rotation_euler = (math.radians(2 * math.sin(1.2 * t)), math.radians(-3 + 4 * math.sin(1.6 * t)), math.radians(4 * math.sin(1.6 * t)))
             SPW_JAW.rotation_euler = (0, math.radians(-26 * ss(61.6, 62.8, t) * (1 - ss(66, 67, t))), 0)
         for j, ik in enumerate(INK):
