@@ -555,6 +555,13 @@
    "status": "built",
    "style": "toon2d-hype",
    "scene": "studio/toon/shorts/rocksleep.py"
+  },
+  {
+   "id": "molasses",
+   "title": "A 30-Foot Wave of Molasses Hit Boston",
+   "status": "built",
+   "style": "toon2d-hype",
+   "scene": "studio/toon/shorts/molasses.py"
   }
  ]
 }
