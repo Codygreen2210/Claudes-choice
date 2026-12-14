@@ -1,0 +1,13 @@
+cores 4
+frame 1910
+frame 1911
+frame 1912
+frame 1913
+frame 1914
+frame 1915
+frame 1916
+frame 1917
+frame 1918
+frame 1919
+rendered 10 frames
+chunk 1910-1920 in 347 s

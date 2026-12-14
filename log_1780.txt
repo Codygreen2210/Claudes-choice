@@ -1,0 +1,13 @@
+cores 4
+frame 1780
+frame 1781
+frame 1782
+frame 1783
+frame 1784
+frame 1785
+frame 1786
+frame 1787
+frame 1788
+frame 1789
+rendered 10 frames
+chunk 1780-1790 in 155 s
