@@ -1,0 +1,13 @@
+cores 4
+frame 1870
+frame 1871
+frame 1872
+frame 1873
+frame 1874
+frame 1875
+frame 1876
+frame 1877
+frame 1878
+frame 1879
+rendered 10 frames
+chunk 1870-1880 in 330 s
