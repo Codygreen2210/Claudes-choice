@@ -253,6 +253,24 @@ for side in (-1, 1):
 for side in (-1, 1):
     an = prim('cyl', (165, side * 14.5, 8), (1.3, 1.3, 0.2), rot=(math.radians(90), 0, 0), mat=toon('dark', '#5b6aa8'), w=0.08); an.parent = SHIP
 SHIP_OBJS = [o for o in bpy.data.objects if o.parent == SHIP] + [SHIP]
+TALL = ((-82, -50, 6.7, TOPZ + 15.2), (-164, -128, 18.5, TOPZ + 21.2), (72, 124, 21.5, TOPZ + 14.3), (50, 58, 6.5, TOPZ + 18.5))
+def ship_clear(pts, rad, Ms):
+    """Push tube points out of the ship (hull, lifeboats, decks, funnel, slides, dome) so nothing passes through it."""
+    Mi = Ms.inverted(); out = []
+    for p, r in zip(pts, rad):
+        q = Mi @ p; x, y, z = q.x, q.y, q.z; m = r + 0.5
+        if -HL - 2 < x < HL + 10 and z < TOPZ + 0.6 + m:
+            if z < HULL_TOP: hw = half_w(x) * (1 + 0.35 * ss(120, 182, x) * max(0, z) / HULL_TOP)
+            else: hw = 25.1 if x < 150 else half_w(x) + 3
+            if -122 < x < 116 and 8.5 < z < 14.5: hw = max(hw, 26.4)
+            if 108 < x < 123 and 34 < z < 39: hw = max(hw, 31.8)
+            hw += m
+            if abs(y) < hw: y = math.copysign(hw, y if abs(y) > 1e-6 else -1.0)
+        for x0, x1, yw, zt in TALL:
+            if x0 - m < x < x1 + m and abs(y) < yw + m and z < zt + m:
+                z = zt + m
+        out.append(Ms @ V(x, y, z))
+    return out
 
 # ---------------------------------------------------------------- squid (shared meshes for the 28 copies)
 SQ_M = toon('squid', '#f39ca3'); SQ_ARM = toon('squidarm', '#f6aeb3')
@@ -531,7 +549,8 @@ def frame(f):
         d0 = V(0.08 * (i - 1), 0.12, 1).normalized()
         bend = lambda u, i=i, rise=rise: (1.2 + 2.8 * rise) * (0.8 * math.sin(1.7 * t + i * 1.3 - 4.0 * u) + 2.0 * u * u) * (1 if i != 1 else -0.8)
         pts = spine(p0, d0, V(1, 0, 0) if i != 1 else V(-1, 0, 0), L, 40, bend)
-        tb.set(pts, [3.6 * (1 - 0.86 * k / 40) + 0.25 for k in range(41)])
+        rad = [3.6 * (1 - 0.86 * k / 40) + 0.25 for k in range(41)]
+        tb.set(ship_clear(pts, rad, Matrix.LocRotScale(SHIP.location, SHIP.rotation_euler, (1, 1, 1))), rad)
     # ---- splashes: hook (around the tentacles at the water), then at the 28 squid pops
     for j, sp in enumerate(SPL):
         sp.hide_render = True
@@ -569,7 +588,9 @@ def frame(f):
             L = 6 + 56 * rise
             idle = spine(base, V(0, 0, 1), V(math.sin(a), -math.cos(a), 0), L, 30, lambda u, i=i: 0.6 * math.sin(2 * t + i - 3 * u) + 1.2 * u * u)
             k = ss(14.3 + 0.2 * i, 15.7 + 0.2 * i, t)
-            tgt = GAL.location + V(3 * math.cos(a), 2 * math.sin(a), 6)
+            gyaw = GAL.rotation_euler.z; ly = V(-math.sin(gyaw), math.cos(gyaw), 0); lx = V(math.cos(gyaw), math.sin(gyaw), 0)
+            side = 1.0 if (base - GAL.location).dot(ly) > 0 else -1.0
+            tgt = GAL.location + lx * (-8 + 3.2 * i) + ly * side * 5.0 + V(0, 0, 1.6)
             ctrl = lerp(base, tgt, 0.5) + V(0, 0, 34)
             pts = []
             for j in range(31):
@@ -606,7 +627,7 @@ def frame(f):
         for o in SPW_OBJS: o.hide_render = not whale_on
         if whale_on:
             wx = -46 + 7.4 * (t - W4) + 2.2 * max(0, t - 63.6)
-            SPW.location = C + V(-6 - 23 + 5.7 * (t - W4) + 1.0 * max(0, t - 63.3), 3.0, -1.4 + 0.5 * math.sin(0.8 * t))
+            SPW.location = C + V(-6 - 23 + 5.7 * (t - W4) + 1.0 * max(0, t - 63.3), 6.5, -5.2 + 0.4 * math.sin(0.8 * t))
             SPW.rotation_euler = (math.radians(2 * math.sin(1.2 * t)), math.radians(-3 + 4 * math.sin(1.6 * t)), math.radians(4 * math.sin(1.6 * t)))
             SPW_JAW.rotation_euler = (0, math.radians(-26 * ss(61.6, 62.8, t) * (1 - ss(66, 67, t))), 0)
         for j, ik in enumerate(INK):
@@ -656,7 +677,7 @@ def frame(f):
             base = Mk @ p0l
             hx = 100 - 17 * i
             hz = 6 + 10 * (i % 3)
-            target = Ms @ V(hx, -25.5, hz)
+            target = Ms @ V(hx, -29.6, hz)
             k = ss(56.7 + 0.12 * i, 58.4 + 0.12 * i, t)
             ctrl = lerp(base, target, 0.5) + V(0, -18, 22)
             n = 31; pts = []
@@ -665,11 +686,12 @@ def frame(f):
                 u = j / (n - 1)
                 bz = (1 - u) ** 2 * base + 2 * (1 - u) * u * ctrl + u * u * target
                 pts.append(lerp(idle[j], bz, k))
-            tb.set(pts, [2.4 * (1 - 0.8 * j / 30) + 0.4 for j in range(n)])
+            rad = [2.4 * (1 - 0.8 * j / 30) + 0.4 for j in range(n)]
+            tb.set(ship_clear(pts, rad, Ms), rad)
         for i, tb in enumerate(KW_TENT):
             base = Mk @ V(-0.4, (-1 if i == 0 else 1) * 0.08, -0.05)
-            xw = -50 - 70 * i
-            path = [base, Ms @ V(xw + 30, -44, 18), Ms @ V(xw + 10, -28, TOPZ + 6), Ms @ V(xw, 0, TOPZ + 12), Ms @ V(xw - 6, 26, TOPZ + 4), Ms @ V(xw - 10, 32, 14), Ms @ V(xw - 12, 28, -4)]
+            xw = 12 - 46 * i
+            path = [base, Ms @ V(xw, -46, 18), Ms @ V(xw, -31, TOPZ + 4.6), Ms @ V(xw, 0, TOPZ + 4.8), Ms @ V(xw, 31, TOPZ + 4.6), Ms @ V(xw, 31.5, 14), Ms @ V(xw, 30, -4)]
             seg = []
             for a_, b_ in zip(path[:-1], path[1:]):
                 for j in range(10): seg.append(lerp(a_, b_, j / 10))
@@ -682,7 +704,8 @@ def frame(f):
                 u = j / (npt - 1) * reach
                 a_ = int(u); b_ = min(m - 1, a_ + 1)
                 pts.append(lerp(seg[a_], seg[b_], u - a_))
-            tb.set(pts, [1.7 if j < 50 else 1.7 + 1.6 * math.sin(math.pi * (j - 50) / 11) for j in range(npt)])
+            rad = [1.7 if j < 50 else 1.7 + 1.6 * math.sin(math.pi * (j - 50) / 11) for j in range(npt)]
+            tb.set(ship_clear(pts, rad, Ms), rad)
     # whales
     wh = inA and 51.5 <= t < 57.6
     for i, w in enumerate(WHALES):
