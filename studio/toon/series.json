@@ -534,6 +534,13 @@
    "status": "built",
    "style": "toon2d-hype",
    "scene": "studio/toon/shorts/highbridge.py"
+  },
+  {
+   "id": "cantab",
+   "title": "The Soda Can Tab Hole Is NOT for Straws",
+   "status": "built",
+   "style": "toon2d-hype",
+   "scene": "studio/toon/shorts/cantab.py"
   }
  ]
 }
