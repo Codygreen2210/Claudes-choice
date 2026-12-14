@@ -548,6 +548,13 @@
    "status": "built",
    "style": "toon2d-hype",
    "scene": "studio/toon/shorts/topshort.py"
+  },
+  {
+   "id": "rocksleep",
+   "title": "Rocking Works on Grown-Ups Too",
+   "status": "built",
+   "style": "toon2d-hype",
+   "scene": "studio/toon/shorts/rocksleep.py"
   }
  ]
 }
