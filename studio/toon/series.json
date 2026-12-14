@@ -541,6 +541,13 @@
    "status": "built",
    "style": "toon2d-hype",
    "scene": "studio/toon/shorts/cantab.py"
+  },
+  {
+   "id": "topshort",
+   "title": "The #1 YouTube Short of 2026 in Crazy Numbers",
+   "status": "built",
+   "style": "toon2d-hype",
+   "scene": "studio/toon/shorts/topshort.py"
   }
  ]
 }
