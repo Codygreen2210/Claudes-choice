@@ -400,7 +400,7 @@ CK = [
     (W3 + 0.01, SP2 + V(150, -380, 120), SP2 + V(30, 0, 112), 24),
     (TOTAL + 0.2, SP2 + V(135, -400, 118), SP2 + V(28, 0, 112), 24),
 ]
-ANCH = {}
+ANCH = {'E1': SP + V(0, 5.5, 128)}
 def cam_at(t):
     def res(p, which):
         if isinstance(p, str):
@@ -504,8 +504,6 @@ def frame(f):
                 m['root'].location = m['pos']; m['root'].scale = (pop, pop, pop)
                 m['body'].rotation_euler = (math.radians(-55 * (1 - ph)), 0, 0)
                 for piv, sd in m['arms']: piv.rotation_euler = (math.radians(-0 + 55 * (1 - ph) * 0.0), 0, 0)
-                bpy.context.view_layer.update()
-                hand = m['body'].matrix_world @ V(0, -0.02, 0.78 - 0.55)
                 bz = m['pos'] + V(0, -0.36 * pop, 0) + V(0, 0, (0.23 + 0.5 * ph) * pop)
                 for o, dx in zip(bar, BAR_OFF):
                     o.location = bz + V(dx * pop, 0, 0); o.scale = (BAR[BAR.index(bar[0]) if False else 0].scale[0] * 0 + o.scale[0], o.scale[1], o.scale[2])
