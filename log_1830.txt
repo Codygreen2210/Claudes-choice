@@ -1,0 +1,13 @@
+cores 4
+frame 1830
+frame 1831
+frame 1832
+frame 1833
+frame 1834
+frame 1835
+frame 1836
+frame 1837
+frame 1838
+frame 1839
+rendered 10 frames
+chunk 1830-1840 in 268 s

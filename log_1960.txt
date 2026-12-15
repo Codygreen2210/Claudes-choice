@@ -1,0 +1,13 @@
+cores 4
+frame 1960
+frame 1961
+frame 1962
+frame 1963
+frame 1964
+frame 1965
+frame 1966
+frame 1967
+frame 1968
+frame 1969
+rendered 10 frames
+chunk 1960-1970 in 88 s
