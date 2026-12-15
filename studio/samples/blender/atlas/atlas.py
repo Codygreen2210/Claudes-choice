@@ -81,7 +81,9 @@ class Puppet:
         self.head = E('_head', (0, -0.02, 0.78), self.spine)
         P('sphere', (0, 0, 0), (0.28, 0.22, 0.2), mat=C_, w=0.02).parent = self.pel
         if toga:
-            P('sphere', (0, 0, -0.14), (0.4, 0.33, 0.3), mat=C_, w=0.02).parent = self.pel
+            # a flared knee-length skirt (a round lump here read as a diaper)
+            P('cyl', (0, 0, -0.2), (0.37, 0.3, 0.23), mat=C_, w=0.02, top=0.7).parent = self.pel
+            P('cyl', (0, 0, 0.02), (0.29, 0.235, 0.035), mat=C_ if marble else toon(name + '_sash', '#c9b8ee'), w=0.012).parent = self.pel
         if belt:
             P('cyl', (0, 0, 0.12), (0.3, 0.25, 0.06), mat=toon(name + '_belt', '#6f6a9a'), w=0.015).parent = self.pel
         body = S_ if toga else C_
