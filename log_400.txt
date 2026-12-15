@@ -1,0 +1,13 @@
+cores 4
+frame 400
+frame 401
+frame 402
+frame 403
+frame 404
+frame 405
+frame 406
+frame 407
+frame 408
+frame 409
+rendered 10 frames
+chunk 400-410 in 403 s

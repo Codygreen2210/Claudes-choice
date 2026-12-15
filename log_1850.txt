@@ -1,0 +1,13 @@
+cores 4
+frame 1850
+frame 1851
+frame 1852
+frame 1853
+frame 1854
+frame 1855
+frame 1856
+frame 1857
+frame 1858
+frame 1859
+rendered 10 frames
+chunk 1850-1860 in 89 s
