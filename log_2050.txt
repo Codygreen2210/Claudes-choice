@@ -1,0 +1,5 @@
+cores 4
+frame 2050
+frame 2051
+rendered 2 frames
+chunk 2050-2052 in 65 s

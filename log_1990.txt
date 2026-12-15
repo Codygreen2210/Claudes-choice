@@ -1,0 +1,13 @@
+cores 4
+frame 1990
+frame 1991
+frame 1992
+frame 1993
+frame 1994
+frame 1995
+frame 1996
+frame 1997
+frame 1998
+frame 1999
+rendered 10 frames
+chunk 1990-2000 in 264 s
