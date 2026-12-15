@@ -6910,8 +6910,9 @@ elif name == 'atlas3d':
     # the Earth set on a bathroom scale (a thud, a spring, the needle spinning, a ding); a strongman's deadlift (plates clank, a power
     # grunt, the drop); a field of strongmen (clanks everywhere); eight billion people under a giant Earth (crowd effort, a rumble, a
     # sinking groan and a disappointed 'aww'); Atlas growing (stomps, swells, a flex sparkle). Space: a hum, the dotted line popping
-    # out, the crush (squish, groan). The temple: birds and wind, the Earth turning into stars (magic), Zeus's lightning (thunder),
-    # the statue (a hush, a harp). Space again: the line to the Moon, a ding at the halfway mark.
+    # out, the crush (squish, groan). The temple: birds and wind, the Earth turning into the sky ball (magic), Zeus's lightning (thunder),
+    # 'the sky is just air' (a hush, a harp), Atlas easing up (a light boing, chimes). Space again: the line to the Moon, a ding halfway.
+    # Dec 15: Cody heard too much background noise under the opening line, so the hook's bed is thin (no bench-shake hiss, low meadow).
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'senses'))
     from sfxlib import Lib as _Lib
     from scipy.signal import resample_poly as _rs
@@ -6945,7 +6946,7 @@ elif name == 'atlas3d':
         (M.mu if mus else M.fx_)(x * e_, t0, db, pan)
     TMJ = json.load(open(sys.argv[2])); VO_ = TMJ['voice']; B = TMJ['starts']
     END = VO_[-1][1] + 1.6
-    W1, W2, W3 = 31.61, 42.33, 58.43
+    W1, W2 = 31.61, 42.33; W3 = VO_[15][0] - 0.15
     MEAD = 'AMBSwmp_Meadow Pipits calling many Insects humming'; BIRDS = 'Hood Spring 2016 Hood Spring Lookout Birds 6'
     GRUNT = 'EMOTE Joshua, Man, Pain Hurt Grunt Big 03'; POWER = 'EMOTE David, Man, Anger Fight Grunt Special Power 03'
     RUMBLE = 'Earthquake 3 - Big'; DEEPHIT = 'DSGNTonl_Deep Metallic Hits, Epic, Sub, Bass'; BOOMH = 'DSGNBoom_Cinematic Hit 2'
@@ -6966,10 +6967,10 @@ elif name == 'atlas3d':
     M.drone(W3, END, root=38, db=-29)
     at(BRAAM, 31.9, -23, dur=3.0, mus=True); at(BRAAM, 40.0, -24, dur=2.6, mus=True); at(RISER, W3 - 2.3, -26, dur=2.4, mus=True)
     # ---- the meadow: Atlas straining under the Earth
-    bed(MEAD, 0.0, W1, -27, lp=7000); bed(BIRDS, 0.0, W1, -31, lp=8000, off=3.0)
-    at(GRUNT, 0.05, -17, dur=1.6); at(GRUNT, 2.9, -20, dur=1.5, rate=0.94); at(RUMBLE, 0.0, -20, dur=5.6, lp=900)
-    at(DEEPHIT, 0.02, -16, dur=2.0); at(SHAKE, 0.4, -22, dur=4.8)
-    for tc in np.arange(0.5, 5.4, 0.62): at(CBUB, tc, -30, dur=0.4, rate=1.4)
+    bed(MEAD, 5.4, W1, -27, lp=7000, off=6.0); bed(BIRDS, 5.4, W1, -31, lp=8000, off=3.0)
+    at(GRUNT, 0.05, -17, dur=1.6); at(GRUNT, 2.9, -20, dur=1.5, rate=0.94); 
+    at(DEEPHIT, 0.02, -16, dur=2.0)
+    for tc in np.arange(0.5, 5.4, 1.24): at(CBUB, tc, -34, dur=0.4, rate=1.4)
     # set on the scale: thud, spring, needle spin, ding
     at(BOOMH, 6.62, -16, dur=1.6); at(BOING, 6.7, -19, dur=1.2); at(RATCH, 6.75, -19, dur=2.8); at(DING, 9.4, -18, dur=1.4)
     at(CREAKY, 6.7, -25, dur=1.2)
@@ -6999,20 +7000,21 @@ elif name == 'atlas3d':
     at(GRUNT, W2 + 0.1, -21, dur=1.4)
     at(MAGIC, 44.4, -17, dur=2.0); at(CHIMES, 44.6, -24, dur=2.6)
     at(CLAP, 46.5, -12, dur=2.2); at(THUNDER, 46.6, -15, dur=3.0); at(RUMBLE, 46.9, -22, dur=2.6, lp=600)
-    at(HARP, 50.0, -20, dur=2.6); at(CHIMES, 52.5, -26, dur=2.2)
-    at(GRUNT, 55.4, -21, dur=1.4, rate=0.96); at(DEEPHIT, 55.5, -19, dur=1.6)
+    at(HARP, VO_[13][0] - 0.1, -20, dur=2.6); at(WIND, VO_[13][0] + 0.6, -27, dur=2.0, off=12.0)
+    at(DEEPHIT, VO_[14][0] + 0.05, -19, dur=1.6); at(POP, VO_[14][0] + 1.0, -24, dur=0.3)
+    at(BOING, VO_[14][0] + 1.65, -20, dur=1.0); at(CHIMES, VO_[14][0] + 1.8, -24, dur=2.4); at(TWINK, VO_[14][0] + 2.4, -22, dur=1.2)
     at(WIND, W3 - 0.55, -18, dur=1.2, off=9.0)
     # ---- space again: the line to the Moon, a ding halfway
     bed(SPACE, W3, END + 0.5, -27, lp=3000, off=6.0)
-    for i, tc in enumerate(np.linspace(59.2, 61.2, 20)): at(POP, tc, -25, dur=0.25, rate=0.8 + 0.03 * i)
-    at(DING, 60.25, -16, dur=1.6); at(TWINK, 64.1, -21, dur=1.2)
-    M.shape(0.0, 5.6, 6.0, 0.4)                                               # the hook, big
+    for i, tc in enumerate(np.linspace(VO_[15][0] + 0.62, VO_[15][0] + 2.62, 20)): at(POP, tc, -25, dur=0.25, rate=0.8 + 0.03 * i)
+    at(DING, VO_[15][0] + 1.67, -16, dur=1.6); at(TWINK, VO_[16][0] + 0.1, -21, dur=1.2)
+    M.shape(0.0, 5.6, 1.5, 0.4)                                               # the hook (kept clean: just grunts, the hit and the score)
     M.shape(VO_[2][0], VO_[2][1] - 1.2, -7.0, 0.6)                            # the record, told calm
     M.shape(24.4, 26.9, -8.0, 0.5)                                            # the catch: a beat of quiet
     M.shape(39.9, 41.9, 8.0, 0.4)                                             # the crush
     M.shape(W2 + 0.3, 46.3, -8.0, 0.6)                                        # the twist, told quiet
     M.shape(46.4, 47.8, 9.0, 0.3)                                             # the lightning
-    M.shape(50.0, 54.8, -7.0, 0.6)                                            # the statue: a hush
+    M.shape(VO_[13][0] - 0.1, VO_[13][1] + 0.2, -7.0, 0.6)                    # 'the sky is just air': a hush
     M.shape(18.0, 21.4, 4.0, 0.5)                                             # the crowd under the Earth
 elif name == 'boat':
     # Tanker hits the docked riverboat in New Orleans (one continuous shot). Tanker drone and its horn, bow wave rush, the dock crowd and

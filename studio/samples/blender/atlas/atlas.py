@@ -15,7 +15,7 @@ s = reset(); s.cycles.samples = arg('--samples', 12)
 s.render.resolution_x = int(1080 * SC); s.render.resolution_y = int(1920 * SC)
 FPS = 30
 TM = json.load(open(os.path.join(HERE, 'times.json'))); TOTAL = TM['total']; VO = TM['voice']
-W1, W2, W3 = 31.61, 42.33, 58.43
+W1, W2 = 31.61, 42.33; W3 = VO[15][0] - 0.15
 SP = V(20000, 0, 0); SP2 = SP + V(0, 700, 0); G = V(0, 6000, 0)
 
 sky('#a9d8f5', '#fbd6e3')
@@ -65,6 +65,32 @@ def prof(u, keys):
 ARM_P = [(0, 0.15), (0.24, 0.175), (0.5, 0.1), (0.66, 0.125), (1.0, 0.08)]
 LEG_P = [(0, 0.19), (0.2, 0.2), (0.5, 0.13), (0.66, 0.15), (1.0, 0.09)]
 
+TORSO_BLOBS = [((0, 0, 0.2), (0.3, 0.25, 0.27)), ((0, 0.02, 0.47), (0.43, 0.3, 0.3))] + \
+    [((sd * 0.15, -0.21, 0.5), (0.17, 0.1, 0.13)) for sd in (-1, 1)] + [((sd * 0.42, 0.02, 0.6), (0.165, 0.165, 0.165)) for sd in (-1, 1)]
+def blob_exit(p0, d):
+    """How far a ray from inside the torso travels before it leaves the last chest/belly/shoulder blob."""
+    best = 0.0
+    for c, a in TORSO_BLOBS:
+        q = [p0[i] - c[i] for i in range(3)]
+        A = sum((d[i] / a[i]) ** 2 for i in range(3)); B = 2 * sum(q[i] * d[i] / a[i] ** 2 for i in range(3)); C = sum((q[i] / a[i]) ** 2 for i in range(3)) - 1
+        disc = B * B - 4 * A * C
+        if disc > 0:
+            r = (-B + math.sqrt(disc)) / (2 * A)
+            if r > best: best = r
+    return best
+def sash_ribbon(n=96, half_w=0.055, lift=0.016):
+    """A closed band from the left shoulder across the chest to the right hip and round the back, in spine space."""
+    c = V(0, 0.01, 0.42); u = V(-0.6, 0, 0.48).normalized(); yv = V(0, 1, 0); nrm = u.cross(yv).normalized()
+    verts = []
+    for k in range(n):
+        th = 2 * math.pi * k / n
+        d = u * math.cos(th) + yv * math.sin(th)
+        for w in (-half_w, half_w):
+            p0 = c + nrm * w
+            verts.append(tuple(p0 + d * (blob_exit(p0, d) + lift)))
+    faces = [(2 * k, 2 * ((k + 1) % n), 2 * ((k + 1) % n) + 1, 2 * k + 1) for k in range(n)]
+    return verts, faces
+
 class Puppet:
     """A chunky cartoon body: primitives on a root/pelvis/spine/head chain, limbs are world-space tubes solved by two-bone IK."""
     def __init__(self, name, skin, cloth, hair, beard=True, toga=True, belt=False, marble=False):
@@ -93,7 +119,8 @@ class Puppet:
             P('sphere', (sd * 0.15, -0.21, 0.5), (0.17, 0.1, 0.13), mat=S_ if (toga or marble) else C_, w=0.015).parent = self.spine
             P('sphere', (sd * 0.42, 0.02, 0.6), (0.165, 0.165, 0.165), mat=S_, w=0.018).parent = self.spine
         if toga:
-            P('cyl', (0.1, -0.24, 0.42), (0.1, 0.045, 0.4), rot=(0, math.radians(38), 0), mat=C_, w=0.012).parent = self.spine
+            # the sash: a ribbon laid on the torso's own surface (ray-cast against the chest blobs), so it never cuts in or sticks out
+            sash = mesh_obj(name + '_sash', *sash_ribbon(), mat=C_, w=0.01, sm=True); sash.parent = self.spine; self.objs.append(sash)
         P('cyl', (0, 0, 0.7), (0.1, 0.1, 0.08), mat=S_, w=0.012).parent = self.spine
         hd = self.head
         P('sphere', (0, 0, 0.12), (0.19, 0.2, 0.21), mat=S_, w=0.018).parent = hd
@@ -119,6 +146,7 @@ class Puppet:
         self.tubes = self.arms + self.legs
         self.objs += [t.obj for t in self.tubes]
         self.S = 1.0
+        self.arm_pr = [None, None]; self.leg_pr = [None, None]
     def hide(self, h):
         for o in self.objs: o.hide_render = h
     def place(self, loc, yaw=0.0, S=1.0, squash=(1, 1, 1)):
@@ -143,6 +171,7 @@ class Puppet:
             pts = limb_pts(sh, el, hw)
             rad = [prof(k / 16, ARM_P) * S for k in range(17)]
             self.arms[i].set(pts, rad); self.arms[i].obj.modifiers['outline'].thickness = 0.018 * S
+            self.arm_pr[i] = (pts, rad)
             self.hands[i].location = hw; self.hands[i].scale = (0.11 * S, 0.11 * S, 0.11 * S)
             hip = self.W(self.pel, (sd * 0.15, 0, -0.05))
             ft = R @ V(*feet_local[i])
@@ -151,19 +180,19 @@ class Puppet:
             pts = limb_pts(hip, kn, fw)
             rad = [prof(k / 16, LEG_P) * S for k in range(17)]
             self.legs[i].set(pts, rad); self.legs[i].obj.modifiers['outline'].thickness = 0.018 * S
+            self.leg_pr[i] = (pts, rad)
             self.feet[i].location = fw + Rr @ V(0, -0.08 * S, -0.0); self.feet[i].rotation_euler = self.root.rotation_euler
             self.feet[i].scale = (0.11 * S, 0.2 * S, 0.075 * S)
         return [h.location.copy() for h in self.hands]
 
 # ---------------------------------------------------------------- materials, props
 EARTH_M = toon_img('earth', 'earth_pastel.png', amb=0.8)
-STARS_M = toon_img('starball', 'stars.png', amb=0.92, glow=0.1)
+SKY_M = toon_img('skyball', 'sky.png', amb=0.9)     # the sky Atlas really held: the air, a blue ball with clouds
 def ball(name, mat, R):
     o = prim('sphere', (0, 0, 0), (R, R, R), mat=mat, w=0.02, seg=48); o.name = name
     return o
 EARTH = ball('earthA', EARTH_M, 1.0)          # scaled per scene
-STARB = ball('starball', STARS_M, 1.0)
-STARB2 = ball('starball2', STARS_M, 1.0)       # the statue's
+STARB = ball('skyball', SKY_M, 1.0)
 SWEAT = [prim('sphere', (0, 0, -99), (0.04, 0.04, 0.055), mat=toon('sweat', '#bfe9f6', amb=1.0), w=0.006, seg=12) for _ in range(12)]
 
 # meadow
@@ -263,7 +292,6 @@ for r in range(13):
         PEOPLE.append(m)
 
 ATLAS = Puppet('at', '#f2b896', '#f3eefc', '#9a7a68', beard=True, toga=True)
-STATUE = Puppet('st', '#ffffff', '#ffffff', '#ffffff', beard=True, toga=True, marble=True)
 
 # ---------------------------------------------------------------- space
 def backdrop(center, R):
@@ -316,8 +344,6 @@ Gp(mesh_obj('ped', [tuple(G + V(-7, 4.9, 7.75)), tuple(G + V(7, 4.9, 7.75)), tup
 for tx, ty in ((-11, 6), (11, 7)):
     Gp(prim('cyl', tuple(G + V(tx, ty, 2.2)), (0.25, 0.25, 2.2), mat=toon('trunk', '#c9a37f'), w=0.04))
     Gp(prim('sphere', tuple(G + V(tx, ty, 5.2)), (0.9, 0.9, 2.2), mat=toon('cypress', '#8fd49a'), w=0.05))
-STX, STY = 5.0, 1.8   # statue on its pedestal
-Gp(prim('cube', tuple(G + V(STX, STY, 0.55)), (0.75, 0.75, 0.55), mat=toon('pedestal', '#e9e2f7'), w=0.03))
 STORM = [Gp(prim('sphere', tuple(G + V(-4 + dx, 2 + dy, 13 + dz)), (r, r * 0.8, r * 0.7), mat=toon('storm', '#a9a3c9'), w=0.06, seg=24))
          for dx, dy, dz, r in ((0, 0, 0, 2.2), (2.2, 0.4, -0.3, 1.7), (-2.1, 0.3, -0.4, 1.8), (0.8, -0.2, 1.0, 1.5))]
 BOLT = Tube('bolt', 24, toon('bolt', '#fff1a0', amb=1.0, glow=2.0), w=0.03, nring=6)
@@ -348,16 +374,16 @@ def ball_center(P):
     return P.spine.matrix_world @ V(0, 0.9, 1.32)
 BALL_R = 0.7
 
-def strain_body(P, t, k=1.0):
+def strain_body(P, t, k=1.0, relax=0.0):
     j = k * (0.012 * math.sin(37 * t) + 0.008 * math.sin(53 * t + 1))
-    P.body(pelvis_z=0.86 + j, lean=math.radians(16 + 2 * k * math.sin(5.3 * t)), side=math.radians(3 * k * math.sin(7.1 * t)),
-           head_bow=math.radians(34 + 3 * k * math.sin(9 * t)), brow=math.radians(24), blink=1.0 if (t % 2.7) > 0.12 else 0.15)
+    P.body(pelvis_z=0.86 + 0.1 * relax + j, lean=math.radians(16 - 11 * relax + 2 * k * math.sin(5.3 * t)), side=math.radians(3 * k * math.sin(7.1 * t)),
+           head_bow=math.radians(34 - 26 * relax + 3 * k * math.sin(9 * t)), brow=math.radians(24 - 32 * relax), blink=1.0 if (t % 2.7) > 0.12 else 0.15)
 SQUAT_FEET = [(-0.34, -0.02, 0.08), (0.34, -0.02, 0.08)]
 STAND_FEET = [(-0.22, 0.0, 0.08), (0.22, 0.0, 0.08)]
 
-def atlas_hold(P, t, loc, S, ballobj, k=1.0, squash=(1, 1, 1), yaw=0.0):
+def atlas_hold(P, t, loc, S, ballobj, k=1.0, squash=(1, 1, 1), yaw=0.0, relax=0.0):
     P.place(loc, yaw, S, squash)
-    strain_body(P, t, k)
+    strain_body(P, t, k, relax)
     bpy.context.view_layer.update()
     C = ball_center(P); R = BALL_R * S
     ballobj.location = C; ballobj.scale = (R, R, R); ballobj.rotation_euler = (math.radians(15), 0, 0.25 * t)
@@ -397,10 +423,10 @@ CK = [
     (45.9, G + V(1.6, -3.9, 1.1), G + V(0, 0.3, 1.7), 24),
     (46.7, G + V(2.4, -7.6, 2.4), G + V(-1.2, 0.5, 4.5), 24),
     (49.5, G + V(2.2, -7.2, 2.2), G + V(-0.8, 0.5, 4.0), 24),
-    (51.2, G + V(STX - 1.4, STY - 2.9, 2.2), G + V(STX, STY, 2.2), 28),
-    (54.6, G + V(STX - 1.0, STY - 2.6, 2.3), G + V(STX, STY + 0.2, 2.35), 28),
-    (55.9, G + V(1.4, -3.9, 1.1), G + V(0, 0.3, 1.8), 24),
-    (W3 - 0.01, G + V(1.2, -4.2, 1.2), G + V(0, 0.3, 1.8), 24),
+    (VO[13][0] + 0.3, G + V(1.9, -6.6, 2.0), G + V(-0.6, 0.4, 3.4), 24),
+    (VO[13][1], G + V(1.2, -3.6, 1.9), G + V(0, 0.3, 2.2), 26),
+    (VO[14][0] + 0.4, G + V(1.1, -3.5, 1.9), G + V(0, 0.3, 2.15), 26),
+    (W3 - 0.01, G + V(1.5, -4.4, 1.4), G + V(0, 0.3, 1.9), 24),
     (W3 + 0.01, SP2 + V(72, -300, 100), SP2 + V(72, 0, 96), 24),
     (TOTAL + 0.2, SP2 + V(62, -322, 98), SP2 + V(68, 0, 95), 24),
 ]
@@ -428,8 +454,8 @@ def frame(f):
     place = 'A' if t < W1 else ('S1' if t < W2 else ('G' if t < W3 else 'S2'))
     hide(A_OBJS, place != 'A'); hide(S_OBJS, place not in ('S1', 'S2')); hide(G_OBJS, place != 'G')
     s.view_settings.exposure = 7.0 * white_k(t) + (1.6 if 46.55 < t < 46.75 or 46.85 < t < 46.95 else 0.0)
-    for o in (EARTH, STARB, STARB2, EARTH2): o.hide_render = True
-    ATLAS.hide(True); STRONG.hide(True); STATUE.hide(True)
+    for o in (EARTH, STARB, EARTH2): o.hide_render = True
+    ATLAS.hide(True); STRONG.hide(True)
     for o in BAR: o.hide_render = True
     for m in STRONGS + PEOPLE:
         for o in m['objs']: o.hide_render = True
@@ -485,13 +511,13 @@ def frame(f):
             for o in BAR: o.hide_render = False
             up = ss(10.6, 11.6, t) * (1 - ss(13.0, 13.35, t))
             STRONG.place(V(SMX, SMY, 0), math.radians(10), 1.0)
-            STRONG.body(pelvis_z=0.62 + 0.36 * up, lean=math.radians(62 * (1 - up)), head_bow=math.radians(-14 * (1 - up)), brow=math.radians(22 * (1 - up) + 10 * up))
+            STRONG.body(pelvis_z=0.58 + 0.4 * up, lean=math.radians(-63 * (1 - up)), head_bow=math.radians(-14 * (1 - up)), brow=math.radians(22 * (1 - up) + 10 * up))
             bpy.context.view_layer.update()
             Rm = STRONG.root.matrix_world
-            bot = [Rm @ V(-0.2, -0.38, 0.23), Rm @ V(0.2, -0.38, 0.23)]
-            top = [Rm @ V(-0.24, -0.34, 0.86), Rm @ V(0.24, -0.34, 0.86)]
+            bot = [Rm @ V(-0.2, -0.47, 0.23), Rm @ V(0.2, -0.47, 0.23)]
+            top = [Rm @ V(-0.24, -0.41, 0.86), Rm @ V(0.24, -0.41, 0.86)]
             tg = [lerp(bot[i], top[i], up) for i in range(2)]
-            hw = STRONG.limbs(tg, [(-0.42, 0.04, 0.08), (0.42, 0.04, 0.08)], elbow_pole=lambda sd: V(sd * 0.5, 0.6, 0), knee_pole=lambda sd: V(sd * 1.0, -0.35, 0))
+            hw = STRONG.limbs(tg, [(-0.42, 0.04, 0.08), (0.42, 0.04, 0.08)], elbow_pole=lambda sd: V(sd * 0.5, 0.6, 0), knee_pole=lambda sd: V(sd * 1.0, 0.15, 0))
             bc = (hw[0] + hw[1]) / 2
             if t > 13.0 and up < 0.98:
                 bc = V(bc.x, bc.y, max(0.23, bc.z))
@@ -560,21 +586,13 @@ def frame(f):
         swap = t >= 44.55
         ball_ = STARB if swap else EARTH
         ball_.hide_render = False
-        atlas_hold(ATLAS, t, G, 1.0, ball_, k=0.6)
-        sweat(True, ATLAS.head, t)
+        relax = ss(VO[14][0] + 1.6, VO[14][0] + 2.6, t)        # "a million times lighter": he straightens up, no sweat
+        atlas_hold(ATLAS, t, G, 1.0, ball_, k=0.6 * (1 - 0.85 * relax), relax=relax)
+        sweat(relax < 0.4, ATLAS.head, t)
         BOLT.obj.hide_render = not (46.55 < t < 46.98)
         if not BOLT.obj.hide_render:
             jit = [p + V(0.15 * math.sin(40 * t + i), 0, 0) for i, p in enumerate(bolt_curve())]
             BOLT.set(jit, [0.12 - 0.003 * i for i in range(25)])
-        # the statue: kneeling, a ball of stars on its shoulders
-        STATUE.hide(False); STARB2.hide_render = False
-        STATUE.place(G + V(STX, STY, 1.1), math.radians(-12), 0.62)
-        STATUE.body(pelvis_z=0.55, lean=math.radians(22), head_bow=math.radians(30), brow=math.radians(20))
-        bpy.context.view_layer.update()
-        C = ball_center(STATUE); R = BALL_R * 0.62 * 0.97
-        STARB2.location = C; STARB2.scale = (R, R, R); STARB2.rotation_euler = (math.radians(20), 0, 0.3)
-        STATUE.limbs(hold_targets(STATUE, C, R), [(-0.28, -0.42, 0.08), (0.25, 0.32, 0.07)],
-                     knee_pole=lambda sd: V(-0.2, -1.0, 0.6) if sd < 0 else V(0.1, -1.0, -0.8))
     else:  # S2: standing on the Earth, holding the sky, halfway to the Moon
         ATLAS.hide(False); EARTH2.hide_render = False; STARB.hide_render = False
         ER = 10.0
@@ -594,7 +612,7 @@ def frame(f):
         for i, d in enumerate(DOTS):
             u = (i + 0.5) / n
             d.location = lerp(SP2 + (mp - SP2).normalized() * 10.5, mp - (mp - SP2).normalized() * 12.5, u); d.scale = (1.7, 1.7, 1.7) if abs(u - 0.5) > 0.02 else (4.0, 4.0, 4.0)
-            d.hide_render = not (ss(59.2, 61.2, t) * n > i)
+            d.hide_render = not (ss(VO[15][0] + 0.62, VO[15][0] + 2.62, t) * n > i)
         SUNB.hide_render = True; SUNG.hide_render = True; HALO.hide_render = True
     cp, ct, lens = cam_at(t)
     look(cam, cp, ct); cam.data.lens = lens
@@ -603,11 +621,9 @@ def check(f):
     """Contact checks: ball vs head/chest, bar vs legs, hands on the ball."""
     t = f / FPS
     msgs = []
-    for P, ballobj in ((ATLAS, EARTH), (ATLAS, STARB), (STATUE, STARB2)):
-        if P.root.hide_render if False else any(o.hide_render for o in [P.objs[0]]) and False: pass
     def d_obj(a, b):
         return (a.matrix_world.translation - b.matrix_world.translation).length
-    for P, ballobj, nm in ((ATLAS, EARTH, 'atlas/earth'), (ATLAS, STARB, 'atlas/stars'), (STATUE, STARB2, 'statue/stars')):
+    for P, ballobj, nm in ((ATLAS, EARTH, 'atlas/earth'), (ATLAS, STARB, 'atlas/sky')):
         if ballobj.hide_render or P.hands[0].hide_render: continue
         R = ballobj.scale[0]
         hc = P.head.matrix_world @ V(0, 0, 0.12); hr = 0.21 * P.root.scale[2]
@@ -616,6 +632,33 @@ def check(f):
         for h in P.hands:
             gap = (h.location - ballobj.location).length - R - h.scale[0]
             if gap < -0.6 * h.scale[0] and (ballobj.location - P.hands[0].location).length < R * 1.6: msgs.append('%s hand into ball %.3f' % (nm, gap))
+    # the strongman: barbell and plates vs legs and belly, arms vs legs
+    if not STRONG.hands[0].hide_render and STRONG.leg_pr[0]:
+        X = (BAR[1].location - BAR[0].location).normalized(); bc = BAR[0].location
+        def near_bar(p, r):
+            q = p - bc; a = q.dot(X); rad = (q - X * a).length
+            if abs(a) < 0.95 and rad < r + 0.028: return 'bar'
+            for off, R in ((0.62, 0.23), (0.71, 0.19)):
+                for sd in (-1, 1):
+                    if abs(a - sd * off) < 0.04 + r and rad < R + r: return 'plate'
+            return None
+        Ri = STRONG.root.matrix_world.inverted()
+        if '--dbg' in sys.argv: print('DBG bar', tuple(round(x, 2) for x in Ri @ bc), 'shoulder', tuple(round(x, 2) for x in Ri @ STRONG.W(STRONG.spine, (-0.42, 0.02, 0.6))), 'knee', tuple(round(x, 2) for x in Ri @ STRONG.leg_pr[0][0][8]))
+        for nm, prs in (('leg', STRONG.leg_pr), ('arm', STRONG.arm_pr)):
+            for side, (pts, rad) in enumerate(prs):
+                for j, (p, r) in enumerate(zip(pts, rad)):
+                    if nm == 'arm' and (p - STRONG.hands[side].location).length < 0.2: continue     # the grip itself
+                    hit = near_bar(p, r * 0.9)
+                    if hit: msgs.append('strongman %s%d pt%d through %s at %s' % (nm, side, j, hit, tuple(round(x, 2) for x in Ri @ p))); break
+        inv = STRONG.spine.matrix_world.inverted()
+        for k in range(-10, 11):
+            q = inv @ (bc + X * (0.045 * k))
+            for c, a in TORSO_BLOBS[:4]:
+                if sum(((q[i] - c[i]) / (a[i] + 0.028)) ** 2 for i in range(3)) < 1: msgs.append('bar into strongman body'); break
+        for (pa, ra) in STRONG.arm_pr:
+            for (pl, rl) in STRONG.leg_pr:
+                d = min(((x - y).length - 0.85 * (r1 + r2)) for x, r1 in list(zip(pa, ra))[1:-3] for y, r2 in list(zip(pl, rl))[1:-1])
+                if d < 0: msgs.append('strongman arm into leg %.3f' % -d)
     return msgs
 
 frames = ONLY if ONLY else range(F0, F1)

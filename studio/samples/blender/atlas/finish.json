@@ -111,21 +111,21 @@
   ],
   [
    13,
-   0.0,
-   0.5,
-   "NAPLES, ITALY"
-  ],
-  [
-   13,
-   0.5,
+   0.2,
    1.0,
-   "A BALL OF STARS"
+   "THE SKY = AIR"
   ],
   [
    14,
-   0.2,
-   1.0,
+   0.0,
+   0.5,
    "11 QUADRILLION LB"
+  ],
+  [
+   14,
+   0.5,
+   1.0,
+   "1 MILLION x LIGHTER"
   ],
   [
    15,
@@ -183,14 +183,14 @@
    "never",
    "Zeus",
    "sky.",
-   "Naples,",
-   "2,000",
-   "stars,",
    "11",
    "quadrillion",
    "110,000",
    "halfway",
-   "Moon."
+   "Moon.",
+   "air",
+   "lighter",
+   "Earth."
   ]
  },
  "subButton": false
