@@ -81,7 +81,7 @@ class Puppet:
         self.head = E('_head', (0, -0.02, 0.78), self.spine)
         P('sphere', (0, 0, 0), (0.28, 0.22, 0.2), mat=C_, w=0.02).parent = self.pel
         if toga:
-            P('sphere', (0, 0, -0.08), (0.34, 0.28, 0.25), mat=C_, w=0.02).parent = self.pel
+            P('sphere', (0, 0, -0.14), (0.4, 0.33, 0.3), mat=C_, w=0.02).parent = self.pel
         if belt:
             P('cyl', (0, 0, 0.12), (0.3, 0.25, 0.06), mat=toon(name + '_belt', '#6f6a9a'), w=0.015).parent = self.pel
         body = S_ if toga else C_
@@ -270,7 +270,7 @@ def backdrop(center, R):
     except Exception: pass
     nt = m.node_tree; N = nt.nodes; L = nt.links; N.clear()
     out_ = N.new('ShaderNodeOutputMaterial'); tc = N.new('ShaderNodeTexCoord')
-    im = N.new('ShaderNodeTexImage'); im.image = bpy.data.images.load(os.path.join(HERE, 'stars.png')); im.projection = 'SPHERE'
+    im = N.new('ShaderNodeTexImage'); im.image = bpy.data.images.load(os.path.join(HERE, 'stars_bg.png')); im.projection = 'SPHERE'
     L.new(tc.outputs['Object'], im.inputs['Vector'])
     em = N.new('ShaderNodeEmission'); em.inputs[1].default_value = 0.85
     L.new(im.outputs['Color'], em.inputs['Color']); L.new(em.outputs[0], out_.inputs[0])
@@ -278,7 +278,7 @@ def backdrop(center, R):
     o.visible_shadow = False
     for p in o.data.polygons: p.use_smooth = True
     return o
-SPACE = backdrop(SP + V(0, 350, 0), 2400)
+SPACE = backdrop(SP + V(0, 350, 0), 1500)
 SUNB = prim('sphere', (0, 0, 0), (1, 1, 1), mat=toon('sunball', '#ffe08a', amb=1.0, glow=1.6), w=0.0, outline=False, seg=48)
 SUNB.visible_shadow = False
 SUNG = prim('sphere', (0, 0, 0), (1, 1, 1), mat=None, outline=False, seg=32)
@@ -287,12 +287,14 @@ _n = _gm.node_tree.nodes; _l = _gm.node_tree.links; _n.clear()
 _o = _n.new('ShaderNodeOutputMaterial'); _t = _n.new('ShaderNodeBsdfTransparent'); _e = _n.new('ShaderNodeEmission'); _e.inputs[0].default_value = (1.0, 0.85, 0.45, 1); _e.inputs[1].default_value = 1.0
 _mx = _n.new('ShaderNodeMixShader'); _mx.inputs[0].default_value = 0.22; _l.new(_t.outputs[0], _mx.inputs[1]); _l.new(_e.outputs[0], _mx.inputs[2]); _l.new(_mx.outputs[0], _o.inputs[0])
 SUNG.data.materials.append(_gm); SUNG.visible_shadow = False
+HALO = prim('sphere', (0, 0, 0), (1, 1, 1), mat=None, outline=False, seg=32)
+_hm = _gm.copy(); _hm.node_tree.nodes['Emission'].inputs[0].default_value = (0.75, 0.9, 1.0, 1); HALO.data.materials.append(_hm); HALO.visible_shadow = False
 MOON = prim('sphere', (0, 0, 0), (1, 1, 1), mat=toon('moon', '#dcd8ec'), w=0.02, seg=40)
 CRAT = [prim('sphere', (0, 0, 0), (1, 1, 1), mat=toon('crater', '#c1bcd8'), outline=False, seg=16) for _ in range(5)]
 EARTH2 = ball('earth2', EARTH_M, 1.0)
 DOTS = [prim('sphere', (0, 0, 0), (1, 1, 1), mat=toon('dot', '#fff6c8', amb=1.2), outline=False, seg=10) for _ in range(40)]
 for d in DOTS: d.visible_shadow = False
-S_OBJS = [SPACE, SUNB, SUNG, MOON, EARTH2] + CRAT + DOTS
+S_OBJS = [SPACE, SUNB, SUNG, MOON, EARTH2, HALO] + CRAT + DOTS
 
 # ---------------------------------------------------------------- Greek temple
 MAR = toon('marbleT', '#f6f2fb', amb=0.84)
@@ -328,7 +330,7 @@ def bolt_curve():
     pts.append(BOLT_PTS[-1])
     return pts[:25]
 
-cam = camera(26)
+cam = camera(26); cam.data.clip_end = 9000
 _mark = []
 
 # ---------------------------------------------------------------- poses
@@ -374,8 +376,8 @@ def sweat(on, head_obj, t, S=1.0):
 CK = [
     (0.0, V(1.55, -3.5, 0.85), V(0.05, 0.25, 1.75), 24),
     (5.3, V(1.25, -3.8, 1.05), V(0.05, 0.25, 1.7), 24),
-    (6.9, V(2.4, -4.3, 1.35), V(1.7, 0.4, 0.95), 26),
-    (9.7, V(2.2, -4.6, 1.45), V(1.8, 0.4, 0.9), 26),
+    (6.9, V(1.7, -5.2, 1.5), V(1.25, 0.3, 1.0), 26),
+    (9.7, V(1.6, -5.4, 1.55), V(1.3, 0.3, 0.95), 26),
     (11.0, V(-2.1, -3.2, 1.1), V(-2.9, 0.7, 0.8), 28),
     (13.7, V(-2.3, -3.4, 1.2), V(-2.9, 0.7, 0.85), 28),
     (15.6, V(-1.0, -8.5, 5.5), V(0, 12, 0.5), 26),
@@ -386,9 +388,9 @@ CK = [
     (26.8, V(0.9, -4.6, 1.45), V(-0.3, 0, 1.3), 26),
     (29.9, V(8, -36, 10), V(-1, 0, 10), 26),
     (W1 - 0.01, V(8.5, -38, 11), V(-1, 0, 10.5), 26),
-    (W1 + 0.01, 'E1', (V(9, -16, 2), V(0, 0, 0)), 26),
-    (34.2, SP + V(110, -330, 80), SP + V(15, 0, 70), 24),
-    (W2 - 0.01, SP + V(100, -340, 74), SP + V(12, 0, 66), 24),
+    (W1 + 0.01, 'E1', (V(26, -42, 4), V(0, 0, -6)), 26),
+    (34.2, SP + V(70, -235, 74), SP + V(-8, 0, 70), 24),
+    (W2 - 0.01, SP + V(62, -245, 70), SP + V(-8, 0, 64), 24),
     (W2 + 0.01, G + V(1.5, -3.7, 1.0), G + V(0, 0.3, 1.7), 24),
     (45.9, G + V(1.6, -3.9, 1.1), G + V(0, 0.3, 1.7), 24),
     (46.7, G + V(2.4, -7.6, 2.4), G + V(-1.2, 0.5, 4.5), 24),
@@ -397,8 +399,8 @@ CK = [
     (54.6, G + V(STX - 1.0, STY - 2.6, 2.3), G + V(STX, STY + 0.2, 2.35), 28),
     (55.9, G + V(1.4, -3.9, 1.1), G + V(0, 0.3, 1.8), 24),
     (W3 - 0.01, G + V(1.2, -4.2, 1.2), G + V(0, 0.3, 1.8), 24),
-    (W3 + 0.01, SP2 + V(150, -380, 120), SP2 + V(30, 0, 112), 24),
-    (TOTAL + 0.2, SP2 + V(135, -400, 118), SP2 + V(28, 0, 112), 24),
+    (W3 + 0.01, SP2 + V(72, -300, 100), SP2 + V(72, 0, 96), 24),
+    (TOTAL + 0.2, SP2 + V(62, -322, 98), SP2 + V(68, 0, 95), 24),
 ]
 ANCH = {'E1': SP + V(0, 5.5, 128)}
 def cam_at(t):
@@ -534,19 +536,20 @@ def frame(f):
         strain_body(ATLAS, t, 1.0 + 2 * crush)
         bpy.context.view_layer.update()
         hc = ATLAS.spine.matrix_world @ V(0, 0.1, 1.42)
-        er = 0.9
+        er = 2.6
         EARTH.location = hc; EARTH.scale = (er, er, er); EARTH.rotation_euler = (math.radians(15), 0, 0.3 * t)
         ANCH['E1'] = hc.copy()
+        HALO.hide_render = False; HALO.location = hc; HALO.scale = (6.5, 6.5, 6.5)
         Rr = ATLAS.root.matrix_world.to_3x3().normalized()
-        hands = [hc + Rr @ V(-0.06, -0.05, -0.12) * S1_S, hc + Rr @ V(0.06, -0.05, -0.12) * S1_S]
+        hands = [hc + Rr @ V(-0.17, -0.02, -0.07) * S1_S, hc + Rr @ V(0.17, -0.02, -0.07) * S1_S]
         ATLAS.limbs(hands, SQUAT_FEET)
         sweat(crush > 0.2, ATLAS.head, t, S1_S)
-        sunp = SP + V(-50, 70, 24)
+        sunp = SP + V(62, 62, 22)
         SUNB.location = sunp; SUNB.scale = (9, 9, 9); SUNG.location = sunp; SUNG.scale = (16, 16, 16)
         n = len(DOTS)
         for i, d in enumerate(DOTS):
             u = (i + 0.5) / n
-            d.location = lerp(hc, sunp, u); d.scale = (0.9, 0.9, 0.9)
+            d.location = lerp(hc + (sunp - hc).normalized() * 7, sunp - (sunp - hc).normalized() * 17, u); d.scale = (1.4, 1.4, 1.4)
             d.hide_render = not (ss(34.2, 36.4, t) * n > i)
         MOON.hide_render = True; EARTH2.hide_render = True
         for c in CRAT: c.hide_render = True
@@ -556,9 +559,6 @@ def frame(f):
         ball_ = STARB if swap else EARTH
         ball_.hide_render = False
         atlas_hold(ATLAS, t, G, 1.0, ball_, k=0.6)
-        if swap:
-            pop = 1 + 0.25 * math.sin(math.pi * ss(44.55, 45.0, t))
-            STARB.scale = tuple(x * pop for x in STARB.scale)
         sweat(True, ATLAS.head, t)
         BOLT.obj.hide_render = not (46.55 < t < 46.98)
         if not BOLT.obj.hide_render:
@@ -569,7 +569,7 @@ def frame(f):
         STATUE.place(G + V(STX, STY, 1.1), math.radians(-12), 0.62)
         STATUE.body(pelvis_z=0.55, lean=math.radians(22), head_bow=math.radians(30), brow=math.radians(20))
         bpy.context.view_layer.update()
-        C = ball_center(STATUE); R = BALL_R * 0.62 * 1.08
+        C = ball_center(STATUE); R = BALL_R * 0.62 * 0.97
         STARB2.location = C; STARB2.scale = (R, R, R); STARB2.rotation_euler = (math.radians(20), 0, 0.3)
         STATUE.limbs(hold_targets(STATUE, C, R), [(-0.28, -0.42, 0.08), (0.25, 0.32, 0.07)],
                      knee_pole=lambda sd: V(-0.2, -1.0, 0.6) if sd < 0 else V(0.1, -1.0, -0.8))
@@ -584,16 +584,16 @@ def frame(f):
         STARB.location = C; STARB.scale = (R_, R_, R_); STARB.rotation_euler = (math.radians(15), 0, 0.2 * t)
         ATLAS.limbs(hold_targets(ATLAS, C, R_), [(-0.12, 0.0, 0.08), (0.12, 0.0, 0.08)], knee_pole=lambda sd: V(sd * 1.0, -0.5, 0))
         mp = SP2 + V(170, 20, 165)
-        MOON.hide_render = False; MOON.location = mp; MOON.scale = (7, 7, 7)
+        MOON.hide_render = False; MOON.location = mp; MOON.scale = (12, 12, 12)
         for i, c in enumerate(CRAT):
             a = i * 1.7; c.hide_render = False
-            c.location = mp + V(5.6 * math.cos(a), -3.6 - 0.5 * (i % 2), 3.0 * math.sin(a * 1.3)); c.scale = (1.3, 0.5, 1.3)
+            c.location = mp + V(9.5 * math.cos(a), -6.6 - 0.8 * (i % 2), 5.0 * math.sin(a * 1.3)); c.scale = (2.2, 0.8, 2.2)
         n = len(DOTS)
         for i, d in enumerate(DOTS):
             u = (i + 0.5) / n
-            d.location = lerp(SP2 + (mp - SP2).normalized() * 10.5, mp, u); d.scale = (0.9, 0.9, 0.9) if abs(u - 0.5) > 0.02 else (2.2, 2.2, 2.2)
+            d.location = lerp(SP2 + (mp - SP2).normalized() * 10.5, mp - (mp - SP2).normalized() * 12.5, u); d.scale = (1.7, 1.7, 1.7) if abs(u - 0.5) > 0.02 else (4.0, 4.0, 4.0)
             d.hide_render = not (ss(59.2, 61.2, t) * n > i)
-        SUNB.hide_render = True; SUNG.hide_render = True
+        SUNB.hide_render = True; SUNG.hide_render = True; HALO.hide_render = True
     cp, ct, lens = cam_at(t)
     look(cam, cp, ct); cam.data.lens = lens
 

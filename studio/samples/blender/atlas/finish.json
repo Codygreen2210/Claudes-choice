@@ -1,0 +1,197 @@
+{
+ "hook": "HOW STRONG WAS ATLAS?",
+ "hookEnd": false,
+ "layout": {
+  "hookY": 330,
+  "hookSize": 62,
+  "labelY": 410,
+  "labelScale": 0.9,
+  "subY": 880
+ },
+ "labels": [
+  [
+   0,
+   0.55,
+   1.0,
+   "HOLDING THE WORLD"
+  ],
+  [
+   1,
+   0.0,
+   0.6,
+   "13 SEPTILLION LB"
+  ],
+  [
+   1,
+   0.6,
+   1.0,
+   "13 + 24 ZEROS"
+  ],
+  [
+   2,
+   0.15,
+   1.0,
+   "WORLD RECORD: 1,127 LB"
+  ],
+  [
+   3,
+   0.3,
+   1.0,
+   "12 SEXTILLION MEN"
+  ],
+  [
+   4,
+   0.2,
+   1.0,
+   "8 BILLION PEOPLE"
+  ],
+  [
+   5,
+   0.0,
+   1.0,
+   "1 TRILLION x TOO WEAK",
+   "red"
+  ],
+  [
+   6,
+   0.45,
+   1.0,
+   "THE CATCH"
+  ],
+  [
+   7,
+   0.0,
+   0.5,
+   "10x TALLER"
+  ],
+  [
+   7,
+   0.5,
+   1.0,
+   "ONLY 100x STRONGER",
+   "red"
+  ],
+  [
+   8,
+   0.3,
+   1.0,
+   "120 MILLION MILES TALL"
+  ],
+  [
+   9,
+   0.2,
+   1.0,
+   "EARTH TO SUN: 93 MILLION MI"
+  ],
+  [
+   10,
+   0.25,
+   1.0,
+   "CRUSHED",
+   "red"
+  ],
+  [
+   11,
+   0.3,
+   1.0,
+   "THE TWIST",
+   "red"
+  ],
+  [
+   12,
+   0.0,
+   0.5,
+   "ZEUS'S PUNISHMENT"
+  ],
+  [
+   12,
+   0.5,
+   1.0,
+   "HOLD UP THE SKY"
+  ],
+  [
+   13,
+   0.0,
+   0.5,
+   "NAPLES, ITALY"
+  ],
+  [
+   13,
+   0.5,
+   1.0,
+   "A BALL OF STARS"
+  ],
+  [
+   14,
+   0.2,
+   1.0,
+   "11 QUADRILLION LB"
+  ],
+  [
+   15,
+   0.0,
+   0.6,
+   "110,000 MILES TALL"
+  ],
+  [
+   15,
+   0.6,
+   1.0,
+   "HALFWAY TO THE MOON"
+  ],
+  [
+   16,
+   0.0,
+   1.0,
+   "FOLLOW",
+   "red"
+  ]
+ ],
+ "cap": {
+  "size": 66,
+  "y": 1190,
+  "stroke": 9,
+  "case": "asis",
+  "x": 540,
+  "maxW": 900,
+  "hot": [
+   "Atlas",
+   "whole",
+   "world",
+   "strong",
+   "13",
+   "septillion",
+   "24",
+   "heaviest",
+   "1,127",
+   "12",
+   "sextillion",
+   "8",
+   "billion",
+   "trillion",
+   "weak.",
+   "bigger.",
+   "catch.",
+   "10",
+   "100",
+   "120",
+   "million",
+   "Sun.",
+   "crushed",
+   "weight.",
+   "twist.",
+   "never",
+   "Zeus",
+   "sky.",
+   "Naples,",
+   "2,000",
+   "stars,",
+   "11",
+   "quadrillion",
+   "110,000",
+   "halfway",
+   "Moon."
+  ]
+ },
+ "subButton": false
+}
