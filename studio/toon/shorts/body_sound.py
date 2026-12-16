@@ -87,10 +87,10 @@ def ring(t, dur, db=-13):
     M.fx_(S.bp(x, 1200, 6000) * env(n, 0.01, 0.05), t, db)
 
 
-HYPE = ('ele', 'g9', 'foot', 'cramp', 'robot', 'stone', 'torn', 'cabin', 'crush', 'penny', 'hole', 'sunz', 'boat', 'glass', 'fork', 'egg', 'grape', 'fryer3d', 'pyr3d', 'rome3d', 'emu3d', 'peig3d', 'halifax3d', 'whale3d', 'maiden3d', 'viking3d', 'pilgrim3d', 'sword3d', 'hope3d', 'bull3d', 'speed3d', 'bridle3d', 'guillo3d', 'mort3d', 'teeth3d', 'plague3d', 'globe3d', 'salem3d', 'glad3d', 'lemm3d', 'flan3d', 'celeste3d', 'tacoma3d', 'citicorp3d', 'vasa3d', 'kraken3d', 'atlas3d')                 # fun science Shorts: the upbeat bed (kit.hype_score) instead of the light one
-(M.swishes if name not in ('flan3d', 'celeste3d', 'tacoma3d', 'citicorp3d', 'vasa3d', 'kraken3d', 'atlas3d') else (lambda *a: None))(-18)
-(M.light_score if name not in HYPE else (lambda **k: None))(key={'hiccup': 62, 'yawn': 57, 'diarrhea': 59, 'gum': 64, 'dream': 55, 'twitch': 61, 'greenpoop': 58, 'fart': 63, 'regum': 64, 'candy': 57, 'flu': 59, 'clocks': 62, 'turkey': 60, 'octopus': 55, 'tattoo': 58, 'digest': 62, 'bored': 57, 'ocean': 60, 'scared': 55, 'spider': 58, 'sneeze': 57, 'ice': 56, 'nosleep': 55, 'lightning': 54, 'knuckles': 59, 'pepper': 57, 'bat': 53, 'water': 60, 'contacts': 56, 'lava': 52, 'blackhole': 50, 'quicksand': 57, 'avalanche': 52, 'mold': 60, 'elevator': 55, 'sink': 57, 'bleach': 56, 'gum3d': 62, 'diesel': 55, 'plane': 53, 'estop': 55, 'yellowstone': 52, 'heartstop': 50, 'afterdeath': 48, 'dogchoc': 57, 'choke': 53, 'grease': 55, 'fryer': 54, 'energy': 56, 'cola': 57, 'monoxide': 53, 'starve': 52, 'brokenheart': 50, 'bruise': 58, 'screens': 57, 'moon': 52, 'sled': 55, 'jet': 50, 'af447': 48, 'tackle': 50, 'coaster': 52, 'heli': 50, 'grizzly': 50, 'campbell': 50, 'campbellx': 50, 'acid': 52, 'clock': 48, 'ele': 57, 'g9': 57, 'foot': 55, 'cramp': 53, 'robot': 57, 'stone': 50, 'torn': 45, 'cabin': 50, 'crush': 45, 'penny': 55, 'hole': 50, 'sunz': 45, 'boat': 50, 'glass': 52, 'fork': 54, 'egg': 55, 'grape': 53, 'fryer3d': 52, 'pyr3d': 57, 'rome3d': 50, 'emu3d': 55, 'peig3d': 52, 'halifax3d': 50, 'whale3d': 45, 'maiden3d': 50, 'viking3d': 50, 'pilgrim3d': 53, 'sword3d': 50, 'hope3d': 50, 'bull3d': 50, 'speed3d': 50, 'bridle3d': 50, 'guillo3d': 50, 'mort3d': 48, 'teeth3d': 50, 'plague3d': 45, 'globe3d': 50, 'salem3d': 45, 'glad3d': 50, 'lemm3d': 45, 'flan3d': 45, 'celeste3d': 45, 'tacoma3d': 50, 'citicorp3d': 52, 'vasa3d': 50, 'kraken3d': 50, 'atlas3d': 50}[name], db=-21)
-reveal = {'hiccup': 4, 'yawn': 4, 'diarrhea': 6, 'gum': 5, 'dream': 3, 'twitch': 3, 'greenpoop': 6, 'fart': 3, 'regum': 5, 'candy': 5, 'flu': 5, 'clocks': 5, 'turkey': 5, 'octopus': 4, 'tattoo': 5, 'digest': 7, 'bored': 5, 'ocean': 7, 'scared': 8, 'spider': 7, 'sneeze': 6, 'ice': 5, 'nosleep': 7, 'lightning': 6, 'knuckles': 7, 'pepper': 7, 'bat': 6, 'water': 6, 'contacts': 6, 'lava': 5, 'blackhole': 6, 'quicksand': 5, 'avalanche': 8, 'mold': 8, 'elevator': 7, 'sink': 3, 'bleach': 7, 'gum3d': 7, 'diesel': 7, 'plane': 8, 'estop': 8, 'yellowstone': 8, 'heartstop': 5, 'afterdeath': 8, 'dogchoc': 6, 'choke': 5, 'grease': 4, 'fryer': 4, 'energy': 5, 'cola': 4, 'monoxide': 5, 'starve': 5, 'brokenheart': 4, 'bruise': 4, 'screens': 6, 'moon': 7, 'sled': 6, 'jet': 7, 'af447': 9, 'tackle': 5, 'coaster': 7, 'heli': 7, 'grizzly': 8, 'campbell': 12, 'campbellx': 11, 'acid': 8, 'clock': 9, 'ele': 11, 'g9': 10, 'foot': 4, 'cramp': 4, 'robot': 6, 'stone': 7, 'torn': 7, 'cabin': 7, 'crush': 8, 'penny': 11, 'hole': 9, 'sunz': 7, 'boat': 12, 'glass': 9, 'fork': 7, 'egg': 6, 'grape': 5, 'fryer3d': 6, 'pyr3d': 7, 'rome3d': 7, 'emu3d': 7, 'peig3d': 7, 'halifax3d': 6, 'whale3d': 8, 'maiden3d': 7, 'viking3d': 7, 'pilgrim3d': 7, 'sword3d': 7, 'hope3d': 7, 'bull3d': 7, 'speed3d': 12, 'bridle3d': 7, 'guillo3d': 7, 'mort3d': 7, 'teeth3d': 9, 'plague3d': 8, 'globe3d': 10, 'salem3d': 5, 'glad3d': 6, 'lemm3d': 6, 'flan3d': 8, 'celeste3d': 8, 'tacoma3d': 9, 'citicorp3d': 9, 'vasa3d': 9, 'kraken3d': 9, 'atlas3d': 9}[name]
+HYPE = ('ele', 'g9', 'foot', 'cramp', 'robot', 'stone', 'torn', 'cabin', 'crush', 'penny', 'hole', 'sunz', 'boat', 'glass', 'fork', 'egg', 'grape', 'fryer3d', 'pyr3d', 'rome3d', 'emu3d', 'peig3d', 'halifax3d', 'whale3d', 'maiden3d', 'viking3d', 'pilgrim3d', 'sword3d', 'hope3d', 'bull3d', 'speed3d', 'bridle3d', 'guillo3d', 'mort3d', 'teeth3d', 'plague3d', 'globe3d', 'salem3d', 'glad3d', 'lemm3d', 'flan3d', 'celeste3d', 'tacoma3d', 'citicorp3d', 'vasa3d', 'kraken3d', 'atlas3d', 'mo3d')                 # fun science Shorts: the upbeat bed (kit.hype_score) instead of the light one
+(M.swishes if name not in ('flan3d', 'celeste3d', 'tacoma3d', 'citicorp3d', 'vasa3d', 'kraken3d', 'atlas3d', 'mo3d') else (lambda *a: None))(-18)
+(M.light_score if name not in HYPE else (lambda **k: None))(key={'hiccup': 62, 'yawn': 57, 'diarrhea': 59, 'gum': 64, 'dream': 55, 'twitch': 61, 'greenpoop': 58, 'fart': 63, 'regum': 64, 'candy': 57, 'flu': 59, 'clocks': 62, 'turkey': 60, 'octopus': 55, 'tattoo': 58, 'digest': 62, 'bored': 57, 'ocean': 60, 'scared': 55, 'spider': 58, 'sneeze': 57, 'ice': 56, 'nosleep': 55, 'lightning': 54, 'knuckles': 59, 'pepper': 57, 'bat': 53, 'water': 60, 'contacts': 56, 'lava': 52, 'blackhole': 50, 'quicksand': 57, 'avalanche': 52, 'mold': 60, 'elevator': 55, 'sink': 57, 'bleach': 56, 'gum3d': 62, 'diesel': 55, 'plane': 53, 'estop': 55, 'yellowstone': 52, 'heartstop': 50, 'afterdeath': 48, 'dogchoc': 57, 'choke': 53, 'grease': 55, 'fryer': 54, 'energy': 56, 'cola': 57, 'monoxide': 53, 'starve': 52, 'brokenheart': 50, 'bruise': 58, 'screens': 57, 'moon': 52, 'sled': 55, 'jet': 50, 'af447': 48, 'tackle': 50, 'coaster': 52, 'heli': 50, 'grizzly': 50, 'campbell': 50, 'campbellx': 50, 'acid': 52, 'clock': 48, 'ele': 57, 'g9': 57, 'foot': 55, 'cramp': 53, 'robot': 57, 'stone': 50, 'torn': 45, 'cabin': 50, 'crush': 45, 'penny': 55, 'hole': 50, 'sunz': 45, 'boat': 50, 'glass': 52, 'fork': 54, 'egg': 55, 'grape': 53, 'fryer3d': 52, 'pyr3d': 57, 'rome3d': 50, 'emu3d': 55, 'peig3d': 52, 'halifax3d': 50, 'whale3d': 45, 'maiden3d': 50, 'viking3d': 50, 'pilgrim3d': 53, 'sword3d': 50, 'hope3d': 50, 'bull3d': 50, 'speed3d': 50, 'bridle3d': 50, 'guillo3d': 50, 'mort3d': 48, 'teeth3d': 50, 'plague3d': 45, 'globe3d': 50, 'salem3d': 45, 'glad3d': 50, 'lemm3d': 45, 'flan3d': 45, 'celeste3d': 45, 'tacoma3d': 50, 'citicorp3d': 52, 'vasa3d': 50, 'kraken3d': 50, 'atlas3d': 50, 'mo3d': 50}[name], db=-21)
+reveal = {'hiccup': 4, 'yawn': 4, 'diarrhea': 6, 'gum': 5, 'dream': 3, 'twitch': 3, 'greenpoop': 6, 'fart': 3, 'regum': 5, 'candy': 5, 'flu': 5, 'clocks': 5, 'turkey': 5, 'octopus': 4, 'tattoo': 5, 'digest': 7, 'bored': 5, 'ocean': 7, 'scared': 8, 'spider': 7, 'sneeze': 6, 'ice': 5, 'nosleep': 7, 'lightning': 6, 'knuckles': 7, 'pepper': 7, 'bat': 6, 'water': 6, 'contacts': 6, 'lava': 5, 'blackhole': 6, 'quicksand': 5, 'avalanche': 8, 'mold': 8, 'elevator': 7, 'sink': 3, 'bleach': 7, 'gum3d': 7, 'diesel': 7, 'plane': 8, 'estop': 8, 'yellowstone': 8, 'heartstop': 5, 'afterdeath': 8, 'dogchoc': 6, 'choke': 5, 'grease': 4, 'fryer': 4, 'energy': 5, 'cola': 4, 'monoxide': 5, 'starve': 5, 'brokenheart': 4, 'bruise': 4, 'screens': 6, 'moon': 7, 'sled': 6, 'jet': 7, 'af447': 9, 'tackle': 5, 'coaster': 7, 'heli': 7, 'grizzly': 8, 'campbell': 12, 'campbellx': 11, 'acid': 8, 'clock': 9, 'ele': 11, 'g9': 10, 'foot': 4, 'cramp': 4, 'robot': 6, 'stone': 7, 'torn': 7, 'cabin': 7, 'crush': 8, 'penny': 11, 'hole': 9, 'sunz': 7, 'boat': 12, 'glass': 9, 'fork': 7, 'egg': 6, 'grape': 5, 'fryer3d': 6, 'pyr3d': 7, 'rome3d': 7, 'emu3d': 7, 'peig3d': 7, 'halifax3d': 6, 'whale3d': 8, 'maiden3d': 7, 'viking3d': 7, 'pilgrim3d': 7, 'sword3d': 7, 'hope3d': 7, 'bull3d': 7, 'speed3d': 12, 'bridle3d': 7, 'guillo3d': 7, 'mort3d': 7, 'teeth3d': 9, 'plague3d': 8, 'globe3d': 10, 'salem3d': 5, 'glad3d': 6, 'lemm3d': 6, 'flan3d': 8, 'celeste3d': 8, 'tacoma3d': 9, 'citicorp3d': 9, 'vasa3d': 9, 'kraken3d': 9, 'atlas3d': 9, 'mo3d': 6}[name]
 
 if name == 'hiccup':
     hic(0.0); hic(2.0, -8)
@@ -7016,6 +7016,113 @@ elif name == 'atlas3d':
     M.shape(46.4, 47.8, 9.0, 0.3)                                             # the lightning
     M.shape(VO_[13][0] - 0.1, VO_[13][1] + 0.2, -7.0, 0.6)                    # 'the sky is just air': a hush
     M.shape(18.0, 21.4, 4.0, 0.5)                                             # the crowd under the Earth
+elif name == 'mo3d':
+    # The Great Molasses Flood, Boston 1919. One pastel shot. The wave: a huge syrupy roar and surge, steel posts bending, a shed going
+    # flat, the tank clanging, spray spattering down, runners gasping as it catches them (thick wet hits). The burst tank (the gush keeps
+    # pouring), the el (girders groaning, the train's brakes squealing), the firehouse shoved (rubble). The cold: a winter gust, wet sucking
+    # as the stuck people strain, their grunts. A white flash to 1918: a calm street, kids laughing, drips plopping into their cups, the
+    # painter's roller, ropes creaking, a low hit on 'to hide the leaks', then the tank groaning again under the call to action.
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'senses'))
+    from sfxlib import Lib as _Lib
+    from scipy.signal import resample_poly as _rs
+    LB = _Lib(); END = D
+    def src(sub):
+        c = [e for e in LB.items if sub.lower() in e['src'].lower()]
+        if not c: raise LookupError(sub)
+        return sorted(c, key=lambda e: e['src'])[0]
+    def clip(sub, dur=None, off=0.0, rev=False, lp=None, hp=None, rate=1.0):
+        x = LB.load(src(sub)); a0 = int(off * 48000); x = x[a0:] if a0 < len(x) - 2400 else x
+        if dur:
+            n = min(len(x), int(dur * 48000 * rate)); fo = min(n, 4800); x = x[:n] * np.r_[np.ones(max(0, n - fo)), np.linspace(1, 0, fo)][:, None]
+            fi = min(n, 960); x[:fi] *= np.linspace(0, 1, fi)[:, None]
+        if rev: x = x[::-1]
+        y = _rs(x, int(147 * 100 / rate), 16000, axis=0).T if rate != 1.0 else _rs(x, 147, 160, axis=0).T
+        if lp: y = S.lp(y, lp)
+        if hp: y = S.hp(y, hp)
+        return y
+    def at(sub, t, db, dur=None, off=0.0, pan=0.0, rev=False, lp=None, hp=None, mus=False, rate=1.0):
+        try: (M.mu if mus else M.fx_)(clip(sub, dur, off, rev, lp, hp, rate), t, db, pan)
+        except LookupError as e_: print('no sound:', e_)
+    def bed(sub, t0, t1, db, lp=None, off=0.0, pan=0.0, swell=None, fade=0.6, mus=False, hp=None):
+        try: x = LB.load(src(sub))
+        except LookupError as e_: print('no sound:', e_); return
+        x = _rs(x, 147, 160, axis=0).T; n = int((t1 - t0) * SR); a0 = int(off * SR) % max(1, x.shape[1] - 1)
+        x = np.concatenate([x[:, a0:]] + [x] * (n // max(1, x.shape[1]) + 2), axis=1)[:, :n]
+        if lp: x = S.lp(x, lp)
+        if hp: x = S.hp(x, hp)
+        e_ = M.env(n, fade, fade)
+        if swell is not None: e_ = e_ * np.interp(np.arange(n) / SR, np.linspace(0, n / SR, len(swell)), swell)
+        (M.mu if mus else M.fx_)(x * e_, t0, db, pan)
+    TMJ = json.load(open(sys.argv[2])); VO_ = TMJ['voice']; B = TMJ['starts']
+    END = VO_[-1][1] + 1.2
+    W1 = (VO_[4][1] + VO_[5][0]) / 2
+    ROAR = 'WATRFall_Waterfall Roaring Rumble_03'; GUSH = 'Stream - STRONG - Medium Speed - Flow - Gush - Thick Surge'
+    RAPIDS = 'WATRTurb_River Rapids Rushing between Rocks Distant'; MUD = 'mud_splat_heavy_03'
+    STRESS = 'MINE SHAFT Wood Metal Stress Very Long 06'; TANKHIT = 'heavy_metal_impact_large_tank_01_03'
+    WOODBRK = 'BROKEN - DESIGNED - WOOD Break Small'; COLLAPSE = 'building_collapse_debris_falling_rock_rubble_008'
+    SQUEAL = 'Subway,Toronto,By,Stop,Squeal'; SCREAM = 'Scream,Male,Mid Thirties,Mouth Covered,Gasps,Fast,Shriek,Panic'
+    GASP = 'Adult, Male, Breath, Surprise, Gasp_UberDuo'; PANT = 'HMNBrth_Panting Male 02 04'
+    GRUNT = 'EMOTE Joshua, Man, Pain Hurt Grunt Big 03'; SQUISH = 'Vegetable Carnage, Tomato, Squish, Slow, Soft Strength, Wet'
+    PLOP = 'LIQMvmt_Liquid Movement Plop Slosh Single 07'; SCATTER = 'Scatter Plops 04'
+    GUST = 'Wind Gusts 2016 Lookout Snow - Biggest Gusts Long'; KIDS = 'CRWDChld_Walla Children Kids Daytime School Playing Laughing'
+    CITY = 'AMBTown_City Courtyard Calm Street Distant Traffic Children Playing 03'; CART = 'VEHWagn_Wood Cart Roll On Stone Pavement'
+    BRUSH = 'OBJMisc_Hair Brush, Plastic Bristles'; CREAK = 'Creepy Door, Fast Metal Creak_02'; ROPE = 'Wood_Creak_Basket_File_3_Takes_9'
+    DEEPHIT = 'DSGNTonl_Deep Metallic Hits, Epic, Sub, Bass'; BOOMH = 'DSGNBoom_Cinematic Hit 2'; WIND = 'WINDDsgn_Wind, Rush, Whoosh, Long x5 01'
+    BRAAM = 'DSGNBram____Cinematic Horn Braam, Epic, Cinematic, Dark, Instrument, Huge-32'; RISER = 'DSGNRise_Cinematic Metallic Riser, Trailer, Designed,_JF_Haunted Metal Vol 2_39'
+    DING = 'UIMisc_Kalimba 3 Up'; POP = 'Interface Pop High Short'; TWINK = 'Button Arp Twinkle'
+    M.music_drop = 3.0; M.lufs = -14.0; M.fx_under = 7.0; M.air = 0.0; M._cta_done = True
+    M.hype_score(bpm=108, key=50, db=-22, anchor=0.0, plan=((0.0, 13.8, 'build'), (13.8, 20.2, 'light'), (20.2, W1 + 0.2, 'stop'),
+                                                          (W1 + 0.2, VO_[6][0], 'light'), (VO_[6][0], VO_[6][1] - 0.4, 'build'), (VO_[6][1] - 0.4, VO_[7][0], 'stop'), (VO_[7][0], END + 1, 'build')))
+    M.drone(13.8, W1, root=38, db=-28)
+    at(BRAAM, 6.1, -23, dur=3.0, mus=True); at(RISER, VO_[6][0] + 0.6, -26, dur=2.6, mus=True)
+    # ---- the wave: roar, surge, spray, steel and wood giving way, people caught
+    bed(ROAR, 0.0, 13.6, -16, swell=[1.0, 1.0, 0.85, 0.6, 0.45, 0.4], fade=0.05)
+    bed(GUSH, 0.0, 13.6, -19, off=2.0, swell=[1.0, 1.0, 0.9, 0.7, 0.6], fade=0.05)
+    bed(RAPIDS, 0.0, 6.0, -24, off=4.0, fade=0.05)
+    at(DEEPHIT, 0.0, -15, dur=2.2); at(BOOMH, 0.02, -17, dur=1.6)
+    at(SCREAM, 0.35, -26, dur=1.2, pan=-0.3); at(PANT, 0.6, -25, dur=2.2, pan=0.2)
+    at(STRESS, 0.1, -19, dur=2.2, off=3.0); at(TANKHIT, 0.7, -19, dur=1.4); at(STRESS, 1.0, -21, dur=2.0, off=9.0, rate=0.9)
+    at(WOODBRK, 0.45, -16, dur=1.2, pan=0.4); at(COLLAPSE, 0.5, -20, dur=1.8, pan=0.4)
+    for k, tc in enumerate(np.arange(0.4, 4.4, 0.55)): at(SCATTER, tc, -23 - (k % 3), dur=0.6, rate=0.9 + 0.05 * (k % 4), pan=-0.5 + 0.25 * (k % 5))
+    for k, tc in enumerate((2.34, 2.56, 2.94, 3.14)):
+        at(MUD, tc, -15 - 2 * (k % 2), dur=1.0, pan=(-0.5, 0.4, -0.2, 0.6)[k]); at(GASP, tc + 0.05, -20, dur=0.8, pan=(-0.5, 0.4, -0.2, 0.6)[k])
+    at(WIND, 3.6, -21, dur=1.6, off=3.0)
+    # ---- the burst tank: a big clang, the gush keeps pouring
+    at(TANKHIT, VO_[1][0] + 0.1, -16, dur=1.6); at(STRESS, VO_[1][0] + 0.5, -21, dur=3.0, off=15.0, rate=0.85)
+    at(GUSH, VO_[1][0], -17, dur=3.8, off=8.0)
+    for tc in np.arange(VO_[1][0] + 0.4, VO_[1][1], 0.8): at(PLOP, tc, -25, dur=0.5, rate=0.7)
+    # ---- the el and the firehouse
+    at(STRESS, 10.25, -15, dur=3.2, off=20.0); at(SQUEAL, 10.6, -20, dur=2.4, lp=6000); at(DEEPHIT, 10.3, -18, dur=1.8)
+    at(COLLAPSE, 10.5, -18, dur=2.2, pan=0.5); at(WOODBRK, 11.0, -19, dur=1.0, pan=0.5); at(TANKHIT, 12.3, -21, dur=1.2, pan=-0.3)
+    at(WIND, VO_[3][0] - 0.7, -21, dur=1.3, off=6.0)
+    # ---- the cold: a winter gust, wet sucking, grunts
+    bed(GUST, 13.4, W1, -23, lp=6000, off=10.0)
+    for k, tc in enumerate(np.arange(13.9, W1 - 0.3, 0.62)):
+        at(SQUISH, tc, -20 - (k % 3) * 2, dur=0.7, rate=0.8 + 0.06 * (k % 4), pan=-0.5 + 0.3 * (k % 4))
+    at(GRUNT, 14.4, -21, dur=1.3, rate=0.95, pan=-0.3); at(GRUNT, 15.9, -22, dur=1.3, rate=1.05, pan=0.4); at(GRUNT, 17.9, -23, dur=1.2, rate=0.9)
+    at(PANT, 16.6, -26, dur=2.0, pan=0.2)
+    at(DEEPHIT, VO_[4][0] + 1.85, -17, dur=2.4)
+    # ---- the flash to 1918
+    at(WIND, W1 - 0.55, -17, dur=1.2, off=9.0); at(POP, W1, -22, dur=0.3)
+    bed(CITY, W1, END + 0.5, -26, off=5.0); bed(KIDS, W1 + 0.1, END + 0.5, -27, lp=6000, off=3.0)
+    at(CART, W1 + 0.3, -27, dur=3.0, pan=-0.5)
+    for n_ in range(40):
+        for i in range(2):
+            tc = (n_ - 0.5 * (i % 2)) / 1.4
+            if W1 + 0.1 < tc < VO_[6][0] + 0.8: at(PLOP, tc, -22 - 2 * i, dur=0.4, rate=1.2 + 0.1 * i, pan=-0.2 + 0.4 * i)
+    at(DING, VO_[5][0] + 0.3, -22, dur=1.2)
+    # ---- the painter hides the leaks
+    for tc in np.arange(VO_[6][0], VO_[6][1] + 0.3, 0.9): at(BRUSH, tc, -24, dur=0.7, lp=2500)
+    at(ROPE, VO_[6][0] + 0.5, -25, dur=1.4); at(ROPE, VO_[6][0] + 1.9, -26, dur=1.4, rate=0.9)
+    at(BOOMH, VO_[6][1] - 0.35, -16, dur=1.8); at(TWINK, VO_[6][1] - 0.2, -22, dur=1.2)
+    # ---- the call to action: the tank groans again (the loop back to the wave)
+    at(STRESS, VO_[7][0] + 0.1, -19, dur=3.0, off=3.0, rate=0.8); at(CREAK, VO_[7][0] + 0.4, -23, dur=1.6, rate=0.7)
+    at(DEEPHIT, END - 0.6, -18, dur=1.4)
+    M.shape(VO_[2][1] - 0.2, 13.8, -3.0, 0.5)                                 # the roar settles before the cold
+    M.shape(VO_[4][0] + 1.5, W1 - 0.1, -10.0, 0.4)                             # 'twenty one people died': a hush
+    M.shape(W1 + 0.2, VO_[6][0], -7.0, 0.5)                                    # 1918 is calm
+    M.shape(0.0, 4.0, 2.0, 0.3)                                                # the wave hits hard
+    M.shape(VO_[3][0], VO_[4][0] + 1.5, -4.0, 0.5)                             # the cold: thinner, slower
 elif name == 'boat':
     # Tanker hits the docked riverboat in New Orleans (one continuous shot). Tanker drone and its horn, bow wave rush, the dock crowd and
     # suitcase wheels, a riser into the hit (steel crunch, glass, splash), the dining room (dishes rattle, water pouring in, groans as she
@@ -7249,7 +7356,7 @@ def cut_sound(t, i=0):
         fold(t)
 
 
-for i in (range(1, len(B)) if name not in ('flan3d', 'celeste3d', 'tacoma3d', 'citicorp3d', 'vasa3d', 'kraken3d', 'atlas3d') else []):
+for i in (range(1, len(B)) if name not in ('flan3d', 'celeste3d', 'tacoma3d', 'citicorp3d', 'vasa3d', 'kraken3d', 'atlas3d', 'mo3d') else []):
     if name not in ('boat', 'glass', 'fork', 'egg', 'grape', 'fryer3d', 'pyr3d', 'rome3d', 'emu3d', 'peig3d', 'halifax3d', 'whale3d', 'maiden3d'): cut_sound(B[i], i)            # one-shot Shorts have no cuts
     k = 1
     while k * 3.5 < DUR[i] - 0.4:
@@ -7257,7 +7364,7 @@ for i in (range(1, len(B)) if name not in ('flan3d', 'celeste3d', 'tacoma3d', 'c
         k += 1
 
 rt = B[reveal] + DUR[reveal] * 0.6
-if name not in ('flan3d', 'celeste3d', 'tacoma3d', 'citicorp3d', 'vasa3d', 'kraken3d', 'atlas3d'): chime(rt, -19)                                    # brand chime, kept under the voice
-(M.shape if name not in ('flan3d', 'celeste3d', 'tacoma3d', 'citicorp3d', 'vasa3d', 'kraken3d', 'atlas3d') else (lambda *a: None))(rt - 0.4, rt + 0.1, -4, 0.2)              # small dip before the reveal; the bed stays steady otherwise
+if name not in ('flan3d', 'celeste3d', 'tacoma3d', 'citicorp3d', 'vasa3d', 'kraken3d', 'atlas3d', 'mo3d'): chime(rt, -19)                                    # brand chime, kept under the voice
+(M.shape if name not in ('flan3d', 'celeste3d', 'tacoma3d', 'citicorp3d', 'vasa3d', 'kraken3d', 'atlas3d', 'mo3d') else (lambda *a: None))(rt - 0.4, rt + 0.1, -4, 0.2)              # small dip before the reveal; the bed stays steady otherwise
 M.finish(sys.argv[3], sys.argv[4])
 print('ok', name)
