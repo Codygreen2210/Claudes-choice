@@ -21,7 +21,7 @@ s.render.resolution_x = int(1080 * SC); s.render.resolution_y = int(1920 * SC)
 FPS = 30
 TM = json.load(open(os.path.join(HERE, 'times.json'))); TOTAL = TM['total']; VO = TM['voice']
 W1 = (VO[3][1] + VO[4][0]) / 2          # white flash: midnight -> that morning
-TB = 4.45                                # the wings burst ("...split apart")
+TB = (VO[0][1] + VO[1][0]) / 2          # the wings burst, right after "...split apart" (between lines, so the boom doesn't cover the voice)
 DUSK0, DUSK1 = VO[6][0] - 0.3, VO[7][0] + 0.5   # time-lapse back to night
 rnd = random.Random(11)
 
@@ -70,8 +70,54 @@ for i in range(60):   # chaparral on the slopes
     z = gzf(x, y); r = rnd.uniform(2, 4)
     prim('sphere', (x, y, z + r * 0.4), (r, r, r * 0.6), mat=TREE_M[(i + 1) % 3], w=0.1, seg=12)
 
+ROCK_M = [toon('rock%d' % i, c) for i, c in enumerate(('#cfc8df', '#bdb5d3', '#d8cfe4'))]
+for i in range(170):
+    y = rnd.uniform(-1650, -60); x = float(cx_of(y)) + rnd.uniform(-1, 1) * (float(halfw(y)) + 120)
+    r = rnd.uniform(0.8, 3.2)
+    prim('sphere', (x, y, gzf(x, y) + r * 0.25), (r * rnd.uniform(1, 1.6), r, r * 0.6), rot=(0, 0, rnd.uniform(0, 3)), mat=ROCK_M[i % 3], w=0.06, seg=10)
+ROAD_Y = np.arange(-60.0, -1660.0, -8.0)
+def road_x(y): return float(cx_of(y)) + float(halfw(y)) * 0.45 + 6.0
+rv_ = []
+for y in ROAD_Y:
+    for sd in (-1, 1):
+        x = road_x(y) + sd * 3.2; rv_.append((x, float(y), gzf(x, y) + 0.12))
+rf_ = [(2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2) for k in range(len(ROAD_Y) - 1)]
+ROAD = mesh_obj('road', rv_, rf_, toon('road', '#f3e2c8', amb=0.9), outline=False, sm=True)
+POLE_M = toon('pole', '#a98a74'); WIRE_M = toon('wire', '#5c5a8a', amb=1.0)
+POLES = []
+for y in np.arange(-80.0, -1640.0, -48.0):
+    x = road_x(y) + 5.0; z = gzf(x, y)
+    pv = empty('pole', (x, float(y), z))
+    a_ = prim('cyl', (0, 0, 5.0), (0.22, 0.22, 5.0), mat=POLE_M, w=0.04, seg=8); a_.parent = pv
+    b_ = prim('cube', (0, 0, 9.3), (1.6, 0.12, 0.12), mat=POLE_M, w=0.03); b_.parent = pv
+    POLES.append(dict(pv=pv, y=float(y), x=x, z=z, tilt=rnd.uniform(1.0, 1.4) * (1 if rnd.random() < 0.5 else -1)))
+WIRES = []
+for A_, B_ in zip(POLES[:-1], POLES[1:]):
+    for sd in (-1.4, 1.4):
+        tb_ = Tube('wire', 10, WIRE_M, outline=False, nring=5)
+        p0 = V(A_['x'] + sd, A_['y'], A_['z'] + 9.45); p1 = V(B_['x'] + sd, B_['y'], B_['z'] + 9.45)
+        pts_ = [lerp(p0, p1, k / 10) - V(0, 0, 1.2 * math.sin(math.pi * k / 10)) for k in range(11)]
+        tb_.set(pts_, [0.05] * 11)
+        WIRES.append(dict(o=tb_.obj, y=min(A_['y'], B_['y'])))
+COT = empty('cottage')
+COT_X, COT_Y = 42.0, -150.0
+COT_P = [prim('cube', (0, 0, 2.6), (4.2, 3.4, 2.6), mat=toon('cot', '#f5d6b5'), w=0.06),
+         prim('cyl', (0, 0, 6.4), (5.3, 4.3, 1.3), mat=toon('cotroof', '#c98a8a'), w=0.06, top=0.05, seg=4),
+         prim('cube', (2.4, 1.0, 6.6), (0.4, 0.4, 1.5), mat=toon('chim', '#c9a7a0'), w=0.03),
+         prim('cube', (0, -3.9, 0.3), (2.6, 0.6, 0.3), mat=toon('porch', '#e8c49a'), w=0.03)]
+COT_P[1].rotation_euler = (0, 0, math.radians(45))
+COT_W = [prim('cube', (wx, -3.43, 2.9), (0.7, 0.05, 0.7), mat=toon('window', '#ffe7a3', amb=1.0, glow=1.6), w=0.03) for wx in (-2.0, 2.0)]
+for o in COT_P + COT_W: o.parent = COT
+COT_Z = gzf(COT_X, COT_Y)
+
 # ---------------------------------------------------------------- the dam: an arc of concrete blocks
 DAM_M = toon('concrete', '#e3deef'); DAM_TOP = toon('crest', '#f4f1fa')
+LIFT_M = toon('lift', '#cbc3e0'); RAIL_M = toon('rail', '#8f88b8')
+def beam(o, p, q):
+    d = q - p
+    o.location = (p + q) / 2
+    o.rotation_euler = d.to_track_quat('Y', 'Z').to_euler()
+    o.scale = (o.scale[0], d.length / 2, o.scale[2])
 CREST = 62.0
 def yd(x): return 22.0 * (1 - (x / 210.0) ** 2)
 NC = 18; XS = np.linspace(-205, 205, NC + 1)
@@ -90,6 +136,18 @@ for j in range(NC):
         f = [(0, 1, 3, 2), (4, 6, 7, 5), (0, 2, 6, 4), (1, 5, 7, 3), (2, 3, 7, 6), (0, 4, 5, 1)]
         piv = empty('blk', (xc, 0, 0))
         o = mesh_obj('blk', vs, f, DAM_M if zhi < CREST else DAM_TOP, w=0.25); o.parent = piv
+        lines_ = []
+        for zl in np.arange(zlo + 3.2, zhi - 1.0, 4.6):
+            pv_ = []
+            for x in (xa + 0.05, xb - 0.05):
+                up = yd(x); dn = up - 5.0 - 0.3 * (CREST - zl)
+                pv_ += [(x - xc, dn - 0.12, zl - 0.22), (x - xc, dn - 0.12, zl + 0.22)]
+            lo = mesh_obj('lift', pv_, [(0, 1, 3, 2)], LIFT_M, outline=False); lo.parent = piv; lines_.append(lo)
+        if zhi >= CREST:
+            for x in np.arange(xa + 1.0, xb, 3.8):
+                pst = prim('cube', (x - xc, yd(x) - 4.7, CREST + 0.6), (0.12, 0.12, 0.6), mat=RAIL_M, w=0.03); pst.parent = piv
+            r0 = V(xa - xc, yd(xa) - 4.7, CREST + 1.15); r1 = V(xb - xc, yd(xb) - 4.7, CREST + 1.15)
+            rl = prim('cube', (0, 0, 0), (0.1, 1, 0.08), mat=RAIL_M, w=0.03); beam(rl, r0, r1); rl.scale = (0.1, rl.scale[1], 0.08); rl.parent = piv
         brk = abs(xc) > 30
         BLOCKS.append(dict(piv=piv, o=o, x=xc, zlo=zlo, zhi=zhi, brk=brk, d=rnd.uniform(90, 330), tum=rnd.uniform(-1.3, 1.3),
                            spin=rnd.uniform(-0.6, 0.6), delay=abs(abs(xc) - 30) / 400.0 + (0.15 if zhi < CREST else 0.0)))
@@ -216,6 +274,35 @@ def wave_span(yF, top):
     ok = xs[g < top - 2.0]
     if len(ok) < 2: return None
     return float(ok.min()), float(ok.max())
+DEB = []
+for i in range(34):
+    if i % 3 == 0:
+        o = prim('cyl', (0, 0, 0), (0.5, 0.5, 4.5), rot=(0, 0, 0), mat=TRUNK, w=0.04, seg=8)
+    else:
+        o = prim('cube', (0, 0, 0), (0.25, 2.6, 0.12), mat=toon('plank', '#e8c49a'), w=0.03)
+    DEB.append(dict(o=o, fx=rnd.uniform(0.05, 0.95), lag=rnd.uniform(6, 60), ph=rnd.uniform(0, 6)))
+FOAMP = [prim('sphere', (0, 0, -99), (1, 1, 1), mat=FOAM, outline=False, seg=10) for _ in range(46)]
+FOAMP_K = [(rnd.uniform(0.05, 0.95), rnd.uniform(4, 140), rnd.uniform(2, 6)) for _ in range(46)]
+def set_debris(t, on):
+    if not on or t < TB + 0.6:
+        for d in DEB: d['o'].hide_render = True
+        for d in FOAMP: d.location = (0, 0, -99)
+        return
+    D = front_d(t); yF = -D
+    for d in DEB:
+        y = yF + d['lag'] * (1 + 0.3 * math.sin(d['ph']))
+        top = float(surface_z(y, t))
+        sp = wave_span(y, top)
+        if sp is None or y > -10: d['o'].hide_render = True; continue
+        d['o'].hide_render = False
+        x = sp[0] + (sp[1] - sp[0]) * d['fx']
+        d['o'].location = (x, y, top + 0.2)
+        d['o'].rotation_euler = (1.57 + 0.4 * math.sin(2 * t + d['ph']), 0.3 * math.sin(1.3 * t + d['ph']), d['ph'] + 0.6 * t)
+    for d, (fx_, lag, r) in zip(FOAMP, FOAMP_K):
+        y = yF + lag
+        top = float(surface_z(y, t)); sp = wave_span(y, top)
+        if sp is None or y > -10: d.location = (0, 0, -99); continue
+        d.location = (sp[0] + (sp[1] - sp[0]) * fx_, y, top + 0.15); d.scale = (r, r * 1.8, 0.12)
 def set_wave(t, on):
     if not on or t < TB + 0.25:
         WAVE.hide_render = True
@@ -269,6 +356,11 @@ for i, (hx, hy) in enumerate(((-62, -1005), (-34, -1018), (0, -1000), (-77, -104
     parts = [prim('cube', (0, 0, 3.0), (5.0, 4.0, 3.0), mat=col, w=0.08),
              prim('cyl', (0, 0, 7.4), (6.2, 4.8, 1.4), rot=(0, 0, 0), mat=toon('homeroof', '#9d7fc9'), w=0.08, top=0.05, seg=4)]
     parts[1].rotation_euler = (0, 0, math.radians(45))
+    parts.append(prim('cube', (2.6, 1.2, 8.0), (0.45, 0.45, 1.6), mat=toon('chim', '#c9a7a0'), w=0.03))
+    parts.append(prim('cube', (0, -4.7, 0.25), (3.2, 0.7, 0.25), mat=toon('porch', '#e8c49a'), w=0.03))
+    for fx_ in np.arange(-6.0, 6.1, 1.0):
+        parts.append(prim('cube', (fx_, -7.6, 0.55), (0.07, 0.07, 0.55), mat=toon('fence', '#fbf3ea'), w=0.015))
+    parts.append(prim('cube', (0, -7.6, 0.75), (6.0, 0.05, 0.06), mat=toon('fence', '#fbf3ea'), w=0.015))
     wins = []
     for wx in (-2.6, 2.6):
         for wy in (-4.03, 4.03):
@@ -276,6 +368,18 @@ for i, (hx, hy) in enumerate(((-62, -1005), (-34, -1018), (0, -1000), (-77, -104
     dwins = [prim('cube', (wx, wy, 3.4), (0.9, 0.05, 0.9), mat=DARKW, w=0.03) for wx in (-2.6, 2.6) for wy in (-4.03, 4.03)]
     for o in parts + wins + dwins: o.parent = root
     HOMES.append(dict(root=root, x=hx, y=hy, z=gzf(hx, hy), wins=wins, dwins=dwins, yaw=rnd.uniform(-0.3, 0.3), ph=rnd.uniform(0, 6)))
+ORCH = []
+for gx_ in np.arange(-150.0, 90.0, 9.0):
+    for gy_ in np.arange(-940.0, -1130.0, -9.0):
+        if any(abs(gx_ - hx) < 11 and abs(gy_ - hy) < 13 for hx, hy in ((-62, -1005), (-34, -1018), (0, -1000), (-77, -1040), (-17, -1052), (16, -1036), (-47, -1070), (44, -1090))): continue
+        if abs(gx_ - float(cx_of(gy_))) > float(halfw(gy_)) + 30: continue
+        z = gzf(gx_, gy_)
+        a_ = prim('cyl', (gx_, gy_, z + 0.7), (0.18, 0.18, 0.7), mat=TRUNK, w=0.02, seg=6)
+        b_ = prim('sphere', (gx_, gy_, z + 2.2), (1.7, 1.7, 1.4), mat=toon('citrus', '#9fd9a8'), w=0.05, seg=10)
+        ORCH.append(dict(o=(a_, b_), y=gy_, top=z + 3.6))
+BARN = [prim('cube', (44, -1090, gzf(44, -1090) + 4.0), (6.0, 8.0, 4.0), mat=toon('barn', '#e89a9a'), w=0.08),
+        prim('cyl', (44, -1090, gzf(44, -1090) + 9.6), (7.2, 9.2, 1.8), mat=toon('barnroof', '#9d7fc9'), w=0.08, top=0.05, seg=4)]
+BARN[1].rotation_euler = (0, 0, math.radians(45))
 LIGHTS = []
 for i in range(90):
     y = rnd.uniform(-980, -250) if i < 60 else rnd.uniform(-4300, -1100)
@@ -291,7 +395,7 @@ STARS = []
 for i in range(160):
     a = rnd.uniform(-2.4, 0.9); e = rnd.uniform(0.12, 1.2)
     d = 3000
-    STARS.append(prim('sphere', (d * math.cos(e) * math.sin(a), -d * math.cos(e) * math.cos(a) + 400, 60 + d * math.sin(e)), (4, 4, 4), mat=STAR, outline=False, seg=6))
+    STARS.append(prim('sphere', (d * math.cos(e) * math.sin(a), -d * math.cos(e) * math.cos(a) + 400, 60 + d * math.sin(e)), (6, 6, 6), mat=STAR, outline=False, seg=6))
 for o in STARS + [MOON]: o.visible_shadow = False
 
 # ---------------------------------------------------------------- people (that morning)
@@ -349,7 +453,24 @@ KEEPER = Person('keeper', toon('keepercoat', '#9fb8e8'), '#6f6a9a')
 BUILDER = Person('builder', toon('suit', '#5e587e'), '#4b4466', mustache=True, brim=True)
 LEAK_P = P(-97.0, -16.0, 0.3)
 KEEP_P = P(-100.8, -18.0)
-BLD_FROM = P(-110.0, -27.0); BLD_TO = P(-102.6, -21.4)
+BLD_FROM = P(-111.2, -28.6); BLD_TO = P(-102.6, -21.4)
+CAR = empty('car')
+CARB = toon('carbody', '#3f3b5e'); CARW = toon('carwheel', '#2b2440')
+for o in [prim('cube', (0, 0, 0.75), (0.85, 1.9, 0.35), mat=CARB, w=0.03), prim('cube', (0, 0.35, 1.4), (0.8, 0.95, 0.4), mat=CARB, w=0.03),
+          prim('cube', (0, 0.35, 1.82), (0.86, 1.05, 0.05), mat=CARB, w=0.02), prim('cube', (0, -1.25, 1.0), (0.7, 0.6, 0.2), mat=CARB, w=0.02),
+          prim('cube', (0, 0.35, 1.45), (0.82, 0.6, 0.22), mat=toon('carglass', '#bfe3f5', amb=0.95), w=0.015)] + \
+         [prim('cyl', (sx * 0.9, wy, 0.42), (0.42, 0.42, 0.1), rot=(0, math.radians(90), 0), mat=CARW, w=0.02, seg=16) for sx in (-1, 1) for wy in (-1.25, 1.25)] + \
+         [prim('sphere', (sx * 0.5, -1.92, 1.0), (0.14, 0.06, 0.14), mat=toon('lamp', '#fff1c2', amb=1.0), w=0.01, seg=10) for sx in (-1, 1)]:
+    o.parent = CAR
+CAR_P = P(-113.0, -31.0)
+CAR.location = CAR_P
+_dx = gzf(-112.0, -31.0) - gzf(-114.0, -31.0); _dy = gzf(-113.0, -30.0) - gzf(-113.0, -32.0)
+CAR.rotation_euler = (math.atan2(_dy, 2.0), -math.atan2(_dx, 2.0), math.radians(38))
+for B_ in (KEEPER, BUILDER):
+    B_.objs.append(prim('cube', (0, -0.165, 0.02), (0.2, 0.02, 0.035), mat=toon('belt', '#4b4466'), w=0.006)); B_.objs[-1].parent = B_.torso
+TIE = prim('cube', (0, -0.172, 0.32), (0.035, 0.015, 0.17), mat=toon('tie', '#e86f7a'), w=0.006); TIE.parent = BUILDER.torso; BUILDER.objs.append(TIE)
+COLLAR = prim('cube', (0, -0.15, 0.6), (0.09, 0.03, 0.05), mat=toon('collar', '#fbf3ea'), w=0.006); COLLAR.parent = BUILDER.torso; BUILDER.objs.append(COLLAR)
+BADGE = prim('sphere', (0.1, -0.17, 0.42), (0.04, 0.015, 0.04), mat=toon('badge', '#f4d36b', amb=1.0), w=0.005, seg=8); BADGE.parent = KEEPER.torso; KEEPER.objs.append(BADGE)
 MUD = toon('mud', '#b07a52', amb=0.9)
 LEAKS = [prim('sphere', (0, 0, -99), (1, 1, 1), mat=MUD, w=0.03, seg=10) for _ in range(48)]
 for d in LEAKS: d.visible_shadow = False
@@ -439,7 +560,7 @@ def frame(f):
     flood_on = night1 and t > TB + 0.1
     FLOOD.hide_render = not flood_on
     if flood_on: set_flood(t)
-    set_wave(t, flood_on)
+    set_wave(t, flood_on); set_debris(t, flood_on)
     yF = -front_d(t) if flood_on else 1e9
     # powerhouse crushed as the wave reaches it
     hk = ss(-PH_Y - 10, -PH_Y + 60, front_d(t)) if night1 else 0.0
@@ -460,14 +581,23 @@ def frame(f):
         lit = night_f(t) > 0.5 and not wet
         for o in H['wins']: o.hide_render = not lit
         for o in H['dwins']: o.hide_render = lit
-    for T_ in TREES:
+    for T_ in TREES + ORCH:
         sub = flood_on and yF < T_['y'] and float(surface_z(T_['y'], t)) > T_['top'] - 1.0
-        for o in T_['o']: o.hide_render = sub
+        for o in T_['o']: o.hide_render = bool(sub)
+    cd_ = front_d(t) if flood_on else 0.0
+    ck = ss(-COT_Y - 5, -COT_Y + 50, cd_) if night1 else 0.0
+    COT.location = (COT_X - 10 * ck, COT_Y - 70 * ck, COT_Z + 9 * ck); COT.rotation_euler = (0.5 * ck, -0.4 * ck, 0.9 * ck)
+    for o in COT_W: o.hide_render = night_f(t) < 0.5 or ck > 0.05
+    for Pl in POLES:
+        pk = ss(-Pl['y'] - 3, -Pl['y'] + 20, cd_) if night1 else 0.0
+        Pl['pv'].rotation_euler = (-1.3 * pk, 0.3 * Pl['tilt'] * pk, 0)
+    for Wr in WIRES: Wr['o'].hide_render = bool(night1 and flood_on and yF < Wr['y'] + 40)
     for L in LIGHTS:
         L['o'].hide_render = night_f(t) < 0.5 or (night1 and yF < L['y'])
     # that morning
     show = not night1 and t < DUSK1 + 0.2
     KEEPER.hide(not show); BUILDER.hide(not show)
+    for o in CAR.children: o.hide_render = night1
     for d in LEAKS: d.hide_render = night1 or night_f(t) > 0.6
     RUN_T.obj.hide_render = night1; PUDDLE.hide_render = night1
     if show:
@@ -508,6 +638,9 @@ def check(f):
             if abs(r.z - gzf(r.x, r.y)) > 0.12: m.append('%s off ground %.2f' % (Pp.root.name, r.z - gzf(r.x, r.y)))
         if (KEEPER.root.location - BUILDER.root.location).length < 1.6: m.append('keeper/builder overlap')
         if (V(KEEPER.root.location.x, KEEPER.root.location.y, 0) - V(LEAK_P.x, LEAK_P.y, 0)).length < 2.0: m.append('keeper in the leak')
+        for Pp in (KEEPER, BUILDER):
+            q = Pp.root.location
+            if (V(q.x, q.y, 0) - V(CAR_P.x, CAR_P.y, 0)).length < 2.6: m.append('%s into the car' % Pp.root.name)
     for i, a in enumerate(HOMES):
         for b in HOMES[i + 1:]:
             if (a['root'].location - b['root'].location).length < 11: m.append('homes overlap')

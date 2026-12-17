@@ -7161,7 +7161,7 @@ elif name == 'dam3d':
         (M.mu if mus else M.fx_)(x * e_, t0, db, pan)
     TMJ = json.load(open(sys.argv[2])); VO_ = TMJ['voice']; B = TMJ['starts']
     END = VO_[-1][1] + 1.2
-    W1 = (VO_[3][1] + VO_[4][0]) / 2; TBK = 4.45
+    W1 = (VO_[3][1] + VO_[4][0]) / 2; TBK = (VO_[0][1] + VO_[1][0]) / 2
     def _ss(a, b, x):
         u = min(1, max(0, (x - a) / (b - a))); return u * u * u * (u * (6 * u - 15) + 10)
     _t = TBK; _D = 12.0; HIT = {}
@@ -7176,15 +7176,19 @@ elif name == 'dam3d':
     TICK = 'CLOCKTick_Crooked Antique Clock_344 Audio_Antique Clocks'
     DEEPHIT = 'DSGNTonl_Deep Metallic Hits, Epic, Sub, Bass'; BOOMH = 'DSGNBoom_Cinematic Hit 2'; WIND = 'WINDDsgn_Wind, Rush, Whoosh, Long x5 01'
     DING = 'UIMisc_Kalimba 3 Up'; POP = 'Interface Pop High Short'
-    M.music_drop = 3.0; M.lufs = -14.0; M.fx_under = 8.0; M.air = 0.0; M._cta_done = True
-    M.hype_score(bpm=100, key=50, db=-24, anchor=0.0, plan=((0.0, TBK, 'light'), (TBK, VO_[3][0], 'build'), (VO_[3][0], W1 + 0.2, 'stop'),
-                                                          (W1 + 0.2, VO_[6][0], 'light'), (VO_[6][0], VO_[7][0], 'stop'), (VO_[7][0], END + 1, 'build')))
+    M.music_drop = float(os.environ.get('DAM_MD', '20')); M.lufs = -16.0; M.fx_under = float(os.environ.get('DAM_FU', '20')); M.air = 0.0; M._cta_done = True   # voice on top (Cody, Dec 17)
+    FXD = float(os.environ.get('DAM_FXD', '-7'))                       # every effect sits this much lower than first written
+    _at0, _bed0 = at, bed
+    def at(n, t, db, **k): return _at0(n, t, db + FXD, **k)
+    def bed(n, t0, t1, db, **k): return _bed0(n, t0, t1, db + FXD, **k)
+    M.hype_score(bpm=100, key=50, db=-30, anchor=0.0, plan=((0.0, TBK, 'light'), (TBK, VO_[3][0], 'build'), (VO_[3][0], W1 + 0.2, 'stop'),
+                                                          (W1 + 0.2, VO_[6][0], 'light'), (VO_[6][0], VO_[7][0], 'light'), (VO_[7][0], END + 1, 'build')))
     # ---- cracks and jets (frame one), then the burst
-    for k, tc in enumerate((0.15, 0.9, 1.6, 2.2, 2.75, 3.2, 3.6, 3.95, 4.2)):
-        at(CRACK if k % 2 == 0 else CRACK2, tc, -17 + min(4, k * 0.5), dur=0.7, rate=0.85 + 0.03 * k, pan=(-0.4 if k % 2 else 0.4))
+    for k, tc in enumerate((0.15, 0.9, 1.6, 2.2, 2.75, 3.2, 3.6, 3.95)):
+        at(CRACK if k % 2 == 0 else CRACK2, tc, -20 + min(3, k * 0.4), dur=0.7, rate=0.85 + 0.03 * k, pan=(-0.4 if k % 2 else 0.4))
     bed(HISS, 0.6, TBK, -25, lp=7000, fade=0.3)
     at(STRESS, 1.0, -22, dur=3.2, off=5.0, rate=0.8)
-    at(BOOMH, TBK, -13, dur=1.8); at(DEEPHIT, TBK, -14, dur=2.5); at(CRACK, TBK - 0.05, -14, dur=0.8, rate=0.7)
+    at(BOOMH, TBK, -17, dur=1.8); at(DEEPHIT, TBK, -19, dur=2.5); at(CRACK, TBK - 0.05, -18, dur=0.8, rate=0.7)
     # ---- the wave: roar only while it's on screen
     bed(ROAR, TBK + 0.1, W1 - 0.2, -17, swell=[1.0, 1.0, 0.9, 0.8, 0.7], fade=0.3)
     for k, tc in enumerate((5.4, 6.3, 7.4)): at(ROCK, tc, -18 - k, dur=1.0, rate=0.7, pan=(-0.3, 0.4, -0.1)[k])
@@ -7198,11 +7202,13 @@ elif name == 'dam3d':
     for k in range(5): at(TICK, VO_[5][0] + 1.7 + 0.32 * k, -23, dur=0.3)
     at(DING, VO_[5][1] - 0.45, -21, dur=1.2)
     # ---- twelve hours later: time-lapse whoosh, a low hit on 'gone', the cracks start again
-    at(WIND, VO_[6][0] - 0.2, -18, dur=1.6, off=3.0); at(DEEPHIT, VO_[6][1] - 0.25, -15, dur=2.2)
-    for k, tc in enumerate(np.arange(VO_[7][0] + 1.4, END, 0.55)): at(CRACK2 if k % 2 else CRACK, tc, -21 + k, dur=0.6, rate=0.9, pan=(-0.3 if k % 2 else 0.3))
-    M.shape(0.0, TBK + 1.5, 2.5, 0.3)                                       # the burst hits hard
-    M.shape(VO_[3][0] + 0.6, W1 - 0.1, -9.0, 0.4)                           # 'many of them asleep in their beds'
-    M.shape(W1 + 0.2, VO_[6][0], -5.0, 0.5)                                 # the quiet morning
+    at(WIND, VO_[6][0] - 0.2, -20, dur=1.6, off=3.0); at(DEEPHIT, VO_[6][1] + 0.05, -18, dur=2.0)
+    for k, tc in enumerate(np.arange(VO_[7][0] + 1.4, END, 0.55)): at(CRACK2 if k % 2 else CRACK, tc, -24 + 0.5 * k, dur=0.6, rate=0.9, pan=(-0.3 if k % 2 else 0.3))
+    # the voice stays on top; the big moments open up only in the pauses between lines
+    for g0, g1 in ((VO_[0][1], VO_[1][0]), (VO_[3][1], VO_[4][0]), (VO_[6][1], VO_[7][0]), (VO_[7][1], END)):
+        M.shape(g0 + 0.03, g1 - 0.03, 11.0, 0.12)
+    M.shape(VO_[3][0] + 0.6, W1 - 0.1, -12.0, 0.4)                           # 'many of them asleep in their beds'
+    M.shape(W1 + 0.2, VO_[6][0], -8.0, 0.5)                                 # the quiet morning
 elif name == 'boat':
     # Tanker hits the docked riverboat in New Orleans (one continuous shot). Tanker drone and its horn, bow wave rush, the dock crowd and
     # suitcase wheels, a riser into the hit (steel crunch, glass, splash), the dining room (dishes rattle, water pouring in, groans as she
