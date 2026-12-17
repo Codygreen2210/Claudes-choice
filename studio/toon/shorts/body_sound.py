@@ -7119,10 +7119,10 @@ elif name == 'mo3d':
     at(STRESS, VO_[7][0] + 0.1, -19, dur=3.0, off=3.0, rate=0.8); at(CREAK, VO_[7][0] + 0.4, -23, dur=1.6, rate=0.7)
     at(DEEPHIT, END - 0.6, -18, dur=1.4)
     M.shape(VO_[2][1] - 0.2, 13.8, -3.0, 0.5)                                 # the roar settles before the cold
-    M.shape(VO_[4][0] + 1.5, W1 - 0.1, -10.0, 0.4)                             # 'twenty one people died': a hush
-    M.shape(W1 + 0.2, VO_[6][0], -7.0, 0.5)                                    # 1918 is calm
-    M.shape(0.0, 4.0, 2.0, 0.3)                                                # the wave hits hard
-    M.shape(VO_[3][0], VO_[4][0] + 1.5, -4.0, 0.5)                             # the cold: thinner, slower
+    M.shape(VO_[4][0] + 1.5, W1 - 0.1, -13.0, 0.4)                             # 'twenty one people died': a hush
+    M.shape(W1 + 0.2, VO_[6][0], -9.0, 0.5)                                    # 1918 is calm
+    M.shape(0.0, 5.0, 3.5, 0.3)                                                # the wave hits hard
+    M.shape(VO_[3][0], VO_[4][0] + 1.5, -6.0, 0.5)                             # the cold: thinner, slower
 elif name == 'boat':
     # Tanker hits the docked riverboat in New Orleans (one continuous shot). Tanker drone and its horn, bow wave rush, the dock crowd and
     # suitcase wheels, a riser into the hit (steel crunch, glass, splash), the dining room (dishes rattle, water pouring in, groans as she
