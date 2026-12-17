@@ -122,8 +122,8 @@ JET_M = toon('jet', '#e9f6ff', amb=1.0)
 JETS = [prim('sphere', (0, 0, -99), (1, 1, 1), mat=JET_M, w=0.04, seg=10) for _ in range(70)]
 for d in JETS: d.visible_shadow = False
 def crack_amt(t, night1):
-    if night1: return 0.2 + 0.8 * ss(0.0, TB - 0.2, t)
-    return 0.2 * ss(DUSK1 + 0.4, TOTAL, t)
+    if night1: return 0.45 + 0.55 * ss(0.0, TB - 0.2, t)
+    return 0.45 * ss(DUSK1 + 0.4, TOTAL, t)
 def set_cracks(t, night1, day):
     c = crack_amt(t, night1)
     broken = night1 and t > TB
