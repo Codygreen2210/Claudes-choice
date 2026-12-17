@@ -1,0 +1,123 @@
+{
+ "hook": "CALIFORNIA, 1928",
+ "hookEnd": false,
+ "layout": {
+  "hookY": 330,
+  "hookSize": 62,
+  "labelY": 410,
+  "labelScale": 0.9,
+  "subY": 880
+ },
+ "labels": [
+  [
+   0,
+   0.0,
+   0.5,
+   "11:57 PM"
+  ],
+  [
+   0,
+   0.5,
+   1.0,
+   "20 STORIES TALL"
+  ],
+  [
+   1,
+   0.0,
+   0.5,
+   "12 BILLION GALLONS"
+  ],
+  [
+   1,
+   0.5,
+   1.0,
+   "100+ FT WAVE"
+  ],
+  [
+   2,
+   0.2,
+   1.0,
+   "54 MILES"
+  ],
+  [
+   3,
+   0.0,
+   1.0,
+   "400+ DEAD",
+   "red"
+  ],
+  [
+   4,
+   0.0,
+   0.4,
+   "SAME MORNING"
+  ],
+  [
+   4,
+   0.4,
+   1.0,
+   "MUDDY LEAK",
+   "red"
+  ],
+  [
+   5,
+   0.25,
+   0.62,
+   "2 HOURS"
+  ],
+  [
+   5,
+   0.62,
+   1.0,
+   "\"IT'S SAFE\"",
+   "red"
+  ],
+  [
+   6,
+   0.0,
+   1.0,
+   "12 HOURS LATER",
+   "red"
+  ],
+  [
+   7,
+   0.0,
+   1.0,
+   "FOLLOW",
+   "red"
+  ]
+ ],
+ "cap": {
+  "size": 66,
+  "y": 1190,
+  "stroke": 9,
+  "case": "asis",
+  "x": 540,
+  "maxW": 900,
+  "hot": [
+   "midnight",
+   "1928,",
+   "dam",
+   "20",
+   "split",
+   "12",
+   "billion",
+   "100",
+   "flattened",
+   "54",
+   "ocean.",
+   "400",
+   "died,",
+   "asleep",
+   "worst",
+   "morning,",
+   "muddy",
+   "leaking",
+   "2",
+   "safe.",
+   "gone.",
+   "never"
+  ]
+ },
+ "subButton": false
+}
