@@ -1,0 +1,10 @@
+cores 4
+frame 940
+frame 941
+frame 942
+frame 943
+frame 944
+frame 945
+frame 946
+rendered 7 frames
+chunk 940-947 in 300 s
