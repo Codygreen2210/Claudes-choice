@@ -7164,10 +7164,10 @@ elif name == 'dam3d':
     W1 = (VO_[3][1] + VO_[4][0]) / 2; TBK = (VO_[0][1] + VO_[1][0]) / 2
     def _ss(a, b, x):
         u = min(1, max(0, (x - a) / (b - a))); return u * u * u * (u * (6 * u - 15) + 10)
-    _t = TBK; _D = 12.0; HIT = {}
+    _t = TBK + 0.7; _D = 6.0; HIT = {}
     while _t < 20:
-        _D += (16 + (205 - 16) * _ss(9.7, 10.5, _t) - (205 - 30) * _ss(13.6, 14.8, _t)) * 0.01; _t += 0.01
-        for key, dd in (('ph', 520), ('h0', 1000), ('h1', 1018), ('h2', 1040), ('h3', 1065)):
+        _D += (30 + (200 - 30) * _ss(9.7, 10.5, _t) - (200 - 25) * _ss(13.6, 14.8, _t)) * 0.01; _t += 0.01
+        for key, dd in (('cot', 106), ('ph', 520), ('h0', 1000), ('h1', 1018), ('h2', 1036), ('h3', 1052)):
             if key not in HIT and _D >= dd: HIT[key] = _t
     CRACK = 'Bluezone_BC0278_ice_crack_break_078'; CRACK2 = 'ice, crack, ice block snapping-001'; HISS = 'props water spray mono 8040'
     STRESS = 'MINE SHAFT Wood Metal Stress Very Long 06'; ROAR = 'WATRFall_Waterfall Roaring Rumble_03'
@@ -7191,7 +7191,8 @@ elif name == 'dam3d':
     at(BOOMH, TBK, -17, dur=1.8); at(DEEPHIT, TBK, -19, dur=2.5); at(CRACK, TBK - 0.05, -18, dur=0.8, rate=0.7)
     # ---- the wave: roar only while it's on screen
     bed(ROAR, TBK + 0.1, W1 - 0.2, -17, swell=[1.0, 1.0, 0.9, 0.8, 0.7], fade=0.3)
-    for k, tc in enumerate((5.4, 6.3, 7.4)): at(ROCK, tc, -18 - k, dur=1.0, rate=0.7, pan=(-0.3, 0.4, -0.1)[k])
+    for k, tc in enumerate((TBK + 0.5, TBK + 0.75, TBK + 1.1)): at(ROCK, tc, -18 - k, dur=1.0, rate=0.7, pan=(-0.3, 0.4, -0.1)[k])
+    at(WOODBRK, HIT.get('cot', 8.6), -16, dur=1.2, pan=-0.2)
     at(COLLAPSE, HIT['ph'], -17, dur=2.0); at(DEEPHIT, HIT['ph'] + 0.05, -20, dur=1.6)
     for k, key in enumerate(('h0', 'h1', 'h2', 'h3')): at(WOODBRK, HIT[key], -17 - k, dur=1.0, rate=0.9 + 0.05 * k, pan=(-0.3, 0.2, -0.1, 0.4)[k])
     at(DEEPHIT, VO_[3][0] + 0.9, -18, dur=2.2)

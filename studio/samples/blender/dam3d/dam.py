@@ -8,6 +8,7 @@ import sys, os, json
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.join(HERE, '..', 'pastel_toon'))
 from toonlib import *
+from mathutils import Matrix
 import kit
 import random
 import numpy as np
@@ -100,7 +101,7 @@ for A_, B_ in zip(POLES[:-1], POLES[1:]):
         tb_.set(pts_, [0.05] * 11)
         WIRES.append(dict(o=tb_.obj, y=min(A_['y'], B_['y'])))
 COT = empty('cottage')
-COT_X, COT_Y = 42.0, -150.0
+COT_X, COT_Y = -14.0, -112.0
 COT_P = [prim('cube', (0, 0, 2.6), (4.2, 3.4, 2.6), mat=toon('cot', '#f5d6b5'), w=0.06),
          prim('cyl', (0, 0, 6.4), (5.3, 4.3, 1.3), mat=toon('cotroof', '#c98a8a'), w=0.06, top=0.05, seg=4),
          prim('cube', (2.4, 1.0, 6.6), (0.4, 0.4, 1.5), mat=toon('chim', '#c9a7a0'), w=0.03),
@@ -149,19 +150,37 @@ for j in range(NC):
             r0 = V(xa - xc, yd(xa) - 4.7, CREST + 1.15); r1 = V(xb - xc, yd(xb) - 4.7, CREST + 1.15)
             rl = prim('cube', (0, 0, 0), (0.1, 1, 0.08), mat=RAIL_M, w=0.03); beam(rl, r0, r1); rl.scale = (0.1, rl.scale[1], 0.08); rl.parent = piv
         brk = abs(xc) > 30
-        BLOCKS.append(dict(piv=piv, o=o, x=xc, zlo=zlo, zhi=zhi, brk=brk, d=rnd.uniform(90, 330), tum=rnd.uniform(-1.3, 1.3),
-                           spin=rnd.uniform(-0.6, 0.6), delay=abs(abs(xc) - 30) / 400.0 + (0.15 if zhi < CREST else 0.0)))
+        dl = (abs(xc + 34.2) / 70.0) if xc < 0 else (0.35 + (xc - 34.2) / 70.0)
+        toe = V(xc, yd(xc) - 5.0 - 0.3 * (CREST - zlo), zlo)
+        BLOCKS.append(dict(piv=piv, o=o, x=xc, zlo=zlo, zhi=zhi, brk=brk, d=rnd.uniform(140, 330), tum=rnd.uniform(-0.9, 0.9),
+                           spin=rnd.uniform(-0.5, 0.5), delay=dl + (0.12 if zhi < CREST else 0.0), toe=toe, ymid=yd(xc) - 12.0,
+                           h=zhi - zlo))
 def block_pose(B, t, night1):
+    """Shoved out by the water behind it: tips forward on its toe, then rides the flood down the canyon and settles."""
     if not night1 or not B['brk'] or t < TB + B['delay']:
         jig = 0.0
         if night1 and B['brk'] and t > TB - 1.2: jig = 0.15 * math.sin(40 * t + B['x']) * ss(TB - 1.2, TB, t)
         return V(B['x'] + jig, 0, 0), (0, 0, 0)
-    u = ss(TB + B['delay'], TB + B['delay'] + 4.5, t)
-    x = B['x'] * (1 - 0.25 * u); y = -B['d'] * u
-    zc = (B['zlo'] + B['zhi']) / 2
-    gnd = gzf(x, y - 15)
-    dz = (gnd - B['zlo']) * u
-    return V(x, y, dz), (B['tum'] * u, B['spin'] * u, 0.4 * B['spin'] * u)
+    ts = TB + B['delay']
+    th = math.radians(55) * ss(ts, ts + 0.8, t)
+    Rm = Matrix.Rotation(th, 3, 'X')                 # +x rotation tips the top toward -y (downstream)
+    toe_l = B['toe'] - V(B['x'], 0, 0)
+    off = toe_l - Rm @ toe_l
+    if t <= ts + 0.8:
+        return V(B['x'], 0, 0) + off, (th, 0, 0)
+    # riding: carried just behind the front until it has gone its distance, then it settles on the bed
+    D0 = front_d(ts + 0.8)
+    run = min(B['d'], 0.8 * (front_d(t) - D0))
+    yc = B['ymid'] - run
+    settle = ss(B['d'] * 0.85, B['d'], run)
+    zc_now = B['zlo'] + 0.5 * B['h'] * math.cos(th)
+    float_z = float(surface_z(yc, t)) - 0.35 * B['h']
+    bed_z = gzf(B['x'], yc) + 0.3 * B['h']
+    zc = float_z * (1 - settle) + bed_z * settle
+    zc = max(zc, gzf(B['x'], yc) + 0.25 * B['h'])
+    k = min(1.0, run / 60.0)
+    rot = (th + B['tum'] * k, B['spin'] * k, 0.3 * B['spin'] * k)
+    return V(B['x'] * (1 - 0.15 * k), -run, zc - zc_now) + off, rot
 
 # cracks and jets on the face of the wings before they go
 CRACK_M = toon('crack', '#4b4570', amb=1.0)
@@ -169,7 +188,7 @@ CRACKS = []
 for sx in (-1, 1):
     for k in range(3):
         pts = []
-        x = sx * rnd.uniform(20, 26); z = rnd.uniform(4, 10) + 15 * k
+        x = sx * rnd.uniform(21, 24) if sx < 0 else rnd.uniform(22, 25); z = rnd.uniform(4, 10) + 15 * k
         for i in range(24):
             pts.append((x, z)); x += sx * rnd.uniform(0.8, 3.6); z += rnd.uniform(-0.6, 2.6)
         CRACKS.append(dict(tube=Tube('crack', 23, CRACK_M, outline=False, nring=6), pts=pts, k=k))
@@ -207,6 +226,13 @@ def set_cracks(t, night1, day):
         d.scale = (r, r * 1.6, r)
 
 # ---------------------------------------------------------------- reservoir and flood
+GUSH = []
+for B in [B_ for B_ in BLOCKS if B_['brk'] and B_['zhi'] >= CREST]:
+    xs_ = [B['x'] - 10.8, B['x'] + 10.8]; n_ = 14
+    vs = [(0.0, 0.0, 0.0)] * (2 * (n_ + 1))
+    fs = [(2 * k, 2 * k + 1, 2 * k + 3, 2 * k + 2) for k in range(n_)]
+    o = mesh_obj('gush', vs, fs, None, w=0.2, sm=True)
+    GUSH.append(dict(o=o, B=B, xs=xs_, n=n_, co=np.zeros(2 * (n_ + 1) * 3, dtype=np.float32)))
 WATER = kit.toon('water', '#73b8de', amb=0.85)
 _wn = WATER.node_tree.nodes; _wl = WATER.node_tree.links
 _wout = [n for n in _wn if n.type == 'OUTPUT_MATERIAL'][0]; _wlast = _wout.inputs[0].links[0].from_node
@@ -214,6 +240,28 @@ _g = _wn.new('ShaderNodeBsdfToon'); _g.component = 'GLOSSY'; _g.inputs['Size'].d
 _g.inputs['Color'].default_value = (0.35, 0.45, 0.55, 1)
 _a = _wn.new('ShaderNodeAddShader'); _wl.new(_wlast.outputs[0], _a.inputs[0]); _wl.new(_g.outputs[0], _a.inputs[1]); _wl.new(_a.outputs[0], _wout.inputs[0])
 FOAM = toon('foam', '#ffffff', amb=0.95)
+for G in GUSH: G['o'].data.materials.clear(); G['o'].data.materials.append(WATER)
+def set_gush(t, night1):
+    WL = res_level(t, night1)
+    for G in GUSH:
+        B = G['B']; ts = TB + B['delay']
+        on = night1 and t > ts + 0.1 and WL > 8
+        G['o'].hide_render = not on
+        if not on: continue
+        grow = ss(ts + 0.1, ts + 0.9, t)
+        reach = 34.0 * grow
+        k = 0
+        for i in range(G['n'] + 1):
+            u = i / G['n']
+            for x in G['xs']:
+                xx = x + (1 if x > B['x'] else -1) * 3.0 * u
+                y0 = yd(xx) - 1.0
+                y = y0 - reach * (0.35 * u + 0.65 * u * u) - 4.0 * u
+                gnd = gzf(xx, y)
+                z = WL - 2.0 - (WL - 2.0 - gnd) * (u ** 1.4) + 3.0 * math.sin(math.pi * u) * grow
+                z = max(z, gnd + 0.4)
+                G['co'][k] = xx; G['co'][k + 1] = y; G['co'][k + 2] = z; k += 3
+        G['o'].data.vertices.foreach_set('co', G['co']); G['o'].data.update()
 RES = prim('cube', (0, 450, 0), (500, 450, 0.3), mat=WATER, outline=False)
 def res_level(t, night1):
     if night1 and t > TB: return 60.0 - 34.0 * ss(TB, TB + 11.0, t)
@@ -221,16 +269,16 @@ def res_level(t, night1):
 # front: distance down the canyon from the dam toe
 _TT = np.arange(0, 40, 0.01)
 def _v(t):
-    if t < TB: return 0.0
-    v = 16.0
-    v += (VMAX - 16.0) * ss(9.7, 10.5, t)
-    v -= (VMAX - 30.0) * ss(13.6, 14.8, t)
+    if t < TB + 0.7: return 0.0
+    v = 30.0
+    v += (VMAX - 30.0) * ss(9.7, 10.5, t)
+    v -= (VMAX - 25.0) * ss(13.6, 14.8, t)
     return v
-VMAX = 205.0
+VMAX = 200.0
 _DD = np.cumsum([_v(t) * 0.01 for t in _TT])
-def front_d(t): return float(np.interp(t, _TT, _DD)) + (12.0 if t > TB else 0.0)
+def front_d(t): return float(np.interp(t, _TT, _DD)) + (6.0 if t > TB + 0.7 else 0.0)
 def front_h(t):
-    D = front_d(t); return 38.0 * math.exp(-D / 900.0) + 8.0
+    D = front_d(t); return 40.0 * math.exp(-D / 300.0) + 6.0
 GX = np.arange(-264, 265, 4.0); GY = np.arange(6.0, -1702.0, -4.0)
 GXX, GYY = np.meshgrid(GX, GY, indexing='ij')
 GZ = gz(GXX, GYY); NGY = len(GY)
@@ -243,15 +291,16 @@ def surface_z(y, t):
     y = np.asarray(y, float)
     D = front_d(t); H = front_h(t); yF = -D
     WL = res_level(t, True)
-    u = np.clip(y / min(-1.0, yF), 0.0, 1.0) ** 0.7
-    zf = float(floor_z(yF)) + H
-    z = WL * (1 - u) + zf * u
+    u = np.clip(y / min(-1.0, yF), 0.0, 1.0)
+    z = floor_z(y) + H * (0.5 + 0.5 * u * u)          # a bore: tallest at the front, lower behind it (the gushes fill in at the dam)
     z = z + 0.22 * H * np.exp(-((y - yF) / 30.0) ** 2) + 0.9 * np.sin(y / 9.0 + 3 * t) * np.sin(y / 23.0)
     return z
 def set_flood(t):
     D = front_d(t); yF = -D
     z = surface_z(GYY, t)
-    wet = (GYY > yF) & (z > GZ + 0.2)
+    WL = res_level(t, True)
+    z = np.minimum(z, WL - 1.0)
+    wet = (GYY > yF) & (z > GZ + 0.2) & ~((np.abs(GXX) < 24.0) & (GYY > -16.0))
     zz = np.where(wet, z, GZ - 1.5)
     _fco[2::3] = zz.ravel()
     FLOOD.data.vertices.foreach_set('co', _fco); FLOOD.data.update()
@@ -304,7 +353,7 @@ def set_debris(t, on):
         if sp is None or y > -10: d.location = (0, 0, -99); continue
         d.location = (sp[0] + (sp[1] - sp[0]) * fx_, y, top + 0.15); d.scale = (r, r * 1.8, 0.12)
 def set_wave(t, on):
-    if not on or t < TB + 0.25:
+    if not on or t < TB + 0.9:
         WAVE.hide_render = True
         for d in FOAMS: d.location = (0, 0, -99)
         return
@@ -333,10 +382,10 @@ def set_wave(t, on):
         sp0 = wave_span(-D0, top0)
         if sp0 is None: d.location = (0, 0, -99); continue
         x = sp0[0] + (sp0[1] - sp0[0]) * ((i * 53) % n) / n
-        vy = -(8 + 6 * ((i * 17) % 5) / 5); vz = 6 + 8 * ((i * 29) % 5) / 5
+        vy = -(6 + 5 * ((i * 17) % 5) / 5); vz = 2 + 3 * ((i * 29) % 5) / 5
         z = top0 + vz * tt - 4.9 * tt * tt
-        if z < top0 - 6: d.location = (0, 0, -99); continue
-        r = (0.9 + 0.8 * ((i * 11) % 4) / 4) * (1 - 0.5 * u) * min(1.6, front_h(t0) / 20)
+        if z < top0 - 3 or t > 9.8: d.location = (0, 0, -99); continue
+        r = (0.35 + 0.35 * ((i * 11) % 4) / 4) * (1 - 0.6 * u)
         d.location = (x, y0 + vy * tt, z); d.scale = (r, r, r * 0.9)
 
 # ---------------------------------------------------------------- powerhouse, valley homes, lights
@@ -451,9 +500,9 @@ def yaw_to(a, b):
     d = b - a; return math.atan2(d.y, d.x) + math.pi / 2
 KEEPER = Person('keeper', toon('keepercoat', '#9fb8e8'), '#6f6a9a')
 BUILDER = Person('builder', toon('suit', '#5e587e'), '#4b4466', mustache=True, brim=True)
-LEAK_P = P(-97.0, -16.0, 0.3)
-KEEP_P = P(-100.8, -18.0)
-BLD_FROM = P(-111.2, -28.6); BLD_TO = P(-102.6, -21.4)
+LEAK_P = P(-40.0, -1.4, 0.25)
+KEEP_P = P(-38.4, -3.3)
+BLD_FROM = P(-47.0, -14.0); BLD_TO = P(-41.9, -3.9)
 CAR = empty('car')
 CARB = toon('carbody', '#3f3b5e'); CARW = toon('carwheel', '#2b2440')
 for o in [prim('cube', (0, 0, 0.75), (0.85, 1.9, 0.35), mat=CARB, w=0.03), prim('cube', (0, 0.35, 1.4), (0.8, 0.95, 0.4), mat=CARB, w=0.03),
@@ -462,9 +511,9 @@ for o in [prim('cube', (0, 0, 0.75), (0.85, 1.9, 0.35), mat=CARB, w=0.03), prim(
          [prim('cyl', (sx * 0.9, wy, 0.42), (0.42, 0.42, 0.1), rot=(0, math.radians(90), 0), mat=CARW, w=0.02, seg=16) for sx in (-1, 1) for wy in (-1.25, 1.25)] + \
          [prim('sphere', (sx * 0.5, -1.92, 1.0), (0.14, 0.06, 0.14), mat=toon('lamp', '#fff1c2', amb=1.0), w=0.01, seg=10) for sx in (-1, 1)]:
     o.parent = CAR
-CAR_P = P(-113.0, -31.0)
+CAR_P = P(-50.0, -19.0)
 CAR.location = CAR_P
-_dx = gzf(-112.0, -31.0) - gzf(-114.0, -31.0); _dy = gzf(-113.0, -30.0) - gzf(-113.0, -32.0)
+_dx = gzf(-49.0, -19.0) - gzf(-51.0, -19.0); _dy = gzf(-50.0, -18.0) - gzf(-50.0, -20.0)
 CAR.rotation_euler = (math.atan2(_dy, 2.0), -math.atan2(_dx, 2.0), math.radians(38))
 for B_ in (KEEPER, BUILDER):
     B_.objs.append(prim('cube', (0, -0.165, 0.02), (0.2, 0.02, 0.035), mat=toon('belt', '#4b4466'), w=0.006)); B_.objs[-1].parent = B_.torso
@@ -477,9 +526,9 @@ for d in LEAKS: d.visible_shadow = False
 RUN = []   # the muddy run down the slope from the leak
 pts = [LEAK_P + V(0, 0, -0.3)]
 for i in range(20):
-    q = pts[-1] + V(0.5 + 0.2 * math.sin(i), -0.7, 0); q.z = gzf(q.x, q.y) + 0.05; pts.append(q)
-RUN_T = Tube('mudrun', 20, MUD, w=0.03, nring=8); RUN_T.set(pts, [0.42 - 0.012 * i for i in range(21)])
-PUDDLE = prim('cyl', tuple(LEAK_P + V(0.9, -1.2, -0.28)), (1.1, 0.9, 0.04), mat=MUD, w=0.02, seg=20)
+    q = pts[-1] + V(0.75, -0.25 + 0.1 * math.sin(i), 0); q.z = gzf(q.x, q.y) + 0.05; pts.append(q)
+RUN_T = Tube('mudrun', 20, MUD, w=0.03, nring=8); RUN_T.set([q + V(0, 0, -0.1) for q in pts], [0.14 - 0.003 * i for i in range(21)])
+PUDDLE = prim('cyl', tuple(LEAK_P + V(0.5, -0.8, -0.26)), (0.7, 0.5, 0.02), mat=MUD, w=0.01, seg=20)
 
 cam = camera(26); cam.data.clip_end = 9000
 
@@ -509,17 +558,18 @@ def night_f(t):
 
 # ---------------------------------------------------------------- camera
 CK = [
-    (0.0, V(14, -98, 3.2), V(-8, 0, 36), 20),
-    (TB - 0.1, V(13, -94, 3.4), V(-8, 0, 36), 20),
-    (VO[1][0] + 1.0, V(16, -135, 9), V(0, -20, 22), 20),
-    (VO[1][1], V(34, -200, 50), V(0, -100, 14), 24),
-    (VO[3][0] + 0.5, V(24, -1120, 12), V(-30, -1015, 9), 26),
-    (W1 - 0.01, V(22, -1113, 11), V(-30, -1015, 9), 27),
-    (W1 + 0.01, P(-102.2, -27.0, 1.7), P(-98.0, -17.6, 1.2), 40),
-    (VO[4][1], P(-102.4, -26.6, 1.7), P(-98.2, -17.8, 1.2), 40),
-    (VO[5][1] - 0.3, P(-104.0, -28.8, 1.8), P(-100.2, -19.2, 1.3), 36),
-    (DUSK1 + 0.4, V(15, -100, 3.4), V(-8, 0, 36), 20),
-    (TOTAL + 0.2, V(14, -98, 3.2), V(-8, 0, 36), 20),
+    (0.0, P(-40, -34, 3.5), V(-28, 8, 24), 22),
+    (TB - 0.1, P(-40, -37, 3.6), V(-28, 6, 23), 22),
+    (TB + 0.7, P(-44, -50, 20.0), V(-30, 2, 20), 22),
+    (VO[1][0] + 1.6, P(-34, -95, 36.0), V(-24, -10, 18), 22),
+    (VO[1][1] - 0.6, P(4, -200, 40.0), V(-14, -105, 10), 24),
+    (VO[3][0] + 0.5, P(40, -1080, 11.0), V(15, -1036, 4.0), 30),
+    (W1 - 0.01, P(38, -1077, 10.5), V(15, -1036, 3.5), 32),
+    (W1 + 0.01, P(-44.5, -10.5, 1.5), P(-40.2, -1.8, 0.9), 34),
+    (VO[4][1], P(-44.3, -10.2, 1.5), P(-40.2, -1.8, 0.9), 34),
+    (VO[5][1] - 0.3, P(-45.6, -11.6, 1.6), P(-40.8, -2.6, 1.1), 32),
+    (DUSK1 + 0.4, P(-40, -37, 3.6), V(-28, 6, 23), 22),
+    (TOTAL + 0.2, P(-40, -34, 3.5), V(-28, 8, 24), 22),
 ]
 def chase(t):
     yF = -front_d(t)
@@ -557,7 +607,8 @@ def frame(f):
         loc, rot = block_pose(B, t, night1)
         B['piv'].location = loc; B['piv'].rotation_euler = rot
     set_cracks(t, night1, day)
-    flood_on = night1 and t > TB + 0.1
+    set_gush(t, night1)
+    flood_on = night1 and t > TB + 0.75
     FLOOD.hide_render = not flood_on
     if flood_on: set_flood(t)
     set_wave(t, flood_on); set_debris(t, flood_on)
@@ -585,9 +636,16 @@ def frame(f):
         sub = flood_on and yF < T_['y'] and float(surface_z(T_['y'], t)) > T_['top'] - 1.0
         for o in T_['o']: o.hide_render = bool(sub)
     cd_ = front_d(t) if flood_on else 0.0
-    ck = ss(-COT_Y - 5, -COT_Y + 50, cd_) if night1 else 0.0
-    COT.location = (COT_X - 10 * ck, COT_Y - 70 * ck, COT_Z + 9 * ck); COT.rotation_euler = (0.5 * ck, -0.4 * ck, 0.9 * ck)
-    for o in COT_W: o.hide_render = night_f(t) < 0.5 or ck > 0.05
+    hit = night1 and flood_on and (-cd_) < COT_Y + 6
+    if hit:
+        run = (cd_ - (-COT_Y - 6))
+        cy = COT_Y - 0.85 * run
+        cz = max(COT_Z, float(surface_z(cy, t)) - 3.2)
+        k = min(1.0, run / 40.0)
+        COT.location = (COT_X + 3 * k, cy, cz); COT.rotation_euler = (0.35 * k, -0.25 * k, 0.7 * k)
+    else:
+        COT.location = (COT_X, COT_Y, COT_Z); COT.rotation_euler = (0, 0, 0)
+    for o in COT_W: o.hide_render = night_f(t) < 0.5 or hit
     for Pl in POLES:
         pk = ss(-Pl['y'] - 3, -Pl['y'] + 20, cd_) if night1 else 0.0
         Pl['pv'].rotation_euler = (-1.3 * pk, 0.3 * Pl['tilt'] * pk, 0)
@@ -604,27 +662,31 @@ def frame(f):
         KEEPER.rest()
         tb = VO[5][0] - 0.1
         look_k = ss(tb, tb + 0.6, t)
-        KEEPER.place(KEEP_P, yaw_to(KEEP_P, lerp(LEAK_P, BUILDER.root.location if t > tb else LEAK_P, look_k)))
-        # pointing at the leak while he talks; turns to the builder when he arrives
-        pt = ss(VO[4][0] + 1.2, VO[4][0] + 1.6, t) * (1 - ss(VO[5][0] + 1.0, VO[5][0] + 1.4, t))
-        KEEPER.arms[1].rotation_euler = (math.radians(-85 * pt), 0, math.radians(6 + 10 * pt))
-        KEEPER.head.rotation_euler = (math.radians(-12 * pt), 0, 0)
+        KEEPER.place(KEEP_P, yaw_to(KEEP_P, LEAK_P))
+        # crouched at the leak, pointing down at it; stands and looks up at the builder when he arrives
+        cr = 1 - ss(VO[5][0] + 0.9, VO[5][0] + 1.4, t)
+        KEEPER.hip.location = (0, 0, 0.95 - 0.38 * cr)
+        KEEPER.legs[0].rotation_euler = (math.radians(-55 * cr), 0, 0); KEEPER.legs[1].rotation_euler = (math.radians(-40 * cr), 0, 0)
+        KEEPER.torso.rotation_euler = (math.radians(-20 * cr), 0, 0)
+        pt = ss(VO[4][0] + 0.9, VO[4][0] + 1.3, t) * cr
+        KEEPER.arms[1].rotation_euler = (math.radians(-55 * pt), 0, math.radians(-6 * pt))
+        KEEPER.head.rotation_euler = (math.radians(-25 * cr), 0, 0)
+        if look_k > 0: KEEPER.root.rotation_euler = (0, 0, yaw_to(KEEP_P, lerp(LEAK_P, BUILDER.root.location, look_k)))
         wk = ss(VO[5][0], VO[5][0] + 1.4, t)
         bp = lerp(BLD_FROM, BLD_TO, wk); bp.z = gzf(bp.x, bp.y)
         BUILDER.rest()
         BUILDER.place(bp, yaw_to(bp, LEAK_P) if wk > 0.95 else yaw_to(BLD_FROM, BLD_TO))
         if 0.02 < wk < 0.98: BUILDER.walk(t, 1.0)
-        # he looks at it (bends to it), then waves it off: "it's safe"
-        bend = ss(VO[5][0] + 1.5, VO[5][0] + 1.9, t) * (1 - ss(VO[5][0] + 2.5, VO[5][0] + 2.8, t))
-        BUILDER.torso.rotation_euler = (math.radians(-28 * bend), 0, 0)
-        BUILDER.head.rotation_euler = (math.radians(-15 * bend), 0, 0)
-        wave = ss(VO[5][0] + 2.7, VO[5][0] + 3.0, t)
-        BUILDER.arms[0].rotation_euler = (math.radians(-70 * wave), 0, math.radians(-6 - 35 * wave * (0.5 + 0.5 * math.sin(9 * t))))
-        if t > VO[5][0] + 2.8: BUILDER.place(bp, yaw_to(bp, KEEP_P))
+        # he bends right over the leak to look, straightens, and brushes it off with a flat wave of his hand: "it's safe"
+        bend = ss(VO[5][0] + 1.45, VO[5][0] + 1.8, t) * (1 - ss(VO[5][0] + 2.55, VO[5][0] + 2.85, t))
+        BUILDER.torso.rotation_euler = (math.radians(-38 * bend), 0, 0)
+        BUILDER.head.rotation_euler = (math.radians(-20 * bend), 0, 0)
+        wave = ss(VO[5][0] + 2.8, VO[5][0] + 3.05, t)
+        BUILDER.arms[1].rotation_euler = (math.radians(-40 * wave), 0, math.radians(8 + 28 * wave * math.sin(8 * t)))
         for i, d in enumerate(LEAKS):
             u = ((t * 1.1 + i * 0.211) % 1.0)
-            d.location = LEAK_P + V(1.3 * u + 0.1 * math.sin(i), -1.6 * u, 1.1 * u - 1.8 * u * u)
-            r = (0.14 + 0.08 * ((i * 7) % 3) / 3) * (1 - 0.35 * u)
+            d.location = LEAK_P + V(0.5 * u + 0.08 * math.sin(i), -0.9 * u, 0.9 * u - 1.4 * u * u)
+            r = (0.06 + 0.04 * ((i * 7) % 3) / 3) * (1 - 0.3 * u)
             d.scale = (r, r, r)
     cp, ct, lens = cam_at(t)
     look(cam, cp, ct); cam.data.lens = lens
