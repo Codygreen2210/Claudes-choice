@@ -272,7 +272,7 @@ def _v(t):
     if t < TB + 0.7: return 0.0
     v = 30.0
     v += (VMAX - 30.0) * ss(9.7, 10.5, t)
-    v -= (VMAX - 25.0) * ss(13.6, 14.8, t)
+    v -= (VMAX - 45.0) * ss(13.6, 14.8, t)
     return v
 VMAX = 200.0
 _DD = np.cumsum([_v(t) * 0.01 for t in _TT])
@@ -502,7 +502,7 @@ KEEPER = Person('keeper', toon('keepercoat', '#9fb8e8'), '#6f6a9a')
 BUILDER = Person('builder', toon('suit', '#5e587e'), '#4b4466', mustache=True, brim=True)
 LEAK_P = P(-40.0, -1.4, 0.25)
 KEEP_P = P(-38.4, -3.3)
-BLD_FROM = P(-47.0, -14.0); BLD_TO = P(-41.9, -3.9)
+BLD_FROM = P(-49.0, -5.6); BLD_TO = P(-41.9, -3.9)
 CAR = empty('car')
 CARB = toon('carbody', '#3f3b5e'); CARW = toon('carwheel', '#2b2440')
 for o in [prim('cube', (0, 0, 0.75), (0.85, 1.9, 0.35), mat=CARB, w=0.03), prim('cube', (0, 0.35, 1.4), (0.8, 0.95, 0.4), mat=CARB, w=0.03),
@@ -511,9 +511,9 @@ for o in [prim('cube', (0, 0, 0.75), (0.85, 1.9, 0.35), mat=CARB, w=0.03), prim(
          [prim('cyl', (sx * 0.9, wy, 0.42), (0.42, 0.42, 0.1), rot=(0, math.radians(90), 0), mat=CARW, w=0.02, seg=16) for sx in (-1, 1) for wy in (-1.25, 1.25)] + \
          [prim('sphere', (sx * 0.5, -1.92, 1.0), (0.14, 0.06, 0.14), mat=toon('lamp', '#fff1c2', amb=1.0), w=0.01, seg=10) for sx in (-1, 1)]:
     o.parent = CAR
-CAR_P = P(-50.0, -19.0)
+CAR_P = P(-54.0, -9.5)
 CAR.location = CAR_P
-_dx = gzf(-49.0, -19.0) - gzf(-51.0, -19.0); _dy = gzf(-50.0, -18.0) - gzf(-50.0, -20.0)
+_dx = gzf(-53.0, -9.5) - gzf(-55.0, -9.5); _dy = gzf(-54.0, -8.5) - gzf(-54.0, -10.5)
 CAR.rotation_euler = (math.atan2(_dy, 2.0), -math.atan2(_dx, 2.0), math.radians(38))
 for B_ in (KEEPER, BUILDER):
     B_.objs.append(prim('cube', (0, -0.165, 0.02), (0.2, 0.02, 0.035), mat=toon('belt', '#4b4466'), w=0.006)); B_.objs[-1].parent = B_.torso
@@ -665,12 +665,12 @@ def frame(f):
         KEEPER.place(KEEP_P, yaw_to(KEEP_P, LEAK_P))
         # crouched at the leak, pointing down at it; stands and looks up at the builder when he arrives
         cr = 1 - ss(VO[5][0] + 0.9, VO[5][0] + 1.4, t)
-        KEEPER.hip.location = (0, 0, 0.95 - 0.38 * cr)
-        KEEPER.legs[0].rotation_euler = (math.radians(-55 * cr), 0, 0); KEEPER.legs[1].rotation_euler = (math.radians(-40 * cr), 0, 0)
-        KEEPER.torso.rotation_euler = (math.radians(-20 * cr), 0, 0)
+        KEEPER.hip.location = (0, 0, 0.95 - 0.33 * cr)
+        KEEPER.legs[0].rotation_euler = (math.radians(-48 * cr), 0, 0); KEEPER.legs[1].rotation_euler = (math.radians(55 * cr), 0, 0)
+        KEEPER.torso.rotation_euler = (math.radians(24 * cr), 0, 0)
         pt = ss(VO[4][0] + 0.9, VO[4][0] + 1.3, t) * cr
         KEEPER.arms[1].rotation_euler = (math.radians(-55 * pt), 0, math.radians(-6 * pt))
-        KEEPER.head.rotation_euler = (math.radians(-25 * cr), 0, 0)
+        KEEPER.head.rotation_euler = (math.radians(18 * cr), 0, 0)
         if look_k > 0: KEEPER.root.rotation_euler = (0, 0, yaw_to(KEEP_P, lerp(LEAK_P, BUILDER.root.location, look_k)))
         wk = ss(VO[5][0], VO[5][0] + 1.4, t)
         bp = lerp(BLD_FROM, BLD_TO, wk); bp.z = gzf(bp.x, bp.y)
@@ -679,8 +679,8 @@ def frame(f):
         if 0.02 < wk < 0.98: BUILDER.walk(t, 1.0)
         # he bends right over the leak to look, straightens, and brushes it off with a flat wave of his hand: "it's safe"
         bend = ss(VO[5][0] + 1.45, VO[5][0] + 1.8, t) * (1 - ss(VO[5][0] + 2.55, VO[5][0] + 2.85, t))
-        BUILDER.torso.rotation_euler = (math.radians(-38 * bend), 0, 0)
-        BUILDER.head.rotation_euler = (math.radians(-20 * bend), 0, 0)
+        BUILDER.torso.rotation_euler = (math.radians(38 * bend), 0, 0)
+        BUILDER.head.rotation_euler = (math.radians(20 * bend), 0, 0)
         wave = ss(VO[5][0] + 2.8, VO[5][0] + 3.05, t)
         BUILDER.arms[1].rotation_euler = (math.radians(-40 * wave), 0, math.radians(8 + 28 * wave * math.sin(8 * t)))
         for i, d in enumerate(LEAKS):

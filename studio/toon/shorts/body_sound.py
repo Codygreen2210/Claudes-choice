@@ -7166,7 +7166,7 @@ elif name == 'dam3d':
         u = min(1, max(0, (x - a) / (b - a))); return u * u * u * (u * (6 * u - 15) + 10)
     _t = TBK + 0.7; _D = 6.0; HIT = {}
     while _t < 20:
-        _D += (30 + (200 - 30) * _ss(9.7, 10.5, _t) - (200 - 25) * _ss(13.6, 14.8, _t)) * 0.01; _t += 0.01
+        _D += (30 + (200 - 30) * _ss(9.7, 10.5, _t) - (200 - 45) * _ss(13.6, 14.8, _t)) * 0.01; _t += 0.01
         for key, dd in (('cot', 106), ('ph', 520), ('h0', 1000), ('h1', 1018), ('h2', 1036), ('h3', 1052)):
             if key not in HIT and _D >= dd: HIT[key] = _t
     CRACK = 'Bluezone_BC0278_ice_crack_break_078'; CRACK2 = 'ice, crack, ice block snapping-001'; HISS = 'props water spray mono 8040'
