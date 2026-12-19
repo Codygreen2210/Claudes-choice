@@ -1,0 +1,24 @@
+total 3584
+drwxr-xr-x 2 runner runner   4096 Dec 19 17:02 .
+drwxr-xr-x 4 runner runner   4096 Dec 19 17:02 ..
+-rw-r--r-- 1 runner runner 339481 Dec 19 17:02 clip_00000.mp4
+-rw-r--r-- 1 runner runner 363589 Dec 19 17:02 clip_00010.mp4
+-rw-r--r-- 1 runner runner 324570 Dec 19 17:02 clip_00020.mp4
+-rw-r--r-- 1 runner runner 360933 Dec 19 17:02 clip_00030.mp4
+-rw-r--r-- 1 runner runner 355952 Dec 19 17:02 clip_00040.mp4
+-rw-r--r-- 1 runner runner 371599 Dec 19 17:02 clip_00050.mp4
+-rw-r--r-- 1 runner runner 389556 Dec 19 17:02 clip_00060.mp4
+-rw-r--r-- 1 runner runner 429018 Dec 19 17:02 clip_00070.mp4
+-rw-r--r-- 1 runner runner 454555 Dec 19 17:02 clip_00080.mp4
+-rw-r--r-- 1 runner runner 215230 Dec 19 17:02 clip_00090.mp4
+-rw-r--r-- 1 runner runner      0 Dec 19 17:02 files.txt
+-rw-r--r-- 1 runner runner    127 Dec 19 17:02 log_0.txt
+-rw-r--r-- 1 runner runner    138 Dec 19 17:02 log_10.txt
+-rw-r--r-- 1 runner runner    138 Dec 19 17:02 log_20.txt
+-rw-r--r-- 1 runner runner    138 Dec 19 17:02 log_30.txt
+-rw-r--r-- 1 runner runner    138 Dec 19 17:02 log_40.txt
+-rw-r--r-- 1 runner runner    138 Dec 19 17:02 log_50.txt
+-rw-r--r-- 1 runner runner    138 Dec 19 17:02 log_60.txt
+-rw-r--r-- 1 runner runner    138 Dec 19 17:02 log_70.txt
+-rw-r--r-- 1 runner runner    138 Dec 19 17:02 log_80.txt
+-rw-r--r-- 1 runner runner    139 Dec 19 17:02 log_90.txt
