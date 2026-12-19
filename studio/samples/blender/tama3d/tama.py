@@ -107,7 +107,7 @@ for dx in (-4.2, 4.2):
     TDOORS.append(prim('cube', (dx, -1.37, 0.65), (0.55, 0.02, 0.95), mat=toon('traindoor', '#d9d2ea'), w=0.01))
 for o in TP + TDOORS: o.parent = TRAIN
 def train_x(t):
-    if t < W1: return 30.0 * (1 - ss(0.0, 2.2, t)) + 0.0 * ss(0.0, 2.2, t)       # pulling in, stops at x = 0
+    if t < W1: return 7.0 * (1 - ss(0.0, 2.4, t))                               # already sliding in behind her on frame one
     if t < VO[2][0] + 0.6: return lerp(V(-24, 0, 0), V(24, 0, 0), ss(W1 + 0.05, VO[2][0] + 0.6, t)).x   # an empty train rattles past
     if t < VO[5][0] - 0.2: return 60.0                                           # gone
     return 18.0 * (1 - ss(VO[5][0] - 0.2, VO[5][0] + 1.6, t))                    # pulls in again, stops at x = 0
@@ -277,6 +277,7 @@ def frame(f):
     if not present and t < VO[2][0] + 2.5: yaw = math.atan2(-(TAMA_P - pos).x, (TAMA_P - pos).y) if (TAMA_P - pos).length > 0.05 else 0.0
     TAMA.root.rotation_euler = (0, 0, yaw * (1 - ss(VO[2][0] + 2.3, VO[2][0] + 2.6, t)))
     look = (0.12 * math.sin(0.7 * t), -0.04)
+    if t < W1: look = (-0.45 + 0.5 * ss(0.0, 0.7, t), -0.04 - 0.08 * math.sin(math.pi * min(1.0, t / 0.7)))   # snaps her head round to us
     happy = 0.0
     if VO[3][0] + 0.6 < t < VO[3][1] + 0.2: look = (0.35 * ss(VO[3][0] + 0.6, VO[3][0] + 1.2, t), -0.28)   # looks up at the president
     if VO[3][0] + 2.6 < t < VO[3][1]: happy = 1.0                                                      # happy squint with her new hat
@@ -286,7 +287,7 @@ def frame(f):
     bl = CAT.blink_at(t, BLINKS)
     wave = ss(VO[5][0] + 1.6, VO[5][0] + 2.0, t) * (1 - ss(VO[5][1] - 0.2, VO[5][1] + 0.2, t)) + \
            ss(VO[8][0] + 0.3, VO[8][0] + 0.7, t)
-    ear = 1.0 if (int(t * 3) % 7 == 0) else 0.0
+    ear = 1.0 if (int(t * 3) % 7 == 0 or (0.0 <= t < 0.25)) else 0.0
     TAMA.pose(t, look=look, blink=bl, ear=ear, hat=True, wave=min(1.0, wave), happy=happy > 0.5)
     # ---- the hat: on in today's shot; gone in the old days; the president lowers it onto her head
     H = TAMA.hat
