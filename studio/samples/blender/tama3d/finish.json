@@ -1,0 +1,121 @@
+{
+ "hook": "THE CAT WHO SAVED A TRAIN",
+ "hookEnd": false,
+ "layout": {
+  "hookY": 330,
+  "hookSize": 62,
+  "labelY": 410,
+  "labelScale": 0.9,
+  "subY": 880
+ },
+ "labels": [
+  [
+   1,
+   0.0,
+   1.0,
+   "LOSING MONEY",
+   "red"
+  ],
+  [
+   2,
+   0.0,
+   0.45,
+   "NO WORKERS"
+  ],
+  [
+   2,
+   0.55,
+   1.0,
+   "TAMA"
+  ],
+  [
+   3,
+   0.0,
+   0.45,
+   "2007"
+  ],
+  [
+   3,
+   0.45,
+   1.0,
+   "STATIONMASTER"
+  ],
+  [
+   4,
+   0.25,
+   1.0,
+   "PAY: CAT FOOD"
+  ],
+  [
+   5,
+   0.0,
+   0.5,
+   "JOB: SAY HI"
+  ],
+  [
+   5,
+   0.5,
+   1.0,
+   "FANS FROM ALL OVER"
+  ],
+  [
+   6,
+   0.0,
+   0.5,
+   "+17% RIDERS"
+  ],
+  [
+   6,
+   0.5,
+   1.0,
+   "1 BILLION YEN"
+  ],
+  [
+   7,
+   0.3,
+   1.0,
+   "CAT-FACE STATION"
+  ],
+  [
+   8,
+   0.0,
+   1.0,
+   "FOLLOW",
+   "red"
+  ]
+ ],
+ "cap": {
+  "size": 66,
+  "y": 1190,
+  "stroke": 9,
+  "case": "asis",
+  "x": 540,
+  "maxW": 900,
+  "hot": [
+   "cat",
+   "saved",
+   "train",
+   "losing",
+   "money,",
+   "workers",
+   "calico",
+   "Tama.",
+   "2007,",
+   "stationmaster,",
+   "hat.",
+   "pay?",
+   "cat",
+   "food.",
+   "greet",
+   "Japan",
+   "17%",
+   "billion",
+   "yen.",
+   "cat's",
+   "face.",
+   "better",
+   "jobs"
+  ]
+ },
+ "subButton": false
+}

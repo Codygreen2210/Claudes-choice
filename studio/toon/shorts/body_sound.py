@@ -87,10 +87,10 @@ def ring(t, dur, db=-13):
     M.fx_(S.bp(x, 1200, 6000) * env(n, 0.01, 0.05), t, db)
 
 
-HYPE = ('ele', 'g9', 'foot', 'cramp', 'robot', 'stone', 'torn', 'cabin', 'crush', 'penny', 'hole', 'sunz', 'boat', 'glass', 'fork', 'egg', 'grape', 'fryer3d', 'pyr3d', 'rome3d', 'emu3d', 'peig3d', 'halifax3d', 'whale3d', 'maiden3d', 'viking3d', 'pilgrim3d', 'sword3d', 'hope3d', 'bull3d', 'speed3d', 'bridle3d', 'guillo3d', 'mort3d', 'teeth3d', 'plague3d', 'globe3d', 'salem3d', 'glad3d', 'lemm3d', 'flan3d', 'celeste3d', 'tacoma3d', 'citicorp3d', 'vasa3d', 'kraken3d', 'atlas3d', 'mo3d', 'dam3d')                 # fun science Shorts: the upbeat bed (kit.hype_score) instead of the light one
-(M.swishes if name not in ('flan3d', 'celeste3d', 'tacoma3d', 'citicorp3d', 'vasa3d', 'kraken3d', 'atlas3d', 'mo3d', 'dam3d') else (lambda *a: None))(-18)
-(M.light_score if name not in HYPE else (lambda **k: None))(key={'hiccup': 62, 'yawn': 57, 'diarrhea': 59, 'gum': 64, 'dream': 55, 'twitch': 61, 'greenpoop': 58, 'fart': 63, 'regum': 64, 'candy': 57, 'flu': 59, 'clocks': 62, 'turkey': 60, 'octopus': 55, 'tattoo': 58, 'digest': 62, 'bored': 57, 'ocean': 60, 'scared': 55, 'spider': 58, 'sneeze': 57, 'ice': 56, 'nosleep': 55, 'lightning': 54, 'knuckles': 59, 'pepper': 57, 'bat': 53, 'water': 60, 'contacts': 56, 'lava': 52, 'blackhole': 50, 'quicksand': 57, 'avalanche': 52, 'mold': 60, 'elevator': 55, 'sink': 57, 'bleach': 56, 'gum3d': 62, 'diesel': 55, 'plane': 53, 'estop': 55, 'yellowstone': 52, 'heartstop': 50, 'afterdeath': 48, 'dogchoc': 57, 'choke': 53, 'grease': 55, 'fryer': 54, 'energy': 56, 'cola': 57, 'monoxide': 53, 'starve': 52, 'brokenheart': 50, 'bruise': 58, 'screens': 57, 'moon': 52, 'sled': 55, 'jet': 50, 'af447': 48, 'tackle': 50, 'coaster': 52, 'heli': 50, 'grizzly': 50, 'campbell': 50, 'campbellx': 50, 'acid': 52, 'clock': 48, 'ele': 57, 'g9': 57, 'foot': 55, 'cramp': 53, 'robot': 57, 'stone': 50, 'torn': 45, 'cabin': 50, 'crush': 45, 'penny': 55, 'hole': 50, 'sunz': 45, 'boat': 50, 'glass': 52, 'fork': 54, 'egg': 55, 'grape': 53, 'fryer3d': 52, 'pyr3d': 57, 'rome3d': 50, 'emu3d': 55, 'peig3d': 52, 'halifax3d': 50, 'whale3d': 45, 'maiden3d': 50, 'viking3d': 50, 'pilgrim3d': 53, 'sword3d': 50, 'hope3d': 50, 'bull3d': 50, 'speed3d': 50, 'bridle3d': 50, 'guillo3d': 50, 'mort3d': 48, 'teeth3d': 50, 'plague3d': 45, 'globe3d': 50, 'salem3d': 45, 'glad3d': 50, 'lemm3d': 45, 'flan3d': 45, 'celeste3d': 45, 'tacoma3d': 50, 'citicorp3d': 52, 'vasa3d': 50, 'kraken3d': 50, 'atlas3d': 50, 'mo3d': 50, 'dam3d': 50}[name], db=-21)
-reveal = {'hiccup': 4, 'yawn': 4, 'diarrhea': 6, 'gum': 5, 'dream': 3, 'twitch': 3, 'greenpoop': 6, 'fart': 3, 'regum': 5, 'candy': 5, 'flu': 5, 'clocks': 5, 'turkey': 5, 'octopus': 4, 'tattoo': 5, 'digest': 7, 'bored': 5, 'ocean': 7, 'scared': 8, 'spider': 7, 'sneeze': 6, 'ice': 5, 'nosleep': 7, 'lightning': 6, 'knuckles': 7, 'pepper': 7, 'bat': 6, 'water': 6, 'contacts': 6, 'lava': 5, 'blackhole': 6, 'quicksand': 5, 'avalanche': 8, 'mold': 8, 'elevator': 7, 'sink': 3, 'bleach': 7, 'gum3d': 7, 'diesel': 7, 'plane': 8, 'estop': 8, 'yellowstone': 8, 'heartstop': 5, 'afterdeath': 8, 'dogchoc': 6, 'choke': 5, 'grease': 4, 'fryer': 4, 'energy': 5, 'cola': 4, 'monoxide': 5, 'starve': 5, 'brokenheart': 4, 'bruise': 4, 'screens': 6, 'moon': 7, 'sled': 6, 'jet': 7, 'af447': 9, 'tackle': 5, 'coaster': 7, 'heli': 7, 'grizzly': 8, 'campbell': 12, 'campbellx': 11, 'acid': 8, 'clock': 9, 'ele': 11, 'g9': 10, 'foot': 4, 'cramp': 4, 'robot': 6, 'stone': 7, 'torn': 7, 'cabin': 7, 'crush': 8, 'penny': 11, 'hole': 9, 'sunz': 7, 'boat': 12, 'glass': 9, 'fork': 7, 'egg': 6, 'grape': 5, 'fryer3d': 6, 'pyr3d': 7, 'rome3d': 7, 'emu3d': 7, 'peig3d': 7, 'halifax3d': 6, 'whale3d': 8, 'maiden3d': 7, 'viking3d': 7, 'pilgrim3d': 7, 'sword3d': 7, 'hope3d': 7, 'bull3d': 7, 'speed3d': 12, 'bridle3d': 7, 'guillo3d': 7, 'mort3d': 7, 'teeth3d': 9, 'plague3d': 8, 'globe3d': 10, 'salem3d': 5, 'glad3d': 6, 'lemm3d': 6, 'flan3d': 8, 'celeste3d': 8, 'tacoma3d': 9, 'citicorp3d': 9, 'vasa3d': 9, 'kraken3d': 9, 'atlas3d': 9, 'mo3d': 6, 'dam3d': 6}[name]
+HYPE = ('ele', 'g9', 'foot', 'cramp', 'robot', 'stone', 'torn', 'cabin', 'crush', 'penny', 'hole', 'sunz', 'boat', 'glass', 'fork', 'egg', 'grape', 'fryer3d', 'pyr3d', 'rome3d', 'emu3d', 'peig3d', 'halifax3d', 'whale3d', 'maiden3d', 'viking3d', 'pilgrim3d', 'sword3d', 'hope3d', 'bull3d', 'speed3d', 'bridle3d', 'guillo3d', 'mort3d', 'teeth3d', 'plague3d', 'globe3d', 'salem3d', 'glad3d', 'lemm3d', 'flan3d', 'celeste3d', 'tacoma3d', 'citicorp3d', 'vasa3d', 'kraken3d', 'atlas3d', 'mo3d', 'dam3d', 'tama3d')                 # fun science Shorts: the upbeat bed (kit.hype_score) instead of the light one
+(M.swishes if name not in ('flan3d', 'celeste3d', 'tacoma3d', 'citicorp3d', 'vasa3d', 'kraken3d', 'atlas3d', 'mo3d', 'dam3d', 'tama3d') else (lambda *a: None))(-18)
+(M.light_score if name not in HYPE else (lambda **k: None))(key={'hiccup': 62, 'yawn': 57, 'diarrhea': 59, 'gum': 64, 'dream': 55, 'twitch': 61, 'greenpoop': 58, 'fart': 63, 'regum': 64, 'candy': 57, 'flu': 59, 'clocks': 62, 'turkey': 60, 'octopus': 55, 'tattoo': 58, 'digest': 62, 'bored': 57, 'ocean': 60, 'scared': 55, 'spider': 58, 'sneeze': 57, 'ice': 56, 'nosleep': 55, 'lightning': 54, 'knuckles': 59, 'pepper': 57, 'bat': 53, 'water': 60, 'contacts': 56, 'lava': 52, 'blackhole': 50, 'quicksand': 57, 'avalanche': 52, 'mold': 60, 'elevator': 55, 'sink': 57, 'bleach': 56, 'gum3d': 62, 'diesel': 55, 'plane': 53, 'estop': 55, 'yellowstone': 52, 'heartstop': 50, 'afterdeath': 48, 'dogchoc': 57, 'choke': 53, 'grease': 55, 'fryer': 54, 'energy': 56, 'cola': 57, 'monoxide': 53, 'starve': 52, 'brokenheart': 50, 'bruise': 58, 'screens': 57, 'moon': 52, 'sled': 55, 'jet': 50, 'af447': 48, 'tackle': 50, 'coaster': 52, 'heli': 50, 'grizzly': 50, 'campbell': 50, 'campbellx': 50, 'acid': 52, 'clock': 48, 'ele': 57, 'g9': 57, 'foot': 55, 'cramp': 53, 'robot': 57, 'stone': 50, 'torn': 45, 'cabin': 50, 'crush': 45, 'penny': 55, 'hole': 50, 'sunz': 45, 'boat': 50, 'glass': 52, 'fork': 54, 'egg': 55, 'grape': 53, 'fryer3d': 52, 'pyr3d': 57, 'rome3d': 50, 'emu3d': 55, 'peig3d': 52, 'halifax3d': 50, 'whale3d': 45, 'maiden3d': 50, 'viking3d': 50, 'pilgrim3d': 53, 'sword3d': 50, 'hope3d': 50, 'bull3d': 50, 'speed3d': 50, 'bridle3d': 50, 'guillo3d': 50, 'mort3d': 48, 'teeth3d': 50, 'plague3d': 45, 'globe3d': 50, 'salem3d': 45, 'glad3d': 50, 'lemm3d': 45, 'flan3d': 45, 'celeste3d': 45, 'tacoma3d': 50, 'citicorp3d': 52, 'vasa3d': 50, 'kraken3d': 50, 'atlas3d': 50, 'mo3d': 50, 'dam3d': 50, 'tama3d': 60}[name], db=-21)
+reveal = {'hiccup': 4, 'yawn': 4, 'diarrhea': 6, 'gum': 5, 'dream': 3, 'twitch': 3, 'greenpoop': 6, 'fart': 3, 'regum': 5, 'candy': 5, 'flu': 5, 'clocks': 5, 'turkey': 5, 'octopus': 4, 'tattoo': 5, 'digest': 7, 'bored': 5, 'ocean': 7, 'scared': 8, 'spider': 7, 'sneeze': 6, 'ice': 5, 'nosleep': 7, 'lightning': 6, 'knuckles': 7, 'pepper': 7, 'bat': 6, 'water': 6, 'contacts': 6, 'lava': 5, 'blackhole': 6, 'quicksand': 5, 'avalanche': 8, 'mold': 8, 'elevator': 7, 'sink': 3, 'bleach': 7, 'gum3d': 7, 'diesel': 7, 'plane': 8, 'estop': 8, 'yellowstone': 8, 'heartstop': 5, 'afterdeath': 8, 'dogchoc': 6, 'choke': 5, 'grease': 4, 'fryer': 4, 'energy': 5, 'cola': 4, 'monoxide': 5, 'starve': 5, 'brokenheart': 4, 'bruise': 4, 'screens': 6, 'moon': 7, 'sled': 6, 'jet': 7, 'af447': 9, 'tackle': 5, 'coaster': 7, 'heli': 7, 'grizzly': 8, 'campbell': 12, 'campbellx': 11, 'acid': 8, 'clock': 9, 'ele': 11, 'g9': 10, 'foot': 4, 'cramp': 4, 'robot': 6, 'stone': 7, 'torn': 7, 'cabin': 7, 'crush': 8, 'penny': 11, 'hole': 9, 'sunz': 7, 'boat': 12, 'glass': 9, 'fork': 7, 'egg': 6, 'grape': 5, 'fryer3d': 6, 'pyr3d': 7, 'rome3d': 7, 'emu3d': 7, 'peig3d': 7, 'halifax3d': 6, 'whale3d': 8, 'maiden3d': 7, 'viking3d': 7, 'pilgrim3d': 7, 'sword3d': 7, 'hope3d': 7, 'bull3d': 7, 'speed3d': 12, 'bridle3d': 7, 'guillo3d': 7, 'mort3d': 7, 'teeth3d': 9, 'plague3d': 8, 'globe3d': 10, 'salem3d': 5, 'glad3d': 6, 'lemm3d': 6, 'flan3d': 8, 'celeste3d': 8, 'tacoma3d': 9, 'citicorp3d': 9, 'vasa3d': 9, 'kraken3d': 9, 'atlas3d': 9, 'mo3d': 6, 'dam3d': 6, 'tama3d': 6}[name]
 
 if name == 'hiccup':
     hic(0.0); hic(2.0, -8)
@@ -7210,6 +7210,82 @@ elif name == 'dam3d':
         M.shape(g0 + 0.03, g1 - 0.03, 11.0, 0.12)
     M.shape(VO_[3][0] + 0.6, W1 - 0.1, -12.0, 0.4)                           # 'many of them asleep in their beds'
     M.shape(W1 + 0.2, VO_[6][0], -8.0, 0.5)                                 # the quiet morning
+elif name == 'tama3d':
+    # Tama the stationmaster cat. Light and cute; the voice on top; every sound has something on screen causing it:
+    # the train rolling in (and the empty one rattling past), its door chime, footsteps, Tama's hop (a soft boing), the hat (pop +
+    # twinkle), the cans popping onto the crate (pops + a tin clink), the paw wave (twinkle), phone shutters with the flashes,
+    # coin pings as the yen pop up, the station turning into a cat's face (boing + chime), the flash back in time (whoosh).
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..', 'senses'))
+    from sfxlib import Lib as _Lib
+    from scipy.signal import resample_poly as _rs
+    LB = _Lib(); END = D
+    def src(sub):
+        c = [e for e in LB.items if sub.lower() in e['src'].lower()]
+        if not c: raise LookupError(sub)
+        return sorted(c, key=lambda e: e['src'])[0]
+    def clip(sub, dur=None, off=0.0, rev=False, lp=None, hp=None, rate=1.0):
+        x = LB.load(src(sub)); a0 = int(off * 48000); x = x[a0:] if a0 < len(x) - 2400 else x
+        if dur:
+            n = min(len(x), int(dur * 48000 * rate)); fo = min(n, 4800); x = x[:n] * np.r_[np.ones(max(0, n - fo)), np.linspace(1, 0, fo)][:, None]
+            fi = min(n, 960); x[:fi] *= np.linspace(0, 1, fi)[:, None]
+        if rev: x = x[::-1]
+        y = _rs(x, int(147 * 100 / rate), 16000, axis=0).T if rate != 1.0 else _rs(x, 147, 160, axis=0).T
+        if lp: y = S.lp(y, lp)
+        if hp: y = S.hp(y, hp)
+        return y
+    def at(sub, t, db, dur=None, off=0.0, pan=0.0, rev=False, lp=None, hp=None, mus=False, rate=1.0):
+        try: (M.mu if mus else M.fx_)(clip(sub, dur, off, rev, lp, hp, rate), t, db, pan)
+        except LookupError as e_: print('no sound:', e_)
+    def bed(sub, t0, t1, db, lp=None, off=0.0, pan=0.0, swell=None, fade=0.6, mus=False, hp=None):
+        try: x = LB.load(src(sub))
+        except LookupError as e_: print('no sound:', e_); return
+        x = _rs(x, 147, 160, axis=0).T; n = int((t1 - t0) * SR); a0 = int(off * SR) % max(1, x.shape[1] - 1)
+        x = np.concatenate([x[:, a0:]] + [x] * (n // max(1, x.shape[1]) + 2), axis=1)[:, :n]
+        if lp: x = S.lp(x, lp)
+        if hp: x = S.hp(x, hp)
+        e_ = M.env(n, fade, fade)
+        if swell is not None: e_ = e_ * np.interp(np.arange(n) / SR, np.linspace(0, n / SR, len(swell)), swell)
+        (M.mu if mus else M.fx_)(x * e_, t0, db, pan)
+    TMJ = json.load(open(sys.argv[2])); VO_ = TMJ['voice']; B = TMJ['starts']
+    END = VO_[-1][1] + 1.2
+    W1 = (VO_[0][1] + VO_[1][0]) / 2
+    TRAIN = 'TRNElec_Electric Train Passby 02 Long Subway Slow_ESM_CPS'; DOOR = 'Subway,New York,6 Line,Up,Stop,Chime,Door Open'
+    STEP = 'PM_SDNG_Single_Step_Footstep_46'; BOING = 'TOONClang_InsJ_Flexatone_Boing-Light_02'; POPS = 'Cartoon Pops Random Sequence Reverb'
+    POP = 'Interface Pop High Short'; TWINK = 'Button Arp Twinkle'; SHUT = 'Camera Shutter Click Design Rise And Quick Stereo'
+    COIN = 'Ting Coins'; FLIP = 'Foley Coin Flip Single Fast'; WIND = 'WINDDsgn_Wind, Rush, Whoosh, Long x5 01'; DING = 'UIMisc_Kalimba 3 Up'
+    CAN = 'KITCHEN soda can opening pouring'
+    M.music_drop = float(os.environ.get('TAMA_MD', '20')); M.lufs = -16.0; M.fx_under = float(os.environ.get('TAMA_FU', '19')); M.air = 0.0; M._cta_done = True
+    M.hype_score(bpm=104, key=60, db=-28, anchor=0.0, plan=((0.0, W1, 'light'), (W1, VO_[3][0], 'stop'), (VO_[3][0], VO_[7][0], 'light'),
+                                                          (VO_[7][0], END + 1, 'build')))
+    # today: the train rolls in, doors chime, two riders step off
+    at(TRAIN, 0.0, -30, dur=2.6, off=6.0, lp=5000); at(DOOR, 2.3, -26, dur=1.2)
+    for k in range(4): at(STEP, 0.7 + 0.42 * k, -27, dur=0.3, pan=0.3)
+    at(WIND, W1 - 0.5, -20, dur=1.1, off=9.0); at(POP, W1, -24, dur=0.3)
+    # the old days: an empty train rattles past; Tama pads out and hops up
+    at(TRAIN, W1 + 0.1, -22, dur=VO_[2][0] + 0.6 - W1, off=2.0, lp=5000)
+    at(BOING, VO_[2][0] + 1.95, -20, dur=0.7, rate=1.2); at(POP, VO_[2][0] + 2.5, -24, dur=0.3)
+    # the hat: the president walks in, sets it on her head
+    for k in range(4): at(STEP, VO_[3][0] - 0.2 + 0.36 * k, -25, dur=0.3, pan=-0.4)
+    at(POP, VO_[3][0] + 2.35, -19, dur=0.3); at(TWINK, VO_[3][0] + 2.45, -21, dur=1.0)
+    # pay: the cans pop up one by one
+    for i in range(6): at(POP, VO_[4][0] + 0.55 + 0.11 * i, -21, dur=0.25, rate=0.9 + 0.08 * i)
+    at(DING, VO_[4][1] - 0.1, -22, dur=1.0)
+    # greeting: the train pulls in again, riders walk up, she waves
+    at(TRAIN, VO_[5][0] - 0.2, -25, dur=2.0, off=8.0, lp=6000); at(DOOR, VO_[5][0] + 1.5, -28, dur=1.0)
+    for k in range(8): at(STEP, VO_[5][0] + 1.6 + 0.3 * k, -27, dur=0.3, pan=-0.3 + 0.1 * k)
+    at(TWINK, VO_[5][0] + 1.7, -25, dur=1.0)
+    # the crowd: phone shutters with the flashes, coin pings as the yen pop up
+    for i in (1, 3, 4, 5, 6, 7):
+        for n in range(80):
+            tt = n / 2.5 - 0.37 * i
+            if VO_[6][0] + 0.3 < tt < VO_[7][0] + 1.0 and n % 3 == 0: at(SHUT, tt, -25, dur=0.4, pan=(-0.5 + 0.2 * i) % 1.0 - 0.5)
+    for i in range(16):
+        if i % 2 == 0: at(COIN, VO_[6][0] + 1.6 + 0.12 * i, -23, dur=0.5, rate=1.0 + 0.04 * (i % 5))
+    # the station becomes a cat
+    at(BOING, VO_[7][0] + 0.45, -19, dur=0.8, rate=0.85); at(DING, VO_[7][0] + 1.0, -20, dur=1.2); at(TWINK, VO_[7][0] + 1.3, -22, dur=1.0)
+    # the call to action: a little wave and a twinkle
+    at(WIND, VO_[7][1] - 0.15, -22, dur=0.9, off=3.0); at(POP, VO_[7][1] + 0.3, -22, dur=0.3)
+    at(TWINK, VO_[8][0] + 0.4, -22, dur=1.0); at(POP, END - 0.6, -24, dur=0.3)
 elif name == 'boat':
     # Tanker hits the docked riverboat in New Orleans (one continuous shot). Tanker drone and its horn, bow wave rush, the dock crowd and
     # suitcase wheels, a riser into the hit (steel crunch, glass, splash), the dining room (dishes rattle, water pouring in, groans as she
@@ -7443,7 +7519,7 @@ def cut_sound(t, i=0):
         fold(t)
 
 
-for i in (range(1, len(B)) if name not in ('flan3d', 'celeste3d', 'tacoma3d', 'citicorp3d', 'vasa3d', 'kraken3d', 'atlas3d', 'mo3d', 'dam3d') else []):
+for i in (range(1, len(B)) if name not in ('flan3d', 'celeste3d', 'tacoma3d', 'citicorp3d', 'vasa3d', 'kraken3d', 'atlas3d', 'mo3d', 'dam3d', 'tama3d') else []):
     if name not in ('boat', 'glass', 'fork', 'egg', 'grape', 'fryer3d', 'pyr3d', 'rome3d', 'emu3d', 'peig3d', 'halifax3d', 'whale3d', 'maiden3d'): cut_sound(B[i], i)            # one-shot Shorts have no cuts
     k = 1
     while k * 3.5 < DUR[i] - 0.4:
@@ -7451,7 +7527,7 @@ for i in (range(1, len(B)) if name not in ('flan3d', 'celeste3d', 'tacoma3d', 'c
         k += 1
 
 rt = B[reveal] + DUR[reveal] * 0.6
-if name not in ('flan3d', 'celeste3d', 'tacoma3d', 'citicorp3d', 'vasa3d', 'kraken3d', 'atlas3d', 'mo3d', 'dam3d'): chime(rt, -19)                                    # brand chime, kept under the voice
-(M.shape if name not in ('flan3d', 'celeste3d', 'tacoma3d', 'citicorp3d', 'vasa3d', 'kraken3d', 'atlas3d', 'mo3d', 'dam3d') else (lambda *a: None))(rt - 0.4, rt + 0.1, -4, 0.2)              # small dip before the reveal; the bed stays steady otherwise
+if name not in ('flan3d', 'celeste3d', 'tacoma3d', 'citicorp3d', 'vasa3d', 'kraken3d', 'atlas3d', 'mo3d', 'dam3d', 'tama3d'): chime(rt, -19)                                    # brand chime, kept under the voice
+(M.shape if name not in ('flan3d', 'celeste3d', 'tacoma3d', 'citicorp3d', 'vasa3d', 'kraken3d', 'atlas3d', 'mo3d', 'dam3d', 'tama3d') else (lambda *a: None))(rt - 0.4, rt + 0.1, -4, 0.2)              # small dip before the reveal; the bed stays steady otherwise
 M.finish(sys.argv[3], sys.argv[4])
 print('ok', name)
