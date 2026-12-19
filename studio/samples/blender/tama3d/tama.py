@@ -327,7 +327,7 @@ def frame(f):
     # ---- riders: off the train, past the gate, waving; later a crowd with phones
     for i, R in enumerate(RIDERS):
         R.rest()
-        on = (t < W1 and i < 2) or (t > VO[5][0] + 1.2 and (i < 4 or t > VO[6][0] - 0.3)) and not (VO[7][0] + 1.2 < t < VO[8][0] + 0.2)
+        on = (t < W1 and i < 2) or (t > VO[5][0] + 1.2 and (i < 4 or t > VO[6][0] - 0.3)) and not (t > VO[7][0] + 1.2)
         R.hide(not on)
         if not on: continue
         start = V(-3.5 + 1.0 * i, 3.6, 0) if i < 4 else V(-6.5 if i % 2 == 0 else 6.5, (-0.4, -0.5, -1.5, -1.4)[i - 4], 0)
