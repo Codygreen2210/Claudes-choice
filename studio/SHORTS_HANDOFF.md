@@ -4,6 +4,9 @@ Everything a new Claude profile needs to make Shorts exactly the way this channe
 
 ---
 
+
+## Manga style (Dec 21 2026)
+New style: animated manga pages. Engine, art and the running art log are in `studio/samples/manga/` (read `ART_LOG.md` first; it lists what to improve next time).
 ## 0. Paste this into the new profile to start
 
 > Clone `https://github.com/Codygreen2210/Claudes-choice`, check out branch `studio/animate`, and read `studio/SHORTS_HANDOFF.md` top to bottom. Run `bash studio/setup_shorts.sh`. Then follow the handoff's rules and pipeline for every Short I ask for. Keep replies short. Every video comes with a title, a description and tags.
