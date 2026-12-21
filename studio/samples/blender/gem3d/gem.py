@@ -56,11 +56,13 @@ def stars_m(N, L):
     o = N.new('ShaderNodeOutputMaterial'); tc = N.new('ShaderNodeTexCoord'); im = N.new('ShaderNodeTexImage')
     im.image = bpy.data.images.load(os.path.join(HERE, '..', 'atlas', 'stars_bg.png')); im.projection = 'SPHERE'
     e = N.new('ShaderNodeEmission'); e.inputs[1].default_value = 0.8; L.new(tc.outputs['Object'], im.inputs['Vector']); L.new(im.outputs[0], e.inputs[0]); L.new(e.outputs[0], o.inputs[0])
-STARS = S(noshadow(prim('sphere', (0, 0, 0), (1500,) * 3, mat=simple('stars', stars_m), outline=False, seg=48)))
-SG = toon('starglow', '#fff6d0', amb=1.0, glow=1.0)
-for i in range(130):
-    a, z = rnd.uniform(0, 6.283), rnd.uniform(-0.35, 1.0); q = math.sqrt(1 - z * z); r = rnd.choice((1.3, 1.8, 2.6))
-    S(noshadow(prim('sphere', (900 * q * math.cos(a), 900 * q * math.sin(a), 900 * z), (r, r, r), mat=SG, outline=False, seg=8)))
+SG = [toon('starglow%d' % i, c, amb=1.0, glow=g) for i, (c, g) in enumerate((('#fff6d0', 1.0), ('#ffffff', 0.7), ('#cfe0ff', 0.5), ('#ffd9e4', 0.3)))]
+_smesh = {}
+for i in range(620):                                                                 # round stars at a few sizes (the old star picture smeared near the top of the sky)
+    a, z = rnd.uniform(0, 6.283), rnd.uniform(-0.35, 1.0); q = math.sqrt(1 - z * z); r = rnd.choice((0.7, 0.7, 0.9, 1.1, 1.5, 2.1)); k = i % 4
+    if k not in _smesh: o = prim('sphere', (0, 0, 0), (1, 1, 1), mat=SG[k], outline=False, seg=12, coarse=True); _smesh[k] = o.data
+    else: o = bpy.data.objects.new('star', _smesh[k]); link(o)
+    o.location = (900 * q * math.cos(a), 900 * q * math.sin(a), 900 * z); o.scale = (r,) * 3; S(noshadow(o))
 ER = 300.0; EC = V(0, 0, -ER - 34)
 def earth_m(N, L):
     """Ocean, land and clouds cut out of noise with hard edges, lit like the toon materials."""
@@ -197,8 +199,8 @@ for y in (-0.46, 0.46):
     C(prim('cube', (-0.29, y, 0.1), (0.04, 0.25, 0.36), mat=PAN2, w=0.012)); C(prim('cube', (-0.38, y, 0.72), (0.04, 0.2, 0.17), mat=PAN2, w=0.012)); C(prim('cube', (0.08, y, -0.26), (0.36, 0.25, 0.05), mat=PAN2, w=0.012))
 C(prim('cube', (0.12, 0, -0.14), (0.34, 0.095, 0.13), mat=PAN, w=0.01))
 for i in range(4): C(prim('cyl', (-0.08 + 0.13 * i, 0.04 * (-1) ** i, 0.02), (0.012, 0.012, 0.03), mat=toon('lever%d' % (i % 2), ('#ee7a7a', '#ffffff')[i % 2]), w=0.004, seg=10))
-DASH = [C(prim('cube', (0.80, 0, -0.42), (0.04, 0.86, 0.33), mat=toon('dash', '#9aa1d4'), w=0.012)), C(prim('cube', (0.80, 0, -0.075), (0.06, 0.88, 0.02), mat=toon('dashtop', '#6d73ad'), w=0.012))]
-for y in (-0.62, -0.30, 0.0, 0.30, 0.62):
+DASH = [C(prim('cube', (0.80, 0, -0.38), (0.04, 0.72, 0.29), mat=toon('dash', '#9aa1d4'), w=0.012)), C(prim('cube', (0.80, 0, -0.075), (0.06, 0.74, 0.02), mat=toon('dashtop', '#6d73ad'), w=0.012))]
+for y in (-0.56, -0.28, 0.0, 0.28, 0.56):
     C(prim('cyl', (0.845, y, -0.25), (0.085, 0.085, 0.008), rot=(0, D2R(90), 0), mat=toon('gauge', '#fbf8ff', amb=0.92), w=0.008, seg=28)); C(prim('cube', (0.856, y + 0.018, -0.235), (0.002, 0.006, 0.045), rot=(0.7 * y - 0.4, 0, 0), mat=toon('needle', '#ee5a6a', amb=1.0), outline=False))
     for j in range(3): c = ('#f4cf6a', '#ee7a7a', '#8fe0b0')[j]; C(prim('cyl', (0.845, y - 0.05 + 0.05 * j, -0.40), (0.015, 0.015, 0.008), rot=(0, D2R(90), 0), mat=toon('btn' + c, c, amb=0.95), w=0.003, seg=12))
 WALLY = Astronaut('wally', 0.46, '#6b513c'); TOM = Astronaut('tom', -0.46, '#7a6a5c')

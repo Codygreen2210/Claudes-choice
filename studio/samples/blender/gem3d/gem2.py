@@ -344,7 +344,7 @@ def check(f):
         hit(HP, head(WALLY) + [WALLY.mic.obj], 'harmonica/face'); hit(WH.objs, HP, 'hand/harmonica'); hit(WH.objs, [WALLY.shell], 'harphand/shell'); hit(WH.objs, [WALLY.rim.obj], 'harphand/rim'); hit(WH.objs, WALLY.H.objs[:1], 'harphand/skin'); hit(WH.objs, [WALLY.mic.obj], 'harphand/mic')
         hit(TF.objs, head(TOM), 'radiohand/helmet'); hit([TOM.arms[0].obj], head(TOM), 'arm/helmet T'); hit([WALLY.arms[1].obj], head(WALLY), 'arm/helmet W')
         for h, l, n in ((WR, WALLY.legs[0], 'WR'), (WF, WALLY.legs[1], 'WF'), (TL, TOM.legs[1], 'TL'), (TF, TOM.legs[0], 'TF')): hit(h.objs, [l.obj], n + '/thigh')
-        hit([o for A in (TOM, WALLY) for o in [A.shell] + [x.obj for x in A.legs + A.arms]] + WH.objs + TB.objs + TF.objs + BP, FRONT[:1], 'crew/hull')
+        hit([o for A in (TOM, WALLY) for o in [A.shell] + [x.obj for x in A.legs + A.arms]] + WH.objs + TB.objs + TF.objs + BP, FRONT[:1], 'crew/hull'); hit(CAB, FRONT, 'cabin/hull')
         hit(SLO, FRONT + BACK, 'sleigh/ship'); hit([ORB], FRONT + BACK, 'light/ship')
         if not SLO[0].hide_render:
             for i in range(8):

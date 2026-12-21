@@ -1,6 +1,14 @@
 # People for the Gemini 6 Short: heads with a talking mouth, hands with real fingers, two-bone arms, astronauts and flight controllers.
 # Everyone faces +x in their own space, up +z, their left is +y.
 from toonlib import *
+import toonlib as _tl
+_prim0, _Tube0 = _tl.prim, _tl.Tube
+def prim(kind, *a, **k):
+    """Rounder balls and rods than the kit default: close-ups at 1080p showed the facets."""
+    if kind in ('sphere', 'cyl'): k['seg'] = int(max(20, k.get('seg', 40) * 1.9)) // 2 * 2 if k.get('seg', 40) < 48 and not k.pop('coarse', False) else k.get('seg', 40)
+    k.pop('coarse', None); return _prim0(kind, *a, **k)
+class Tube(_Tube0):
+    def __init__(self, name, nseg, mat, w=0.04, nring=10, **k): super().__init__(name, nseg, mat, w=w, nring=int(nring * 1.7), **k)
 
 SKIN = toon('skin', '#f7c9a8'); EYE = toon('eye', '#2b2440', amb=1.0); WHITE = toon('teeth', '#ffffff', amb=0.95)
 MOUTH = toon('mouthin', '#7a2f45', amb=1.0); LIP = toon('lipline', '#a8566e', amb=1.0)
@@ -37,9 +45,9 @@ class Head:
         add(prim('sphere', (0, 0, 0), (r, r, r * 1.04), mat=SKIN, w=0.008, seg=28))
         self.eyes = [add(prim('sphere', (0.138 * k, sd * 0.055 * k, 0.03 * k), (0.012 * k, 0.021 * k, 0.03 * k), mat=EYE, outline=False, seg=14)) for sd in (-1, 1)]
         self.gl = [add(prim('sphere', (0.149 * k, sd * 0.055 * k + 0.006 * k, 0.042 * k), (0.004 * k, 0.007 * k, 0.009 * k), mat=WHITE, outline=False, seg=8)) for sd in (-1, 1)]
-        self.brows = [add(prim('cube', (0.138 * k, sd * 0.057 * k, 0.083 * k), (0.008 * k, 0.03 * k, 0.0065 * k), mat=toon(nm + 'brow', brow), outline=False)) for sd in (-1, 1)]
+        self.brows = [add(prim('cube', (0.132 * k, sd * 0.057 * k, 0.083 * k), (0.005 * k, 0.03 * k, 0.0075 * k), mat=toon(nm + 'brow', brow), outline=False)) for sd in (-1, 1)]
         add(prim('sphere', (0.158 * k, 0, -0.008 * k), (0.02 * k, 0.019 * k, 0.018 * k), mat=SKIN, w=0.004, seg=14))
-        self.cheeks = [add(prim('sphere', (0.13 * k, sd * 0.092 * k, -0.025 * k), (0.008 * k, 0.022 * k, 0.015 * k), mat=toon('cheek', '#f2a48f'), outline=False, seg=10)) for sd in (-1, 1)]
+        self.cheeks = [add(prim('sphere', (0.1235 * k, sd * 0.09 * k, -0.025 * k), (0.006 * k, 0.022 * k, 0.015 * k), rot=(0, 0, sd * 0.62), mat=toon('cheek', '#f2a48f'), outline=False, seg=10)) for sd in (-1, 1)]
         self.line = add(prim('cube', (0.1475 * k, 0, -0.063 * k), (0.004 * k, 0.026 * k, 0.0035 * k), mat=LIP, outline=False))
         self.open = add(prim('sphere', (0.143 * k, 0, -0.066 * k), (0.009 * k, 0.026 * k, 0.02 * k), mat=MOUTH, outline=False, seg=14))
         self.grin = [add(dmouth(nm + 'gr', 0.05 * k, 0.04 * k, MOUTH)), add(prim('cube', (0.1545 * k, 0, -0.054 * k), (0.0015, 0.04 * k, 0.006 * k), mat=WHITE, outline=False))]
@@ -58,7 +66,7 @@ class Head:
             e.location = ((0.138 - 0.02 * abs(look[0])) * k, sd * 0.055 * k + look[0] * 0.02 * k, 0.03 * k + look[1] * 0.014 * k)
             self.gl[i].hide_render = op < 0.6 or self.eyes[i].hide_render
             self.gl[i].location = (e.location.x + 0.011 * k, e.location.y + 0.006 * k, e.location.z + 0.012 * k)
-            self.brows[i].location.z = (0.083 + 0.02 * brow) * k; self.brows[i].rotation_euler = (sd * tilt, 0, 0)
+            z_ = (0.083 + 0.016 * brow) * k; self.brows[i].location.z = z_; self.brows[i].location.x = math.sqrt(max(1e-6, self.r ** 2 - (0.057 * k) ** 2 - (z_ / 1.04) ** 2)) + 0.002; self.brows[i].rotation_euler = (sd * tilt, -math.asin(min(0.95, z_ / self.r)), sd * 0.38)
         hid = self.objs[0].hide_render
         self.line.hide_render = hid or mouth != 'line'
         self.open.hide_render = hid or mouth != 'talk'
