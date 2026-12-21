@@ -1,0 +1,11 @@
+cores 4
+frame 768
+frame 769
+frame 770
+frame 771
+frame 772
+frame 773
+frame 774
+frame 775
+rendered 8 frames
+chunk 768-776 in 377 s
