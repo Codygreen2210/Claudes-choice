@@ -2,9 +2,9 @@
  "hook": "UFO OUTSIDE THEIR WINDOW",
  "hookEnd": false,
  "layout": {
-  "hookY": 330,
+  "hookY": 300,
   "hookSize": 62,
-  "labelY": 410,
+  "labelY": 300,
   "labelScale": 0.9,
   "subY": 880
  },
