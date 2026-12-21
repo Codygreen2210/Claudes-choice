@@ -1,0 +1,138 @@
+{
+ "hook": "UFO OUTSIDE THEIR WINDOW",
+ "hookEnd": false,
+ "layout": {
+  "hookY": 330,
+  "hookSize": 62,
+  "labelY": 410,
+  "labelScale": 0.9,
+  "subY": 880
+ },
+ "labels": [
+  [
+   1,
+   0.0,
+   0.5,
+   "DECEMBER 1965"
+  ],
+  [
+   1,
+   0.5,
+   0.95,
+   "GEMINI 6"
+  ],
+  [
+   2,
+   0.1,
+   0.42,
+   "TOM STAFFORD"
+  ],
+  [
+   2,
+   0.62,
+   1.0,
+   "NORTH TO SOUTH",
+   "red"
+  ],
+  [
+   3,
+   0.1,
+   1.0,
+   "NO CLUE"
+  ],
+  [
+   4,
+   0.42,
+   0.56,
+   "INCOMING SIGNAL",
+   "red"
+  ],
+  [
+   5,
+   0.05,
+   0.5,
+   "WALLY SCHIRRA"
+  ],
+  [
+   5,
+   0.6,
+   1.0,
+   "TOM STAFFORD"
+  ],
+  [
+   6,
+   0.0,
+   0.4,
+   "NO UFO",
+   "red"
+  ],
+  [
+   6,
+   0.45,
+   1.0,
+   "SANTA CLAUS"
+  ],
+  [
+   7,
+   0.0,
+   0.45,
+   "TOP SECRET PRANK"
+  ],
+  [
+   8,
+   0.25,
+   1.0,
+   "FIRST SONG IN SPACE"
+  ],
+  [
+   9,
+   0.0,
+   1.0,
+   "FOLLOW",
+   "red"
+  ]
+ ],
+ "cap": {
+  "size": 66,
+  "y": 1190,
+  "stroke": 9,
+  "case": "asis",
+  "x": 540,
+  "maxW": 900,
+  "hot": [
+   "NASA",
+   "UFO",
+   "window.",
+   "1965,",
+   "Gemini",
+   "Stafford",
+   "radio.",
+   "north",
+   "south,",
+   "low.",
+   "Houston",
+   "clue",
+   "signal.",
+   "Wally",
+   "Schirra",
+   "harmonica",
+   "thumb,",
+   "bells.",
+   "never",
+   "UFO.",
+   "Santa",
+   "Claus.",
+   "secret",
+   "too",
+   "much.",
+   "Jingle",
+   "Bells",
+   "first",
+   "song",
+   "space.",
+   "Follow",
+   "true"
+  ]
+ },
+ "subButton": false
+}
