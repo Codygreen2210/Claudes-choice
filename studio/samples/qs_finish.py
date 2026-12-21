@@ -16,9 +16,12 @@ B, DUR, VOICE, TOTAL = TM['starts'], TM['durs'], TM['voice'], TM['total']
 
 # ---- caption chunks: (t0, t1, text)
 CHUNKS = []
-for (v0, v1), ln in zip(VOICE, LN):
+for _li, ((v0, v1), ln) in enumerate(zip(VOICE, LN)):
     words = ln['text'].split()
     wts = np.array([len(w.strip('.,?!:')) + 2.0 for w in words]); cum = np.concatenate([[0], np.cumsum(wts)]) / wts.sum()
+    if TM.get('words'):                                       # real word times ([[start, end], ...] per line): captions land on the words themselves
+        ww = TM['words'][_li]; assert len(ww) == len(words), (_li, len(ww), len(words))
+        v0, v1 = ww[0][0], ww[-1][1]; cum = np.array([(q_[0] - v0) / (v1 - v0) for q_ in ww] + [1.0])
     i = 0
     JOIN = {'a', 'an', 'the', 'to', 'of', 'in', 'on', 'at', 'by', 'for', 'with', 'under', 'over', 'into', 'from', 'and', 'but', 'or', 'so',
             'your', 'my', 'his', 'her', 'their', 'our', 'its', 'than', 'that', 'is', 'are', 'was', 'can', 'will', 'just'}
