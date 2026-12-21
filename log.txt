@@ -1,0 +1,2 @@
+ok ph treasure_chest 2k ['Diffuse', 'Rough', 'nor_gl', 'AO', 'arm', 'Metal', 'gltf']
+ok ph antique_estoc 2k ['Diffuse', 'Rough', 'nor_gl', 'Displacement', 'AO', 'arm', 'Metal', 'Alpha']
