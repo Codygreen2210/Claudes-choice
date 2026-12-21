@@ -1,0 +1,23 @@
+cores 4
+frame 560
+frame 561
+frame 562
+frame 563
+frame 564
+frame 565
+frame 566
+frame 567
+frame 568
+frame 569
+frame 570
+frame 571
+frame 572
+frame 573
+frame 574
+frame 575
+frame 576
+frame 577
+frame 578
+frame 579
+rendered 20 frames
+chunk 560-580 in 1200 s

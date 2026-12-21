@@ -1,0 +1,23 @@
+cores 4
+frame 740
+frame 741
+frame 742
+frame 743
+frame 744
+frame 745
+frame 746
+frame 747
+frame 748
+frame 749
+frame 750
+frame 751
+frame 752
+frame 753
+frame 754
+frame 755
+frame 756
+frame 757
+frame 758
+frame 759
+rendered 20 frames
+chunk 740-760 in 1344 s
