@@ -1,0 +1,33 @@
+import sys; sys.path.insert(0,'/root/vt/doc2/tools'); from script_s import S as SC
+src=open('/root/vt/gem/build_vo.py').read(); exec(open('/root/vt/gem/flow.py').read())
+import librosa,subprocess,pyloudnorm as pyln
+from scipy import signal as sg
+say.update(json.load(open('/root/vt/doc2/tools/say.json')))
+OUT='/root/vt/doc2/voS/'; START=.2
+if len(sys.argv)>1 and sys.argv[1]=='ph':
+    for w in ('Rendlesham','Penniston','Burroughs','Cabansag','Halt','Orford Ness','Ridpath','Sirius','U.S. Air Force','sergeants'): print(w,ph(w))
+    sys.exit()
+def block(t,sp):
+    y,n=read(t,sp); g=gaps(y,mn=.14); head=g[0][0]+g[0][1] if g[0][0]<.05 else 0; tail=g[-1][0] if g[-1][0]+g[-1][1]>len(y)/SR-.05 else len(y)/SR
+    out=[];p=int(max(0,head-.04)*SR)
+    for a,b in g:                      # a touch more air at the sentence ends
+        if a>head+.1 and a<tail-.1 and b>.26: m=int((a+b/2)*SR); out+=[y[p:m],np.zeros(int(.13*SR))]; p=m
+    out.append(y[p:int((tail+.09)*SR)]); z=np.concatenate(out).astype(float); f=int(.012*SR); z[:f]*=np.linspace(0,1,f); z[-f*3:]*=np.linspace(1,0,f*3); return z,n
+B=[]
+for i,t,s,g in SC: b,n=block(t,s); B.append(b); print(i,n,round(len(b)/SR,2),flush=True)
+t=START; ST=[]
+for (i,_,_,g),b in zip(SC,B): ST.append(t); t+=len(b)/SR+g
+TOTAL=round(t*30)/30; y=np.zeros(int(TOTAL*SR)+1)
+for s0,b in zip(ST,B): i=int(s0*SR); y[i:i+len(b)]+=b
+print('TOTAL',TOTAL)
+tone=src[src.index('ltas=lambda'):src.index('# word timings')].replace('/root/vt/gem/vo3',OUT[:-1]).replace('np.r_[a,b]','np.concatenate(B)'); exec(tone)
+from pocketsphinx import Decoder,get_model_path
+mp=get_model_path(); dec=Decoder(hmm=os.path.join(mp,'en-us','en-us'),dict=os.path.join(mp,'en-us','cmudict-en-us.dict'),lm=None,loglevel='FATAL')
+for w,p in (('rendlesham','R EH N D AH L SH AH M'),('penniston','P EH N IH S T AH N'),('burroughs','B AH R OW Z'),('cabansag','K AH B AE N S AE G'),('ridpath','R IH D P AE TH'),('orford','AO R F ER D'),('ness','N EH S'),('sirius','S IH R IY AH S'),('woodbridge','W UH D B R IH JH'),("halt's",'HH AO L T S'),('us','Y UW EH S'),('winking','W IH NG K IH NG'),('scrapes','S K R EY P S'),('scrapings','S K R EY P IH NG Z')):
+    dec.add_word(w+('' if dec.lookup_word(w) is None else '(9)'),p,True)
+W=[]
+for (id_,t,_,_),s0,b in zip(SC,ST,B):
+    ws=[re.sub(r"[^a-z']",'',w.lower()) for w in t.split()]; miss=[w for w in ws if dec.lookup_word(w) is None]; assert not miss,miss
+    lo,hi=max(0,s0-.12),min(TOTAL,s0+len(b)/SR+.12); dec.set_align_text(' '.join(ws)); q=librosa.resample(z[int(lo*s):int(hi*s)],orig_sr=s,target_sr=16000); dec.start_utt(); dec.process_raw((np.clip(q,-1,1)*32767).astype(np.int16).tobytes(),full_utt=True); dec.end_utt()
+    r=[(x.word,lo+x.start_frame/100,lo+(x.end_frame+1)/100) for x in dec.seg() if not x.word.startswith('<') and x.word!='(NULL)']; assert len(r)==len(ws),(id_,len(r),len(ws)); W+=[(o,round(u,2),round(v,2),id_) for o,(_,u,v) in zip(t.split(),r)]
+json.dump(dict(words=W,total=TOTAL,starts={i[0]:(round(s,3),round(s+len(b)/SR,3)) for i,s,b in zip(SC,ST,B)}),open(OUT+'words.json','w')); print('ok')
