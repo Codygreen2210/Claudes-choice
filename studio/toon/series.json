@@ -562,6 +562,13 @@
    "status": "built",
    "style": "toon2d-hype",
    "scene": "studio/toon/shorts/molasses.py"
+  },
+  {
+   "id": "rockslide",
+   "title": "A Mountain Fell on a Virginia Interstate",
+   "status": "built",
+   "style": "toon2d-hype",
+   "scene": "studio/toon/shorts/rockslide.py"
   }
  ]
 }
