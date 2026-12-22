@@ -569,6 +569,13 @@
    "status": "built",
    "style": "toon2d-hype",
    "scene": "studio/toon/shorts/rockslide.py"
+  },
+  {
+   "id": "perubus",
+   "title": "A River of Mud Swept Buses Off a Highway in Peru",
+   "status": "built",
+   "style": "toon2d-hype",
+   "scene": "studio/toon/shorts/perubus.py"
   }
  ]
 }
