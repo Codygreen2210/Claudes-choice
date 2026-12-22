@@ -530,3 +530,5 @@ Copy the way the lines are built, never his actual lines, his name, logo or shir
 ## Case-file documentaries (2026-12-21)
 - "Still Unexplained" (UFOs and cryptids, true-crime style) lives in studio/samples/unexplained/ with its own README: real photos and files, charcoal re-creations, evidence board, sound cues taken straight off the shot list.
 - Before rendering, read the script line by line against every drawing (counts, colors, clothes). Three drawings had to be redone on episode 1.
+- Still Unexplained 01 (Zamora): long video posted 2026-12-21 8:46 pm (youtube.com/watch?v=zlenNW9VH0c), Short set for 9:16 pm. Never rebuild either.
+- Uploading a long video: large-file storage on GitHub is blocked here, so keep the upload copy under 100 MB. HEVC two-pass at about 1380k with `-vf hqdn3d=1.5:1.5:9:9 -tag:v hvc1` and 128k audio puts 9 minutes at 101 MB and looks the same as the master; Metricool and YouTube take it. Allow about 30 minutes for the encode.
