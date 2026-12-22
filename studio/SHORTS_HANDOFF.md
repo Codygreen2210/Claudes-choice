@@ -526,3 +526,7 @@ Copy the way the lines are built, never his actual lines, his name, logo or shir
 - `python3 studio/props/props.py find "office chair" [--kind model|hdri|texture|material]`: searches ~2,400 Poly Haven items (522 models, 997 HDRI backgrounds, 869 textures) and ~2,900 ambientCG materials/models. `get ph:<id> acg:<id> [--res 1k|2k|4k]` fetches through the runner (`.github/workflows/assets.yml`) into /root/vt/assets/<id>/; `catalog` refreshes the lists.
 - In a Blender scene: `import props_bpy as P` (studio/props): `P.hdri(id, strength, rot_deg)` sky + light; `P.place(id, loc, rot_deg, height=m)` a prop at real height, set down on the floor; `P.material(id, scale)` a photo PBR material; `P.farm_files(ids, scene_rel)` lists files for the Short's farm.sh. Demo: studio/props/demo.py.
 - Use real props and an HDRI background first; build by hand only what the catalog doesn't have. Everything is CC0 (no credit needed).
+
+## Case-file documentaries (2026-12-21)
+- "Still Unexplained" (UFOs and cryptids, true-crime style) lives in studio/samples/unexplained/ with its own README: real photos and files, charcoal re-creations, evidence board, sound cues taken straight off the shot list.
+- Before rendering, read the script line by line against every drawing (counts, colors, clothes). Three drawings had to be redone on episode 1.
