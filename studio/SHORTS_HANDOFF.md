@@ -473,3 +473,10 @@ A "daily run" means: scan → pick the best topic → build the Short → delive
 
 - 2026-11-02 (Air France 447, follow-up to the Florida Learjet; owner: 'make sure the model changes to the correct plane'): web/a330model.js is an A330-200 to published size (58.82 m, 60.3 m span, 5.64 m body, CF6-80E1 nacelles), generic white, no livery. web/af447.js reuses jet.js systems (cut out by markers) plus a night sky (stars, moon, moonlit puffs via PK), night ocean, a deep-sea stage, airflow lines that tear off the wing in a stall, and the Learjet for the Florida tie-in. Farm: EXTRA="web/a330model.js web/jetmodel.js". Lessons: (1) A big plane needs the camera 2-3x farther than the Learjet (portrait view is only ~20 deg wide). (2) The loop seam jumped (22.9) because the last second's wisps/streaks/shake ran on t near TOTAL while frame one ran on t = 0: give the hook and the loop tail one clock (lt from -1). (3) say.json: '447' as four-four-seven, 'A330' as A three-thirty. (4) Never pkill/xargs-kill with a pattern that appears in your own command line (it killed the shell twice).
 - 2026-11-03 (coaster v3, owner: 'take the breathe out'): one-take line ends now come from DTW (MFCC) between the separate reads and the one take, not the proportional guess. The guess drifted 2.15 s and refused the read; DTW matched the gap cuts within 0.07 s. Also write lines without commas: a comma-heavy script read choppy line by line.
+
+## Narration: no breaths, no pauses (owner, Dec 21 2026)
+Always narrate and de-breath tight. Delete old takes first (debreath reuses narration_breath.wav if it exists):
+    rm -f $d/narration*.wav $d/times*.json
+    python3 studio/voice/narrate_short.py ~/vt/v ~/vt/v/beer_ref.wav $d --lines $d/lines.json --speed 1.3 --gap 0.0 --max-pause 0.03 --after-scale 0.0
+    python3 studio/voice/debreath.py $d --floor -22 --min 0.07 --keep 0.04
+Then check that no gap over 0.1 s remains and run asr.py to confirm no word starts were clipped.
