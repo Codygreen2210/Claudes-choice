@@ -1,0 +1,66 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:05.901  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1560 v_rise 139 3.9
+frame 1561 v_rise 140 3.3
+frame 1562 v_rise 141 3.3
+frame 1563 v_rise 142 3.3
+frame 1564 v_rise 143 3.3
+frame 1565 v_rise 144 3.3
+frame 1566 v_rise 145 3.2
+frame 1567 v_rise 146 3.3
+frame 1568 v_rise 147 3.3
+frame 1569 v_rise 148 3.3
+frame 1570 v_rise 149 3.2
+frame 1571 v_rise 150 3.3
+frame 1572 v_rise 151 3.3
+frame 1573 v_rise 152 3.3
+frame 1574 v_rise 153 3.3
+frame 1575 v_rise 154 3.3
+frame 1576 v_rise 155 3.3
+frame 1577 v_rise 156 3.3
+frame 1578 v_rise 157 3.3
+frame 1579 v_rise 158 3.3
+frame 1580 v_rise 159 3.3
+frame 1581 v_rise 160 3.3
+frame 1582 v_rise 161 3.3
+frame 1583 v_rise 162 3.3
+frame 1584 v_rise 163 3.3
+frame 1585 v_rise 164 3.3
+frame 1586 v_rise 165 3.3
+frame 1587 v_rise 166 3.3
+frame 1588 v_rise 167 3.4
+frame 1589 v_rise 168 3.3
+frame 1590 v_rise 169 3.4
+frame 1591 v_rise 170 3.3
+frame 1592 v_rise 171 3.3
+frame 1593 v_rise 172 3.3
+frame 1594 v_rise 173 3.3
+frame 1595 v_rise 174 3.4
+frame 1596 v_rise 175 3.3
+00:05.451  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1597 v_flee 9 3.4
+frame 1598 v_flee 10 3.1
+frame 1599 v_flee 11 3.1
+frame 1600 v_flee 12 3.0
+frame 1601 v_flee 13 3.0
+frame 1602 v_flee 14 3.1
+frame 1603 v_flee 15 3.1
+frame 1604 v_flee 16 3.1
+frame 1605 v_flee 17 3.1
+frame 1606 v_flee 18 3.0
+frame 1607 v_flee 19 3.0
+frame 1608 v_flee 20 3.0
+frame 1609 v_flee 21 3.0
+frame 1610 v_flee 22 3.0
+frame 1611 v_flee 23 3.1
+frame 1612 v_flee 24 3.1
+frame 1613 v_flee 25 3.0
+frame 1614 v_flee 26 3.0
+frame 1615 v_flee 27 3.1
+frame 1616 v_flee 28 3.1
+frame 1617 v_flee 29 3.1
+frame 1618 v_flee 30 3.1
+frame 1619 v_flee 31 3.1
+rendered 60 frames
+chunk 1560-1620 in 213 s

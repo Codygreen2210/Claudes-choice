@@ -1,0 +1,66 @@
+cores 4
+frame cpu ['Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz']
+00:05.291  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 660 blind 45 6.3
+frame 661 blind 46 4.1
+frame 662 blind 47 4.0
+frame 663 blind 48 4.1
+frame 664 blind 49 4.1
+frame 665 blind 50 4.1
+frame 666 blind 51 4.1
+frame 667 blind 52 4.1
+frame 668 blind 53 4.1
+frame 669 blind 54 4.0
+frame 670 blind 55 4.0
+frame 671 blind 56 4.1
+frame 672 blind 57 4.1
+frame 673 blind 58 4.1
+frame 674 blind 59 4.2
+frame 675 blind 60 4.2
+frame 676 blind 61 4.1
+frame 677 blind 62 4.1
+frame 678 blind 63 4.2
+frame 679 blind 64 4.2
+frame 680 blind 65 4.2
+frame 681 blind 66 4.2
+frame 682 blind 67 4.2
+frame 683 blind 68 4.2
+frame 684 blind 69 4.3
+frame 685 blind 70 4.2
+frame 686 blind 71 4.2
+frame 687 blind 72 4.2
+frame 688 blind 73 4.2
+frame 689 blind 74 4.2
+frame 690 blind 75 4.2
+frame 691 blind 76 4.2
+frame 692 blind 77 4.3
+frame 693 blind 78 4.2
+frame 694 blind 79 4.2
+frame 695 blind 80 4.2
+frame 696 blind 81 4.2
+frame 697 blind 82 4.2
+frame 698 blind 83 4.2
+frame 699 blind 84 4.2
+frame 700 blind 85 4.2
+frame 701 blind 86 4.2
+frame 702 blind 87 4.2
+frame 703 blind 88 4.2
+frame 704 blind 89 4.2
+frame 705 blind 90 4.2
+frame 706 blind 91 4.2
+frame 707 blind 92 4.2
+frame 708 blind 93 4.2
+00:08.186  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 709 camp 0 4.4
+frame 710 camp 1 4.1
+frame 711 camp 2 4.2
+frame 712 camp 3 4.1
+frame 713 camp 4 4.1
+frame 714 camp 5 4.1
+frame 715 camp 6 4.1
+frame 716 camp 7 4.1
+frame 717 camp 8 4.1
+frame 718 camp 9 4.1
+frame 719 camp 10 4.0
+rendered 60 frames
+chunk 660-720 in 277 s

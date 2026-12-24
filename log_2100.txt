@@ -1,0 +1,66 @@
+cores 4
+frame cpu ['INTEL(R) XEON(R) PLATINUM 8573C']
+00:01.286  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 2100 v_stomp 52 2.8
+frame 2101 v_stomp 53 1.9
+frame 2102 v_stomp 54 1.9
+frame 2103 v_stomp 55 1.9
+frame 2104 v_stomp 56 1.9
+frame 2105 v_stomp 57 1.9
+frame 2106 v_stomp 58 1.9
+frame 2107 v_stomp 59 1.9
+frame 2108 v_stomp 60 1.9
+frame 2109 v_stomp 61 1.9
+frame 2110 v_stomp 62 1.9
+frame 2111 v_stomp 63 1.9
+frame 2112 v_stomp 64 1.9
+frame 2113 v_stomp 65 1.9
+frame 2114 v_stomp 66 1.9
+frame 2115 v_stomp 67 1.9
+frame 2116 v_stomp 68 1.9
+frame 2117 v_stomp 69 1.9
+frame 2118 v_stomp 70 1.9
+frame 2119 v_stomp 71 1.9
+frame 2120 v_stomp 72 1.9
+frame 2121 v_stomp 73 1.9
+frame 2122 v_stomp 74 1.9
+frame 2123 v_stomp 75 1.9
+frame 2124 v_stomp 76 1.9
+frame 2125 v_stomp 77 1.9
+frame 2126 v_stomp 78 2.0
+00:03.366  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 2127 v_lone 24 3.7
+frame 2128 v_lone 25 3.4
+frame 2129 v_lone 26 3.4
+frame 2130 v_lone 27 3.4
+frame 2131 v_lone 28 3.4
+frame 2132 v_lone 29 3.4
+frame 2133 v_lone 30 3.4
+frame 2134 v_lone 31 3.4
+frame 2135 v_lone 32 3.4
+frame 2136 v_lone 33 3.4
+frame 2137 v_lone 34 3.4
+frame 2138 v_lone 35 3.4
+frame 2139 v_lone 36 3.4
+frame 2140 v_lone 37 3.4
+frame 2141 v_lone 38 3.5
+frame 2142 v_lone 39 3.5
+frame 2143 v_lone 40 3.5
+frame 2144 v_lone 41 3.5
+frame 2145 v_lone 42 3.5
+frame 2146 v_lone 43 3.5
+frame 2147 v_lone 44 3.4
+frame 2148 v_lone 45 3.4
+frame 2149 v_lone 46 3.5
+frame 2150 v_lone 47 3.4
+frame 2151 v_lone 48 3.4
+frame 2152 v_lone 49 3.4
+frame 2153 v_lone 50 3.4
+frame 2154 v_lone 51 3.4
+frame 2155 v_lone 52 3.4
+frame 2156 v_lone 53 3.4
+frame 2157 v_lone 54 3.4
+frame 2158 v_lone 55 3.4
+frame 2159 v_lone 56 3.5
+rendered 60 frames
+chunk 2100-2160 in 180 s

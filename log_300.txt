@@ -1,0 +1,67 @@
+cores 4
+frame cpu ['INTEL(R) XEON(R) PLATINUM 8573C']
+00:04.957  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 300 stare 26 5.0
+frame 301 stare 27 4.1
+frame 302 stare 28 4.2
+00:04.968  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 303 flee 9 4.1
+frame 304 flee 10 3.8
+frame 305 flee 11 3.8
+frame 306 flee 12 3.8
+frame 307 flee 13 3.8
+frame 308 flee 14 3.8
+frame 309 flee 15 3.8
+frame 310 flee 16 3.8
+frame 311 flee 17 3.8
+frame 312 flee 18 3.9
+frame 313 flee 19 3.9
+frame 314 flee 20 3.8
+frame 315 flee 21 3.7
+frame 316 flee 22 3.8
+frame 317 flee 23 3.7
+frame 318 flee 24 3.8
+frame 319 flee 25 3.8
+frame 320 flee 26 3.8
+frame 321 flee 27 3.7
+frame 322 flee 28 3.8
+frame 323 flee 29 3.8
+frame 324 flee 30 3.7
+frame 325 flee 31 3.7
+frame 326 flee 32 3.7
+frame 327 flee 33 3.7
+frame 328 flee 34 3.8
+frame 329 flee 35 3.8
+frame 330 flee 36 3.8
+frame 331 flee 37 3.9
+frame 332 flee 38 3.9
+frame 333 flee 39 3.8
+00:02.285  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 334 boat 3 3.3
+frame 335 boat 4 3.1
+frame 336 boat 5 3.1
+frame 337 boat 6 3.1
+frame 338 boat 7 3.1
+frame 339 boat 8 3.2
+frame 340 boat 9 3.2
+frame 341 boat 10 3.2
+frame 342 boat 11 3.2
+frame 343 boat 12 3.2
+frame 344 boat 13 3.2
+frame 345 boat 14 3.2
+frame 346 boat 15 3.2
+frame 347 boat 16 3.2
+frame 348 boat 17 3.2
+frame 349 boat 18 3.3
+frame 350 boat 19 3.2
+frame 351 boat 20 3.2
+frame 352 boat 21 3.2
+frame 353 boat 22 3.2
+frame 354 boat 23 3.2
+frame 355 boat 24 3.3
+frame 356 boat 25 3.2
+frame 357 boat 26 3.2
+frame 358 boat 27 3.2
+frame 359 boat 28 3.2
+rendered 60 frames
+chunk 300-360 in 238 s

@@ -1,0 +1,66 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:02.687  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1020 film 119 3.9
+00:00.687  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1021 shoe 0 2.0
+frame 1022 shoe 1 1.9
+frame 1023 shoe 2 1.9
+frame 1024 shoe 3 1.9
+frame 1025 shoe 4 1.9
+frame 1026 shoe 5 1.9
+frame 1027 shoe 6 1.9
+frame 1028 shoe 7 1.9
+frame 1029 shoe 8 1.9
+frame 1030 shoe 9 1.9
+frame 1031 shoe 10 1.9
+frame 1032 shoe 11 1.9
+frame 1033 shoe 12 1.9
+frame 1034 shoe 13 1.9
+frame 1035 shoe 14 1.9
+frame 1036 shoe 15 1.9
+frame 1037 shoe 16 1.9
+frame 1038 shoe 17 1.9
+frame 1039 shoe 18 1.9
+frame 1040 shoe 19 1.9
+frame 1041 shoe 20 1.9
+frame 1042 shoe 21 1.9
+frame 1043 shoe 22 2.1
+frame 1044 shoe 23 2.0
+frame 1045 shoe 24 1.9
+frame 1046 shoe 25 1.9
+frame 1047 shoe 26 1.9
+frame 1048 shoe 27 1.9
+frame 1049 shoe 28 1.9
+frame 1050 shoe 29 1.9
+frame 1051 shoe 30 1.9
+frame 1052 shoe 31 1.9
+frame 1053 shoe 32 1.9
+frame 1054 shoe 33 1.8
+frame 1055 shoe 34 1.8
+frame 1056 shoe 35 1.8
+frame 1057 shoe 36 1.8
+frame 1058 shoe 37 1.8
+frame 1059 shoe 38 1.8
+frame 1060 shoe 39 1.8
+frame 1061 shoe 40 1.8
+frame 1062 shoe 41 1.8
+frame 1063 shoe 42 1.8
+frame 1064 shoe 43 1.8
+frame 1065 shoe 44 1.8
+frame 1066 shoe 45 1.8
+frame 1067 shoe 46 1.8
+frame 1068 shoe 47 1.8
+frame 1069 shoe 48 1.8
+frame 1070 shoe 49 1.8
+frame 1071 shoe 50 1.8
+frame 1072 shoe 51 1.7
+frame 1073 shoe 52 1.8
+frame 1074 shoe 53 1.7
+frame 1075 shoe 54 1.8
+frame 1076 shoe 55 2.0
+frame 1077 shoe 56 1.7
+frame 1078 shoe 57 1.8
+frame 1079 shoe 58 1.7
+rendered 60 frames
+chunk 1020-1080 in 126 s

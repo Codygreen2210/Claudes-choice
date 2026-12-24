@@ -1,0 +1,66 @@
+cores 4
+frame cpu ['Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz']
+00:02.225  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1920 v_film 91 5.3
+frame 1921 v_film 92 3.0
+frame 1922 v_film 93 3.0
+frame 1923 v_film 94 3.0
+frame 1924 v_film 95 3.0
+frame 1925 v_film 96 3.0
+frame 1926 v_film 97 3.0
+frame 1927 v_film 98 3.0
+frame 1928 v_film 99 3.0
+frame 1929 v_film 100 2.9
+frame 1930 v_film 101 2.9
+frame 1931 v_film 102 2.9
+frame 1932 v_film 103 2.9
+frame 1933 v_film 104 2.9
+frame 1934 v_film 105 2.9
+frame 1935 v_film 106 3.0
+frame 1936 v_film 107 2.9
+frame 1937 v_film 108 2.9
+frame 1938 v_film 109 2.9
+frame 1939 v_film 110 2.9
+00:00.636  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1940 v_shoe 0 1.9
+frame 1941 v_shoe 1 1.8
+frame 1942 v_shoe 2 1.8
+frame 1943 v_shoe 3 1.9
+frame 1944 v_shoe 4 1.8
+frame 1945 v_shoe 5 1.8
+frame 1946 v_shoe 6 1.8
+frame 1947 v_shoe 7 1.8
+frame 1948 v_shoe 8 1.8
+frame 1949 v_shoe 9 1.8
+frame 1950 v_shoe 10 1.8
+frame 1951 v_shoe 11 1.8
+frame 1952 v_shoe 12 1.8
+frame 1953 v_shoe 13 1.8
+frame 1954 v_shoe 14 1.8
+frame 1955 v_shoe 15 1.8
+frame 1956 v_shoe 16 1.8
+frame 1957 v_shoe 17 1.8
+frame 1958 v_shoe 18 1.8
+frame 1959 v_shoe 19 1.8
+frame 1960 v_shoe 20 1.8
+frame 1961 v_shoe 21 1.8
+frame 1962 v_shoe 22 1.8
+frame 1963 v_shoe 23 1.8
+frame 1964 v_shoe 24 1.8
+frame 1965 v_shoe 25 1.8
+frame 1966 v_shoe 26 1.8
+frame 1967 v_shoe 27 1.8
+frame 1968 v_shoe 28 1.8
+frame 1969 v_shoe 29 1.8
+frame 1970 v_shoe 30 1.8
+frame 1971 v_shoe 31 1.8
+frame 1972 v_shoe 32 1.8
+frame 1973 v_shoe 33 1.8
+frame 1974 v_shoe 34 1.8
+frame 1975 v_shoe 35 1.8
+frame 1976 v_shoe 36 1.8
+frame 1977 v_shoe 37 1.8
+frame 1978 v_shoe 38 1.8
+frame 1979 v_shoe 39 1.8
+rendered 60 frames
+chunk 1920-1980 in 147 s

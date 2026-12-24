@@ -1,0 +1,66 @@
+cores 4
+frame cpu ['INTEL(R) XEON(R) PLATINUM 8573C']
+00:03.460  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 480 boar 81 6.2
+frame 481 boar 82 3.5
+frame 482 boar 83 3.5
+frame 483 boar 84 3.5
+frame 484 boar 85 3.5
+frame 485 boar 86 3.6
+frame 486 boar 87 3.5
+frame 487 boar 88 3.5
+frame 488 boar 89 3.5
+frame 489 boar 90 3.5
+frame 490 boar 91 3.5
+frame 491 boar 92 3.5
+frame 492 boar 93 3.5
+frame 493 boar 94 3.5
+frame 494 boar 95 3.5
+frame 495 boar 96 3.5
+frame 496 boar 97 3.5
+frame 497 boar 98 3.5
+frame 498 boar 99 3.5
+frame 499 boar 100 3.5
+frame 500 boar 101 3.5
+frame 501 boar 102 3.5
+frame 502 boar 103 3.6
+frame 503 boar 104 3.5
+frame 504 boar 105 3.5
+frame 505 boar 106 3.5
+frame 506 boar 107 3.5
+00:04.901  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 507 pour 6 2.0
+frame 508 pour 7 1.9
+frame 509 pour 8 1.9
+frame 510 pour 9 1.9
+frame 511 pour 10 1.9
+frame 512 pour 11 1.9
+frame 513 pour 12 1.9
+frame 514 pour 13 1.9
+frame 515 pour 14 1.9
+frame 516 pour 15 1.9
+frame 517 pour 16 1.9
+frame 518 pour 17 1.9
+frame 519 pour 18 1.9
+frame 520 pour 19 1.9
+frame 521 pour 20 1.9
+frame 522 pour 21 1.9
+frame 523 pour 22 1.9
+frame 524 pour 23 1.9
+frame 525 pour 24 1.9
+frame 526 pour 25 1.9
+frame 527 pour 26 1.9
+frame 528 pour 27 1.9
+frame 529 pour 28 1.9
+frame 530 pour 29 1.9
+frame 531 pour 30 1.9
+frame 532 pour 31 1.9
+frame 533 pour 32 1.9
+frame 534 pour 33 1.9
+frame 535 pour 34 1.9
+frame 536 pour 35 1.9
+frame 537 pour 36 1.9
+frame 538 pour 37 1.9
+frame 539 pour 38 1.9
+rendered 60 frames
+chunk 480-540 in 179 s

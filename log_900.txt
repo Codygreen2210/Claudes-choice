@@ -1,0 +1,66 @@
+cores 4
+frame cpu ['INTEL(R) XEON(R) PLATINUM 8573C']
+00:06.079  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 900 camp 191 4.7
+00:02.062  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 901 film 0 3.2
+frame 902 film 1 3.0
+frame 903 film 2 3.1
+frame 904 film 3 3.0
+frame 905 film 4 3.0
+frame 906 film 5 3.0
+frame 907 film 6 3.0
+frame 908 film 7 3.1
+frame 909 film 8 3.0
+frame 910 film 9 3.0
+frame 911 film 10 3.0
+frame 912 film 11 3.0
+frame 913 film 12 3.0
+frame 914 film 13 3.0
+frame 915 film 14 3.0
+frame 916 film 15 3.0
+frame 917 film 16 3.0
+frame 918 film 17 3.0
+frame 919 film 18 3.0
+frame 920 film 19 3.0
+frame 921 film 20 3.0
+frame 922 film 21 3.0
+frame 923 film 22 3.0
+frame 924 film 23 3.0
+frame 925 film 24 3.0
+frame 926 film 25 3.0
+frame 927 film 26 3.0
+frame 928 film 27 3.0
+frame 929 film 28 3.0
+frame 930 film 29 3.0
+frame 931 film 30 3.0
+frame 932 film 31 3.0
+frame 933 film 32 3.0
+frame 934 film 33 3.1
+frame 935 film 34 3.1
+frame 936 film 35 3.0
+frame 937 film 36 3.0
+frame 938 film 37 3.0
+frame 939 film 38 3.0
+frame 940 film 39 3.0
+frame 941 film 40 3.0
+frame 942 film 41 3.0
+frame 943 film 42 3.0
+frame 944 film 43 3.0
+frame 945 film 44 3.0
+frame 946 film 45 3.0
+frame 947 film 46 3.0
+frame 948 film 47 3.1
+frame 949 film 48 3.0
+frame 950 film 49 3.0
+frame 951 film 50 3.0
+frame 952 film 51 3.0
+frame 953 film 52 3.0
+frame 954 film 53 3.0
+frame 955 film 54 3.0
+frame 956 film 55 3.0
+frame 957 film 56 3.1
+frame 958 film 57 3.0
+frame 959 film 58 3.0
+rendered 60 frames
+chunk 900-960 in 202 s

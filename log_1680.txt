@@ -1,0 +1,66 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:04.757  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1680 v_blind 36 5.4
+frame 1681 v_blind 37 3.4
+frame 1682 v_blind 38 3.4
+frame 1683 v_blind 39 3.4
+frame 1684 v_blind 40 3.4
+frame 1685 v_blind 41 3.4
+frame 1686 v_blind 42 3.4
+frame 1687 v_blind 43 3.4
+frame 1688 v_blind 44 3.4
+frame 1689 v_blind 45 3.4
+frame 1690 v_blind 46 3.4
+frame 1691 v_blind 47 3.4
+frame 1692 v_blind 48 3.4
+frame 1693 v_blind 49 3.4
+frame 1694 v_blind 50 3.8
+frame 1695 v_blind 51 3.4
+frame 1696 v_blind 52 3.4
+frame 1697 v_blind 53 3.4
+frame 1698 v_blind 54 3.4
+frame 1699 v_blind 55 3.4
+frame 1700 v_blind 56 3.4
+frame 1701 v_blind 57 3.4
+frame 1702 v_blind 58 3.4
+frame 1703 v_blind 59 3.4
+frame 1704 v_blind 60 3.4
+frame 1705 v_blind 61 3.4
+frame 1706 v_blind 62 3.4
+frame 1707 v_blind 63 3.4
+frame 1708 v_blind 64 3.4
+frame 1709 v_blind 65 3.4
+frame 1710 v_blind 66 3.4
+frame 1711 v_blind 67 3.6
+frame 1712 v_blind 68 3.4
+frame 1713 v_blind 69 3.4
+frame 1714 v_blind 70 3.4
+frame 1715 v_blind 71 3.4
+frame 1716 v_blind 72 3.4
+00:05.475  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1717 v_pour 0 1.9
+frame 1718 v_pour 1 1.8
+frame 1719 v_pour 2 1.8
+frame 1720 v_pour 3 1.8
+frame 1721 v_pour 4 1.8
+frame 1722 v_pour 5 1.8
+frame 1723 v_pour 6 1.8
+frame 1724 v_pour 7 1.8
+frame 1725 v_pour 8 1.8
+frame 1726 v_pour 9 1.8
+frame 1727 v_pour 10 1.8
+frame 1728 v_pour 11 1.8
+frame 1729 v_pour 12 1.8
+frame 1730 v_pour 13 1.8
+frame 1731 v_pour 14 1.8
+frame 1732 v_pour 15 1.8
+frame 1733 v_pour 16 1.8
+frame 1734 v_pour 17 1.8
+frame 1735 v_pour 18 1.8
+frame 1736 v_pour 19 1.9
+frame 1737 v_pour 20 2.0
+frame 1738 v_pour 21 1.8
+frame 1739 v_pour 22 1.8
+rendered 60 frames
+chunk 1680-1740 in 190 s
