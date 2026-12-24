@@ -16,8 +16,8 @@ def grid(W,H):
         _g[W,H]=(X,Y,day.astype(np.float32),ngt.astype(np.float32),np.clip((e-.012-.045*SM[:H,:W]-.02*HA[:H,:W])/.05,0,1)[...,None],np.clip((e-.010-.035*SM[:H,:W]-.015*HN[:H,:W])/.05,0,1)[...,None])
     return _g[W,H]
 def draw(shot,c,z,n,ex,t,k,W=1920,H=1080,ix=None):
-    """c linear light, z depth, n normals at any size; t seconds, k = which of the three hand-drawn passes"""
-    X,Y,DAY,NGT,E1,E2=grid(W,H); q=k%3; ox,oy=OFF[q]; crop=lambda a:a[oy:oy+H,ox:ox+W]; mx,my=X+crop(DX),Y+crop(DY); night=shot in NIGHTS; h,w=z.shape
+    """c linear light, z depth, n normals at any size; t seconds, k = video frame: the lines drift smoothly from one hand-drawn pass to the next, the paper and hatching stay put"""
+    X,Y,DAY,NGT,E1,E2=grid(W,H); ox,oy=OFF[0]; crop=lambda a:a[oy:oy+H,ox:ox+W]; ph=k/12.; q=int(ph); u_=ph-q; u_=u_*u_*(3-2*u_); wd=lambda D:(lambda a,b:D[a[1]:a[1]+H,a[0]:a[0]+W]*(1-u_)+D[b[1]:b[1]+H,b[0]:b[0]+W]*u_)(OFF[q%3],OFF[(q+1)%3]); mx,my=X+wd(DX),Y+wd(DY); night=shot in NIGHTS; h,w=z.shape
     up=lambda a:cv2.remap(cv2.resize(a.astype(np.float32),(W,H),interpolation=cv2.INTER_CUBIC),mx,my,1,borderMode=cv2.BORDER_REPLICATE)
     macro=shot in('pour','stomp','shoe'); sky=(z>800).astype(np.float32); lz=np.log(np.clip(z,.05,900)).astype(np.float32); n=n.astype(np.float32); c=np.clip(c,0,6).astype(np.float32)
     lum=c@np.float32([.3,.55,.15]); fg=ex.get('fur')          # soft tone from the light

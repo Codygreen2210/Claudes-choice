@@ -242,9 +242,9 @@ if FARM:          # FARMIDX {slot: [ms, pass]} : one drawing per slot
     import ink as IK
     WH=(1080,1920) if VT else (1920,1080)
     for g,(ms,k) in FARMIDX.items():
-        t0=time.time(); ex=full(ms/1000*FPS); sc.render.filepath=tmp; sc.cycles.seed=1+k%3; bpy.ops.render.render(write_still=True); d=rd(tmp); c=np.clip(d['ViewLayer.Combined'][...,:3].astype(np.float32),0,None); z=d['ViewLayer.Depth.Z'].astype(np.float32); nn=np.dstack([d['ViewLayer.Normal.'+a] for a in 'XYZ']).astype(np.float32); ix=next(d[q] for q in d if 'Index' in q); IK.eyes(ex,z)
+        t0=time.time(); ex=full(ms/1000*FPS); sc.render.filepath=tmp; bpy.ops.render.render(write_still=True); d=rd(tmp); c=np.clip(d['ViewLayer.Combined'][...,:3].astype(np.float32),0,None); z=d['ViewLayer.Depth.Z'].astype(np.float32); nn=np.dstack([d['ViewLayer.Normal.'+a] for a in 'XYZ']).astype(np.float32); ix=next(d[q] for q in d if 'Index' in q); IK.eyes(ex,z)
         cv2.imwrite(f'{FARM}/f_{g:05d}.png',IK.draw(shot,c,z,nn,ex,ms/1000,k,*WH,ix),[cv2.IMWRITE_PNG_COMPRESSION,1]); el=time.time()-t0; print('frame',g,PX+shot,ms,round(el,1),flush=True); TT.append(el)
-        if len(TT)>=5 and np.mean(TT[1:])>float(os.environ.get('SLOW','90')): print('frame STOP slow machine',round(float(np.mean(TT[1:])),1),flush=True); os._exit(7)
+        if len(TT)>=5 and np.mean(TT[1:])>float(os.environ.get('SLOW','45')): print('frame STOP slow machine',round(float(np.mean(TT[1:])),1),flush=True); os._exit(7)
     sys.exit(0)
 for i in (FR if FR else range(NF)):
     if not FR and (not RG[0]<=i/FPS<=RG[1] or i%part[1]!=part[0]): continue
