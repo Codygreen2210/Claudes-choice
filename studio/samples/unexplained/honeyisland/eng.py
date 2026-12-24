@@ -182,11 +182,13 @@ def _index():
     import json
     for e,q in enumerate(json.load(open('/home/claude/claudes-choice/studio/samples/blender/swampsketch/list.json'))):
         if q: _dir.setdefault(('v_' if q[1] else '')+q[0],{})[q[2]]=e
+    for e,q in enumerate(json.load(open('/home/claude/claudes-choice/studio/samples/blender/swampsketch/fix.json'))):     # redrawn plaster pour
+        if q: _dir[('v_' if q[1] else '')+q[0]][q[2]]=100000+e
     for n in list(_dir): _dir[n]=(np.array(sorted(_dir[n])),_dir[n])
 def slot(e):              # read one drawing straight out of its farm clip (50 drawings a clip)
-    c,i=e//50*50,e%50; o=_cap.get('o')
+    fx=e>=100000; q=e-100000 if fx else e; n=24 if fx else 50; c,i=q//n*n+(100000 if fx else 0),q%n; o=_cap.get('o')
     if o is None or o[0]!=c or o[2]>i:
-        v=cv2.VideoCapture(f'{FARM_}clip_{c:05d}.mp4'); o=[c,v,0]; _cap['o']=o
+        v=cv2.VideoCapture(f'{FARMR}clip_{c-100000:05d}.mp4' if fx else f'{FARM_}clip_{c:05d}.mp4'); o=[c,v,0]; _cap['o']=o
     while o[2]<i: o[1].grab(); o[2]+=1
     ok,m=o[1].read(); o[2]+=1
     if not ok: raise RuntimeError(f'missing drawing {e} in clip {c}')

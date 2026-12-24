@@ -544,3 +544,4 @@ Copy the way the lines are built, never his actual lines, his name, logo or shir
 - People come from MakeHuman bodies with clothes (mk_people.py -> npz, people.py), hair strands on the creature. Hand-built figures look low effort.
 - Narrator from here on: Kokoro am_onyx 80% + am_fenrir 20%, then richv.py.
 - Small labels must be dark on cream paper and light on black; check them at full size.
+- Clipping again (Cody, Dec 24: hand through the cup in the plaster pour). A stock fist pushed onto a prop always clips. For any hand holding something close up, use grip.py: it bends each finger joint until it stops 1 mm off the prop, then measures the smallest gap after smoothing (must be above 0). Look at every close-up at full size before the farm run.
