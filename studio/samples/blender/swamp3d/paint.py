@@ -14,7 +14,7 @@ def fogn(h,w):
 # look per shot: fog colour near the horizon / high up, thickness per metre, start, exposure, shadow tint, highlight tint, saturation
 DAY=dict(f0=(.155,.190,.105),f1=(.075,.110,.075),k=.034,z0=5.5,ex=1.75,sh=(.012,.030,.028),hi=(1.08,1.0,.78),sat=1.18,sun=(1.0,.80,.36),shaft=.42,mx=.96)
 NGT=dict(f0=(.060,.135,.140),f1=(.025,.060,.072),k=.050,z0=4,ex=2.5,sh=(.010,.026,.034),hi=(1.0,1.0,.95),sat=1.10,sun=(.40,.75,.80),shaft=.12,mx=.95)
-LK=dict(walk=DAY,rise={**DAY,'k':.036,'ex':2.0},flee={**DAY,'k':.036,'ex':1.9},stare={**DAY,'k':.034,'f0':(.18,.19,.10)},boat={**DAY,'k':.026,'f0':(.21,.21,.12)},boar={**DAY,'k':.040,'ex':1.8},pour={**DAY,'k':.25,'z0':1.2,'ex':1.25,'shaft':.0},stomp={**DAY,'k':.25,'z0':1.2,'ex':1.35,'shaft':.0},film={**DAY,'k':.0065,'z0':10,'ex':1.6,'shaft':.2},
+LK=dict(walk=DAY,rise={**DAY,'k':.036,'ex':2.0},flee={**DAY,'k':.036,'ex':1.9},stare={**DAY,'k':.034,'f0':(.18,.19,.10)},boat={**DAY,'k':.026,'f0':(.21,.21,.12)},boar={**DAY,'k':.040,'ex':1.8},pour={**DAY,'k':.25,'z0':1.2,'ex':1.25,'shaft':.0},stomp={**DAY,'k':.25,'z0':1.2,'ex':1.35,'shaft':.0},film={**DAY,'k':.0045,'z0':12,'ex':1.6,'shaft':.10},
  blind={**NGT,'ex':2.3,'k':.034},camp={**NGT,'ex':1.9},lone={**NGT,'ex':2.7,'k':.042},shoe=dict(f0=(.02,.03,.025),f1=(.02,.03,.025),k=.0,z0=9,ex=1.9,sh=(.010,.022,.020),hi=(1.04,1.0,.86),sat=1.08,sun=(1,.8,.5),shaft=0.,mx=0.))
 def load(d,i): c=cv2.imread(f'{d}/{i:04d}_c.png',-1); c=(c[...,::-1].astype(np.float32)/65535)**2*8; z=np.exp((cv2.imread(f'{d}/{i:04d}_z.png',-1).astype(np.float32)-24000)/6000); n=cv2.imread(f'{d}/{i:04d}_n.png').astype(np.float32)/127.5-1; return c,z,n
 def paint(shot,c,z,n,ex,i,fps,W=1920,H=1080):
@@ -50,7 +50,7 @@ def paint(shot,c,z,n,ex,i,fps,W=1920,H=1080):
         R=int(r*3.4); x0,y0,x1,y1=max(0,int(x-R)),max(0,int(y-R)),min(W,int(x+R)),min(H,int(y+R))
         if x1-x0<2 or y1-y0<2: return
         yy,xx=np.mgrid[y0:y1,x0:x1].astype(np.float32); g=np.exp(-((xx-x)**2+(yy-y)**2)/(2*r*r))[...,None]*np.float32(col)*a; A[y0:y1,x0:x1]=1-(1-A[y0:y1,x0:x1])*(1-np.clip(g,0,1))
-    for x,y,r in ex.get('eyes_px',[]): glow(x,y,r*3.4,(.95,.55,.06),.42*ex.get('E',1)); glow(x,y,r*1.15,(1,.80,.25),.75*ex.get('E',1)); 
+    for x,y,r in ex.get('eyes_px',[]): glow(x,y,r*4.2,(.90,.42,.04),.30*ex.get('E',1)); glow(x,y,r*.95,(1,.66,.12),.42*ex.get('E',1)); 
     for l in ex['L']:
         if l[5] in('fire','lamp') and l[2]>0 and l[4]>.02: glow(l[0]*W,(1-l[1])*H,l[6]*2.6*S,(1,.50,.14),.30*l[4]); glow(l[0]*W,(1-l[1])*H,l[6]*.9*S,(1,.72,.32),.38*l[4])
     vg=1-.30*(((XX-W/2)/W*1.5)**2+((YY-H/2)/H*1.35)**2)**1.2; A=np.clip(A*vg[...,None],0,1); return (A[...,::-1]*255+.5).astype(np.uint8)
@@ -60,7 +60,7 @@ def eyes(ex,z,W,H):          # which eyes are really visible to the camera
         p=ex.get('P',{}).get(key)
         if not p or p[2]<=0 or not ex.get('E') or not(0<p[0]<1 and 0<p[1]<1): continue
         h,w=z.shape; x,y=p[0]*w,(1-p[1])*h; q=z[max(0,int(y)-2):int(y)+3,max(0,int(x)-2):int(x)+3]
-        if q.size and q.min()>p[2]-.09 and ex.get('face',1)>.15: o.append((p[0]*W,(1-p[1])*H,max(2.2,.0255/p[2]*ex['lens']/36*max(W,H))))
+        if q.size and q.min()>p[2]-.09 and ex.get('face',1)>.15: o.append((p[0]*W,(1-p[1])*H,max(2.2,.0230/p[2]*ex['lens']/36*max(W,H))))
     ex['eyes_px']=o
 if __name__=='__main__':
     shot=sys.argv[1]; vt=shot.startswith('v_'); s=shot[2:] if vt else shot; D=f'/root/vt/doc3/art/{shot}'; J=json.load(open(D+'/info.json')); W,H=(1080,1920) if vt else (1920,1080)

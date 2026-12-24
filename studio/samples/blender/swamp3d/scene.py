@@ -37,10 +37,10 @@ def mat(n,c,emit=None,rough=1.,spec=.2):
     m=bpy.data.materials.new(n); m.use_nodes=True; b=m.node_tree.nodes['Principled BSDF']; b.inputs['Base Color'].default_value=(*c,1); b.inputs['Roughness'].default_value=rough; b.inputs['Specular IOR Level'].default_value=spec
     if emit: b.inputs['Emission Color'].default_value=(*emit,1); b.inputs['Emission Strength'].default_value=1
     return m
-def vary(m,c2,scale,lo=.35,hi=.65,bump=0.,bs=None):          # two-colour mottling and a little bump
-    t=m.node_tree; N=t.nodes; b=N['Principled BSDF']; x=N.new('ShaderNodeTexNoise'); x.inputs['Scale'].default_value=scale; x.inputs['Detail'].default_value=4; g=N.new('ShaderNodeNewGeometry'); t.links.new(g.outputs['Position'],x.inputs['Vector']); r=N.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].position=lo; r.color_ramp.elements[1].position=hi; c=b.inputs['Base Color'].default_value; r.color_ramp.elements[0].color=c; r.color_ramp.elements[1].color=(*c2,1); t.links.new(x.outputs['Fac'] if 'Fac' in x.outputs else x.outputs[0],r.inputs['Fac'] if 'Fac' in r.inputs else r.inputs[0]); t.links.new(r.outputs['Color'],b.inputs['Base Color'])
+def vary(m,c2,scale,lo=.35,hi=.65,bump=0.,bs=None,obj=False,bd=.05):          # two-colour mottling and a little bump
+    t=m.node_tree; N=t.nodes; b=N['Principled BSDF']; x=N.new('ShaderNodeTexNoise'); x.inputs['Scale'].default_value=scale; x.inputs['Detail'].default_value=4; g=N.new('ShaderNodeTexCoord' if obj else 'ShaderNodeNewGeometry'); po=g.outputs['Object' if obj else 'Position']; t.links.new(po,x.inputs['Vector']); r=N.new('ShaderNodeValToRGB'); r.color_ramp.elements[0].position=lo; r.color_ramp.elements[1].position=hi; c=b.inputs['Base Color'].default_value; r.color_ramp.elements[0].color=c; r.color_ramp.elements[1].color=(*c2,1); t.links.new(x.outputs['Fac'] if 'Fac' in x.outputs else x.outputs[0],r.inputs['Fac'] if 'Fac' in r.inputs else r.inputs[0]); t.links.new(r.outputs['Color'],b.inputs['Base Color'])
     if bump:
-        y=N.new('ShaderNodeTexNoise'); y.inputs['Scale'].default_value=bs or scale*4; y.inputs['Detail'].default_value=5; t.links.new(g.outputs['Position'],y.inputs['Vector']); q=N.new('ShaderNodeBump'); q.inputs['Strength'].default_value=bump; q.inputs['Distance'].default_value=.05; t.links.new(y.outputs[0],q.inputs['Height']); t.links.new(q.outputs[0],b.inputs['Normal'])
+        y=N.new('ShaderNodeTexNoise'); y.inputs['Scale'].default_value=bs or scale*4; y.inputs['Detail'].default_value=5; t.links.new(po,y.inputs['Vector']); q=N.new('ShaderNodeBump'); q.inputs['Strength'].default_value=bump; q.inputs['Distance'].default_value=bd; t.links.new(y.outputs[0],q.inputs['Height']); t.links.new(q.outputs[0],b.inputs['Normal'])
     return m
 def mesh(n,V,F,m,smooth=True,link=True):
     me=bpy.data.meshes.new(n); me.from_pydata([tuple(v) for v in V],[],F); 
@@ -51,8 +51,8 @@ def mesh(n,V,F,m,smooth=True,link=True):
     o=bpy.data.objects.new(n,me); C.objects.link(o); return o
 MUD=vary(mat('mud',(.060,.048,.031),None,.42 if MACRO else .62,.5),(.024,.020,.014),1.6 if not MACRO else 9,.38,.62,.5 if not MACRO else .16,9 if not MACRO else 34)
 BK=vary(mat('bark',(.36,.31,.24)),(.17,.15,.11),3.,.4,.6,.8,14); LEAF=mat('leaf',(.17,.24,.06)); LEAF2=mat('leaf2',(.26,.29,.07)); MOSS=mat('moss',(.33,.35,.25)); REED=vary(mat('reed',(.20,.30,.07)),(.34,.32,.11),1.2)
-FUR=mat('fur',(.150,.142,.122),None,.62,.35); FUR2=mat('fur2',(.235,.222,.190),None,.62,.35); HIDE=mat('hide',(.050,.043,.036),None,.45,.45); EYE=mat('eye',(1,.6,.05),(7.,3.6,.35)); PUP=mat('pup',(.0,.0,.0),None,.2); HORN=mat('horn',(.30,.25,.18),None,.5,.4)
-CO=[vary(mat('coat1',(.30,.215,.115)),(.19,.135,.070),5,.4,.6,.7,13),vary(mat('coat2',(.150,.185,.105)),(.090,.115,.062),5,.4,.6,.7,13)]; PT=[vary(mat('p1',(.12,.13,.155)),(.075,.083,.10),6,.4,.6,.7,15),vary(mat('p2',(.19,.155,.105)),(.12,.10,.066),6,.4,.6,.7,15)]; SK=mat('skin',(.60,.40,.29),None,.6,.35); BT=mat('boot',(.055,.045,.035),None,.4,.5); CP=[mat('cap1',(.42,.09,.05)),mat('cap2',(.25,.22,.12))]; MET=mat('metal',(.05,.05,.055),None,.3,.8); WD=mat('wood',(.26,.15,.07),None,.5,.4); WDG=vary(mat('woodg',(.32,.28,.22)),(.20,.17,.13),5,.4,.6,.4,20); TIN=mat('tin',(.45,.45,.43),None,.3,.8); PLA=mat('plaster',(.86,.85,.80),None,.35,.5); CNV=mat('canvas',(.42,.38,.25))
+FUR=mat('fur',(.150,.142,.122),None,.62,.35); FUR2=mat('fur2',(.235,.222,.190),None,.62,.35); HIDE=vary(mat('hide',(.058,.048,.038),None,.50,.45),(.022,.019,.016),22,.38,.62,.85,70,True,.012); EYE=mat('eye',(1,.5,.03),(4.6,1.75,.10)); PUP=mat('pup',(.0,.0,.0),None,.2); TOOTH=mat('tooth',(.30,.25,.15),None,.4,.4); HORN=mat('horn',(.30,.25,.18),None,.5,.4)
+CO=[vary(mat('coat1',(.30,.215,.115)),(.19,.135,.070),5,.4,.6,.7,13,True),vary(mat('coat2',(.150,.185,.105)),(.090,.115,.062),5,.4,.6,.7,13,True)]; PT=[vary(mat('p1',(.12,.13,.155)),(.075,.083,.10),6,.4,.6,.7,15,True),vary(mat('p2',(.19,.155,.105)),(.12,.10,.066),6,.4,.6,.7,15,True)]; SK=mat('skin',(.60,.40,.29),None,.6,.35); BT=mat('boot',(.055,.045,.035),None,.4,.5); CP=[mat('cap1',(.42,.09,.05)),mat('cap2',(.25,.22,.12))]; MET=mat('metal',(.05,.05,.055),None,.3,.8); WD=mat('wood',(.26,.15,.07),None,.5,.4); WDG=vary(mat('woodg',(.32,.28,.22)),(.20,.17,.13),5,.4,.6,.4,20); TIN=mat('tin',(.45,.45,.43),None,.3,.8); PLA=mat('plaster',(.86,.85,.80),None,.35,.5); CNV=mat('canvas',(.42,.38,.25))
 def axis(c,near,far,d0,g):
     a=[0.]; d=d0
     while a[-1]<far: a.append(a[-1]+d); d=d if a[-1]<near else d*g
@@ -148,20 +148,20 @@ def box(P,c,s,m,rot=(0,0,0),bev=0):
     if bev: b=o.modifiers.new('b','BEVEL'); b.width=bev; b.segments=2
     return o
 def emp(P=None,loc=(0,0,0)): e=bpy.data.objects.new('e',None); C.objects.link(e); e.parent=P; e.location=loc; return e
-def fur(P,a,b,r,n,L,m=None,r2=None,down=None,lift=.35,sq=(1,1,1),skip=None,wid=.0042,curl=.22):
+def fur(P,a,b,r,n,L,m=None,r2=None,down=None,lift=.35,sq=(1,1,1),skip=None,wid=.0029,curl=.22):
     """shaggy clumps of hair over a capsule, lying toward `down` (local)"""
     a,b=np.float64(a),np.float64(b); ax=b-a; ln=np.linalg.norm(ax); ax/=ln; r2=r if r2 is None else r2; g=np.float64(down) if down is not None else ax; g=g/np.linalg.norm(g); cen=(a+b)/2; sq=np.float64(sq)
     u=np.cross(ax,[.31,.9,.12]); u/=np.linalg.norm(u); w=np.cross(ax,u); PTS=[]; RADS=[]
     for _ in range(n):
-        s=NP.uniform(-r*.8,ln+r2*.8); th=NP.uniform(0,6.2832); rr=r+(r2-r)*np.clip(s/ln,0,1); q=0
+        s=NP.uniform(-r*.93,ln+r2*.985); th=NP.uniform(0,6.2832); rr=r+(r2-r)*np.clip(s/ln,0,1); q=0
         if s<0: q=s/r
         elif s>ln: q=(s-ln)/r2
         k=math.sqrt(max(.05,1-q*q)); nn=u*math.cos(th)*k+w*math.sin(th)*k+ax*q; c0=a+ax*s+(u*math.cos(th)+w*math.sin(th))*rr*k
         c0=cen+(c0-cen)*sq; nn=nn/sq; nn/=np.linalg.norm(nn)
         if skip is not None and skip(c0,nn): continue
         l=L*NP.uniform(.6,1.35); d=nn*lift+g*.9+NP.normal(0,.16,3); d/=np.linalg.norm(d); tip=c0+d*l+NP.normal(0,curl*.12,3)*l
-        for _ in range(9):
-            o=NP.normal(0,.020,3)*(1+L*2); o-=nn*np.dot(o,nn); p0=c0+o-nn*.008; e=tip+NP.normal(0,.016,3)*(1+L); m1=p0+(e-p0)*.33+nn*l*.10+NP.normal(0,.007,3); m2=p0+(e-p0)*.68+nn*l*.08+NP.normal(0,.010,3); PTS+=[p0,m1,m2,e]; RADS+=[wid,wid*.95,wid*.65,wid*.15]
+        for _ in range(12):
+            o=NP.normal(0,.021,3)*(1+L*2); o-=nn*np.dot(o,nn); p0=c0+o-nn*.008; e=tip+NP.normal(0,.0095,3)*(1+L); m1=p0+(e-p0)*.33+nn*l*.10+NP.normal(0,.007,3); m2=p0+(e-p0)*.68+nn*l*.08+NP.normal(0,.010,3); PTS+=[p0,m1,m2,e]; RADS+=[wid,wid*.95,wid*.65,wid*.15]
     if not PTS: return
     N=len(PTS)//4; cu=bpy.data.hair_curves.new('fur'); cu.add_curves([4]*N); cu.attributes['position'].data.foreach_set('vector',np.float32(PTS).ravel())
     ra=cu.attributes.get('radius') or cu.attributes.new('radius','FLOAT','POINT'); ra.data.foreach_set('value',np.float32(RADS)); cu.materials.append(m or FUR); o=bpy.data.objects.new('fur',cu); C.objects.link(o); o.parent=P; return o
@@ -174,10 +174,12 @@ class Beast:           # faces +y, 7 feet tall on its hind legs
         s.hd=emp(c,(0,.21,.76)); h=s.hd; h.scale=(1.16,1.16,1.16); cap(c,(0,.03,.58),(0,.19,.72),.13,HIDE); F(c,(0,.03,.58),(0,.17,.70),.135,120,.15,down=(0,0,-1),skip=lambda p,n:n[1]>.3)
         cap(h,(0,-.03,.0),(0,-.01,.13),.142,HIDE,.128,(1,1.05,1)); face=lambda p,n:n[1]>.20 and -.20<p[2]<.150 and abs(p[0])<.135
         F(h,(0,-.03,-.02),(0,-.01,.15),.145,520,.13,m=FUR2,down=(0,-.75,-.75),skip=face,lift=.40); F(h,(-.115,.02,-.02),(-.115,.0,-.10),.045,60,.16,m=FUR2,down=(-.2,0,-1)); F(h,(.115,.02,-.02),(.115,.0,-.10),.045,60,.16,m=FUR2,down=(.2,0,-1)); F(h,(-.06,.09,-.165),(.06,.09,-.165),.035,60,.11,m=FUR2,down=(0,.2,-1))
-        cap(h,(-.088,.112,.098),(.088,.112,.098),.034,HIDE,None,(1.,1.15,.85)); F(h,(-.10,.118,.120),(.10,.118,.120),.026,46,.05,m=FUR2,down=(0,.2,.8),lift=.5)          # heavy brow
-        cap(h,(-.040,.150,-.066),(.040,.150,-.066),.070,HIDE,None,(1.12,1.05,.92)); cap(h,(0,.128,.06),(0,.196,-.012),.024,HIDE,.040); [ball(h,(k*.021,.230,-.020),.0115,PUP) for k in(-1,1)]; [cap(h,(k*.098,.085,.035),(k*.085,.105,-.055),.048,HIDE) for k in(-1,1)]
-        cap(h,(-.058,.196,-.100),(.058,.196,-.100),.009,PUP); cap(h,(0,.212,-.099),(0,.213,-.099),.012,PUP); [cap(h,(k*.040,.205,-.112),(k*.041,.212,-.086),.007,HORN,.002) for k in(-1,1)]; cap(h,(-.030,.148,-.135),(.030,.148,-.135),.045,HIDE)
-        s.eye=[emp(h,(k*.066,.133,.044)) for k in(-1,1)]; [(ball(e,(0,0,0),.0295,EYE),ball(e,(0,.0262,.0),.0090,PUP)) for e in s.eye]; [ball(h,(k*.066,.118,.044),.041,PUP,(1.1,.6,.9)) for k in(-1,1)]
+        for k in(-1,1):          # heavy sloping brow, hooded eyes, folds
+            cap(h,(k*.112,.088,.112),(k*.020,.150,.074),.033,HIDE,.030); cap(h,(k*.100,.108,.012),(k*.034,.146,.010),.017,HIDE,.014); cap(h,(k*.098,.080,.035),(k*.090,.100,-.055),.050,HIDE); cap(h,(k*.030,.176,-.002),(k*.078,.150,-.070),.012,HIDE,.009); cap(h,(k*.046,.166,.000),(k*.092,.128,-.052),.010,HIDE,.007); cap(h,(k*.026,.183,-.018),(k*.012,.192,-.026),.021,HIDE,.020); ball(h,(k*.021,.205,-.026),.0105,PUP,(1.2,.7,.8))
+        F(h,(-.105,.104,.140),(.105,.104,.140),.022,80,.070,m=FUR2,down=(0,.55,-.55),lift=.35); cap(h,(0,.140,.070),(0,.176,.004),.024,HIDE,.032); cap(h,(-.020,.158,.082),(.020,.158,.082),.012,HIDE)
+        cap(h,(-.046,.140,-.060),(.046,.140,-.060),.058,HIDE,None,(1.12,1.08,.80)); cap(h,(-.058,.176,-.090),(.058,.176,-.090),.0135,PUP,None,(1,1.,.62)); cap(h,(-.050,.138,-.126),(.050,.138,-.126),.044,HIDE,None,(1,1.05,.8))
+        for x,l,d in((-.030,.013,-1),(.031,.012,-1),(-.047,.023,1),(-.016,.007,1),(.006,.006,1),(.046,.021,1)): y=.190-abs(x)*.16; z=-.082 if d<0 else -.100; cap(h,(x,y,z),(x*1.02,y+.004,z+d*l),.0055 if l<.015 else .0075,TOOTH,.0016)
+        s.eye=[emp(h,(k*.064,.128,.046)) for k in(-1,1)]; [(ball(e,(0,0,0),.0250,EYE),ball(e,(0,.0205,.0),.0098,PUP,(.75,.7,1.15))) for e in s.eye]; [ball(h,(k*.066,.112,.046),.038,PUP,(1.15,.6,.85)) for k in(-1,1)]
         s.arm=[]; s.leg=[]
         for k in(-1,1):
             a=emp(c,(k*.40,.0,.54)); cap(a,(0,0,0),(k*.03,0,-.40),.112,HIDE,.082); F(a,(0,0,.02),(k*.03,0,-.38),.115,330,.14,r2=.086); e=emp(a,(k*.03,0,-.44)); cap(e,(0,0,0),(0,0,-.36),.086,HIDE,.054); F(e,(0,0,.03),(0,0,-.30),.090,270,.14,r2=.058,down=(0,-.35,-1)); ha=emp(e,(0,0,-.41)); ha.scale=(1.35,1.35,1.35); cap(ha,(0,0,0),(0,.01,-.09),.050,HIDE,.055,(1,.7,1))
@@ -242,6 +244,6 @@ for i in (FR if FR else range(NF)):
     t0=time.time(); sc.frame_set(i); full(i); sc.render.filepath=tmp; bpy.ops.render.render(write_still=True); d=rd(tmp); c=np.clip(d['ViewLayer.Combined'][...,:3].astype(np.float32),0,None); z=d['ViewLayer.Depth.Z'].astype(np.float32); nn=np.dstack([d['ViewLayer.Normal.'+a] for a in 'XYZ'])
     if FARM:
         import paint as PA; ex=full(i); PA.eyes(ex,z,*((1080,1920) if VT else (1920,1080))); im=PA.paint(shot,c,z,nn.astype(np.float32),ex,i,FPS,*((1080,1920) if VT else (1920,1080))); g=FARMIDX[i]; cv2.imwrite(f'{FARM}/f_{g:05d}.png',im,[1,1] if 0 else [cv2.IMWRITE_PNG_COMPRESSION,1]); el=time.time()-t0; print('frame',g,PX+shot,i,round(el,1),flush=True); TT.append(el)
-        if len(TT)>=4 and np.mean(TT[1:])>float(os.environ.get('SLOW','70')): print('frame STOP slow machine',round(float(np.mean(TT[1:])),1),flush=True); os._exit(7)
+        if len(TT)>=4 and np.mean(TT[1:])>float(os.environ.get('SLOW','48')): print('frame STOP slow machine',round(float(np.mean(TT[1:])),1),flush=True); os._exit(7)
         continue
     cv2.imwrite(f+'_z.png',np.clip(np.log(np.clip(z,.02,900))*6000+24000,0,65535).astype(np.uint16)); cv2.imwrite(f+'_n.png',np.clip(nn*127+128,0,255).astype(np.uint8)); cv2.imwrite(f+'_c.png',(np.sqrt(np.clip(c/8,0,1))*65535).astype(np.uint16)[...,::-1]); print(shot,i,round(time.time()-t0,2),flush=True)

@@ -52,16 +52,17 @@ if shot in('boat','lone'):
             EYE.node_tree.nodes['Principled BSDF'].inputs['Emission Strength'].default_value=o
             look((-.25+wob(t,.03,.4),1.7+.55*t/10,1.12+wob(t,.03,.5,4)),(-.55,9,1.15),wob(t,.006,.5,3),34 if not VT else 30); return dict(L=[(*q[:2],q[2]+.06,1,1.1*f,'lamp',60)],E=o)
 if shot=='boar':
-    for k,(x,y,a) in enumerate(((-.62,3.1,-.35),(-.30,3.95,.10),(-.66,4.75,-.35),(-.28,5.6,.1),(-.70,6.4,-.3))): FOOT.append((x,y,a,1.35,k%2,-.045))
+    for k,(x,y,a) in enumerate(((-.62,3.1,-.35),(-.30,3.95,.10),(-.66,4.75,-.35),(-.28,5.6,.1),(-.70,6.4,-.3))): FOOT.append((x,y,a,1.45,k%2,-.085))
     flora(); W_=mk(); forest(lambda x,y:abs(x)<3.6 and y<15,y0=2,reeds=520,rclear=lambda x,y:abs(x-.3)<2.6 and y<7.2)
     BR=emp(); BR.location=(.95,5.25,H(.95,5.25)+.19); BR.rotation_euler=(0,1.42,1.20); PIG=mat('pig',(.075,.060,.050),None,.7); BRS=mat('brs',(.17,.135,.105),None,.7,.3)
     cap(BR,(0,-.36,0),(0,.34,.03),.26,PIG,.29,(.78,1,1.08)); fur(BR,(0,-.36,0),(0,.34,.03),.262,900,.085,m=BRS,r2=.292,down=(0,-1,-.25),sq=(.78,1,1.08),lift=.45,wid=.0035); cap(BR,(0,.50,.0),(0,.80,-.09),.185,PIG,.085,(.85,1,1)); fur(BR,(0,.50,.0),(0,.80,-.09),.187,330,.06,m=BRS,r2=.087,down=(0,-1,0),sq=(.85,1,1),lift=.4,wid=.0033); cap(BR,(0,.83,-.10),(0,.93,-.125),.062,PIG,.066); [ball(BR,(e*.022,.985,-.125),.012,PUP) for e in(-1,1)]; [cap(BR,(e*.055,.83,-.14),(e*.115,.88,-.055),.016,PLA,.004) for e in(-1,1)]
     for e in(-1,1):
         mesh('ear',[Vector(p) for p in((e*.08,.44,.16),(e*.20,.50,.13),(e*.21,.38,.30))],[(0,1,2)],PIG).parent=BR
         for y0,a in((-.38,-.35),(.26,.30)): cap(BR,(e*.12,y0,-.18),(e*.12,y0+a*.5,-.42),.075,PIG,.045); cap(BR,(e*.12,y0+a*.5,-.42),(e*.12,y0+a*.75,-.66),.040,PIG,.026); cap(BR,(e*.12,y0+a*.75,-.68),(e*.12,y0+a*.80,-.71),.028,PUP,.022)
-    M=[Man(-1.75,6.0,-1.1,0,False),Man(-.25,7.2,math.pi-.10,1)]; KEY=lamp('AREA',90,(1,.92,.70),1); KEY.data.size=2.4; aimat(KEY,(-2.6,2.6,3.4),(.3,4.9,.2))
+    M=[Man(-1.75,6.0,-1.1,0,False),Man(-.25,7.2,math.pi-.10,1)]; KEY=lamp('AREA',90,(1,.92,.70),1); KEY.data.size=2.4; aimat(KEY,(-3.0,3.6,2.3),(.3,4.9,.3)); KE2=lamp('AREA',26,(1,.90,.68),1); KE2.data.size=1.2; aimat(KE2,(-.7,3.0,2.4),(-.5,7.0,1.7)); WET=mat('wet',(.010,.013,.010),None,.06,.6)
+    for x,y,a,sc_,mi,dp in FOOT: v=[Vector((.24*sc_*math.cos(j*.3927),.24*sc_*math.sin(j*.3927),0)) for j in range(16)]; o=mesh('wt',v,[tuple(range(16))],WET,False); o.location=(x,y,min(H(x+dx,y+dy) for dx in(-.02,0,.02) for dy in(-.03,0,.03))+.022)
     def pose(t):
-        wat(W_,t); M[0].pose(0,0,.25,-.25+.1*math.sin(t*.7),-.45,0,.75,t,arms=((.9,0,.1),(.6,0,.3),(1.25+.05*math.sin(t*1.6),0,-.1),(.35,0,0))); M[1].pose(0,0,.06,.12*math.sin(t*.8),-.42,0,.0,t); q=ss(0,9,t); look((-.45+.45*q+wob(t,.02,.6),.45+.75*q,1.75-.18*q+wob(t,.02,.7,4)),(.0,5.2,.42+.05*q),wob(t,.008,.7,3),33+3*q if not VT else 28); return dict(L=[(2,46,13,1,.7,'sun',90)])
+        wat(W_,t); M[0].pose(0,0,.12,-.25+.1*math.sin(t*.7),-.30,0,1.05,t,arms=((.95,0,.05),(.95,0,-.35),(1.35+.05*math.sin(t*1.6),0,-.1),(.35,0,0))); M[1].pose(0,0,.04,.30+.12*math.sin(t*.8),-.20,0,.0,t); q=ss(0,9,t); look((-.45+.40*q+wob(t,.02,.6),.25+.62*q,1.85-.15*q+wob(t,.02,.7,4)),(.0,5.2,.62+.06*q),wob(t,.008,.7,3),31+2*q if not VT else 28); return dict(L=[(2,46,13,1,.7,'sun',90)])
 def handset(P,e=1,sk=None):
     sk=sk or SK; cap(P,(0,-.02,0),(0,.035,0),.036,sk,.034,(1.1,1,.62))
     for f in range(4): x=(f-1.5)*.020; cap(P,(x,.05,.0),(x*1.05,.092-.004*abs(f-1.4),-.012),.0098,sk,.009); cap(P,(x*1.05,.092-.004*abs(f-1.4),-.012),(x*1.05,.108-.004*abs(f-1.4),-.042),.009,sk,.0075)
@@ -148,4 +149,4 @@ if shot=='film':        # looking down from a tree, a dark shape far off behind 
 
 if os.environ.get('CU'):
     _p=pose
-    def pose(t): r=_p(t); h=BE.hd.matrix_world.translation; bpy.context.view_layer.update(); h=BE.hd.matrix_world.translation.copy(); f=BE.hd.matrix_world.to_3x3()@Vector((0,1,0)); look(h+f.normalized()*1.7+Vector((.25,0,.08)),h+Vector((0,0,-.12)),0,50); return r
+    def pose(t): r=_p(t); h=BE.hd.matrix_world.translation; bpy.context.view_layer.update(); h=BE.hd.matrix_world.translation.copy(); f=BE.hd.matrix_world.to_3x3()@Vector((0,1,0)); look(h+f.normalized()*1.5+Vector((.35,0,.10)),h+Vector((0,0,-.10)),0,50); return r
