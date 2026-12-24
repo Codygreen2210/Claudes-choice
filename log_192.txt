@@ -1,0 +1,21 @@
+cores 4
+frame cpu ['Intel(R) Xeon(R) 6975P-C']
+00:01.048  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 192 stomp 3778 5.4
+frame 193 stomp 3822 5.2
+frame 194 stomp 3866 5.3
+frame 195 stomp 3910 5.2
+frame 196 stomp 3954 5.2
+frame 197 stomp 3999 5.2
+frame 198 stomp 4043 5.1
+frame 199 stomp 4087 5.1
+frame 200 stomp 4131 5.0
+frame 201 stomp 4175 5.0
+frame 202 stomp 4220 4.9
+frame 203 stomp 4264 4.9
+frame 204 stomp 4308 4.8
+frame 205 stomp 4352 4.8
+frame 206 stomp 4396 4.8
+frame 207 stomp 4441 4.8
+rendered 16 frames
+chunk 192-208 in 91 s
