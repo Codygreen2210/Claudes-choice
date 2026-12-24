@@ -1,0 +1,66 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:07.286  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 240 rise 146 28.8
+frame 241 rise 147 27.6
+frame 242 rise 148 27.6
+frame 243 rise 149 27.4
+frame 244 rise 150 27.7
+frame 245 rise 151 27.5
+frame 246 rise 152 27.8
+frame 247 rise 153 27.9
+frame 248 rise 154 28.0
+frame 249 rise 155 28.0
+frame 250 rise 156 28.0
+frame 251 rise 157 28.1
+frame 252 rise 158 28.1
+frame 253 rise 159 28.1
+frame 254 rise 160 28.2
+frame 255 rise 161 28.1
+frame 256 rise 162 27.9
+frame 257 rise 163 28.1
+frame 258 rise 164 28.0
+frame 259 rise 165 27.9
+frame 260 rise 166 28.2
+frame 261 rise 167 28.2
+frame 262 rise 168 28.1
+frame 263 rise 169 27.9
+frame 264 rise 170 28.2
+frame 265 rise 171 28.1
+frame 266 rise 172 27.7
+frame 267 rise 173 27.8
+frame 268 rise 174 27.8
+frame 269 rise 175 27.5
+frame 270 rise 176 29.0
+frame 271 rise 177 28.4
+frame 272 rise 178 27.5
+frame 273 rise 179 30.2
+frame 274 rise 180 32.4
+frame 275 rise 181 28.1
+frame 276 rise 182 28.5
+frame 277 rise 183 28.7
+frame 278 rise 184 28.6
+frame 279 rise 185 29.4
+frame 280 rise 186 29.4
+frame 281 rise 187 29.5
+frame 282 rise 188 28.4
+frame 283 rise 189 27.7
+frame 284 rise 190 27.8
+frame 285 rise 191 27.7
+00:06.881  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 286 stare 12 27.9
+frame 287 stare 13 27.6
+frame 288 stare 14 27.6
+frame 289 stare 15 27.6
+frame 290 stare 16 27.4
+frame 291 stare 17 27.3
+frame 292 stare 18 27.6
+frame 293 stare 19 27.7
+frame 294 stare 20 27.3
+frame 295 stare 21 27.5
+frame 296 stare 22 27.4
+frame 297 stare 23 27.3
+frame 298 stare 24 27.2
+frame 299 stare 25 27.5
+rendered 60 frames
+chunk 240-300 in 1709 s

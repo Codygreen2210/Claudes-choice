@@ -1,0 +1,66 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:04.135  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1800 v_pour 83 6.5
+frame 1801 v_pour 84 5.9
+frame 1802 v_pour 85 5.9
+frame 1803 v_pour 86 5.9
+frame 1804 v_pour 87 5.9
+frame 1805 v_pour 88 5.9
+frame 1806 v_pour 89 5.9
+frame 1807 v_pour 90 5.9
+frame 1808 v_pour 91 5.9
+frame 1809 v_pour 92 5.9
+frame 1810 v_pour 93 5.9
+frame 1811 v_pour 94 5.9
+frame 1812 v_pour 95 5.9
+frame 1813 v_pour 96 5.9
+frame 1814 v_pour 97 5.8
+frame 1815 v_pour 98 5.8
+frame 1816 v_pour 99 5.8
+frame 1817 v_pour 100 5.7
+frame 1818 v_pour 101 5.7
+frame 1819 v_pour 102 5.7
+frame 1820 v_pour 103 5.7
+frame 1821 v_pour 104 5.7
+frame 1822 v_pour 105 5.6
+frame 1823 v_pour 106 5.6
+frame 1824 v_pour 107 5.6
+frame 1825 v_pour 108 5.6
+frame 1826 v_pour 109 5.7
+frame 1827 v_pour 110 5.6
+frame 1828 v_pour 111 5.6
+frame 1829 v_pour 112 5.6
+frame 1830 v_pour 113 5.6
+frame 1831 v_pour 114 5.6
+frame 1832 v_pour 115 5.6
+frame 1833 v_pour 116 5.6
+frame 1834 v_pour 117 5.7
+frame 1835 v_pour 118 5.6
+00:02.049  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1836 v_film 7 13.3
+frame 1837 v_film 8 13.1
+frame 1838 v_film 9 13.2
+frame 1839 v_film 10 13.3
+frame 1840 v_film 11 13.1
+frame 1841 v_film 12 13.1
+frame 1842 v_film 13 13.1
+frame 1843 v_film 14 13.1
+frame 1844 v_film 15 13.4
+frame 1845 v_film 16 13.4
+frame 1846 v_film 17 13.3
+frame 1847 v_film 18 13.2
+frame 1848 v_film 19 13.4
+frame 1849 v_film 20 13.3
+frame 1850 v_film 21 13.3
+frame 1851 v_film 22 13.3
+frame 1852 v_film 23 13.1
+frame 1853 v_film 24 13.2
+frame 1854 v_film 25 13.2
+frame 1855 v_film 26 13.1
+frame 1856 v_film 27 13.1
+frame 1857 v_film 28 13.1
+frame 1858 v_film 29 13.1
+frame 1859 v_film 30 13.0
+rendered 60 frames
+chunk 1800-1860 in 539 s

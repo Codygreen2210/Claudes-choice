@@ -1,0 +1,66 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:02.157  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 60 walk 60 19.6
+frame 61 walk 61 18.9
+frame 62 walk 62 19.1
+frame 63 walk 63 18.7
+frame 64 walk 64 18.8
+frame 65 walk 65 19.1
+frame 66 walk 66 18.8
+frame 67 walk 67 18.8
+frame 68 walk 68 19.2
+frame 69 walk 69 19.0
+frame 70 walk 70 18.8
+frame 71 walk 71 19.1
+frame 72 walk 72 18.7
+frame 73 walk 73 18.9
+frame 74 walk 74 19.0
+frame 75 walk 75 18.8
+frame 76 walk 76 18.8
+frame 77 walk 77 18.9
+frame 78 walk 78 19.2
+frame 79 walk 79 18.8
+frame 80 walk 80 18.8
+frame 81 walk 81 19.2
+frame 82 walk 82 18.8
+frame 83 walk 83 18.7
+frame 84 walk 84 19.2
+frame 85 walk 85 18.8
+frame 86 walk 86 18.9
+frame 87 walk 87 19.3
+frame 88 walk 88 18.9
+frame 89 walk 89 18.8
+frame 90 walk 90 19.1
+frame 91 walk 91 18.7
+frame 92 walk 92 18.6
+frame 93 walk 93 18.9
+00:06.605  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 94 rise 0 24.2
+frame 95 rise 1 24.8
+frame 96 rise 2 25.1
+frame 97 rise 3 24.7
+frame 98 rise 4 25.1
+frame 99 rise 5 24.8
+frame 100 rise 6 25.1
+frame 101 rise 7 24.8
+frame 102 rise 8 25.1
+frame 103 rise 9 25.6
+frame 104 rise 10 25.1
+frame 105 rise 11 25.4
+frame 106 rise 12 25.1
+frame 107 rise 13 25.0
+frame 108 rise 14 25.5
+frame 109 rise 15 25.1
+frame 110 rise 16 25.5
+frame 111 rise 17 25.1
+frame 112 rise 18 25.4
+frame 113 rise 19 25.0
+frame 114 rise 20 25.1
+frame 115 rise 21 25.5
+frame 116 rise 22 25.0
+frame 117 rise 23 25.5
+frame 118 rise 24 25.2
+frame 119 rise 25 25.3
+rendered 60 frames
+chunk 60-120 in 1317 s

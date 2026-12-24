@@ -1,0 +1,66 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:00.533  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1080 shoe 59 7.3
+frame 1081 shoe 60 5.7
+frame 1082 shoe 61 5.8
+frame 1083 shoe 62 5.7
+frame 1084 shoe 63 5.7
+frame 1085 shoe 64 5.8
+frame 1086 shoe 65 5.7
+frame 1087 shoe 66 5.7
+frame 1088 shoe 67 5.7
+frame 1089 shoe 68 5.7
+frame 1090 shoe 69 5.7
+frame 1091 shoe 70 5.7
+frame 1092 shoe 71 5.7
+frame 1093 shoe 72 5.8
+frame 1094 shoe 73 5.7
+frame 1095 shoe 74 5.7
+frame 1096 shoe 75 5.7
+frame 1097 shoe 76 5.7
+frame 1098 shoe 77 5.7
+frame 1099 shoe 78 5.7
+frame 1100 shoe 79 5.7
+frame 1101 shoe 80 5.7
+frame 1102 shoe 81 5.7
+frame 1103 shoe 82 5.7
+frame 1104 shoe 83 5.7
+frame 1105 shoe 84 5.7
+frame 1106 shoe 85 5.7
+frame 1107 shoe 86 5.7
+frame 1108 shoe 87 5.7
+frame 1109 shoe 88 5.7
+frame 1110 shoe 89 5.7
+frame 1111 shoe 90 5.7
+frame 1112 shoe 91 5.7
+frame 1113 shoe 92 5.7
+frame 1114 shoe 93 5.7
+frame 1115 shoe 94 5.7
+frame 1116 shoe 95 5.7
+frame 1117 shoe 96 5.7
+frame 1118 shoe 97 5.7
+frame 1119 shoe 98 5.7
+frame 1120 shoe 99 5.7
+frame 1121 shoe 100 5.7
+frame 1122 shoe 101 5.7
+frame 1123 shoe 102 5.7
+frame 1124 shoe 103 5.8
+frame 1125 shoe 104 5.7
+frame 1126 shoe 105 5.7
+frame 1127 shoe 106 5.7
+frame 1128 shoe 107 5.7
+00:00.993  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1129 stomp 0 6.4
+frame 1130 stomp 1 6.3
+frame 1131 stomp 2 6.3
+frame 1132 stomp 3 6.4
+frame 1133 stomp 4 6.4
+frame 1134 stomp 5 6.5
+frame 1135 stomp 6 6.5
+frame 1136 stomp 7 6.5
+frame 1137 stomp 8 6.6
+frame 1138 stomp 9 6.6
+frame 1139 stomp 10 6.6
+rendered 60 frames
+chunk 1080-1140 in 362 s

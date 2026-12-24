@@ -1,0 +1,66 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:01.039  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1200 stomp 71 8.2
+frame 1201 stomp 72 6.3
+frame 1202 stomp 73 6.3
+frame 1203 stomp 74 6.3
+frame 1204 stomp 75 6.4
+frame 1205 stomp 76 6.3
+frame 1206 stomp 77 6.4
+frame 1207 stomp 78 6.4
+frame 1208 stomp 79 6.4
+frame 1209 stomp 80 6.4
+frame 1210 stomp 81 6.3
+frame 1211 stomp 82 6.3
+frame 1212 stomp 83 6.3
+frame 1213 stomp 84 6.4
+frame 1214 stomp 85 6.3
+frame 1215 stomp 86 6.3
+frame 1216 stomp 87 6.3
+frame 1217 stomp 88 6.4
+frame 1218 stomp 89 6.3
+frame 1219 stomp 90 6.3
+frame 1220 stomp 91 6.3
+frame 1221 stomp 92 6.3
+frame 1222 stomp 93 6.3
+frame 1223 stomp 94 6.3
+frame 1224 stomp 95 6.3
+00:03.562  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1225 lone 0 18.3
+frame 1226 lone 1 18.2
+frame 1227 lone 2 18.1
+frame 1228 lone 3 18.1
+frame 1229 lone 4 18.2
+frame 1230 lone 5 18.2
+frame 1231 lone 6 18.1
+frame 1232 lone 7 18.1
+frame 1233 lone 8 18.1
+frame 1234 lone 9 18.2
+frame 1235 lone 10 18.1
+frame 1236 lone 11 18.1
+frame 1237 lone 12 18.2
+frame 1238 lone 13 18.1
+frame 1239 lone 14 18.1
+frame 1240 lone 15 18.1
+frame 1241 lone 16 18.1
+frame 1242 lone 17 18.1
+frame 1243 lone 18 18.1
+frame 1244 lone 19 18.2
+frame 1245 lone 20 18.1
+frame 1246 lone 21 18.1
+frame 1247 lone 22 18.2
+frame 1248 lone 23 18.1
+frame 1249 lone 24 18.1
+frame 1250 lone 25 18.2
+frame 1251 lone 26 18.1
+frame 1252 lone 27 18.1
+frame 1253 lone 28 18.2
+frame 1254 lone 29 18.1
+frame 1255 lone 30 18.1
+frame 1256 lone 31 18.1
+frame 1257 lone 32 18.2
+frame 1258 lone 33 18.2
+frame 1259 lone 34 18.2
+rendered 60 frames
+chunk 1200-1260 in 809 s

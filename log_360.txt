@@ -1,0 +1,66 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:02.253  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 360 boat 29 20.1
+frame 361 boat 30 19.0
+frame 362 boat 31 19.0
+frame 363 boat 32 19.5
+frame 364 boat 33 19.2
+frame 365 boat 34 19.1
+frame 366 boat 35 19.5
+frame 367 boat 36 19.2
+frame 368 boat 37 19.2
+frame 369 boat 38 19.6
+frame 370 boat 39 19.2
+frame 371 boat 40 19.3
+frame 372 boat 41 19.7
+frame 373 boat 42 19.4
+frame 374 boat 43 19.2
+frame 375 boat 44 19.5
+frame 376 boat 45 19.2
+frame 377 boat 46 19.3
+frame 378 boat 47 19.6
+frame 379 boat 48 19.3
+frame 380 boat 49 19.2
+frame 381 boat 50 19.5
+frame 382 boat 51 19.2
+frame 383 boat 52 19.1
+frame 384 boat 53 19.1
+frame 385 boat 54 19.5
+frame 386 boat 55 19.2
+frame 387 boat 56 19.1
+frame 388 boat 57 19.5
+frame 389 boat 58 19.1
+frame 390 boat 59 19.1
+frame 391 boat 60 19.5
+frame 392 boat 61 19.1
+frame 393 boat 62 19.0
+frame 394 boat 63 19.3
+frame 395 boat 64 19.0
+frame 396 boat 65 19.0
+frame 397 boat 66 19.3
+frame 398 boat 67 18.8
+00:04.123  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 399 boar 0 22.8
+frame 400 boar 1 23.0
+frame 401 boar 2 22.7
+frame 402 boar 3 22.9
+frame 403 boar 4 22.6
+frame 404 boar 5 22.6
+frame 405 boar 6 22.9
+frame 406 boar 7 22.3
+frame 407 boar 8 22.7
+frame 408 boar 9 23.1
+frame 409 boar 10 22.7
+frame 410 boar 11 23.0
+frame 411 boar 12 22.3
+frame 412 boar 13 22.7
+frame 413 boar 14 22.9
+frame 414 boar 15 22.4
+frame 415 boar 16 22.7
+frame 416 boar 17 23.0
+frame 417 boar 18 22.7
+frame 418 boar 19 23.1
+frame 419 boar 20 22.8
+rendered 60 frames
+chunk 360-420 in 1246 s

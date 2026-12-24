@@ -1,0 +1,66 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:06.621  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 900 camp 191 21.1
+00:01.963  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 901 film 0 13.8
+frame 902 film 1 13.5
+frame 903 film 2 13.6
+frame 904 film 3 13.5
+frame 905 film 4 13.5
+frame 906 film 5 13.5
+frame 907 film 6 13.5
+frame 908 film 7 13.5
+frame 909 film 8 13.5
+frame 910 film 9 13.5
+frame 911 film 10 13.5
+frame 912 film 11 13.4
+frame 913 film 12 13.5
+frame 914 film 13 13.4
+frame 915 film 14 13.5
+frame 916 film 15 13.5
+frame 917 film 16 13.6
+frame 918 film 17 13.5
+frame 919 film 18 13.6
+frame 920 film 19 13.6
+frame 921 film 20 13.5
+frame 922 film 21 13.5
+frame 923 film 22 13.6
+frame 924 film 23 13.6
+frame 925 film 24 13.7
+frame 926 film 25 13.7
+frame 927 film 26 13.6
+frame 928 film 27 13.7
+frame 929 film 28 13.7
+frame 930 film 29 13.6
+frame 931 film 30 13.6
+frame 932 film 31 13.7
+frame 933 film 32 13.5
+frame 934 film 33 13.5
+frame 935 film 34 13.6
+frame 936 film 35 13.4
+frame 937 film 36 13.5
+frame 938 film 37 13.5
+frame 939 film 38 13.6
+frame 940 film 39 13.5
+frame 941 film 40 13.4
+frame 942 film 41 13.5
+frame 943 film 42 13.4
+frame 944 film 43 13.4
+frame 945 film 44 13.4
+frame 946 film 45 13.5
+frame 947 film 46 13.5
+frame 948 film 47 13.6
+frame 949 film 48 13.5
+frame 950 film 49 13.6
+frame 951 film 50 13.7
+frame 952 film 51 13.6
+frame 953 film 52 13.7
+frame 954 film 53 13.7
+frame 955 film 54 13.7
+frame 956 film 55 13.8
+frame 957 film 56 13.7
+frame 958 film 57 13.6
+frame 959 film 58 13.6
+rendered 60 frames
+chunk 900-960 in 839 s
