@@ -1,0 +1,56 @@
+cores 4
+frame cpu ['Intel(R) Xeon(R) 6973P-C']
+00:01.156  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 5050 v_stomp 3735 5.0
+frame 5051 v_stomp 3813 4.9
+frame 5052 v_stomp 3891 5.0
+frame 5053 v_stomp 3968 5.0
+frame 5054 v_stomp 4046 5.0
+frame 5055 v_stomp 4124 5.0
+frame 5056 v_stomp 4201 4.9
+frame 5057 v_stomp 4279 4.9
+frame 5058 v_stomp 4357 4.8
+frame 5059 v_stomp 4435 4.8
+frame 5060 v_stomp 4512 4.6
+frame 5061 v_stomp 4590 4.7
+frame 5062 v_stomp 4668 4.6
+frame 5063 v_stomp 4745 4.7
+frame 5064 v_stomp 4823 4.7
+frame 5065 v_stomp 4901 4.7
+frame 5066 v_stomp 4978 4.7
+frame 5067 v_stomp 5056 4.7
+frame 5068 v_stomp 5134 4.7
+frame 5069 v_stomp 5212 4.8
+frame 5070 v_stomp 5289 4.8
+frame 5071 v_stomp 5367 4.8
+frame 5072 v_stomp 5445 4.8
+frame 5073 v_stomp 5522 4.9
+frame 5074 v_stomp 5600 4.9
+frame 5075 v_stomp 5678 4.7
+frame 5076 v_stomp 5756 4.8
+frame 5077 v_stomp 5833 4.9
+frame 5078 v_stomp 5911 4.9
+frame 5079 v_stomp 5989 4.9
+frame 5080 v_stomp 6066 4.8
+frame 5081 v_stomp 6144 4.8
+00:01.874  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 5082 v_lone 2123 13.7
+frame 5083 v_lone 2157 13.5
+frame 5084 v_lone 2190 13.3
+frame 5085 v_lone 2223 12.8
+frame 5086 v_lone 2257 13.0
+frame 5087 v_lone 2290 13.2
+frame 5088 v_lone 2323 13.2
+frame 5089 v_lone 2357 12.8
+frame 5090 v_lone 2390 12.7
+frame 5091 v_lone 2423 12.8
+frame 5092 v_lone 2457 12.8
+frame 5093 v_lone 2490 12.8
+frame 5094 v_lone 2523 13.1
+frame 5095 v_lone 2557 13.1
+frame 5096 v_lone 2590 12.9
+frame 5097 v_lone 2623 12.9
+frame 5098 v_lone 2657 13.0
+frame 5099 v_lone 2690 13.3
+rendered 50 frames
+chunk 5050-5100 in 406 s

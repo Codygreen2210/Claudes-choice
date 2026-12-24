@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:04.021  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 2500 camp 894 17.4
+frame 2501 camp 913 17.3
+frame 2502 camp 932 17.3
+frame 2503 camp 951 17.3
+frame 2504 camp 969 17.4
+frame 2505 camp 988 17.2
+frame 2506 camp 1007 17.5
+frame 2507 camp 1026 17.3
+frame 2508 camp 1045 17.2
+frame 2509 camp 1064 17.4
+frame 2510 camp 1083 17.3
+frame 2511 camp 1102 17.2
+frame 2512 camp 1121 17.5
+frame 2513 camp 1140 17.2
+frame 2514 camp 1158 17.4
+frame 2515 camp 1177 17.3
+frame 2516 camp 1196 17.3
+frame 2517 camp 1215 17.3
+frame 2518 camp 1234 17.1
+frame 2519 camp 1253 17.1
+frame 2520 camp 1272 17.4
+frame 2521 camp 1291 17.3
+frame 2522 camp 1310 17.3
+frame 2523 camp 1329 17.3
+frame 2524 camp 1347 17.3
+frame 2525 camp 1366 17.3
+frame 2526 camp 1385 17.4
+frame 2527 camp 1404 17.2
+frame 2528 camp 1423 17.2
+frame 2529 camp 1442 17.3
+frame 2530 camp 1461 17.3
+frame 2531 camp 1480 17.4
+frame 2532 camp 1499 17.4
+frame 2533 camp 1518 17.3
+frame 2534 camp 1536 17.4
+frame 2535 camp 1555 17.3
+frame 2536 camp 1574 17.3
+frame 2537 camp 1593 17.3
+frame 2538 camp 1612 17.3
+frame 2539 camp 1631 17.1
+frame 2540 camp 1650 17.5
+frame 2541 camp 1669 17.5
+frame 2542 camp 1688 17.6
+frame 2543 camp 1707 17.6
+frame 2544 camp 1725 17.7
+frame 2545 camp 1744 17.6
+frame 2546 camp 1777 17.5
+frame 2547 camp 1815 17.7
+frame 2548 camp 1853 17.8
+frame 2549 camp 1891 17.6
+rendered 50 frames
+chunk 2500-2550 in 884 s

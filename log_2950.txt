@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:02.346  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 2950 film 1239 12.9
+frame 2951 film 1249 12.7
+frame 2952 film 1259 12.6
+frame 2953 film 1269 12.7
+frame 2954 film 1279 12.6
+frame 2955 film 1289 12.6
+frame 2956 film 1299 12.7
+frame 2957 film 1309 12.7
+frame 2958 film 1319 12.7
+frame 2959 film 1329 12.6
+frame 2960 film 1339 12.7
+frame 2961 film 1349 12.7
+frame 2962 film 1359 12.6
+frame 2963 film 1369 12.7
+frame 2964 film 1379 12.6
+frame 2965 film 1389 12.6
+frame 2966 film 1399 12.6
+frame 2967 film 1409 12.7
+frame 2968 film 1419 12.6
+frame 2969 film 1429 12.8
+frame 2970 film 1439 12.7
+frame 2971 film 1449 12.7
+frame 2972 film 1459 12.7
+frame 2973 film 1469 12.6
+frame 2974 film 1480 12.7
+frame 2975 film 1490 12.7
+frame 2976 film 1500 12.7
+frame 2977 film 1510 12.7
+frame 2978 film 1520 12.7
+frame 2979 film 1530 12.7
+frame 2980 film 1540 12.6
+frame 2981 film 1550 12.7
+frame 2982 film 1560 12.7
+frame 2983 film 1570 12.6
+frame 2984 film 1580 12.7
+frame 2985 film 1590 12.7
+frame 2986 film 1600 12.7
+frame 2987 film 1646 12.7
+frame 2988 film 1692 12.7
+frame 2989 film 1738 12.7
+frame 2990 film 1784 12.7
+frame 2991 film 1830 12.7
+frame 2992 film 1876 12.7
+frame 2993 film 1922 12.7
+frame 2994 film 1969 12.6
+frame 2995 film 2015 12.7
+frame 2996 film 2061 12.7
+frame 2997 film 2107 12.7
+frame 2998 film 2153 12.7
+frame 2999 film 2199 12.7
+rendered 50 frames
+chunk 2950-3000 in 649 s

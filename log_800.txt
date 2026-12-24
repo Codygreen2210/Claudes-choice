@@ -1,0 +1,56 @@
+cores 4
+frame cpu ['Intel(R) Xeon(R) 6975P-C']
+00:03.503  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 800 pour 7482 4.4
+frame 801 pour 7547 4.2
+frame 802 pour 7612 4.2
+frame 803 pour 7677 4.2
+frame 804 pour 7742 4.2
+frame 805 pour 7807 4.2
+frame 806 pour 7872 4.3
+frame 807 pour 7937 4.2
+frame 808 pour 8002 4.2
+frame 809 pour 8067 4.2
+frame 810 pour 8132 4.2
+frame 811 pour 8197 4.2
+frame 812 pour 8262 4.2
+frame 813 pour 8327 4.2
+frame 814 pour 8392 4.1
+frame 815 pour 8457 4.1
+frame 816 pour 8522 4.1
+frame 817 pour 8587 4.1
+00:00.488  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 818 shoe 19 5.0
+frame 819 shoe 67 4.8
+frame 820 shoe 115 4.9
+frame 821 shoe 163 4.9
+frame 822 shoe 210 4.9
+frame 823 shoe 258 4.9
+frame 824 shoe 306 4.9
+frame 825 shoe 354 4.9
+frame 826 shoe 402 4.8
+frame 827 shoe 449 4.9
+frame 828 shoe 497 4.9
+frame 829 shoe 545 4.9
+frame 830 shoe 593 4.9
+frame 831 shoe 641 4.9
+frame 832 shoe 689 4.8
+frame 833 shoe 736 4.8
+frame 834 shoe 784 4.8
+frame 835 shoe 832 4.8
+frame 836 shoe 880 4.9
+frame 837 shoe 928 4.9
+frame 838 shoe 975 4.8
+frame 839 shoe 1023 4.9
+frame 840 shoe 1071 4.9
+frame 841 shoe 1119 4.9
+frame 842 shoe 1167 4.9
+frame 843 shoe 1214 4.9
+frame 844 shoe 1262 4.9
+frame 845 shoe 1310 4.9
+frame 846 shoe 1358 4.9
+frame 847 shoe 1406 4.9
+frame 848 shoe 1454 4.9
+frame 849 shoe 1501 4.9
+rendered 50 frames
+chunk 800-850 in 248 s

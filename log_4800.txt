@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['INTEL(R) XEON(R) PLATINUM 8573C']
+00:04.278  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4800 v_pour 1231 5.7
+frame 4801 v_pour 1253 5.5
+frame 4802 v_pour 1275 5.5
+frame 4803 v_pour 1297 5.6
+frame 4804 v_pour 1318 5.5
+frame 4805 v_pour 1340 5.5
+frame 4806 v_pour 1362 5.5
+frame 4807 v_pour 1384 5.5
+frame 4808 v_pour 1405 5.5
+frame 4809 v_pour 1427 5.5
+frame 4810 v_pour 1449 5.5
+frame 4811 v_pour 1471 5.5
+frame 4812 v_pour 1493 5.5
+frame 4813 v_pour 1514 5.5
+frame 4814 v_pour 1536 5.6
+frame 4815 v_pour 1558 5.5
+frame 4816 v_pour 1580 5.5
+frame 4817 v_pour 1601 5.5
+frame 4818 v_pour 1623 5.5
+frame 4819 v_pour 1645 5.5
+frame 4820 v_pour 1667 5.5
+frame 4821 v_pour 1689 5.5
+frame 4822 v_pour 1710 5.5
+frame 4823 v_pour 1732 5.5
+frame 4824 v_pour 1754 5.6
+frame 4825 v_pour 1776 5.5
+frame 4826 v_pour 1797 5.5
+frame 4827 v_pour 1819 5.6
+frame 4828 v_pour 1841 5.5
+frame 4829 v_pour 1863 5.6
+frame 4830 v_pour 1885 5.6
+frame 4831 v_pour 1906 5.5
+frame 4832 v_pour 1928 5.6
+frame 4833 v_pour 1950 5.6
+frame 4834 v_pour 1972 5.6
+frame 4835 v_pour 1993 5.7
+frame 4836 v_pour 2125 5.6
+frame 4837 v_pour 2305 5.6
+frame 4838 v_pour 2484 5.6
+frame 4839 v_pour 2663 5.6
+frame 4840 v_pour 2843 5.6
+frame 4841 v_pour 3022 5.6
+frame 4842 v_pour 3201 5.5
+frame 4843 v_pour 3380 5.6
+frame 4844 v_pour 3560 5.6
+frame 4845 v_pour 3739 5.6
+frame 4846 v_pour 3918 5.6
+frame 4847 v_pour 4097 5.5
+frame 4848 v_pour 4277 5.6
+frame 4849 v_pour 4456 5.6
+rendered 50 frames
+chunk 4800-4850 in 294 s

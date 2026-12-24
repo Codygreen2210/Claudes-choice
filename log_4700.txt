@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:04.102  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4700 v_blind 1051 19.8
+frame 4701 v_blind 1088 19.2
+frame 4702 v_blind 1124 19.1
+frame 4703 v_blind 1161 19.2
+frame 4704 v_blind 1198 19.6
+frame 4705 v_blind 1234 19.2
+frame 4706 v_blind 1271 19.2
+frame 4707 v_blind 1308 19.6
+frame 4708 v_blind 1344 19.2
+frame 4709 v_blind 1381 19.2
+frame 4710 v_blind 1418 19.6
+frame 4711 v_blind 1454 19.2
+frame 4712 v_blind 1491 19.3
+frame 4713 v_blind 1528 19.7
+frame 4714 v_blind 1564 19.2
+frame 4715 v_blind 1601 19.1
+frame 4716 v_blind 1638 19.4
+frame 4717 v_blind 1674 19.2
+frame 4718 v_blind 1711 19.2
+frame 4719 v_blind 1748 19.6
+frame 4720 v_blind 1784 19.1
+frame 4721 v_blind 1821 19.1
+frame 4722 v_blind 1858 19.6
+frame 4723 v_blind 1894 19.2
+frame 4724 v_blind 1931 19.1
+frame 4725 v_blind 1968 19.2
+frame 4726 v_blind 2004 19.5
+frame 4727 v_blind 2041 19.1
+frame 4728 v_blind 2078 19.2
+frame 4729 v_blind 2114 19.6
+frame 4730 v_blind 2151 19.1
+frame 4731 v_blind 2188 19.2
+frame 4732 v_blind 2224 19.6
+frame 4733 v_blind 2261 19.1
+frame 4734 v_blind 2298 19.2
+frame 4735 v_blind 2334 19.5
+frame 4736 v_blind 2371 19.2
+frame 4737 v_blind 2408 19.2
+frame 4738 v_blind 2444 19.6
+frame 4739 v_blind 2481 19.2
+frame 4740 v_blind 2518 19.2
+frame 4741 v_blind 2554 19.6
+frame 4742 v_blind 2591 19.2
+frame 4743 v_blind 2628 19.2
+frame 4744 v_blind 2664 19.6
+frame 4745 v_blind 2701 19.2
+frame 4746 v_blind 2738 19.1
+frame 4747 v_blind 2774 19.7
+frame 4748 v_blind 2811 19.2
+frame 4749 v_blind 2848 19.1
+rendered 50 frames
+chunk 4700-4750 in 983 s

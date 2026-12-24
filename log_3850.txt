@@ -1,0 +1,56 @@
+cores 4
+frame cpu ['Intel(R) Xeon(R) 6973P-C']
+00:02.616  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 3850 rise 6390 18.2
+frame 3851 rise 6440 18.0
+frame 3852 rise 6490 17.5
+frame 3853 rise 6540 17.8
+frame 3854 rise 6590 18.0
+frame 3855 rise 6690 18.1
+frame 3856 rise 6740 17.9
+frame 3857 rise 6790 18.0
+frame 3858 rise 6840 18.0
+frame 3859 rise 6890 18.0
+frame 3860 rise 6940 18.2
+frame 3861 rise 6990 18.4
+frame 3862 rise 7090 18.3
+frame 3863 rise 7140 18.2
+frame 3864 rise 7190 18.2
+frame 3865 rise 7240 18.3
+frame 3866 rise 7290 18.2
+frame 3867 rise 7340 18.0
+00:01.260  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 3868 walk 2032 13.5
+frame 3869 walk 2065 13.1
+frame 3870 walk 2098 13.3
+frame 3871 walk 2132 13.2
+frame 3872 walk 2165 13.2
+frame 3873 walk 2198 13.3
+frame 3874 walk 2232 13.2
+frame 3875 walk 2265 13.1
+frame 3876 walk 2298 13.0
+frame 3877 walk 2332 13.3
+frame 3878 walk 2365 13.1
+frame 3879 walk 2398 13.2
+frame 3880 walk 2432 13.1
+frame 3881 walk 2465 13.4
+frame 3882 walk 2498 12.9
+frame 3883 walk 2532 12.8
+frame 3884 walk 2565 13.2
+frame 3885 walk 2598 13.2
+frame 3886 walk 2632 13.2
+frame 3887 walk 2665 13.1
+frame 3888 walk 2698 12.8
+frame 3889 walk 2732 12.7
+frame 3890 walk 2765 12.8
+frame 3891 walk 2798 12.5
+frame 3892 walk 2832 13.1
+frame 3893 walk 2865 13.0
+frame 3894 walk 2898 12.9
+frame 3895 walk 2932 12.8
+frame 3896 walk 2965 12.8
+frame 3897 walk 2998 13.1
+frame 3898 walk 3032 13.0
+frame 3899 walk 3065 12.9
+rendered 50 frames
+chunk 3850-3900 in 764 s

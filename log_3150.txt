@@ -1,0 +1,56 @@
+cores 4
+frame cpu ['INTEL(R) XEON(R) PLATINUM 8573C']
+00:01.937  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 3150 film 9178 14.8
+frame 3151 film 9218 14.5
+frame 3152 film 9258 14.5
+frame 3153 film 9298 14.5
+frame 3154 film 9338 14.4
+frame 3155 film 9378 14.4
+frame 3156 film 9418 14.3
+frame 3157 film 9459 14.4
+frame 3158 film 9499 14.4
+frame 3159 film 9539 14.4
+frame 3160 film 9579 14.4
+frame 3161 film 9619 14.5
+frame 3162 film 9659 14.6
+frame 3163 film 9699 14.5
+frame 3164 film 9739 14.6
+frame 3165 film 9779 14.6
+frame 3166 film 9819 15.0
+frame 3167 film 9860 14.7
+frame 3168 film 9900 14.7
+frame 3169 film 3050 15.0
+00:00.644  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 3170 shoe 16 7.5
+frame 3171 shoe 83 7.2
+frame 3172 shoe 150 7.1
+frame 3173 shoe 216 7.2
+frame 3174 shoe 283 7.2
+frame 3175 shoe 350 7.1
+frame 3176 shoe 417 7.1
+frame 3177 shoe 484 7.2
+frame 3178 shoe 551 7.2
+frame 3179 shoe 617 7.1
+frame 3180 shoe 684 7.2
+frame 3181 shoe 751 7.1
+frame 3182 shoe 818 7.1
+frame 3183 shoe 885 7.2
+frame 3184 shoe 951 7.1
+frame 3185 shoe 1018 7.1
+frame 3186 shoe 1085 7.2
+frame 3187 shoe 1152 7.1
+frame 3188 shoe 1219 7.1
+frame 3189 shoe 1286 7.1
+frame 3190 shoe 1352 7.1
+frame 3191 shoe 1419 7.2
+frame 3192 shoe 1486 7.1
+frame 3193 shoe 1553 7.1
+frame 3194 shoe 1620 7.1
+frame 3195 shoe 1686 7.2
+frame 3196 shoe 1753 7.1
+frame 3197 shoe 1812 7.1
+frame 3198 shoe 1851 7.1
+frame 3199 shoe 1891 7.1
+rendered 50 frames
+chunk 3150-3200 in 525 s

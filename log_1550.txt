@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:23.817  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1550 boar 242 22.3
+frame 1551 boar 269 21.4
+frame 1552 boar 296 21.8
+frame 1553 boar 323 21.5
+frame 1554 boar 351 21.5
+frame 1555 boar 378 21.9
+frame 1556 boar 405 21.4
+frame 1557 boar 432 21.3
+frame 1558 boar 459 21.8
+frame 1559 boar 486 21.3
+frame 1560 boar 513 21.4
+frame 1561 boar 540 21.8
+frame 1562 boar 567 21.3
+frame 1563 boar 594 21.4
+frame 1564 boar 621 21.5
+frame 1565 boar 648 21.4
+frame 1566 boar 675 21.8
+frame 1567 boar 702 21.5
+frame 1568 boar 729 21.5
+frame 1569 boar 756 22.0
+frame 1570 boar 783 21.5
+frame 1571 boar 810 21.5
+frame 1572 boar 837 22.0
+frame 1573 boar 864 21.6
+frame 1574 boar 892 21.6
+frame 1575 boar 919 21.9
+frame 1576 boar 946 21.4
+frame 1577 boar 973 22.0
+frame 1578 boar 1000 21.4
+frame 1579 boar 1027 21.4
+frame 1580 boar 1054 21.8
+frame 1581 boar 1081 21.3
+frame 1582 boar 1108 21.4
+frame 1583 boar 1135 21.8
+frame 1584 boar 1162 21.4
+frame 1585 boar 1189 21.6
+frame 1586 boar 1216 21.9
+frame 1587 boar 1243 21.3
+frame 1588 boar 1270 21.4
+frame 1589 boar 1297 21.4
+frame 1590 boar 1324 21.4
+frame 1591 boar 1351 21.8
+frame 1592 boar 1378 21.4
+frame 1593 boar 1405 21.3
+frame 1594 boar 1432 21.8
+frame 1595 boar 1460 21.4
+frame 1596 boar 1487 21.4
+frame 1597 boar 1514 21.8
+frame 1598 boar 1541 21.3
+frame 1599 boar 1568 21.4
+rendered 50 frames
+chunk 1550-1600 in 1115 s

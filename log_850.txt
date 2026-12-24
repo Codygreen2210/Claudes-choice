@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V45 96-Core Processor']
+00:00.452  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 850 shoe 1549 4.6
+frame 851 shoe 1597 4.5
+frame 852 shoe 1645 4.5
+frame 853 shoe 1693 4.6
+frame 854 shoe 1740 4.6
+frame 855 shoe 1780 4.6
+frame 856 shoe 1818 4.6
+frame 857 shoe 1856 4.5
+frame 858 shoe 1894 4.5
+frame 859 shoe 1932 4.6
+frame 860 shoe 1969 4.6
+frame 861 shoe 2007 4.6
+frame 862 shoe 2045 4.6
+frame 863 shoe 2083 4.6
+frame 864 shoe 2121 4.6
+frame 865 shoe 2158 4.5
+frame 866 shoe 2196 4.5
+frame 867 shoe 2234 4.5
+frame 868 shoe 2272 4.4
+frame 869 shoe 2310 4.5
+frame 870 shoe 2348 4.5
+frame 871 shoe 2385 4.5
+frame 872 shoe 2423 4.5
+frame 873 shoe 2461 4.5
+frame 874 shoe 2499 4.4
+frame 875 shoe 2537 4.5
+frame 876 shoe 2574 4.4
+frame 877 shoe 2612 4.4
+frame 878 shoe 2650 4.3
+frame 879 shoe 2688 4.3
+frame 880 shoe 2726 4.4
+frame 881 shoe 2764 4.3
+frame 882 shoe 2801 4.3
+frame 883 shoe 2839 4.2
+frame 884 shoe 2877 4.2
+frame 885 shoe 2915 4.2
+frame 886 shoe 2953 4.2
+frame 887 shoe 2991 4.2
+frame 888 shoe 3028 4.1
+frame 889 shoe 3066 4.2
+frame 890 shoe 3104 4.1
+frame 891 shoe 3142 4.1
+frame 892 shoe 3180 4.1
+frame 893 shoe 3217 4.1
+frame 894 shoe 3255 4.1
+frame 895 shoe 3293 4.0
+frame 896 shoe 3331 4.0
+frame 897 shoe 3369 4.0
+frame 898 shoe 3407 3.9
+frame 899 shoe 3444 3.8
+rendered 50 frames
+chunk 850-900 in 228 s

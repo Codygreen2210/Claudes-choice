@@ -1,0 +1,57 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:02.899  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1450 rise 13817 24.4
+frame 1451 rise 13851 24.2
+frame 1452 rise 13884 23.8
+frame 1453 rise 13917 23.9
+frame 1454 rise 13951 24.2
+frame 1455 rise 13984 23.8
+frame 1456 rise 14017 24.3
+frame 1457 rise 14051 23.9
+frame 1458 rise 14084 23.8
+00:02.517  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1459 stare 1203 24.3
+frame 1460 stare 1237 23.4
+frame 1461 stare 1270 23.9
+frame 1462 stare 1303 23.4
+frame 1463 stare 1337 23.3
+frame 1464 stare 1370 23.9
+frame 1465 stare 1403 23.3
+frame 1466 stare 1437 23.8
+frame 1467 stare 1470 23.5
+frame 1468 stare 1503 23.4
+frame 1469 stare 1537 23.8
+frame 1470 stare 1570 23.5
+frame 1471 stare 1603 23.8
+frame 1472 stare 1637 23.5
+frame 1473 stare 1670 23.4
+frame 1474 stare 1703 23.8
+frame 1475 stare 1737 23.5
+frame 1476 stare 1770 23.5
+frame 1477 stare 1803 23.4
+frame 1478 stare 1837 23.4
+frame 1479 stare 1870 23.7
+frame 1480 stare 1903 23.4
+frame 1481 stare 1937 23.6
+frame 1482 stare 1970 23.9
+frame 1483 stare 2003 23.5
+frame 1484 stare 2037 23.9
+frame 1485 stare 2070 23.4
+frame 1486 stare 2103 23.5
+frame 1487 stare 2137 23.9
+frame 1488 stare 2170 23.4
+frame 1489 stare 2203 23.8
+00:02.793  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1490 flee 1028 22.8
+frame 1491 flee 1063 22.3
+frame 1492 flee 1098 22.7
+frame 1493 flee 1133 22.4
+frame 1494 flee 1168 22.7
+frame 1495 flee 1203 22.3
+frame 1496 flee 1238 22.4
+frame 1497 flee 1273 22.7
+frame 1498 flee 1308 22.3
+frame 1499 flee 1343 22.5
+rendered 50 frames
+chunk 1450-1500 in 1201 s

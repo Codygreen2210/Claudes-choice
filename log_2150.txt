@@ -1,0 +1,56 @@
+cores 4
+frame cpu ['Intel(R) Xeon(R) 6975P-C']
+00:02.043  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 2150 rise 10861 16.3
+frame 2151 rise 10879 16.1
+frame 2152 rise 10897 16.9
+frame 2153 rise 10916 17.0
+frame 2154 rise 10934 16.6
+frame 2155 rise 10952 16.2
+frame 2156 rise 10971 16.1
+frame 2157 rise 10989 16.1
+frame 2158 rise 11008 16.1
+frame 2159 rise 11026 16.1
+frame 2160 rise 11044 16.1
+frame 2161 rise 11062 16.1
+frame 2162 rise 11081 16.2
+frame 2163 rise 11099 16.1
+frame 2164 rise 11117 16.2
+frame 2165 rise 11136 16.2
+frame 2166 rise 11154 16.2
+00:01.096  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 2167 film 3580 10.7
+frame 2168 film 3593 10.5
+frame 2169 film 3607 10.4
+frame 2170 film 3620 10.4
+frame 2171 film 3633 10.4
+frame 2172 film 3647 10.4
+frame 2173 film 3660 10.4
+frame 2174 film 3673 10.4
+frame 2175 film 3687 10.5
+frame 2176 film 3700 10.4
+frame 2177 film 3713 10.4
+frame 2178 film 3727 10.5
+frame 2179 film 3740 10.5
+frame 2180 film 3753 10.4
+frame 2181 film 3767 10.4
+frame 2182 film 3780 10.5
+frame 2183 film 3793 10.4
+frame 2184 film 3807 10.4
+frame 2185 film 3820 10.4
+frame 2186 film 3833 10.4
+frame 2187 film 3847 10.4
+frame 2188 film 3860 10.4
+frame 2189 film 3873 10.4
+frame 2190 film 3887 10.5
+frame 2191 film 3900 10.5
+frame 2192 film 3913 10.4
+frame 2193 film 3927 10.4
+frame 2194 film 3940 10.4
+frame 2195 film 3953 10.4
+frame 2196 film 3967 10.4
+frame 2197 film 3980 10.4
+frame 2198 film 3993 10.4
+frame 2199 film 4007 10.5
+rendered 50 frames
+chunk 2150-2200 in 638 s

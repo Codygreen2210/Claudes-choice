@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:02.351  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 650 lone 890 21.8
+frame 651 lone 923 21.0
+frame 652 lone 956 21.0
+frame 653 lone 990 21.4
+frame 654 lone 1023 21.0
+frame 655 lone 1056 21.0
+frame 656 lone 1090 21.4
+frame 657 lone 1123 21.0
+frame 658 lone 1156 21.1
+frame 659 lone 1190 21.5
+frame 660 lone 1223 21.1
+frame 661 lone 1256 21.3
+frame 662 lone 1290 21.5
+frame 663 lone 1323 21.0
+frame 664 lone 1356 21.0
+frame 665 lone 1390 21.1
+frame 666 lone 1423 21.1
+frame 667 lone 1456 21.5
+frame 668 lone 1490 21.1
+frame 669 lone 1523 21.1
+frame 670 lone 1556 21.5
+frame 671 lone 1590 21.2
+frame 672 lone 1623 21.2
+frame 673 lone 1656 21.6
+frame 674 lone 1690 21.1
+frame 675 lone 1723 21.2
+frame 676 lone 1756 21.7
+frame 677 lone 1790 21.4
+frame 678 lone 1823 21.3
+frame 679 lone 1856 21.7
+frame 680 lone 1890 21.2
+frame 681 lone 1923 21.6
+frame 682 lone 1956 21.4
+frame 683 lone 1990 21.4
+frame 684 lone 2023 21.7
+frame 685 lone 2056 21.4
+frame 686 lone 2090 21.4
+frame 687 lone 2123 21.8
+frame 688 lone 2156 21.4
+frame 689 lone 2190 21.3
+frame 690 lone 2223 21.6
+frame 691 lone 2256 21.5
+frame 692 lone 2290 21.2
+frame 693 lone 2323 21.6
+frame 694 lone 2356 21.2
+frame 695 lone 2390 21.3
+frame 696 lone 2423 21.2
+frame 697 lone 2456 21.1
+frame 698 lone 2490 21.5
+frame 699 lone 2523 21.2
+rendered 50 frames
+chunk 650-700 in 1082 s

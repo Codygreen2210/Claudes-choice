@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['INTEL(R) XEON(R) PLATINUM 8573C']
+00:02.296  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 5100 v_lone 2723 19.3
+frame 5101 v_lone 2757 18.8
+frame 5102 v_lone 2790 18.8
+frame 5103 v_lone 2823 18.7
+frame 5104 v_lone 2857 18.8
+frame 5105 v_lone 2890 18.7
+frame 5106 v_lone 2923 18.6
+frame 5107 v_lone 2957 18.5
+frame 5108 v_lone 2990 18.5
+frame 5109 v_lone 3023 18.5
+frame 5110 v_lone 3057 18.6
+frame 5111 v_lone 3090 18.8
+frame 5112 v_lone 3123 18.7
+frame 5113 v_lone 3157 18.8
+frame 5114 v_lone 3190 18.7
+frame 5115 v_lone 3223 18.6
+frame 5116 v_lone 3257 18.6
+frame 5117 v_lone 3290 18.7
+frame 5118 v_lone 3323 18.7
+frame 5119 v_lone 3357 18.6
+frame 5120 v_lone 3390 18.5
+frame 5121 v_lone 3423 18.6
+frame 5122 v_lone 3457 18.5
+frame 5123 v_lone 3490 18.4
+frame 5124 v_lone 3523 18.6
+frame 5125 v_lone 3557 18.5
+frame 5126 v_lone 3590 18.6
+frame 5127 v_lone 3623 18.8
+frame 5128 v_lone 3657 18.7
+frame 5129 v_lone 3690 18.8
+frame 5130 v_lone 3723 18.8
+frame 5131 v_lone 3757 18.8
+frame 5132 v_lone 3790 18.6
+frame 5133 v_lone 3823 18.6
+frame 5134 v_lone 3857 18.6
+frame 5135 v_lone 3890 18.5
+frame 5136 v_lone 3923 18.5
+frame 5137 v_lone 3954 18.7
+frame 5138 v_lone 3977 18.6
+frame 5139 v_lone 3999 18.5
+frame 5140 v_lone 4021 18.5
+frame 5141 v_lone 4043 18.5
+frame 5142 v_lone 4066 18.5
+frame 5143 v_lone 4088 18.5
+frame 5144 v_lone 4110 18.6
+frame 5145 v_lone 4132 18.6
+frame 5146 v_lone 4154 18.5
+frame 5147 v_lone 4177 18.6
+frame 5148 v_lone 4199 18.6
+frame 5149 v_lone 4221 18.5
+rendered 50 frames
+chunk 5100-5150 in 949 s

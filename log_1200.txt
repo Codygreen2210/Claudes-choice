@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['INTEL(R) XEON(R) PLATINUM 8573C']
+00:02.355  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1200 rise 9304 18.8
+frame 1201 rise 9346 18.5
+frame 1202 rise 9387 18.6
+frame 1203 rise 9429 18.4
+frame 1204 rise 9471 18.4
+frame 1205 rise 9513 18.4
+frame 1206 rise 9554 18.5
+frame 1207 rise 9596 18.4
+frame 1208 rise 9638 18.4
+frame 1209 rise 9679 18.6
+frame 1210 rise 9721 18.5
+frame 1211 rise 9763 18.4
+frame 1212 rise 9804 18.5
+frame 1213 rise 9846 18.6
+frame 1214 rise 9888 18.5
+frame 1215 rise 10417 18.5
+frame 1216 rise 10441 18.5
+frame 1217 rise 10464 18.5
+frame 1218 rise 10488 18.5
+frame 1219 rise 10512 18.4
+frame 1220 rise 10536 18.4
+frame 1221 rise 10560 18.5
+frame 1222 rise 10584 18.5
+frame 1223 rise 10608 18.5
+frame 1224 rise 10632 18.4
+frame 1225 rise 10655 18.5
+frame 1226 rise 10679 18.5
+frame 1227 rise 10703 18.5
+frame 1228 rise 10727 18.6
+frame 1229 rise 10751 18.6
+frame 1230 rise 10775 18.5
+frame 1231 rise 10799 18.6
+frame 1232 rise 10823 18.5
+frame 1233 rise 10846 18.5
+frame 1234 rise 10870 18.5
+frame 1235 rise 10894 18.6
+frame 1236 rise 10918 18.5
+frame 1237 rise 10942 18.5
+frame 1238 rise 10966 18.7
+frame 1239 rise 10990 18.5
+frame 1240 rise 11014 18.5
+frame 1241 rise 11037 18.6
+frame 1242 rise 11061 18.6
+frame 1243 rise 11085 18.6
+frame 1244 rise 11109 18.7
+frame 1245 rise 11133 18.6
+frame 1246 rise 11157 18.6
+frame 1247 rise 11181 18.6
+frame 1248 rise 11205 18.7
+frame 1249 rise 11228 18.6
+rendered 50 frames
+chunk 1200-1250 in 942 s

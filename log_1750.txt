@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz']
+00:21.787  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1750 boar 5652 22.9
+frame 1751 boar 5679 21.0
+frame 1752 boar 5706 20.8
+frame 1753 boar 5733 20.7
+frame 1754 boar 5760 20.7
+frame 1755 boar 5787 20.6
+frame 1756 boar 5814 20.7
+frame 1757 boar 5841 20.6
+frame 1758 boar 5868 20.7
+frame 1759 boar 5895 20.7
+frame 1760 boar 5923 20.8
+frame 1761 boar 5950 20.7
+frame 1762 boar 5977 20.8
+frame 1763 boar 6004 20.6
+frame 1764 boar 6031 20.6
+frame 1765 boar 6058 20.7
+frame 1766 boar 6085 20.8
+frame 1767 boar 6112 20.7
+frame 1768 boar 6139 20.7
+frame 1769 boar 6166 20.8
+frame 1770 boar 6193 20.8
+frame 1771 boar 6220 20.6
+frame 1772 boar 6247 20.6
+frame 1773 boar 6274 20.7
+frame 1774 boar 6301 20.6
+frame 1775 boar 6328 20.6
+frame 1776 boar 6355 20.8
+frame 1777 boar 6382 20.7
+frame 1778 boar 6409 20.7
+frame 1779 boar 6436 20.8
+frame 1780 boar 6463 20.6
+frame 1781 boar 6491 20.7
+frame 1782 boar 6518 20.9
+frame 1783 boar 6545 20.8
+frame 1784 boar 6572 20.8
+frame 1785 boar 6599 20.9
+frame 1786 boar 6626 20.6
+frame 1787 boar 6653 20.8
+frame 1788 boar 6680 20.7
+frame 1789 boar 6707 20.8
+frame 1790 boar 6734 20.9
+frame 1791 boar 6761 20.8
+frame 1792 boar 6788 20.7
+frame 1793 boar 6815 20.7
+frame 1794 boar 6842 20.7
+frame 1795 boar 6869 20.6
+frame 1796 boar 6896 20.7
+frame 1797 boar 6923 20.6
+frame 1798 boar 6950 20.7
+frame 1799 boar 6977 20.7
+rendered 50 frames
+chunk 1750-1800 in 1073 s

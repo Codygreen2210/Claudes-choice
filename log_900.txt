@@ -1,0 +1,56 @@
+cores 4
+frame cpu ['AMD EPYC 9V45 96-Core Processor']
+00:00.413  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 900 shoe 3482 4.0
+frame 901 shoe 3520 3.8
+frame 902 shoe 3558 3.8
+frame 903 shoe 3596 3.8
+frame 904 shoe 3633 3.8
+frame 905 shoe 3671 3.8
+frame 906 shoe 3709 3.8
+frame 907 shoe 3747 4.0
+frame 908 shoe 3785 3.9
+frame 909 shoe 3823 3.9
+frame 910 shoe 3860 3.8
+frame 911 shoe 3898 3.8
+frame 912 shoe 3936 3.8
+frame 913 shoe 3974 3.8
+frame 914 shoe 4012 3.9
+frame 915 shoe 4049 3.8
+frame 916 shoe 4087 3.8
+frame 917 shoe 4125 3.9
+frame 918 shoe 4163 3.8
+frame 919 shoe 4201 3.9
+frame 920 shoe 4239 3.9
+frame 921 shoe 4276 3.8
+frame 922 shoe 4314 3.9
+frame 923 shoe 4352 3.8
+frame 924 shoe 4390 3.8
+frame 925 shoe 4428 3.8
+frame 926 shoe 4466 3.8
+frame 927 shoe 4503 3.8
+frame 928 shoe 4541 3.7
+frame 929 shoe 4579 3.7
+frame 930 shoe 4617 3.8
+frame 931 shoe 4655 3.7
+frame 932 shoe 4692 3.7
+frame 933 shoe 5408 3.7
+frame 934 shoe 6294 3.8
+00:01.051  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 935 boat 407 10.5
+frame 936 boat 440 10.0
+frame 937 boat 473 9.8
+frame 938 boat 507 10.0
+frame 939 boat 540 9.8
+frame 940 boat 573 9.9
+frame 941 boat 607 10.0
+frame 942 boat 640 9.9
+frame 943 boat 673 10.0
+frame 944 boat 707 9.9
+frame 945 boat 740 10.3
+frame 946 boat 773 10.5
+frame 947 boat 807 10.3
+frame 948 boat 840 10.3
+frame 949 boat 873 10.2
+rendered 50 frames
+chunk 900-950 in 297 s

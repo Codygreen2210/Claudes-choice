@@ -1,0 +1,56 @@
+cores 4
+frame cpu ['INTEL(R) XEON(R) PLATINUM 8573C']
+00:01.333  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 3600 stomp 7578 7.6
+00:00.662  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 3601 shoe 5207 6.5
+frame 3602 shoe 5240 6.3
+frame 3603 shoe 5273 6.3
+frame 3604 shoe 5306 6.3
+frame 3605 shoe 5339 6.3
+frame 3606 shoe 5372 6.2
+frame 3607 shoe 5405 6.2
+frame 3608 shoe 5438 6.2
+frame 3609 shoe 5471 6.2
+frame 3610 shoe 5504 6.2
+frame 3611 shoe 5537 6.2
+frame 3612 shoe 5570 6.2
+frame 3613 shoe 5603 6.2
+frame 3614 shoe 5636 6.2
+frame 3615 shoe 5669 6.2
+frame 3616 shoe 5702 6.2
+frame 3617 shoe 5735 6.3
+frame 3618 shoe 5768 6.4
+frame 3619 shoe 5801 6.3
+frame 3620 shoe 5834 6.2
+frame 3621 shoe 5867 6.2
+frame 3622 shoe 5900 6.2
+frame 3623 shoe 5933 6.2
+frame 3624 shoe 5966 6.2
+frame 3625 shoe 5999 6.2
+frame 3626 shoe 6032 6.2
+frame 3627 shoe 6065 6.2
+frame 3628 shoe 6098 6.3
+frame 3629 shoe 6164 6.2
+frame 3630 shoe 6197 6.2
+frame 3631 shoe 6230 6.2
+frame 3632 shoe 6263 6.2
+frame 3633 shoe 6296 6.2
+frame 3634 shoe 6329 6.2
+frame 3635 shoe 6362 6.2
+frame 3636 shoe 6395 6.2
+frame 3637 shoe 6428 6.3
+frame 3638 shoe 6461 6.2
+frame 3639 shoe 6494 6.2
+frame 3640 shoe 6527 6.2
+frame 3641 shoe 6560 6.2
+frame 3642 shoe 6593 6.2
+frame 3643 shoe 6626 6.2
+frame 3644 shoe 6659 6.1
+frame 3645 shoe 6692 6.2
+frame 3646 shoe 6725 6.2
+frame 3647 shoe 6758 6.3
+frame 3648 shoe 6791 6.1
+frame 3649 shoe 6824 6.1
+rendered 50 frames
+chunk 3600-3650 in 332 s

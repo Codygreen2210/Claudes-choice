@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['INTEL(R) XEON(R) PLATINUM 8573C']
+00:01.326  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 3550 stomp 5324 7.5
+frame 3551 stomp 5368 7.2
+frame 3552 stomp 5413 7.3
+frame 3553 stomp 5457 7.3
+frame 3554 stomp 5501 7.2
+frame 3555 stomp 5545 7.4
+frame 3556 stomp 5589 7.3
+frame 3557 stomp 5634 7.2
+frame 3558 stomp 5678 7.3
+frame 3559 stomp 5722 7.3
+frame 3560 stomp 5766 7.3
+frame 3561 stomp 5810 7.3
+frame 3562 stomp 5855 7.3
+frame 3563 stomp 5899 7.2
+frame 3564 stomp 5943 7.4
+frame 3565 stomp 5987 7.3
+frame 3566 stomp 6076 7.4
+frame 3567 stomp 6120 7.3
+frame 3568 stomp 6164 7.3
+frame 3569 stomp 6208 7.3
+frame 3570 stomp 6252 7.3
+frame 3571 stomp 6296 7.3
+frame 3572 stomp 6341 7.4
+frame 3573 stomp 6385 7.3
+frame 3574 stomp 6429 7.3
+frame 3575 stomp 6473 7.3
+frame 3576 stomp 6517 7.3
+frame 3577 stomp 6562 7.3
+frame 3578 stomp 6606 7.3
+frame 3579 stomp 6650 7.3
+frame 3580 stomp 6694 7.4
+frame 3581 stomp 6738 7.3
+frame 3582 stomp 6783 7.3
+frame 3583 stomp 6827 7.3
+frame 3584 stomp 6871 7.3
+frame 3585 stomp 6915 7.3
+frame 3586 stomp 6959 7.3
+frame 3587 stomp 7003 7.3
+frame 3588 stomp 7048 7.3
+frame 3589 stomp 7092 7.2
+frame 3590 stomp 7136 7.2
+frame 3591 stomp 7180 7.3
+frame 3592 stomp 7224 7.3
+frame 3593 stomp 7269 7.3
+frame 3594 stomp 7313 7.3
+frame 3595 stomp 7357 7.3
+frame 3596 stomp 7401 7.4
+frame 3597 stomp 7445 7.3
+frame 3598 stomp 7490 7.2
+frame 3599 stomp 7534 7.3
+rendered 50 frames
+chunk 3550-3600 in 380 s

@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:02.508  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4150 lone 4096 21.8
+frame 4151 lone 4152 21.5
+frame 4152 lone 4208 21.5
+frame 4153 lone 4264 21.6
+frame 4154 lone 4320 21.4
+frame 4155 lone 4376 21.4
+frame 4156 lone 4432 21.5
+frame 4157 lone 4488 21.4
+frame 4158 lone 4544 21.4
+frame 4159 lone 4609 21.6
+frame 4160 lone 4674 21.5
+frame 4161 lone 4739 22.0
+frame 4162 lone 4804 21.8
+frame 4163 lone 4870 21.9
+frame 4164 lone 4935 21.9
+frame 4165 lone 5000 21.8
+frame 4166 lone 5065 21.9
+frame 4167 lone 5130 21.9
+frame 4168 lone 5196 21.8
+frame 4169 lone 5261 21.8
+frame 4170 lone 5326 21.8
+frame 4171 lone 5391 21.8
+frame 4172 lone 5456 21.8
+frame 4173 lone 5522 21.8
+frame 4174 lone 5587 21.8
+frame 4175 lone 5652 21.8
+frame 4176 lone 5717 21.8
+frame 4177 lone 5782 21.8
+frame 4178 lone 5848 21.9
+frame 4179 lone 5913 21.9
+frame 4180 lone 5978 21.8
+frame 4181 lone 6043 21.8
+frame 4182 lone 6109 21.8
+frame 4183 lone 6174 21.8
+frame 4184 lone 6239 21.8
+frame 4185 lone 6304 21.8
+frame 4186 lone 6369 21.8
+frame 4187 lone 6435 21.8
+frame 4188 lone 6500 21.8
+frame 4189 lone 6565 21.8
+frame 4190 lone 6630 21.9
+frame 4191 lone 6695 21.7
+frame 4192 lone 6761 21.8
+frame 4193 lone 6826 21.8
+frame 4194 lone 6891 21.8
+frame 4195 lone 6956 21.4
+frame 4196 lone 7022 21.4
+frame 4197 lone 7087 22.0
+frame 4198 lone 7152 21.8
+frame 4199 lone 7217 21.7
+rendered 50 frames
+chunk 4150-4200 in 1104 s

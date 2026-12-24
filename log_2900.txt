@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:01.904  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 2900 film 549 16.3
+frame 2901 film 564 16.4
+frame 2902 film 580 15.9
+frame 2903 film 595 16.0
+frame 2904 film 610 16.0
+frame 2905 film 625 16.2
+frame 2906 film 641 15.9
+frame 2907 film 656 15.9
+frame 2908 film 671 16.1
+frame 2909 film 686 15.7
+frame 2910 film 701 15.8
+frame 2911 film 717 15.7
+frame 2912 film 732 16.1
+frame 2913 film 747 15.8
+frame 2914 film 762 15.7
+frame 2915 film 777 15.7
+frame 2916 film 793 16.1
+frame 2917 film 808 15.7
+frame 2918 film 823 15.7
+frame 2919 film 838 15.7
+frame 2920 film 854 16.1
+frame 2921 film 869 15.7
+frame 2922 film 884 15.7
+frame 2923 film 899 15.8
+frame 2924 film 914 15.7
+frame 2925 film 930 15.6
+frame 2926 film 945 15.7
+frame 2927 film 960 16.1
+frame 2928 film 975 15.7
+frame 2929 film 990 15.8
+frame 2930 film 1006 15.7
+frame 2931 film 1021 16.0
+frame 2932 film 1036 15.7
+frame 2933 film 1051 15.6
+frame 2934 film 1067 15.8
+frame 2935 film 1082 16.0
+frame 2936 film 1097 15.7
+frame 2937 film 1108 15.6
+frame 2938 film 1118 15.6
+frame 2939 film 1128 16.0
+frame 2940 film 1138 15.6
+frame 2941 film 1148 15.6
+frame 2942 film 1158 15.7
+frame 2943 film 1168 15.8
+frame 2944 film 1178 15.6
+frame 2945 film 1188 15.7
+frame 2946 film 1198 16.1
+frame 2947 film 1208 15.6
+frame 2948 film 1218 15.7
+frame 2949 film 1229 15.8
+rendered 50 frames
+chunk 2900-2950 in 809 s

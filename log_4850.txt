@@ -1,0 +1,57 @@
+cores 4
+frame cpu ['Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz']
+00:05.160  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4850 v_pour 4635 7.4
+frame 4851 v_pour 4815 7.1
+frame 4852 v_pour 4994 7.2
+frame 4853 v_pour 5173 7.2
+frame 4854 v_pour 5352 7.1
+frame 4855 v_pour 5532 7.1
+frame 4856 v_pour 5711 7.1
+frame 4857 v_pour 5890 7.2
+frame 4858 v_pour 6069 7.1
+frame 4859 v_pour 6249 7.1
+frame 4860 v_pour 6428 7.1
+frame 4861 v_pour 6607 7.2
+frame 4862 v_pour 6787 7.0
+frame 4863 v_pour 6966 7.0
+frame 4864 v_pour 7145 7.0
+frame 4865 v_pour 7324 7.0
+frame 4866 v_pour 7504 7.0
+frame 4867 v_pour 7683 7.0
+frame 4868 v_pour 7862 6.9
+frame 4869 v_pour 8041 6.9
+frame 4870 v_pour 8221 6.9
+00:03.014  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4871 v_rise 12947 23.6
+frame 4872 v_rise 13004 23.0
+frame 4873 v_rise 13060 23.0
+frame 4874 v_rise 13116 23.0
+frame 4875 v_rise 13173 22.9
+frame 4876 v_rise 13229 22.7
+frame 4877 v_rise 13285 22.7
+frame 4878 v_rise 13341 22.7
+frame 4879 v_rise 13398 22.5
+frame 4880 v_rise 13510 22.5
+frame 4881 v_rise 13567 22.6
+frame 4882 v_rise 13623 22.7
+frame 4883 v_rise 13679 23.1
+frame 4884 v_rise 13736 22.7
+frame 4885 v_rise 13792 22.9
+frame 4886 v_rise 13848 22.8
+frame 4887 v_rise 13905 22.7
+frame 4888 v_rise 13961 22.9
+frame 4889 v_rise 14017 22.7
+frame 4890 v_rise 14073 22.9
+frame 4891 v_rise 14130 22.9
+frame 4892 v_rise 14186 22.8
+frame 4893 v_rise 14242 23.0
+frame 4894 v_rise 14299 22.9
+frame 4895 v_rise 14355 22.9
+00:00.642  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4896 v_shoe 21 7.1
+frame 4897 v_shoe 72 6.9
+frame 4898 v_shoe 124 6.9
+frame 4899 v_shoe 175 6.9
+rendered 50 frames
+chunk 4850-4900 in 776 s

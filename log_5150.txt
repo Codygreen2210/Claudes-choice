@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V45 96-Core Processor']
+00:01.989  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 5150 v_lone 4243 11.2
+frame 5151 v_lone 4266 10.7
+frame 5152 v_lone 4288 10.8
+frame 5153 v_lone 4310 10.8
+frame 5154 v_lone 4332 11.0
+frame 5155 v_lone 4354 10.8
+frame 5156 v_lone 4377 11.0
+frame 5157 v_lone 4399 11.0
+frame 5158 v_lone 4421 10.8
+frame 5159 v_lone 4443 11.1
+frame 5160 v_lone 4466 10.8
+frame 5161 v_lone 4488 11.4
+frame 5162 v_lone 4510 11.4
+frame 5163 v_lone 4532 11.2
+frame 5164 v_lone 4560 11.0
+frame 5165 v_lone 4609 10.8
+frame 5166 v_lone 4658 10.9
+frame 5167 v_lone 4708 11.3
+frame 5168 v_lone 4757 11.5
+frame 5169 v_lone 4806 11.2
+frame 5170 v_lone 4855 11.1
+frame 5171 v_lone 4905 11.5
+frame 5172 v_lone 4954 11.2
+frame 5173 v_lone 5003 11.4
+frame 5174 v_lone 5053 11.2
+frame 5175 v_lone 5102 11.0
+frame 5176 v_lone 5151 11.0
+frame 5177 v_lone 5200 11.0
+frame 5178 v_lone 5250 11.0
+frame 5179 v_lone 5299 11.0
+frame 5180 v_lone 5348 11.0
+frame 5181 v_lone 5397 11.0
+frame 5182 v_lone 5447 10.9
+frame 5183 v_lone 5496 11.0
+frame 5184 v_lone 5545 11.0
+frame 5185 v_lone 5595 10.8
+frame 5186 v_lone 5644 10.9
+frame 5187 v_lone 5693 11.0
+frame 5188 v_lone 5742 11.0
+frame 5189 v_lone 5792 10.9
+frame 5190 v_lone 5841 10.9
+frame 5191 v_lone 5890 11.0
+frame 5192 v_lone 5939 11.0
+frame 5193 v_lone 5989 11.1
+frame 5194 v_lone 6038 11.1
+frame 5195 v_lone 6087 11.3
+frame 5196 v_lone 6136 11.1
+frame 5197 v_lone 6186 11.1
+frame 5198 v_lone 6235 11.2
+frame 5199 v_lone 6284 11.1
+rendered 50 frames
+chunk 5150-5200 in 564 s

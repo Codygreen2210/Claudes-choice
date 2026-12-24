@@ -1,0 +1,56 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:01.478  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 3950 walk 4765 17.5
+frame 3951 walk 4798 17.2
+frame 3952 walk 4832 17.6
+frame 3953 walk 4865 17.3
+00:01.319  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 3954 stomp 23 8.1
+frame 3955 stomp 57 7.9
+frame 3956 stomp 90 8.2
+frame 3957 stomp 123 7.9
+frame 3958 stomp 157 7.9
+frame 3959 stomp 190 7.9
+frame 3960 stomp 223 8.0
+frame 3961 stomp 257 8.0
+frame 3962 stomp 290 8.0
+frame 3963 stomp 323 8.0
+frame 3964 stomp 357 8.3
+frame 3965 stomp 390 8.0
+frame 3966 stomp 423 8.0
+frame 3967 stomp 457 8.1
+frame 3968 stomp 490 8.0
+frame 3969 stomp 523 8.1
+frame 3970 stomp 557 8.1
+frame 3971 stomp 590 8.5
+frame 3972 stomp 623 8.1
+frame 3973 stomp 657 8.2
+frame 3974 stomp 690 8.2
+frame 3975 stomp 723 8.2
+frame 3976 stomp 757 8.3
+frame 3977 stomp 790 8.2
+frame 3978 stomp 823 8.6
+frame 3979 stomp 857 8.2
+frame 3980 stomp 890 8.2
+frame 3981 stomp 923 8.2
+frame 3982 stomp 957 8.2
+frame 3983 stomp 990 8.2
+frame 3984 stomp 1023 8.1
+frame 3985 stomp 1057 8.2
+frame 3986 stomp 1090 8.2
+frame 3987 stomp 1123 8.0
+frame 3988 stomp 1157 8.0
+frame 3989 stomp 1190 8.1
+frame 3990 stomp 1223 8.1
+frame 3991 stomp 1257 8.2
+frame 3992 stomp 1290 8.2
+frame 3993 stomp 1323 8.3
+frame 3994 stomp 1357 8.2
+frame 3995 stomp 1390 8.1
+frame 3996 stomp 1423 8.1
+frame 3997 stomp 1457 8.1
+frame 3998 stomp 1490 8.1
+frame 3999 stomp 1523 8.1
+rendered 50 frames
+chunk 3950-4000 in 461 s

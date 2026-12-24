@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:01.532  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1000 boat 2573 18.5
+frame 1001 boat 2607 18.2
+frame 1002 boat 2640 18.2
+frame 1003 boat 2673 18.5
+frame 1004 boat 2707 18.1
+frame 1005 boat 2740 18.1
+frame 1006 boat 2773 18.6
+frame 1007 boat 2807 18.3
+frame 1008 boat 2840 18.1
+frame 1009 boat 2873 18.4
+frame 1010 boat 2907 18.1
+frame 1011 boat 2940 18.1
+frame 1012 boat 2973 18.2
+frame 1013 boat 3007 18.6
+frame 1014 boat 3040 18.2
+frame 1015 boat 3073 18.2
+frame 1016 boat 3107 18.5
+frame 1017 boat 3140 18.2
+frame 1018 boat 3173 18.2
+frame 1019 boat 3207 18.5
+frame 1020 boat 3240 18.1
+frame 1021 boat 3273 18.1
+frame 1022 boat 3307 18.3
+frame 1023 boat 4200 18.0
+frame 1024 boat 4233 18.0
+frame 1025 boat 4267 17.9
+frame 1026 boat 4300 18.3
+frame 1027 boat 4333 18.0
+frame 1028 boat 4367 18.0
+frame 1029 boat 4400 18.3
+frame 1030 boat 4433 17.9
+frame 1031 boat 4467 17.9
+frame 1032 boat 4500 18.2
+frame 1033 boat 4533 17.9
+frame 1034 boat 4567 18.0
+frame 1035 boat 4600 17.9
+frame 1036 boat 4633 18.3
+frame 1037 boat 4667 17.9
+frame 1038 boat 4700 17.9
+frame 1039 boat 4733 18.3
+frame 1040 boat 4767 17.9
+frame 1041 boat 4800 17.9
+frame 1042 boat 4833 18.2
+frame 1043 boat 4867 17.8
+frame 1044 boat 4900 18.0
+frame 1045 boat 4933 18.1
+frame 1046 boat 4967 18.5
+frame 1047 boat 5000 18.2
+frame 1048 boat 5033 18.2
+frame 1049 boat 5067 18.6
+rendered 50 frames
+chunk 1000-1050 in 923 s

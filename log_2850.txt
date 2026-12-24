@@ -1,0 +1,56 @@
+cores 4
+frame cpu ['Intel(R) Xeon(R) 6975P-C']
+00:02.405  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 2850 blind 4111 15.7
+frame 2851 blind 4144 15.4
+frame 2852 blind 4177 15.3
+frame 2853 blind 4211 15.4
+frame 2854 blind 4244 15.4
+frame 2855 blind 4277 15.3
+frame 2856 blind 4311 15.4
+frame 2857 blind 4344 15.4
+frame 2858 blind 4377 15.5
+frame 2859 blind 4411 15.4
+frame 2860 blind 4444 15.4
+frame 2861 blind 4477 15.4
+frame 2862 blind 4511 15.4
+frame 2863 blind 4544 15.4
+00:01.305  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 2864 film 2 10.7
+frame 2865 film 17 10.4
+frame 2866 film 32 10.4
+frame 2867 film 47 10.4
+frame 2868 film 62 10.5
+frame 2869 film 78 10.5
+frame 2870 film 93 10.6
+frame 2871 film 108 10.5
+frame 2872 film 123 10.5
+frame 2873 film 138 10.6
+frame 2874 film 154 10.5
+frame 2875 film 169 10.6
+frame 2876 film 184 10.6
+frame 2877 film 199 10.7
+frame 2878 film 215 10.6
+frame 2879 film 230 10.5
+frame 2880 film 245 10.6
+frame 2881 film 260 10.6
+frame 2882 film 275 10.6
+frame 2883 film 291 10.6
+frame 2884 film 306 10.5
+frame 2885 film 321 10.6
+frame 2886 film 336 10.6
+frame 2887 film 351 10.5
+frame 2888 film 367 10.5
+frame 2889 film 382 10.6
+frame 2890 film 397 10.6
+frame 2891 film 412 10.5
+frame 2892 film 428 10.5
+frame 2893 film 443 10.6
+frame 2894 film 458 10.6
+frame 2895 film 473 10.6
+frame 2896 film 488 10.6
+frame 2897 film 504 10.7
+frame 2898 film 519 10.6
+frame 2899 film 534 10.6
+rendered 50 frames
+chunk 2850-2900 in 613 s

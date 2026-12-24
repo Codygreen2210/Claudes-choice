@@ -1,0 +1,56 @@
+cores 4
+frame cpu ['AMD EPYC 9V45 96-Core Processor']
+00:04.207  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 2800 camp 15847 13.9
+frame 2801 camp 15869 13.5
+frame 2802 camp 15891 13.1
+frame 2803 camp 15912 13.3
+frame 2804 camp 15934 13.1
+00:03.088  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 2805 blind 2611 13.5
+frame 2806 blind 2644 13.2
+frame 2807 blind 2677 13.3
+frame 2808 blind 2711 13.4
+frame 2809 blind 2744 13.5
+frame 2810 blind 2777 13.7
+frame 2811 blind 2811 13.8
+frame 2812 blind 2844 14.0
+frame 2813 blind 2877 13.8
+frame 2814 blind 2911 13.7
+frame 2815 blind 2944 13.5
+frame 2816 blind 2977 13.5
+frame 2817 blind 3011 13.4
+frame 2818 blind 3044 13.5
+frame 2819 blind 3077 13.3
+frame 2820 blind 3111 13.5
+frame 2821 blind 3144 13.3
+frame 2822 blind 3177 13.5
+frame 2823 blind 3211 13.2
+frame 2824 blind 3244 13.5
+frame 2825 blind 3277 13.8
+frame 2826 blind 3311 14.1
+frame 2827 blind 3344 13.7
+frame 2828 blind 3377 13.7
+frame 2829 blind 3411 13.6
+frame 2830 blind 3444 13.6
+frame 2831 blind 3477 13.5
+frame 2832 blind 3511 13.5
+frame 2833 blind 3544 13.6
+frame 2834 blind 3577 13.9
+frame 2835 blind 3611 13.9
+frame 2836 blind 3644 13.8
+frame 2837 blind 3677 13.8
+frame 2838 blind 3711 13.9
+frame 2839 blind 3744 13.9
+frame 2840 blind 3777 14.0
+frame 2841 blind 3811 13.5
+frame 2842 blind 3844 13.4
+frame 2843 blind 3877 14.0
+frame 2844 blind 3911 13.4
+frame 2845 blind 3944 13.6
+frame 2846 blind 3977 13.8
+frame 2847 blind 4011 13.7
+frame 2848 blind 4044 13.5
+frame 2849 blind 4077 13.7
+rendered 50 frames
+chunk 2800-2850 in 700 s

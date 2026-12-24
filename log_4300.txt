@@ -1,0 +1,56 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:02.116  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4300 film 5969 12.7
+frame 4301 film 6037 12.4
+frame 4302 film 6105 12.3
+frame 4303 film 6174 12.4
+frame 4304 film 6242 12.4
+frame 4305 film 6310 12.4
+frame 4306 film 6378 12.3
+frame 4307 film 6446 12.3
+frame 4308 film 6515 12.3
+frame 4309 film 6583 12.3
+frame 4310 film 6651 12.2
+frame 4311 film 6719 12.3
+frame 4312 film 6788 12.3
+frame 4313 film 6856 12.3
+frame 4314 film 6924 12.3
+frame 4315 film 6992 12.3
+frame 4316 film 7061 12.3
+frame 4317 film 7129 12.3
+frame 4318 film 7197 12.3
+frame 4319 film 7265 12.5
+frame 4320 film 7334 12.4
+frame 4321 film 7402 12.4
+frame 4322 film 7470 12.3
+frame 4323 film 7538 12.4
+frame 4324 film 7607 12.4
+frame 4325 film 7675 12.4
+frame 4326 film 7743 12.5
+frame 4327 film 7811 12.4
+frame 4328 film 7880 12.4
+frame 4329 film 7948 12.4
+frame 4330 film 8016 12.4
+frame 4331 film 8084 12.4
+frame 4332 film 8153 12.4
+frame 4333 film 8221 12.4
+frame 4334 film 8289 12.4
+frame 4342 film 5166 12.4
+00:02.372  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4335 rise 12500 19.7
+frame 4343 rise 14833 19.1
+00:01.183  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4336 walk 4166 14.2
+00:17.233  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4337 boar 4166 17.4
+00:03.450  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4338 blind 3333 18.5
+00:00.533  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4339 shoe 7500 5.7
+00:01.035  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4340 stomp 1583 6.4
+00:01.701  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4341 lone 6666 17.4
+rendered 44 frames
+chunk 4300-4350 in 622 s

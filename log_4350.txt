@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:01.484  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4350 v_walk 100 15.6
+frame 4351 v_walk 133 15.3
+frame 4352 v_walk 167 15.2
+frame 4353 v_walk 200 15.2
+frame 4354 v_walk 233 15.4
+frame 4355 v_walk 267 15.3
+frame 4356 v_walk 300 15.2
+frame 4357 v_walk 333 15.2
+frame 4358 v_walk 367 15.6
+frame 4359 v_walk 400 15.2
+frame 4360 v_walk 433 15.2
+frame 4361 v_walk 467 15.3
+frame 4362 v_walk 500 15.6
+frame 4363 v_walk 533 15.3
+frame 4364 v_walk 567 15.3
+frame 4365 v_walk 600 15.3
+frame 4366 v_walk 633 15.6
+frame 4367 v_walk 667 15.3
+frame 4368 v_walk 700 15.3
+frame 4369 v_walk 733 15.3
+frame 4370 v_walk 767 15.7
+frame 4371 v_walk 800 15.4
+frame 4372 v_walk 833 15.4
+frame 4373 v_walk 867 15.3
+frame 4374 v_walk 900 15.8
+frame 4375 v_walk 933 15.4
+frame 4376 v_walk 967 15.4
+frame 4377 v_walk 1000 15.3
+frame 4378 v_walk 1033 15.9
+frame 4379 v_walk 1067 15.3
+frame 4380 v_walk 1100 15.4
+frame 4381 v_walk 1133 15.3
+frame 4382 v_walk 1167 15.8
+frame 4383 v_walk 1200 15.3
+frame 4384 v_walk 1233 15.4
+frame 4385 v_walk 1267 15.3
+frame 4386 v_walk 1300 15.8
+frame 4387 v_walk 1333 15.4
+frame 4388 v_walk 1367 15.3
+frame 4389 v_walk 1400 15.6
+frame 4390 v_walk 1433 15.3
+frame 4391 v_walk 1467 15.4
+frame 4392 v_walk 1500 15.3
+frame 4393 v_walk 1533 15.7
+frame 4394 v_walk 1567 15.4
+frame 4395 v_walk 1600 15.3
+frame 4396 v_walk 1633 15.4
+frame 4397 v_walk 1667 15.8
+frame 4398 v_walk 1700 15.4
+frame 4399 v_walk 1733 15.4
+rendered 50 frames
+chunk 4350-4400 in 787 s

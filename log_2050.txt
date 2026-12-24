@@ -1,0 +1,56 @@
+cores 4
+frame cpu ['Intel(R) Xeon(R) 6975P-C']
+00:03.428  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 2050 pour 9907 4.2
+frame 2051 pour 9921 4.0
+frame 2052 pour 9935 4.0
+frame 2053 pour 9949 4.0
+00:02.048  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 2054 rise 9009 16.7
+frame 2055 rise 9027 16.3
+frame 2056 rise 9046 16.4
+frame 2057 rise 9064 16.5
+frame 2058 rise 9083 16.6
+frame 2059 rise 9101 16.5
+frame 2060 rise 9119 16.5
+frame 2061 rise 9156 16.3
+frame 2062 rise 9174 16.3
+frame 2063 rise 9192 16.2
+frame 2064 rise 9211 16.2
+frame 2065 rise 9229 16.3
+frame 2066 rise 9247 16.2
+frame 2067 rise 9266 16.3
+frame 2068 rise 9284 16.3
+frame 2069 rise 9302 16.4
+frame 2070 rise 9321 16.3
+frame 2071 rise 9339 16.3
+frame 2072 rise 9358 16.3
+frame 2073 rise 9376 16.3
+frame 2074 rise 9394 16.4
+frame 2075 rise 9412 16.2
+frame 2076 rise 9431 16.3
+frame 2077 rise 9449 16.4
+frame 2078 rise 9467 16.3
+frame 2079 rise 9486 16.3
+frame 2080 rise 9504 16.3
+frame 2081 rise 9522 16.3
+frame 2082 rise 9541 16.3
+frame 2083 rise 9577 16.3
+frame 2084 rise 9614 16.4
+frame 2085 rise 9633 16.4
+frame 2086 rise 9651 16.4
+frame 2087 rise 9669 16.4
+frame 2088 rise 9688 16.3
+frame 2089 rise 9706 16.2
+frame 2090 rise 9724 16.3
+frame 2091 rise 9742 16.3
+frame 2092 rise 9761 16.3
+frame 2093 rise 9779 16.1
+frame 2094 rise 9797 16.2
+frame 2095 rise 9816 16.4
+frame 2096 rise 9834 16.3
+frame 2097 rise 9852 16.2
+frame 2098 rise 9871 16.3
+frame 2099 rise 9889 16.3
+rendered 50 frames
+chunk 2050-2100 in 786 s

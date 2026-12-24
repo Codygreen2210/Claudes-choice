@@ -1,0 +1,56 @@
+cores 4
+frame cpu ['INTEL(R) XEON(R) PLATINUM 8573C']
+00:01.302  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4400 v_walk 1767 12.4
+frame 4401 v_walk 1800 12.1
+frame 4402 v_walk 1833 12.1
+frame 4403 v_walk 1867 12.1
+frame 4404 v_walk 1900 12.2
+frame 4405 v_walk 1933 12.1
+frame 4406 v_walk 1967 12.1
+frame 4407 v_walk 2000 12.1
+frame 4408 v_walk 2033 12.1
+frame 4409 v_walk 2067 12.2
+frame 4410 v_walk 2100 12.1
+frame 4411 v_walk 2133 12.1
+frame 4412 v_walk 2167 12.1
+frame 4413 v_walk 2200 12.2
+frame 4414 v_walk 2233 12.1
+frame 4415 v_walk 2267 12.1
+frame 4416 v_walk 2300 12.1
+frame 4417 v_walk 2333 12.2
+frame 4418 v_walk 2367 12.2
+frame 4419 v_walk 2400 12.1
+frame 4420 v_walk 2433 12.1
+frame 4421 v_walk 2467 12.2
+frame 4422 v_walk 2500 12.1
+frame 4423 v_walk 2533 12.2
+frame 4424 v_walk 2567 12.1
+frame 4425 v_walk 2600 12.1
+00:02.454  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4426 v_rise 1623 17.6
+frame 4427 v_rise 1655 17.4
+frame 4428 v_rise 1687 17.3
+frame 4429 v_rise 1720 17.2
+frame 4430 v_rise 1752 17.3
+frame 4431 v_rise 1784 17.4
+frame 4432 v_rise 1816 17.2
+frame 4433 v_rise 1849 17.2
+frame 4434 v_rise 1881 17.3
+frame 4435 v_rise 1913 17.3
+frame 4436 v_rise 1946 17.3
+frame 4437 v_rise 1978 17.3
+frame 4438 v_rise 2010 17.4
+frame 4439 v_rise 2043 17.3
+frame 4440 v_rise 2075 17.2
+frame 4441 v_rise 2107 17.3
+frame 4442 v_rise 2140 17.2
+frame 4443 v_rise 2172 17.3
+frame 4444 v_rise 2204 17.3
+frame 4445 v_rise 2237 17.4
+frame 4446 v_rise 2269 17.2
+frame 4447 v_rise 2301 17.3
+frame 4448 v_rise 2334 17.3
+frame 4449 v_rise 2366 17.3
+rendered 50 frames
+chunk 4400-4450 in 750 s

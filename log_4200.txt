@@ -1,0 +1,56 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:02.542  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4200 lone 7282 21.9
+frame 4201 lone 7348 21.5
+frame 4202 lone 7413 21.9
+frame 4203 lone 7478 21.4
+frame 4204 lone 7543 21.8
+frame 4205 lone 7608 21.4
+frame 4206 lone 7674 21.5
+frame 4207 lone 7739 21.8
+frame 4208 lone 7804 21.5
+frame 4209 lone 7869 21.4
+frame 4210 lone 7934 21.9
+frame 4211 lone 8000 21.8
+frame 4212 lone 8065 21.5
+frame 4213 lone 8130 21.8
+frame 4214 lone 8195 21.5
+frame 4215 lone 8261 21.5
+frame 4216 lone 8326 21.7
+frame 4217 lone 8391 21.5
+frame 4218 lone 8456 21.9
+frame 4219 lone 8521 21.4
+frame 4220 lone 8587 21.5
+frame 4221 lone 8652 21.8
+frame 4222 lone 8717 21.5
+frame 4223 lone 8782 21.4
+frame 4224 lone 8847 21.9
+frame 4225 lone 8913 21.5
+frame 4226 lone 8978 21.5
+frame 4227 lone 9043 21.9
+frame 4228 lone 9108 21.5
+frame 4229 lone 9173 21.8
+frame 4230 lone 9239 21.4
+00:01.537  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4231 film 2003 16.1
+frame 4232 film 2035 15.7
+frame 4233 film 2068 16.0
+frame 4234 film 2100 15.8
+frame 4235 film 2132 15.8
+frame 4236 film 2164 16.2
+frame 4237 film 2196 15.8
+frame 4238 film 2229 15.8
+frame 4239 film 2261 15.9
+frame 4240 film 2293 16.2
+frame 4241 film 2325 15.9
+frame 4242 film 2357 15.8
+frame 4243 film 2390 15.9
+frame 4244 film 2422 16.2
+frame 4245 film 2454 15.8
+frame 4246 film 2486 15.8
+frame 4247 film 2518 15.8
+frame 4248 film 2551 16.2
+frame 4249 film 2583 15.9
+rendered 50 frames
+chunk 4200-4250 in 994 s

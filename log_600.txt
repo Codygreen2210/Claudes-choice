@@ -1,0 +1,56 @@
+cores 4
+frame cpu ['Intel(R) Xeon(R) 6975P-C']
+00:02.267  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 600 rise 12377 17.2
+frame 601 rise 12481 17.0
+frame 602 rise 12585 16.7
+frame 603 rise 12689 16.8
+frame 604 rise 12793 16.8
+frame 605 rise 12897 16.7
+frame 606 rise 13000 16.9
+frame 607 rise 13104 16.8
+frame 608 rise 13208 16.9
+frame 609 rise 13312 16.6
+frame 610 rise 13416 16.6
+frame 611 rise 13520 16.8
+frame 612 rise 13624 16.9
+frame 613 rise 13728 16.7
+frame 614 rise 13832 16.8
+frame 615 rise 13936 16.8
+frame 616 rise 14040 16.6
+frame 617 rise 14144 16.6
+frame 618 rise 14248 16.5
+frame 619 rise 14352 16.4
+frame 620 rise 14456 16.3
+frame 621 rise 14560 16.6
+frame 622 rise 14664 16.5
+frame 623 rise 14768 16.5
+00:01.437  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 624 lone 23 14.5
+frame 625 lone 56 14.3
+frame 626 lone 90 14.3
+frame 627 lone 123 14.2
+frame 628 lone 156 14.3
+frame 629 lone 190 14.5
+frame 630 lone 223 14.4
+frame 631 lone 256 14.2
+frame 632 lone 290 14.2
+frame 633 lone 323 14.3
+frame 634 lone 356 14.3
+frame 635 lone 390 14.3
+frame 636 lone 423 14.2
+frame 637 lone 456 14.3
+frame 638 lone 490 14.3
+frame 639 lone 523 14.2
+frame 640 lone 556 14.3
+frame 641 lone 590 14.3
+frame 642 lone 623 14.3
+frame 643 lone 656 14.3
+frame 644 lone 690 14.3
+frame 645 lone 723 14.2
+frame 646 lone 756 14.2
+frame 647 lone 790 14.1
+frame 648 lone 823 14.2
+frame 649 lone 856 14.1
+rendered 50 frames
+chunk 600-650 in 790 s

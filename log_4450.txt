@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:03.286  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4450 v_rise 2398 22.6
+frame 4451 v_rise 2430 22.4
+frame 4452 v_rise 2463 22.2
+frame 4453 v_rise 2495 22.2
+frame 4454 v_rise 2527 22.4
+frame 4455 v_rise 2560 22.1
+frame 4456 v_rise 2592 22.2
+frame 4457 v_rise 2624 22.5
+frame 4458 v_rise 2657 22.1
+frame 4459 v_rise 2689 22.2
+frame 4460 v_rise 2721 22.5
+frame 4461 v_rise 2754 22.3
+frame 4462 v_rise 2786 22.6
+frame 4463 v_rise 2818 22.2
+frame 4464 v_rise 2851 22.1
+frame 4465 v_rise 2883 22.5
+frame 4466 v_rise 2915 22.1
+frame 4467 v_rise 2947 22.2
+frame 4468 v_rise 2980 22.6
+frame 4469 v_rise 3012 22.0
+frame 4470 v_rise 3044 22.6
+frame 4471 v_rise 3077 22.2
+frame 4472 v_rise 3109 22.1
+frame 4473 v_rise 3141 22.7
+frame 4474 v_rise 3174 22.1
+frame 4475 v_rise 3206 22.2
+frame 4476 v_rise 3238 22.5
+frame 4477 v_rise 3271 22.1
+frame 4478 v_rise 3303 22.6
+frame 4479 v_rise 3335 22.2
+frame 4480 v_rise 3368 22.2
+frame 4481 v_rise 3400 22.6
+frame 4482 v_rise 3432 22.2
+frame 4483 v_rise 3464 22.3
+frame 4484 v_rise 3497 22.7
+frame 4485 v_rise 3583 22.2
+frame 4486 v_rise 3675 22.5
+frame 4487 v_rise 3768 22.2
+frame 4488 v_rise 3860 22.1
+frame 4489 v_rise 3952 22.6
+frame 4490 v_rise 4045 22.3
+frame 4491 v_rise 4137 22.2
+frame 4492 v_rise 4229 22.6
+frame 4493 v_rise 4322 22.3
+frame 4494 v_rise 4414 22.6
+frame 4495 v_rise 4506 22.3
+frame 4496 v_rise 4599 22.3
+frame 4497 v_rise 4691 23.0
+frame 4498 v_rise 4783 22.4
+frame 4499 v_rise 4876 22.3
+rendered 50 frames
+chunk 4450-4500 in 1135 s

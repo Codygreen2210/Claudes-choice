@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:04.346  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 2550 camp 1929 22.5
+frame 2551 camp 1967 22.2
+frame 2552 camp 2005 22.5
+frame 2553 camp 2043 22.0
+frame 2554 camp 2081 22.5
+frame 2555 camp 2119 22.1
+frame 2556 camp 2157 21.8
+frame 2557 camp 2195 22.3
+frame 2558 camp 2234 22.0
+frame 2559 camp 2272 22.0
+frame 2560 camp 2310 22.3
+frame 2561 camp 2348 22.0
+frame 2562 camp 2386 22.6
+frame 2563 camp 2424 22.2
+frame 2564 camp 2462 21.8
+frame 2565 camp 2500 22.5
+frame 2566 camp 2538 22.2
+frame 2567 camp 2576 22.2
+frame 2568 camp 2614 22.5
+frame 2569 camp 2652 22.0
+frame 2570 camp 2690 22.0
+frame 2571 camp 2728 21.9
+frame 2572 camp 2766 22.1
+frame 2573 camp 2805 22.3
+frame 2574 camp 2843 22.2
+frame 2575 camp 2881 22.0
+frame 2576 camp 2919 22.6
+frame 2577 camp 2957 22.2
+frame 2578 camp 2995 21.8
+frame 2579 camp 3033 22.5
+frame 2580 camp 3071 22.2
+frame 2581 camp 3109 22.6
+frame 2582 camp 3147 22.2
+frame 2583 camp 3185 22.0
+frame 2584 camp 3223 22.3
+frame 2585 camp 3261 22.0
+frame 2586 camp 3299 22.1
+frame 2587 camp 3338 22.3
+frame 2588 camp 3376 22.1
+frame 2589 camp 3414 22.5
+frame 2590 camp 3452 22.1
+frame 2591 camp 3490 22.1
+frame 2592 camp 3528 22.1
+frame 2593 camp 3566 21.5
+frame 2594 camp 3604 21.7
+frame 2595 camp 3642 22.6
+frame 2596 camp 3680 22.1
+frame 2597 camp 3718 22.4
+frame 2598 camp 3756 21.9
+frame 2599 camp 3794 22.1
+rendered 50 frames
+chunk 2550-2600 in 1126 s

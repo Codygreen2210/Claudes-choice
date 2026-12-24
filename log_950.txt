@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V45 96-Core Processor']
+00:01.669  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 950 boat 907 11.8
+frame 951 boat 940 11.3
+frame 952 boat 973 11.5
+frame 953 boat 1007 11.2
+frame 954 boat 1040 11.1
+frame 955 boat 1073 11.2
+frame 956 boat 1107 11.6
+frame 957 boat 1140 11.1
+frame 958 boat 1173 11.1
+frame 959 boat 1207 11.3
+frame 960 boat 1240 11.4
+frame 961 boat 1273 11.1
+frame 962 boat 1307 11.1
+frame 963 boat 1340 11.1
+frame 964 boat 1373 11.2
+frame 965 boat 1407 11.4
+frame 966 boat 1440 11.3
+frame 967 boat 1473 11.3
+frame 968 boat 1507 11.4
+frame 969 boat 1540 11.7
+frame 970 boat 1573 11.8
+frame 971 boat 1607 11.8
+frame 972 boat 1640 11.2
+frame 973 boat 1673 11.1
+frame 974 boat 1707 11.2
+frame 975 boat 1740 11.3
+frame 976 boat 1773 11.2
+frame 977 boat 1807 11.2
+frame 978 boat 1840 11.1
+frame 979 boat 1873 11.4
+frame 980 boat 1907 11.6
+frame 981 boat 1940 11.4
+frame 982 boat 1973 11.2
+frame 983 boat 2007 11.2
+frame 984 boat 2040 11.2
+frame 985 boat 2073 11.5
+frame 986 boat 2107 11.4
+frame 987 boat 2140 11.4
+frame 988 boat 2173 11.5
+frame 989 boat 2207 11.6
+frame 990 boat 2240 11.5
+frame 991 boat 2273 11.7
+frame 992 boat 2307 11.9
+frame 993 boat 2340 11.6
+frame 994 boat 2373 11.7
+frame 995 boat 2407 11.5
+frame 996 boat 2440 11.4
+frame 997 boat 2473 11.3
+frame 998 boat 2507 11.5
+frame 999 boat 2540 11.3
+rendered 50 frames
+chunk 950-1000 in 583 s

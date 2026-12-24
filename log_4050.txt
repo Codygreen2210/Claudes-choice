@@ -1,0 +1,56 @@
+cores 4
+frame cpu ['Intel(R) Xeon(R) 6973P-C']
+00:02.919  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4050 rise 13660 18.9
+frame 4051 rise 13693 18.8
+frame 4052 rise 13727 18.7
+frame 4053 rise 13760 18.7
+frame 4054 rise 13793 18.6
+frame 4055 rise 13827 18.4
+frame 4056 rise 13860 18.5
+frame 4057 rise 13893 18.3
+frame 4058 rise 13927 18.1
+frame 4059 rise 13960 18.5
+frame 4060 rise 13993 18.0
+frame 4061 rise 14027 18.2
+frame 4062 rise 14060 18.6
+frame 4063 rise 14127 18.7
+frame 4064 rise 14160 18.6
+frame 4065 rise 14193 18.5
+frame 4066 rise 14227 18.5
+frame 4067 rise 14260 18.5
+frame 4068 rise 14293 18.5
+frame 4069 rise 14327 18.4
+frame 4070 rise 14360 18.1
+frame 4071 rise 14393 18.4
+frame 4072 rise 14427 18.5
+frame 4073 rise 14460 18.2
+frame 4074 rise 14493 18.7
+frame 4075 rise 14527 18.4
+frame 4076 rise 14593 18.3
+frame 4077 rise 14627 18.5
+frame 4078 rise 14660 18.4
+frame 4079 rise 14693 18.5
+frame 4080 rise 14727 18.4
+frame 4081 rise 14760 18.3
+frame 4082 rise 14793 18.0
+frame 4083 rise 14827 18.1
+frame 4084 rise 14860 18.5
+frame 4085 rise 14893 18.2
+frame 4086 rise 14927 18.3
+frame 4087 rise 14960 18.4
+frame 4088 rise 14993 18.2
+frame 4089 rise 15027 18.7
+frame 4090 rise 15060 18.7
+00:01.764  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4091 lone 622 16.2
+frame 4092 lone 678 15.8
+frame 4093 lone 734 15.8
+frame 4094 lone 847 15.9
+frame 4095 lone 903 15.8
+frame 4096 lone 959 15.9
+frame 4097 lone 1015 16.0
+frame 4098 lone 1071 16.0
+frame 4099 lone 1127 15.8
+rendered 50 frames
+chunk 4050-4100 in 920 s

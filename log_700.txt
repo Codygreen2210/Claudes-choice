@@ -1,0 +1,56 @@
+cores 4
+frame cpu ['AMD EPYC 9V45 96-Core Processor']
+00:02.109  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 700 lone 2556 13.1
+frame 701 lone 2590 12.8
+frame 702 lone 2623 12.9
+frame 703 lone 2656 13.0
+frame 704 lone 2690 12.9
+frame 705 lone 2723 12.9
+frame 706 lone 2756 12.5
+frame 707 lone 2790 12.9
+frame 708 lone 2823 12.9
+frame 709 lone 2856 13.4
+frame 710 lone 2890 12.9
+frame 711 lone 2923 12.4
+frame 712 lone 2956 12.7
+frame 713 lone 2990 12.8
+frame 714 lone 3023 12.8
+frame 715 lone 3056 12.9
+frame 716 lone 3090 12.8
+frame 717 lone 3123 12.8
+frame 718 lone 3156 12.9
+frame 719 lone 3190 12.9
+frame 720 lone 3223 12.9
+frame 721 lone 3256 13.1
+frame 722 lone 3290 13.1
+frame 723 lone 3323 12.8
+frame 724 lone 3356 12.5
+frame 725 lone 3390 12.7
+frame 726 lone 3423 12.9
+frame 727 lone 3456 12.8
+frame 728 lone 3490 12.5
+frame 729 lone 3523 12.5
+frame 730 lone 3556 12.6
+frame 731 lone 3590 12.8
+frame 732 lone 3623 12.6
+frame 733 lone 3656 12.4
+frame 734 lone 3690 12.6
+00:03.059  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 735 pour 3258 4.2
+frame 736 pour 3323 4.2
+frame 737 pour 3388 4.2
+frame 738 pour 3453 4.1
+frame 739 pour 3518 4.1
+frame 740 pour 3583 4.2
+frame 741 pour 3648 4.1
+frame 742 pour 3713 4.1
+frame 743 pour 3778 4.1
+frame 744 pour 3843 4.1
+frame 745 pour 3908 4.2
+frame 746 pour 3973 4.0
+frame 747 pour 4038 4.2
+frame 748 pour 4103 4.2
+frame 749 pour 4168 4.3
+rendered 50 frames
+chunk 700-750 in 528 s

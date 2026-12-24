@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:00.720  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 3300 shoe 5976 7.7
+frame 3301 shoe 6014 7.4
+frame 3302 shoe 6053 7.4
+frame 3303 shoe 6092 7.4
+frame 3304 shoe 6131 7.4
+frame 3305 shoe 6170 7.8
+frame 3306 shoe 6209 7.4
+frame 3307 shoe 6248 7.4
+frame 3308 shoe 6287 7.4
+frame 3309 shoe 6326 7.4
+frame 3310 shoe 6364 7.4
+frame 3311 shoe 6403 7.4
+frame 3312 shoe 6442 7.4
+frame 3313 shoe 6481 7.4
+frame 3314 shoe 6520 7.6
+frame 3315 shoe 6559 7.4
+frame 3316 shoe 6598 7.5
+frame 3317 shoe 6637 7.5
+frame 3318 shoe 6676 7.4
+frame 3319 shoe 6714 7.4
+frame 3320 shoe 6753 7.4
+frame 3321 shoe 6792 7.6
+frame 3322 shoe 6831 7.4
+frame 3323 shoe 6870 7.4
+frame 3324 shoe 6909 7.4
+frame 3325 shoe 6948 7.3
+frame 3326 shoe 6987 7.4
+frame 3327 shoe 7026 7.4
+frame 3328 shoe 7064 7.4
+frame 3329 shoe 7103 7.7
+frame 3330 shoe 7142 7.4
+frame 3331 shoe 7181 7.4
+frame 3332 shoe 7220 7.4
+frame 3333 shoe 7259 7.4
+frame 3334 shoe 7298 7.4
+frame 3335 shoe 7337 7.4
+frame 3336 shoe 7376 7.4
+frame 3337 shoe 7414 7.6
+frame 3338 shoe 7453 7.4
+frame 3339 shoe 7492 7.4
+frame 3340 shoe 7531 7.4
+frame 3341 shoe 7570 7.5
+frame 3342 shoe 7609 7.4
+frame 3343 shoe 7648 7.4
+frame 3344 shoe 7687 7.4
+frame 3345 shoe 7726 7.5
+frame 3346 shoe 7764 7.4
+frame 3347 shoe 7803 7.3
+frame 3348 shoe 7842 7.3
+frame 3349 shoe 7881 7.3
+rendered 50 frames
+chunk 3300-3350 in 384 s

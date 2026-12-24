@@ -1,0 +1,56 @@
+cores 4
+frame cpu ['Intel(R) Xeon(R) 6975P-C']
+00:02.491  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4750 v_blind 2884 13.2
+frame 4751 v_blind 2921 12.9
+frame 4752 v_blind 2958 13.1
+frame 4753 v_blind 2994 13.0
+frame 4754 v_blind 3031 13.0
+frame 4755 v_blind 3068 13.0
+frame 4756 v_blind 3104 13.0
+frame 4757 v_blind 3141 13.0
+00:03.385  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4758 v_pour 317 4.4
+frame 4759 v_pour 338 4.2
+frame 4760 v_pour 360 4.2
+frame 4761 v_pour 382 4.3
+frame 4762 v_pour 404 4.2
+frame 4763 v_pour 425 4.2
+frame 4764 v_pour 447 4.3
+frame 4765 v_pour 469 4.2
+frame 4766 v_pour 491 4.3
+frame 4767 v_pour 513 4.3
+frame 4768 v_pour 534 4.2
+frame 4769 v_pour 556 4.3
+frame 4770 v_pour 578 4.3
+frame 4771 v_pour 600 4.3
+frame 4772 v_pour 621 4.3
+frame 4773 v_pour 643 4.3
+frame 4774 v_pour 665 4.3
+frame 4775 v_pour 687 4.3
+frame 4776 v_pour 709 4.4
+frame 4777 v_pour 730 4.3
+frame 4778 v_pour 752 4.4
+frame 4779 v_pour 774 4.3
+frame 4780 v_pour 796 4.3
+frame 4781 v_pour 817 4.4
+frame 4782 v_pour 839 4.3
+frame 4783 v_pour 861 4.3
+frame 4784 v_pour 883 4.4
+frame 4785 v_pour 905 4.4
+frame 4786 v_pour 926 4.4
+frame 4787 v_pour 948 4.4
+frame 4788 v_pour 970 4.4
+frame 4789 v_pour 992 4.4
+frame 4790 v_pour 1013 4.4
+frame 4791 v_pour 1035 4.4
+frame 4792 v_pour 1057 4.4
+frame 4793 v_pour 1079 4.4
+frame 4794 v_pour 1101 4.4
+frame 4795 v_pour 1122 4.4
+frame 4796 v_pour 1144 4.4
+frame 4797 v_pour 1166 4.4
+frame 4798 v_pour 1188 4.4
+frame 4799 v_pour 1209 4.4
+rendered 50 frames
+chunk 4750-4800 in 305 s

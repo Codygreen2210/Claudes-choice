@@ -1,0 +1,56 @@
+cores 4
+frame cpu ['Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz']
+00:21.599  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1850 boar 8357 21.5
+frame 1851 boar 8384 21.4
+frame 1852 boar 8411 21.1
+frame 1853 boar 8438 20.8
+frame 1854 boar 8465 21.0
+frame 1855 boar 8492 21.0
+frame 1856 boar 8519 21.0
+frame 1857 boar 8546 21.0
+frame 1858 boar 8573 21.4
+frame 1859 boar 8600 21.2
+frame 1860 boar 8627 21.2
+frame 1861 boar 8654 21.5
+frame 1862 boar 8681 21.1
+frame 1863 boar 8708 21.1
+frame 1864 boar 8736 21.3
+frame 1865 boar 8763 21.2
+frame 1866 boar 8790 21.2
+frame 1867 boar 8817 21.0
+frame 1868 boar 8844 21.1
+frame 1869 boar 8871 21.3
+frame 1870 boar 8898 21.4
+00:05.156  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1871 pour 629 7.4
+frame 1872 pour 671 7.2
+frame 1873 pour 713 7.2
+frame 1874 pour 754 7.2
+frame 1875 pour 796 7.2
+frame 1876 pour 838 7.3
+frame 1877 pour 879 7.2
+frame 1878 pour 921 7.1
+frame 1879 pour 963 7.1
+frame 1880 pour 1004 7.1
+frame 1881 pour 1046 7.1
+frame 1882 pour 1088 7.2
+frame 1883 pour 1129 7.1
+frame 1884 pour 1171 7.1
+frame 1885 pour 1213 7.1
+frame 1886 pour 1254 7.1
+frame 1887 pour 1296 7.1
+frame 1888 pour 1338 7.1
+frame 1889 pour 1379 7.0
+frame 1890 pour 1421 7.0
+frame 1891 pour 1463 7.1
+frame 1892 pour 1504 7.0
+frame 1893 pour 1546 7.1
+frame 1894 pour 1588 7.0
+frame 1895 pour 1629 7.0
+frame 1896 pour 1671 7.0
+frame 1897 pour 1713 7.0
+frame 1898 pour 1754 7.0
+frame 1899 pour 1796 7.1
+rendered 50 frames
+chunk 1850-1900 in 693 s

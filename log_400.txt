@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['INTEL(R) XEON(R) PLATINUM 8573C']
+00:02.582  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 400 rise 5757 22.3
+frame 401 rise 5799 21.8
+frame 402 rise 5840 22.0
+frame 403 rise 5882 22.3
+frame 404 rise 5923 22.2
+frame 405 rise 5965 22.3
+frame 406 rise 6006 22.3
+frame 407 rise 6048 22.3
+frame 408 rise 6089 22.5
+frame 409 rise 6131 22.5
+frame 410 rise 6172 22.8
+frame 411 rise 6214 22.8
+frame 412 rise 6255 22.7
+frame 413 rise 6297 22.8
+frame 414 rise 6338 22.6
+frame 415 rise 6380 22.3
+frame 416 rise 6421 22.2
+frame 417 rise 6463 22.0
+frame 418 rise 6501 22.7
+frame 419 rise 6510 22.0
+frame 420 rise 6520 21.9
+frame 421 rise 6529 22.0
+frame 422 rise 6538 22.0
+frame 423 rise 6547 22.0
+frame 424 rise 6557 22.3
+frame 425 rise 6566 22.2
+frame 426 rise 6575 22.3
+frame 427 rise 6585 22.1
+frame 428 rise 6594 22.1
+frame 429 rise 6603 22.3
+frame 430 rise 6612 22.2
+frame 431 rise 6622 22.1
+frame 432 rise 6631 22.2
+frame 433 rise 6640 22.3
+frame 434 rise 6650 22.5
+frame 435 rise 6659 22.6
+frame 436 rise 6668 22.4
+frame 437 rise 6678 22.5
+frame 438 rise 6687 22.3
+frame 439 rise 6696 22.7
+frame 440 rise 6705 22.9
+frame 441 rise 6715 22.5
+frame 442 rise 6724 22.7
+frame 443 rise 6733 22.6
+frame 444 rise 6743 22.6
+frame 445 rise 6752 22.7
+frame 446 rise 6761 22.6
+frame 447 rise 6770 22.6
+frame 448 rise 6780 22.7
+frame 449 rise 6789 22.6
+rendered 50 frames
+chunk 400-450 in 1136 s

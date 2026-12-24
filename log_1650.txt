@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:17.308  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1650 boar 2947 17.6
+frame 1651 boar 2974 17.2
+frame 1652 boar 3001 17.2
+frame 1653 boar 3028 17.5
+frame 1654 boar 3055 17.1
+frame 1655 boar 3082 17.1
+frame 1656 boar 3109 17.4
+frame 1657 boar 3137 17.3
+frame 1658 boar 3164 17.1
+frame 1659 boar 3191 17.1
+frame 1660 boar 3218 17.1
+frame 1661 boar 3245 17.2
+frame 1662 boar 3272 17.1
+frame 1663 boar 3299 17.3
+frame 1664 boar 3326 17.2
+frame 1665 boar 3353 17.2
+frame 1666 boar 3380 17.3
+frame 1667 boar 3407 17.2
+frame 1668 boar 3434 17.3
+frame 1669 boar 3461 17.4
+frame 1670 boar 3488 17.3
+frame 1671 boar 3515 17.3
+frame 1672 boar 3542 17.4
+frame 1673 boar 3569 17.3
+frame 1674 boar 3596 17.5
+frame 1675 boar 3623 17.4
+frame 1676 boar 3650 17.4
+frame 1677 boar 3677 17.3
+frame 1678 boar 3705 17.2
+frame 1679 boar 3732 17.1
+frame 1680 boar 3759 17.1
+frame 1681 boar 3786 17.2
+frame 1682 boar 3813 17.2
+frame 1683 boar 3840 17.3
+frame 1684 boar 3867 17.3
+frame 1685 boar 3894 17.3
+frame 1686 boar 3921 17.3
+frame 1687 boar 3948 17.3
+frame 1688 boar 3975 17.2
+frame 1689 boar 4002 17.2
+frame 1690 boar 4029 17.2
+frame 1691 boar 4056 17.3
+frame 1692 boar 4083 17.2
+frame 1693 boar 4110 17.3
+frame 1694 boar 4137 17.4
+frame 1695 boar 4164 17.2
+frame 1696 boar 4191 17.4
+frame 1697 boar 4218 17.4
+frame 1698 boar 4246 17.5
+frame 1699 boar 4273 17.5
+rendered 50 frames
+chunk 1650-1700 in 894 s

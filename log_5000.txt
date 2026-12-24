@@ -1,0 +1,56 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:00.674  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 5000 v_shoe 6338 7.5
+frame 5001 v_shoe 6411 7.3
+frame 5002 v_shoe 6484 7.5
+frame 5003 v_shoe 6556 7.3
+00:01.302  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 5004 v_stomp 120 7.6
+frame 5005 v_stomp 170 7.3
+frame 5006 v_stomp 219 7.3
+frame 5007 v_stomp 269 7.3
+frame 5008 v_stomp 319 7.3
+frame 5009 v_stomp 369 7.4
+frame 5010 v_stomp 418 7.8
+frame 5011 v_stomp 468 7.4
+frame 5012 v_stomp 518 7.4
+frame 5013 v_stomp 568 7.5
+frame 5014 v_stomp 618 7.5
+frame 5015 v_stomp 667 7.5
+frame 5016 v_stomp 717 7.6
+frame 5017 v_stomp 767 7.6
+frame 5018 v_stomp 817 8.0
+frame 5019 v_stomp 866 7.6
+frame 5020 v_stomp 916 7.5
+frame 5021 v_stomp 966 7.5
+frame 5022 v_stomp 1016 7.5
+frame 5023 v_stomp 1065 7.5
+frame 5024 v_stomp 1115 7.4
+frame 5025 v_stomp 1171 7.5
+frame 5026 v_stomp 1281 8.0
+frame 5027 v_stomp 1390 7.5
+frame 5028 v_stomp 1500 7.5
+frame 5029 v_stomp 1610 7.5
+frame 5030 v_stomp 1720 7.4
+frame 5031 v_stomp 1829 7.5
+frame 5032 v_stomp 1939 7.5
+frame 5033 v_stomp 2049 7.6
+frame 5034 v_stomp 2159 8.0
+frame 5035 v_stomp 2268 7.5
+frame 5036 v_stomp 2378 7.5
+frame 5037 v_stomp 2488 7.5
+frame 5038 v_stomp 2598 7.5
+frame 5039 v_stomp 2707 7.5
+frame 5040 v_stomp 2817 7.5
+frame 5041 v_stomp 2927 7.5
+frame 5042 v_stomp 3037 7.9
+frame 5043 v_stomp 3146 7.5
+frame 5044 v_stomp 3256 7.5
+frame 5045 v_stomp 3347 7.5
+frame 5046 v_stomp 3424 7.5
+frame 5047 v_stomp 3502 7.4
+frame 5048 v_stomp 3580 7.4
+frame 5049 v_stomp 3657 7.5
+rendered 50 frames
+chunk 5000-5050 in 392 s

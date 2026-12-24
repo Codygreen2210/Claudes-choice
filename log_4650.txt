@@ -1,0 +1,57 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:02.822  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4650 v_rise 14417 19.2
+frame 4651 v_rise 14486 18.8
+00:02.488  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4652 v_flee 1648 17.7
+frame 4653 v_flee 1708 17.2
+frame 4654 v_flee 1768 17.2
+frame 4655 v_flee 1828 17.2
+frame 4656 v_flee 1888 17.1
+frame 4657 v_flee 1948 17.1
+frame 4658 v_flee 2008 17.1
+frame 4659 v_flee 2068 17.4
+frame 4660 v_flee 2128 17.3
+frame 4661 v_flee 2188 17.2
+frame 4662 v_flee 2248 17.3
+frame 4663 v_flee 2308 17.3
+frame 4664 v_flee 2368 17.1
+frame 4665 v_flee 2428 17.1
+frame 4666 v_flee 2488 17.0
+frame 4667 v_flee 2548 16.8
+frame 4668 v_flee 2608 16.9
+frame 4669 v_flee 2668 16.8
+frame 4670 v_flee 2728 16.9
+frame 4671 v_flee 2788 16.8
+frame 4672 v_flee 2848 16.9
+frame 4673 v_flee 2908 16.9
+frame 4674 v_flee 2968 16.8
+frame 4675 v_flee 3028 16.9
+frame 4676 v_flee 3088 17.1
+frame 4677 v_flee 3148 16.9
+frame 4678 v_flee 3208 16.9
+frame 4679 v_flee 3268 16.8
+frame 4680 v_flee 3328 16.9
+frame 4681 v_flee 3388 16.9
+frame 4682 v_flee 3448 16.9
+frame 4683 v_flee 3508 16.8
+frame 4684 v_flee 3568 16.9
+frame 4685 v_flee 3628 16.9
+frame 4686 v_flee 3688 16.8
+frame 4687 v_flee 3748 17.0
+00:03.542  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4688 v_blind 611 15.8
+frame 4689 v_blind 648 15.5
+frame 4690 v_blind 684 15.6
+frame 4691 v_blind 721 15.5
+frame 4692 v_blind 758 15.5
+frame 4693 v_blind 794 15.5
+frame 4694 v_blind 831 15.5
+frame 4695 v_blind 868 15.5
+frame 4696 v_blind 904 15.5
+frame 4697 v_blind 941 15.5
+frame 4698 v_blind 978 15.5
+frame 4699 v_blind 1014 15.6
+rendered 50 frames
+chunk 4650-4700 in 864 s

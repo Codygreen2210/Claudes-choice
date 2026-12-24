@@ -1,0 +1,56 @@
+cores 4
+frame cpu ['AMD EPYC 9V45 96-Core Processor']
+00:00.857  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4000 stomp 1557 4.7
+frame 4001 stomp 1590 4.4
+frame 4002 stomp 1623 4.3
+frame 4003 stomp 1657 4.3
+frame 4004 stomp 1690 4.3
+frame 4005 stomp 1723 4.5
+frame 4006 stomp 1757 4.4
+frame 4007 stomp 1790 4.4
+frame 4008 stomp 1823 4.4
+00:02.467  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4009 rise 12227 14.6
+frame 4010 rise 12260 14.3
+frame 4011 rise 12293 14.3
+frame 4012 rise 12360 14.2
+frame 4013 rise 12393 14.2
+frame 4014 rise 12427 14.5
+frame 4015 rise 12460 14.5
+frame 4016 rise 12493 14.9
+frame 4017 rise 12527 14.7
+frame 4018 rise 12560 14.7
+frame 4019 rise 12593 14.7
+frame 4020 rise 12627 14.8
+frame 4021 rise 12660 14.5
+frame 4022 rise 12693 14.8
+frame 4023 rise 12727 15.1
+frame 4024 rise 12760 15.1
+frame 4025 rise 12827 15.1
+frame 4026 rise 12860 14.9
+frame 4027 rise 12893 14.6
+frame 4028 rise 12927 14.7
+frame 4029 rise 12960 14.5
+frame 4030 rise 12993 14.5
+frame 4031 rise 13027 14.4
+frame 4032 rise 13060 14.5
+frame 4033 rise 13093 14.6
+frame 4034 rise 13127 14.6
+frame 4035 rise 13160 14.7
+frame 4036 rise 13193 14.3
+frame 4037 rise 13227 14.6
+frame 4038 rise 13260 14.4
+frame 4039 rise 13293 14.6
+frame 4040 rise 13327 14.6
+frame 4041 rise 13360 14.4
+frame 4042 rise 13393 14.3
+frame 4043 rise 13427 14.6
+frame 4044 rise 13460 14.4
+frame 4045 rise 13493 14.8
+frame 4046 rise 13527 14.9
+frame 4047 rise 13560 14.8
+frame 4048 rise 13593 14.8
+frame 4049 rise 13627 14.9
+rendered 50 frames
+chunk 4000-4050 in 655 s

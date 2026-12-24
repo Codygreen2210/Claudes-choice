@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz']
+00:03.053  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1300 rise 12446 24.8
+frame 1301 rise 12470 24.3
+frame 1302 rise 12494 24.3
+frame 1303 rise 12518 24.2
+frame 1304 rise 12542 24.3
+frame 1305 rise 12565 24.5
+frame 1306 rise 12589 24.5
+frame 1307 rise 12613 24.6
+frame 1308 rise 12637 24.2
+frame 1309 rise 12661 24.5
+frame 1310 rise 12685 24.5
+frame 1311 rise 12709 24.3
+frame 1312 rise 12733 24.3
+frame 1313 rise 12756 24.3
+frame 1314 rise 12780 24.3
+frame 1315 rise 12804 24.1
+frame 1316 rise 12828 24.2
+frame 1317 rise 12852 24.3
+frame 1318 rise 12876 24.0
+frame 1319 rise 12900 24.1
+frame 1320 rise 12924 24.0
+frame 1321 rise 12947 23.9
+frame 1322 rise 12971 24.1
+frame 1323 rise 12995 23.9
+frame 1324 rise 13019 24.0
+frame 1325 rise 13043 24.0
+frame 1326 rise 13067 25.2
+frame 1327 rise 13091 25.4
+frame 1328 rise 13115 24.7
+frame 1329 rise 13138 24.9
+frame 1330 rise 13162 24.8
+frame 1331 rise 13186 24.6
+frame 1332 rise 13210 24.6
+frame 1333 rise 13234 24.9
+frame 1334 rise 13258 25.3
+frame 1335 rise 13282 25.1
+frame 1336 rise 13306 24.7
+frame 1337 rise 13329 24.2
+frame 1338 rise 13353 24.4
+frame 1339 rise 13377 24.5
+frame 1340 rise 13401 24.2
+frame 1341 rise 13425 24.4
+frame 1342 rise 13449 24.2
+frame 1343 rise 13473 24.7
+frame 1344 rise 13497 25.4
+frame 1345 rise 13544 25.1
+frame 1346 rise 13568 24.2
+frame 1347 rise 13592 24.0
+frame 1348 rise 13616 24.1
+frame 1349 rise 13640 24.1
+rendered 50 frames
+chunk 1300-1350 in 1240 s
