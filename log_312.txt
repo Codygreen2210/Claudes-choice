@@ -1,0 +1,29 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:05.452  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 312 v_pour 839 8.0
+frame 313 v_pour 861 7.8
+frame 314 v_pour 883 7.8
+frame 315 v_pour 905 7.8
+frame 316 v_pour 926 8.1
+frame 317 v_pour 948 7.8
+frame 318 v_pour 970 7.8
+frame 319 v_pour 992 7.8
+frame 320 v_pour 1013 7.8
+frame 321 v_pour 1035 7.8
+frame 322 v_pour 1057 7.9
+frame 323 v_pour 1079 8.2
+frame 324 v_pour 1101 7.9
+frame 325 v_pour 1122 7.9
+frame 326 v_pour 1144 8.0
+frame 327 v_pour 1166 8.0
+frame 328 v_pour 1188 7.9
+frame 329 v_pour 1209 8.0
+frame 330 v_pour 1231 8.0
+frame 331 v_pour 1253 8.4
+frame 332 v_pour 1275 8.0
+frame 333 v_pour 1297 8.0
+frame 334 v_pour 1318 8.0
+frame 335 v_pour 1340 8.0
+rendered 24 frames
+chunk 312-336 in 208 s

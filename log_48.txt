@@ -1,0 +1,29 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:04.135  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 48 pour 6378 6.7
+frame 49 pour 6443 6.6
+frame 50 pour 6508 6.6
+frame 51 pour 6573 6.6
+frame 52 pour 6638 6.5
+frame 53 pour 6703 6.5
+frame 54 pour 6768 6.5
+frame 55 pour 6832 6.6
+frame 56 pour 6897 6.5
+frame 57 pour 6962 6.5
+frame 58 pour 7027 6.5
+frame 59 pour 7092 6.5
+frame 60 pour 7157 6.5
+frame 61 pour 7222 6.5
+frame 62 pour 7287 6.5
+frame 63 pour 7352 6.5
+frame 64 pour 7417 6.5
+frame 65 pour 7482 6.5
+frame 66 pour 7547 6.5
+frame 67 pour 7612 6.5
+frame 68 pour 7677 6.6
+frame 69 pour 7742 6.2
+frame 70 pour 7807 6.2
+frame 71 pour 7872 6.2
+rendered 24 frames
+chunk 48-72 in 171 s
