@@ -1,6 +1,6 @@
 import sys,numpy as np,soundfile as sf,pyloudnorm as pyln
 from scipy import signal as sg; from scipy.ndimage import minimum_filter1d
-SR=48000; D='/root/vt/doc3/'; P='s_' if 'short' in sys.argv else ''; fx,mu,v=(np.load(D+f'out/{P}{n}.npy').astype(float) for n in('fx','mu','v'))
+SR=48000; D='/root/vt/doc4/'; P='s_' if 'short' in sys.argv else ''; fx,mu,v=(np.load(D+f'out/{P}{n}.npy').astype(float) for n in('fx','mu','v'))
 FXU,MUU,FXD,MUD=map(float,(sys.argv[1:5] or ['0','0','-8','-9']))
 e=np.sqrt(sg.fftconvolve(v**2,np.ones(int(.03*SR))/(.03*SR),'same').clip(0)); on=(e>e.max()*.05).astype(float); w=int(.30*SR); on=sg.fftconvolve(on,np.ones(w),'same').clip(0,1); a=np.hanning(int(.22*SR)); on=sg.fftconvolve(on,a/a.sum(),'same').clip(0,1)[:,None]
 f=lambda x:x-.38*sg.sosfilt(sg.butter(2,[900,3800],'bp',fs=SR,output='sos'),x,axis=0)

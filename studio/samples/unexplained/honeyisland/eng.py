@@ -1,7 +1,7 @@
 # case-file film engine: photos in depth, papers on a lamp-lit desk, marker, typing, an evidence board seen by a moving camera
 import cv2,numpy as np,math,json,os,functools
 from PIL import Image,ImageDraw,ImageFont
-cv2.setNumThreads(1); W,H=map(int,os.environ.get("VT_SIZE","1920x1080").split("x")); B='/root/vt/doc3/'; S=B+'src/'
+cv2.setNumThreads(1); W,H=map(int,os.environ.get("VT_SIZE","1920x1080").split("x")); B='/root/vt/doc4/'; S=B+'src/'
 ss=lambda a,b,x:(lambda u:u*u*(3-2*u))(min(1.,max(0.,(x-a)/(b-a)))) if b!=a else float(x>=a)
 out=lambda u:1-(1-min(1,max(0,u)))**3; lerp=lambda a,b,u:a+(b-a)*u
 F=lambda n,s:_font(n,int(s))
@@ -18,7 +18,7 @@ COL={'hog','boat','path','camp','tower','cypress','reel','sign','museum','m9','g
 @functools.lru_cache(None)
 def src(n):
     im=cv2.imread(S+n+'.png'); 
-    if n[:2]=='p_': return im
+    if n[:2] in('p_','n_'): return im
     if n in COL:
         if 1: g=cv2.cvtColor(cv2.cvtColor(im,cv2.COLOR_BGR2GRAY),cv2.COLOR_GRAY2BGR); im=cv2.addWeighted(im,.66,g,.30,-10)
         return im
@@ -176,12 +176,28 @@ def grade(f,i,vig=True):
     if vig: f=cv2.multiply(f,VG,scale=1/255)
     k=1+.012*math.sin(i*.9)*math.sin(i*.37); f=cv2.convertScaleAbs(f,alpha=k); j=(i//2*7)%6; return cv2.subtract(cv2.add(f,NP[j]),NM[j])
 _sk={}
-def sk(shot,t):
-    if not os.path.exists(f'{B}art/{shot}/info.json'): _sk.pop('last',None); return np.full((H,W,3),(31,25,23),np.uint8)
-    J=_sk.get(shot) or json.load(open(f'{B}art/{shot}/info.json')); _sk[shot]=J; i=min(J['n']-1,max(0,int(t*J['fps']+1e-6))); k=(shot,i)
-    if _sk.get('last',(0,0))[0]!=k:
-        p=f'{B}art/{shot}/{i:04d}.jpg'; im=cv2.imread(p)
-        while im is None and i>0: i-=1; im=cv2.imread(f'{B}art/{shot}/{i:04d}.jpg')
-        _sk['last']=(k,im if im is not None else np.full((H,W,3),(31,25,23),np.uint8))
+RECL=None; _dir={}; _cap={}
+FARM_=B+'farm-sfull/'; FARMR=B+'farm-sfix/'
+def _index():
+    import json
+    for e,q in enumerate(json.load(open('/home/claude/claudes-choice/studio/samples/blender/swampsketch/list.json'))):
+        if q: _dir.setdefault(('v_' if q[1] else '')+q[0],{})[q[2]]=e
+    for n in list(_dir): _dir[n]=(np.array(sorted(_dir[n])),_dir[n])
+def slot(e):              # read one drawing straight out of its farm clip (50 drawings a clip)
+    c,i=e//50*50,e%50; o=_cap.get('o')
+    if o is None or o[0]!=c or o[2]>i:
+        v=cv2.VideoCapture(f'{FARM_}clip_{c:05d}.mp4'); o=[c,v,0]; _cap['o']=o
+    while o[2]<i: o[1].grab(); o[2]+=1
+    ok,m=o[1].read(); o[2]+=1
+    if not ok: raise RuntimeError(f'missing drawing {e} in clip {c}')
+    return m
+def sk(shot,t):          # one drawing for every frame of the finished video, found by its exact scene time (ms)
+    ms=max(0,int(round(t*1000)))
+    if RECL is not None: RECL.append((shot,ms)); return np.full((H if shot[:2]=='v_' or W>H else 1080,W if shot[:2]=='v_' or W>H else 1920,3),(148,172,184),np.uint8)
+    if not _dir: _index()
+    L,D=_dir[shot]; q=int(L[np.abs(L-ms).argmin()]); k=(shot,q)
+    if abs(q-ms)>40: print('far drawing',shot,ms,q,flush=True)
+    if _sk.get('last',(0,0))[0]!=k: _sk['last']=(k,slot(D[q]))
     return _sk['last'][1].copy()
-def sklabel(f,a=1.): text(f,'PAINTED FROM THE WITNESS REPORTS',W-52,H-38,21,'condl',(176,170,164),.9*a,'r',1.2,False)
+def labcol(f,x0,y0,x1,y1): return (52,58,66) if f[y0:y1:3,x0:x1:3].mean()>95 else (176,170,164)   # dark pencil on cream paper, light on black
+def sklabel(f,a=1.): text(f,'DRAWN FROM THE WITNESS REPORTS',W-52,H-26,24,'condl',labcol(f,W-420,H-60,W-40,H-20),.92*a,'r',1.2,False)

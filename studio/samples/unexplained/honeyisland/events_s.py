@@ -35,5 +35,5 @@ for si,(a,b,fn) in enumerate(film.SH):
         except Exception as e:
             if t==a: print('shot',si,a,repr(e)[:120])
         t+=1/20
-ev=sorted(EV.values(),key=lambda e:e['t']); json.dump(dict(ev=ev,shots=[[a,b] for a,b,_ in film.SH]),open('/root/vt/doc3/events_s.json','w')); print(len(ev))
+ev=sorted(EV.values(),key=lambda e:e['t']); json.dump(dict(ev=ev,shots=[[a,b] for a,b,_ in film.SH]),open('/root/vt/doc4/events_s.json','w')); print(len(ev))
 from collections import Counter; print(Counter(e['k'] for e in ev))

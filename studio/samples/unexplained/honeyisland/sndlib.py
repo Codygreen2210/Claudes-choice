@@ -2,7 +2,7 @@
 import sys,json,math,numpy as np,soundfile as sf,librosa,pyloudnorm as pyln
 from scipy import signal as sg
 sys.path.insert(0,'/home/claude/claudes-choice/studio/senses'); from sfxlib import Lib
-SR=48000; D='/root/vt/doc3/'; SHT='short' in sys.argv; WJ=json.load(open(D+('voS' if SHT else 'vo')+'/words.json')); T=WJ['total']; N=int(T*SR); L=Lib(); rng=np.random.default_rng(1); CS=json.load(open(D+('events_s' if SHT else 'events')+'.json')); EV=CS['ev']; SH=CS['shots']
+SR=48000; D='/root/vt/doc4/'; SHT='short' in sys.argv; WJ=json.load(open(D+('voS' if SHT else 'vo')+'/words.json')); T=WJ['total']; N=int(T*SR); L=Lib(); rng=np.random.default_rng(1); CS=json.load(open(D+('events_s' if SHT else 'events')+'.json')); EV=CS['ev']; SH=CS['shots']
 fx=np.zeros((N+SR*8,2)); mu=np.zeros((N+SR*8,2)); wet=np.zeros((N+SR*8,2))
 bp=lambda x,lo,hi:sg.sosfilt(sg.butter(2,[lo,hi],'bp',fs=SR,output='sos'),x,axis=0)
 def put(b,x,t,db,pan=0.):

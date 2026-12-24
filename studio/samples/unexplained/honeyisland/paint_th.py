@@ -63,5 +63,5 @@ def eyes(ex,z,W,H):          # which eyes are really visible to the camera
         if q.size and q.min()>p[2]-.09 and ex.get('face',1)>.15: o.append((p[0]*W,(1-p[1])*H,max(2.2,.0255/p[2]*ex['lens']/36*max(W,H))))
     ex['eyes_px']=o
 if __name__=='__main__':
-    shot=sys.argv[1]; vt=shot.startswith('v_'); s=shot[2:] if vt else shot; D=f'/root/vt/doc3/thumb/art/{shot}'; J=json.load(open(D+'/info.json')); W,H=(1080,1920) if vt else (1920,1080)
+    shot=sys.argv[1]; vt=shot.startswith('v_'); s=shot[2:] if vt else shot; D=f'/root/vt/doc4/thumb/art/{shot}'; J=json.load(open(D+'/info.json')); W,H=(1080,1920) if vt else (1920,1080)
     for i in map(int,sys.argv[2].split(',')): c,z,n=load(D+'/r',i); ex=J['info'][str(i)]; eyes(ex,z,W,H); cv2.imwrite(D+f'/{i:04d}.jpg',paint(s,c,z,n,ex,i,J['fps'],W,H),[1,95])

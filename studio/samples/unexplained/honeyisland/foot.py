@@ -35,4 +35,4 @@ def foot_mesh(n=120,th=.036):
         if (b,a) not in E: F.append((I[b],I[a],J[a],J[b]))
     _c=(V,F); return _c
 if __name__=='__main__':
-    import cv2; U,Vv=np.meshgrid(np.linspace(-.16,.16,480),np.linspace(.19,-.17,540)); p,d=prof(U,Vv); g=p-.34*np.exp(-((d-.016)/.010)**2)*(d>0); cv2.imwrite('/root/vt/doc3/out/foot.png',np.uint8(np.clip(170-120*g,0,255)))
+    import cv2; U,Vv=np.meshgrid(np.linspace(-.16,.16,480),np.linspace(.19,-.17,540)); p,d=prof(U,Vv); g=p-.34*np.exp(-((d-.016)/.010)**2)*(d>0); cv2.imwrite('/root/vt/doc4/out/foot.png',np.uint8(np.clip(170-120*g,0,255)))

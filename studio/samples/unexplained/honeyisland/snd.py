@@ -1,4 +1,4 @@
-exec(open('/root/vt/doc3/tools/sndlib.py').read())
+exec(open('/root/vt/doc4/tools/sndlib.py').read())
 ed=lambda i:SH[i][1]; EN=lambda b:WJ['starts'][b][1]
 def ch(i0,i1,mood,prog,bar,db=0): bed(A_(i0),ed(i1),mood,prog,bar,db)
 SHOT=next(e['src'] for e in L.items if 'Take 1 - 3m Behind Left' in e['src'])

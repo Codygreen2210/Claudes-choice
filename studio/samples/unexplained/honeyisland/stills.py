@@ -1,6 +1,6 @@
-import cv2,glob,os,numpy as np
-A='/root/vt/doc3/art/'; S='/root/vt/doc3/src/'
-def pick(s,i):
-    f=sorted(glob.glob(A+s+'/[0-9]*.jpg')); n=[int(os.path.basename(x)[:4]) for x in f]; return cv2.imread(f[int(np.argmin([abs(k-i) for k in n]))])
-for n,s,i,c in(('rise','rise',150,None),('walk','walk',50,None),('boar','boar',50,None),('camp','camp',30,None),('blind','blind',40,None),('shoe','shoe',90,None),('stomp','stomp',19,None),('lone','lone',80,None)): im=pick(s,i); cv2.imwrite(S+f'p_{n}.png',cv2.resize(im,(1600,900),interpolation=3))
-import sys; sys.path.insert(0,'/root/vt/doc3/tools'); import film; cv2.imwrite(S+'p_cast.png',film.castim(1)[:, 60:732])
+import sys; sys.path.insert(0,'/root/vt/doc4/tools'); from eng import *
+S='/root/vt/doc4/src/'; g=lambda n,f:sk(n,int(f/12*1000)/1000)
+for n,f in(('rise',150),('walk',50),('boar',50),('camp',30),('blind',40),('shoe',90),('stomp',19),('lone',80)): cv2.imwrite(S+f'p_{n}.png',cv2.resize(g(n,f),(1600,900),interpolation=3))
+m=g('film',62); cv2.imwrite(S+'p_film.png',cv2.resize(m[325:955,230:1350],(1600,900),interpolation=2)); cv2.imwrite(S+'p_film2.png',cv2.resize(m[325:955,560:1680],(1600,900),interpolation=2))
+cv2.imwrite(S+'p_vshoe.png',sk('v_shoe',6.667)[420:1500])
+import film; cv2.imwrite(S+'p_cast.png',film.castim(1)[:, 60:732])

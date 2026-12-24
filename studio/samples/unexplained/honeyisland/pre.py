@@ -3,7 +3,7 @@ import sys,os,math,json,cv2
 import film; X=film
 short='short' in sys.argv
 if short: import short as X
-O='/root/vt/doc3/'+('segS/' if short else 'seg/'); os.makedirs(O,exist_ok=True); S=film.SH; NT=round(X.TOTAL*30); used=set(); _r=cv2.imread
+O='/root/vt/doc4/'+('segS/' if short else 'seg/'); os.makedirs(O,exist_ok=True); S=film.SH; NT=round(X.TOTAL*30); used=set(); _r=cv2.imread
 def rd(p,*a): used.add(str(p)); return _r(p,*a)
 cv2.imread=rd
 cut=[max(0,math.ceil(a*30-1e-6)) for a,_,_ in S]+[NT]; part=int(os.environ.get('P','0')); dj=O+f'deps{part}.json'; D=json.load(open(dj)) if os.path.exists(dj) else {}

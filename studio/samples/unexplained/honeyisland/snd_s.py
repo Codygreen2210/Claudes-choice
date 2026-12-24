@@ -1,4 +1,4 @@
-exec(open('/root/vt/doc3/tools/sndlib.py').read())
+exec(open('/root/vt/doc4/tools/sndlib.py').read())
 ed=lambda i:SH[i][1]; stu=w('s1','stands'); ts=ed(13) if 0 else WJ['starts']['s8'][1]+.12
 bed(0,A_(1),'pulse',(Dm,Eb),1.6,1.5); bed(A_(1),stu-.05,'mystery',(Dm,),2.2,1.5); swell(stu-.02,1.1,-16); boom(stu,-16); bed(stu,ed(2),'drive',(Dm,Eb,A7),2.0,1)
 bed(A_(3),ed(4),'pulse',P1,2.1,1.5); bed(A_(5),ed(6),'pulse',(Dm,Eb,Bb,A7),2.1,1.5); bed(A_(7),ed(7),'mystery',(Dm,A7),2.0,1.5); bed(A_(8),ed(8),'drive',(Dm,Eb),1.6,0); bed(A_(9),ed(10),'pulse',P2,2.0,1.5)

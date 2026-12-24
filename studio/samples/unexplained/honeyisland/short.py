@@ -1,4 +1,4 @@
-import os,sys; os.environ['VT_SIZE']='1080x1920'; sys.path.insert(0,'/root/vt/doc3/tools')
+import os,sys; os.environ['VT_SIZE']='1080x1920'; sys.path.insert(0,'/root/vt/doc4/tools')
 import eng,film,json,math,subprocess,cv2,numpy as np
 from eng import *; from eng import _sk
 WJ=json.load(open(B+'voS/words.json')); TOTAL=film.TOTAL=WJ['total']; WD=WJ['words']; SH=film.SH; SH.clear()
@@ -7,7 +7,8 @@ def credit(f,s,a=1.):
     s=s.replace(' / National Archives',''); w=int(mask(s.upper(),'condl',24,1.2)[1][-1]); r=f[196:240,40:64+w]; r[:]=cv2.convertScaleAbs(r,alpha=.34); text(f,s.upper(),52,227,24,'condl',(196,206,210),.85*a,track=1.2)
 film.credit=eng.credit=credit
 Y,X=np.mgrid[0:H//4,0:W//4].astype(np.float32)*4; _L=cv2.resize(np.clip(1.16-.74*np.sqrt(((X-520)/1000)**2+((Y-820)/1300)**2)**1.7,.2,1.1),(W,H)); eng.lamp=lambda:_L
-def lab(f): text(f,'PAINTED FROM THE WITNESS REPORTS',52,227,24,'condl',(176,170,164),.9,'l',1.2,False)
+def lab(f):
+    r=f[196:240,40:420]; r[:]=cv2.convertScaleAbs(r,alpha=.34); text(f,'DRAWN FROM THE WITNESS REPORTS',52,227,24,'condl',(196,206,210),.9,'l',1.2,False)
 film.sklabel=lab
 PM,JP,RL,TW,RD,YL,CM,DR=film.PM,film.JP,film.RL,film.TW,film.RD,film.YL,film.CM,film.DR
 def w(b,word,k=0): c=[x for x in WD if x[3]==b and (x[0].strip('.,?!:')==word or word[0].islower() and x[0].lower().strip('.,?!:')==word)]; return c[k][1]
@@ -41,7 +42,7 @@ full(A5,fr,'reel',(.5,.5,1.0),(.5,.5,1.22),10,RL)
 fm=lambda T:float(np.interp(T,(fr,w('s5','something')-.1,A6),(2.0,2.85,8.3)))
 CXF=[24,30,36,54,60,66,72,84,90,96,102,108,114]; CXV=[430,505,560,745,765,805,865,1000,1065,1190,1225,1285,1410]; W_=1920
 def flm(u,t,T):
-    q=fm(T); im=sk('film',q); cx=float(np.interp(q*12-6,CXF,CXV)); x0=int(np.clip(cx-270,0,W_-540)); f=film.super8(im[205:1007,x0:x0+540],T,vt=True); T0=w('s5','Seven'); n=min(7,int((T-fr)/((A6-fr)/7.2))+1); text(f,str(n),880,500,230,'cond',RD,1,'c'); text(f,'SECONDS',880,570,50,'cond',CREAM,1,'c',2); text(f,'RE-CREATED. NOT THE REAL FILM.',52,227,26,'condl',(196,190,184),.95,'l',1.2,False); return f
+    q=fm(T); im=sk('film',q); cx=float(np.interp(q*12-6,CXF,CXV)); x0=int(np.clip(cx-270,0,W_-540)); f=film.super8(im[205:1007,x0:x0+540],T,vt=True); T0=w('s5','Seven'); n=min(7,int((T-fr)/((A6-fr)/7.2))+1); text(f,str(n),880,500,230,'cond',RD,1,'c'); text(f,'SECOND' if n==1 else 'SECONDS',880,570,50,'cond',CREAM,1,'c',2); text(f,'RE-CREATED. NOT THE REAL FILM.',52,190,26,'condl',(196,190,184),.95,'l',1.2,False); return f
 flm.__qualname__='sketch_film'; SH.append((fr,A6,flm))
 wy=w('s6','Well')-.1; sh=w('s6','an')-.15
 def rq(f,t,T): typed(f,'WAS IT REAL?',W/2,560,130,T,w('s6','was')-.1,18,'cond',anchor='c',box=True)

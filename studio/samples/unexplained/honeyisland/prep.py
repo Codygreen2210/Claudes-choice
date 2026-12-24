@@ -1,5 +1,5 @@
 import cv2,glob,numpy as np
-R='/tmp/claude-tool-results/dbdc1576-8a27-54c8-8574-293320f3a5c4/'; O='/root/vt/doc3/src/'
+R='/tmp/claude-tool-results/dbdc1576-8a27-54c8-8574-293320f3a5c4/'; O='/root/vt/doc4/src/'
 def L(s):
     g=glob.glob(R+'*'+s+'*'); assert g,s; return cv2.imread(g[0])
 J=lambda a,b:np.hstack([L(a),L(b)])
@@ -13,4 +13,4 @@ for k,v in P.items():
         f=1600/v.shape[1]; v=cv2.resize(v,None,fx=f,fy=f,interpolation=cv2.INTER_LANCZOS4); b=cv2.GaussianBlur(v,(0,0),1.6); v=cv2.addWeighted(v,1.5,b,-.5,0)
     cv2.imwrite(O+k+'.png',v); print(k,v.shape)
 th=[cv2.resize(cv2.imread(O+k+'.png'),(400,280)) for k in P]; th+=[th[0]*0]*(-len(th)%5)
-cv2.imwrite('/root/vt/doc3/src/_sheet.jpg',np.vstack([np.hstack(th[i:i+5]) for i in range(0,len(th),5)]))
+cv2.imwrite('/root/vt/doc4/src/_sheet.jpg',np.vstack([np.hstack(th[i:i+5]) for i in range(0,len(th),5)]))

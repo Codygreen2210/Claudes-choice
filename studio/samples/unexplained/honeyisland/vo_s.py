@@ -1,9 +1,10 @@
-import sys; sys.path.insert(0,'/root/vt/doc3/tools'); from script_s import S as SC
+import sys; sys.path.insert(0,'/root/vt/doc4/tools'); from script_s import S as SC
 src=open('/root/vt/gem/build_vo.py').read(); exec(open('/root/vt/gem/flow.py').read())
+st=k.get_voice_style('am_onyx')*.80+k.get_voice_style('am_fenrir')*.20
 import librosa,subprocess,pyloudnorm as pyln
 from scipy import signal as sg
-say.update(json.load(open('/root/vt/doc3/tools/say.json')))
-OUT='/root/vt/doc3/voS/'; START=.2
+say.update(json.load(open('/root/vt/doc4/tools/say.json')))
+OUT='/root/vt/doc4/voS/'; START=.2
 if len(sys.argv)>1 and sys.argv[1]=='ph':
     for w in ('Rendlesham','Penniston','Burroughs','Cabansag','Halt','Orford Ness','Ridpath','Sirius','U.S. Air Force','sergeants'): print(w,ph(w))
     sys.exit()
@@ -14,13 +15,15 @@ def block(t,sp):
         if a>head+.1 and a<tail-.1 and b>.26: m=int((a+b/2)*SR); out+=[y[p:m],np.zeros(int(.13*SR))]; p=m
     out.append(y[p:int((tail+.09)*SR)]); z=np.concatenate(out).astype(float); f=int(.012*SR); z[:f]*=np.linspace(0,1,f); z[-f*3:]*=np.linspace(1,0,f*3); return z,n
 B=[]
-for i,t,s,g in SC: b,n=block(t,s); B.append(b); print(i,n,round(len(b)/SR,2),flush=True)
+for i,t,s,g in SC: b,n=block(t,s*1.0); B.append(b); print(i,n,round(len(b)/SR,2),flush=True)
 t=START; ST=[]
 for (i,_,_,g),b in zip(SC,B): ST.append(t); t+=len(b)/SR+g
 TOTAL=round(t*30)/30; y=np.zeros(int(TOTAL*SR)+1)
 for s0,b in zip(ST,B): i=int(s0*SR); y[i:i+len(b)]+=b
 print('TOTAL',TOTAL)
-tone=src[src.index('ltas=lambda'):src.index('# word timings')].replace('/root/vt/gem/vo3',OUT[:-1]).replace('np.r_[a,b]','np.concatenate(B)'); exec(tone)
+from richv import rich
+z=librosa.resample(rich(y),orig_sr=48000,target_sr=44100); s=44100; z*=10**((-18-pyln.Meter(s).integrated_loudness(z))/20); sf.write(OUT+'pre.wav',z,s); print('crest in',round(20*np.log10(np.abs(z).max())+18,1))
+subprocess.run(['ffmpeg','-y','-loglevel','error','-i',OUT+'pre.wav','-af','alimiter=limit=0.5:attack=4:release=70:level=false','-c:a','pcm_s24le',OUT+'narration.wav'],check=True); z,s=sf.read(OUT+'narration.wav')
 from pocketsphinx import Decoder,get_model_path
 mp=get_model_path(); dec=Decoder(hmm=os.path.join(mp,'en-us','en-us'),dict=os.path.join(mp,'en-us','cmudict-en-us.dict'),lm=None,loglevel='FATAL')
 for w,p in (('slidell','S L AY D EH L'),('harlan','HH AA R L AH N'),('hartsog','HH AA R T S AO G'),('nimoy','N IY M OY'),('spock','S P AA K'),('nickell','N IH K AH L'),('charbonnet','SH AA R B AH N EY'),('loren','L AO R AH N'),('marten','M AA R T AH N'),('lsu','EH L EH S Y UW'),('tv','T IY V IY'),('bigsuit','B IH G S UW T'),('bigfoot','B IH G F UH T'),('gator','G EY T ER'),('gators','G EY T ER Z'),('robbie','R AA B IY'),("ford's",'F AO R D Z'),("mister",'M IH S T ER'),("monster's",'M AA N S T ER Z'),("granddaughter's",'G R AE N D AO T ER Z')):

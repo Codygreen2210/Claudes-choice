@@ -1,6 +1,6 @@
 # frames.py FARMDIR : decode every clip to art/<shot>/NNNN.jpg via list.json; writes info.json
 import sys,json,glob,os,subprocess,numpy as np,cv2,collections
-F=sys.argv[1]; R='/root/vt/doc3'; OUT=sys.argv[2] if len(sys.argv)>2 else R+'/art'
+F=sys.argv[1]; R='/root/vt/doc4'; OUT=sys.argv[2] if len(sys.argv)>2 else R+'/art'
 L=json.load(open('/home/claude/claudes-choice/studio/samples/blender/swamp3d/list.json')); got=collections.defaultdict(list); bad=[]
 for f in sorted(glob.glob(F+'/clip_*.mp4')):
     b=int(f[-9:-4]); v=cv2.VideoCapture(f); k=0

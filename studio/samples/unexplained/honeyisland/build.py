@@ -3,7 +3,7 @@ import sys,os,math
 short='short' in sys.argv
 if short: import short as X; import film
 else: import film; X=film
-O='/root/vt/doc3/'+('segS/' if short else 'seg/'); os.makedirs(O,exist_ok=True); S=film.SH; NT=round(X.TOTAL*30); mode=sys.argv[1]
+O='/root/vt/doc4/'+('segS/' if short else 'seg/'); os.makedirs(O,exist_ok=True); S=film.SH; NT=round(X.TOTAL*30); mode=sys.argv[1]
 cut=[max(0,math.ceil(a*30-1e-6)) for a,_,_ in S]+[NT]
 for j,(a,b,fn) in enumerate(S):
     i0,i1=cut[j],min(NT,cut[j+1]); o=f'{O}{j:03d}.mp4'

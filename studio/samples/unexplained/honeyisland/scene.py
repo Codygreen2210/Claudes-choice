@@ -1,5 +1,5 @@
 # swamp re-creations for the Honey Island case: light + depth + normal from Cycles, painted afterwards in paint.py
-import os,sys; ROOT=os.environ.get('SWROOT','/root/vt/doc3'); TD=os.path.dirname(os.path.abspath(__file__))
+import os,sys; ROOT=os.environ.get('SWROOT','/root/vt/doc4'); TD=os.path.dirname(os.path.abspath(__file__))
 import bpy,math,sys,random,numpy as np,os,time,json,cv2
 from mathutils import Vector,noise,Matrix,Euler
 sys.path.insert(0,TD); from foot import foot_h,foot_mesh
@@ -214,6 +214,7 @@ class Man:             # faces +y: canvas coat, cap, boots, long gun
             for i,(a,f) in enumerate(s.arm): q=(-w if i==0 else w); a.rotation_euler=(.42*q*amp+.06,0,0); f.rotation_euler=(.25+.25*amp,0,0)
         if arms: [setattr(o,'rotation_euler',r) for o,r in zip((al,fl,ar,fr),arms)]
         s.hd.rotation_euler=(lean*.5+tilt,0,look)
+exec(open(TD+'/people.py').read())
 def lamp(kind,e,col,size=.3,ang=None): l=bpy.data.lights.new('p',kind); l.energy=e; l.color=col; o=bpy.data.objects.new('p',l); C.objects.link(o); l.shadow_soft_size=size if kind!='SUN' else 0; (setattr(l,'spot_size',ang),setattr(l,'spot_blend',.6)) if ang else None; return o
 def aimat(o,p,t): o.location=p; o.rotation_euler=(Vector(t)-Vector(p)).to_track_quat('-Z','Y').to_euler()
 w=bpy.data.worlds.new('w'); sc.world=w; w.use_nodes=True; bg=w.node_tree.nodes['Background']
@@ -227,7 +228,7 @@ def look(p,t,roll=0,lens=35): p=Vector(p); q=(Vector(t)-p).to_track_quat('-Z','Y
 exec(open(TD+'/shots.py').read())
 from bpy_extras.object_utils import world_to_camera_view as wc
 sc.render.engine='CYCLES'; cy=sc.cycles; cy.device='CPU'; cy.samples=SPP; cy.seed=1; cy.use_denoising=True; cy.denoiser='OPENIMAGEDENOISE'; cy.denoising_input_passes='RGB_ALBEDO_NORMAL'; cy.denoising_prefilter='FAST'; cy.max_bounces=2; cy.diffuse_bounces=1; cy.glossy_bounces=2; cy.transmission_bounces=0; cy.transparent_max_bounces=2; cy.use_adaptive_sampling=False; cy.sample_clamp_indirect=3; sc.render.threads_mode='FIXED'; sc.render.threads=int(os.environ.get('TH',2)); sc.render.use_persistent_data=True
-sc.render.resolution_x=RX; sc.render.resolution_y=RY; sc.render.image_settings.media_type='MULTI_LAYER_IMAGE'; sc.render.image_settings.file_format='OPEN_EXR_MULTILAYER'; sc.render.image_settings.color_depth='16'; vl=bpy.context.view_layer; vl.use_pass_z=True; vl.use_pass_normal=True; sc.view_settings.view_transform='Standard'
+sc.render.resolution_x=RX; sc.render.resolution_y=RY; sc.render.image_settings.media_type='MULTI_LAYER_IMAGE'; sc.render.image_settings.file_format='OPEN_EXR_MULTILAYER'; sc.render.image_settings.color_depth='16'; vl=bpy.context.view_layer; vl.use_pass_z=True; vl.use_pass_normal=True; vl.use_pass_object_index=True; sc.view_settings.view_transform='Standard'
 from exr import rd
 D=OUT+PX+shot; os.makedirs(D+'/r',exist_ok=True)
 def full(i):
@@ -237,13 +238,17 @@ def full(i):
 if not FARM and (not FR or not os.path.exists(D+'/info.json')): json.dump(dict(n=NF,fps=FPS,info={i:full(i) for i in range(NF)}),open(D+'/info.json','w'))
 TT=[]; FARMIDX=json.loads(os.environ['FARMIDX'],object_pairs_hook=lambda p:{int(k):v for k,v in p}) if FARM else {}
 tmp=f'/dev/shm/{PX}{shot}_{os.getpid()}.exr'; RG=[float(a) for a in os.environ.get('RANGE','0,99').split(',')]; part=[int(a) for a in os.environ.get('PART','0/1').split('/')]
+if FARM:          # FARMIDX {slot: [ms, pass]} : one drawing per slot
+    import ink as IK
+    WH=(1080,1920) if VT else (1920,1080)
+    for g,(ms,k) in FARMIDX.items():
+        t0=time.time(); ex=full(ms/1000*FPS); sc.render.filepath=tmp; bpy.ops.render.render(write_still=True); d=rd(tmp); c=np.clip(d['ViewLayer.Combined'][...,:3].astype(np.float32),0,None); z=d['ViewLayer.Depth.Z'].astype(np.float32); nn=np.dstack([d['ViewLayer.Normal.'+a] for a in 'XYZ']).astype(np.float32); ix=next(d[q] for q in d if 'Index' in q); IK.eyes(ex,z)
+        cv2.imwrite(f'{FARM}/f_{g:05d}.png',IK.draw(shot,c,z,nn,ex,ms/1000,k,*WH,ix),[cv2.IMWRITE_PNG_COMPRESSION,1]); el=time.time()-t0; print('frame',g,PX+shot,ms,round(el,1),flush=True); TT.append(el)
+        if len(TT)>=5 and np.mean(TT[1:])>float(os.environ.get('SLOW','45')): print('frame STOP slow machine',round(float(np.mean(TT[1:])),1),flush=True); os._exit(7)
+    sys.exit(0)
 for i in (FR if FR else range(NF)):
     if not FR and (not RG[0]<=i/FPS<=RG[1] or i%part[1]!=part[0]): continue
     f=D+f'/r/{i:04d}'
     if os.path.exists(f+'_c.png') and not FR: continue
     t0=time.time(); sc.frame_set(i); full(i); sc.render.filepath=tmp; bpy.ops.render.render(write_still=True); d=rd(tmp); c=np.clip(d['ViewLayer.Combined'][...,:3].astype(np.float32),0,None); z=d['ViewLayer.Depth.Z'].astype(np.float32); nn=np.dstack([d['ViewLayer.Normal.'+a] for a in 'XYZ'])
-    if FARM:
-        import paint as PA; ex=full(i); PA.eyes(ex,z,*((1080,1920) if VT else (1920,1080))); im=PA.paint(shot,c,z,nn.astype(np.float32),ex,i,FPS,*((1080,1920) if VT else (1920,1080))); g=FARMIDX[i]; cv2.imwrite(f'{FARM}/f_{g:05d}.png',im,[1,1] if 0 else [cv2.IMWRITE_PNG_COMPRESSION,1]); el=time.time()-t0; print('frame',g,PX+shot,i,round(el,1),flush=True); TT.append(el)
-        if len(TT)>=4 and np.mean(TT[1:])>float(os.environ.get('SLOW','48')): print('frame STOP slow machine',round(float(np.mean(TT[1:])),1),flush=True); os._exit(7)
-        continue
-    cv2.imwrite(f+'_z.png',np.clip(np.log(np.clip(z,.02,900))*6000+24000,0,65535).astype(np.uint16)); cv2.imwrite(f+'_n.png',np.clip(nn*127+128,0,255).astype(np.uint8)); cv2.imwrite(f+'_c.png',(np.sqrt(np.clip(c/8,0,1))*65535).astype(np.uint16)[...,::-1]); print(shot,i,round(time.time()-t0,2),flush=True)
+    ix=next((d[k] for k in d if 'Index' in k),None); cv2.imwrite(f+'_i.png',np.clip(ix,0,255).astype(np.uint8)) if ix is not None else print('noidx',list(d)); cv2.imwrite(f+'_z.png',np.clip(np.log(np.clip(z,.02,900))*6000+24000,0,65535).astype(np.uint16)); cv2.imwrite(f+'_n.png',np.clip(nn*127+128,0,255).astype(np.uint8)); cv2.imwrite(f+'_c.png',(np.sqrt(np.clip(c/8,0,1))*65535).astype(np.uint16)[...,::-1]); print(shot,i,round(time.time()-t0,2),flush=True)

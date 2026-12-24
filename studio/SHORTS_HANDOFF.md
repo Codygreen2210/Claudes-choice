@@ -539,3 +539,8 @@ Copy the way the lines are built, never his actual lines, his name, logo or shir
 - Small photos on cards and the evidence board are made from finished frames: make them AFTER the final frames land, then rebuild every desk, board, title and end shot. Doing it early left old pictures on the cards.
 - A far-off figure that reads on a wide screen vanishes on a phone. For the Short, zoom into the wide frame and follow the figure instead of using the tall drawing.
 - Close-ups make a painted creature look like a puppet; the chest-up shot is the scary one (use it for the thumbnail).
+- Still Unexplained 03 REDONE Dec 24: Cody turned down the oil-paint version (choppy, weak models, thin voice) and then an unasked switch to AI film scenes. **The series look is motion sketch (charcoal on cream paper by day, chalk on black at night) plus real pictures, cards and the evidence board. Never change the look without asking.**
+- Smooth means one drawing for every video frame at 30 fps: rec.py lists the exact scene time each frame needs, the farm draws that list (5,235 drawings, 85 minutes), eng.sk reads them straight from the clips. Let the pencil lines drift between passes (ink.py) instead of swapping passes every 5 frames; the swap reads as stutter. Check the finished file by measuring the change between every pair of frames, not by looking at stills.
+- People come from MakeHuman bodies with clothes (mk_people.py -> npz, people.py), hair strands on the creature. Hand-built figures look low effort.
+- Narrator from here on: Kokoro am_onyx 80% + am_fenrir 20%, then richv.py.
+- Small labels must be dark on cream paper and light on black; check them at full size.

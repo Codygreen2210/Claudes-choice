@@ -1,4 +1,4 @@
-import sys,subprocess; sys.path.insert(0,'/root/vt/doc3/tools'); from eng import *; from eng import _sk
+import sys,subprocess; sys.path.insert(0,'/root/vt/doc4/tools'); from eng import *; from eng import _sk
 VO=json.load(open(B+'vo/words.json')); TOTAL=VO['total']; NF=int(TOTAL*30); SH=[]
 RINGP=(592,590); MEMO=''
 def w(b,word,k=0,end=0):

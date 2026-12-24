@@ -37,13 +37,15 @@ if shot in('boat','lone'):
         y=-2.0+4.0*i/n; q=abs(y)/2; wd=.62*(1-.55*ss(.35,1,max(0,y/2)))*(1-.10*ss(.6,1,max(0,-y/2))); up=.20*ss(.55,1,max(0,y/2))
         for a,zz in((-1,.42),(-.86,.02),(.86,.02),(1,.42),(.93,.42),(.80,.07),(-.80,.07),(-.93,.42)): V.append((a*wd,y,zz+up*(1 if zz>.1 else .7)))
     F=[(i*8+j,i*8+(j+1)%8,i*8+8+(j+1)%8,i*8+8+j) for i in range(n) for j in range(8)]+[tuple(range(8))[::-1],tuple(n*8+j for j in range(8))]; o=mesh('boat',V,F,WDG,False); o.parent=BO; [box(BO,(0,y,.30),(1.02,.26,.03),WDG) for y in(-1.1,.35)]
+    for o in bpy.data.objects:
+        if o.parent==BO: o.pass_index=3
     if shot=='boat':
         M=[Man(0,0,0,0,False),Man(0,0,0,1,False)]; PAD=emp(); cap(PAD,(0,0,-.75),(0,0,.75),.016,WD); box(PAD,(0,0,-.95),(.15,.02,.42),WD,(0,0,0),.01)
         def pose(t):
             wat(W_,t); y=6.0+.95*t; x=cv(y)*.9; BO.location=(x,y,-.10+.012*math.sin(t*1.7)); BO.rotation_euler=(.008*math.sin(t*1.3),.02*math.sin(t*1.1),-math.atan(-1.2/11*math.cos(y/11)*.9)); c=math.sin(t*2.1)
             for k,m in enumerate(M):
                 yy=[-1.1,.35][k]; m.x,m.y=x-math.sin(BO.rotation_euler[2])*yy,y+yy; m.yaw=BO.rotation_euler[2]; m.pose(0,0,.10+(.08*c if k==0 else 0),wob(t,.6,.4,7+k),0,0,1.0,t,z0=-.33+.012*math.sin(t*1.7),arms=((1.0+.25*c,0,-.5),(.9,0,-.5),(1.25+.35*c,0,.15),(.65,0,-.3)) if k==0 else ((.75,0,-.25),(.9,0,-.7),(.75,0,.25),(.9,0,.7)))
-            PAD.location=(x+.62,y-.75+.28*c,.42-.10*math.cos(t*2.1)); PAD.rotation_euler=(-.35-.5*c,-.38,0); yy=y-5.6; look((cv(yy)*.7+.35+wob(t,.05,.4),yy,1.42+wob(t,.04,.5,4)),(cv(yy+10)*.85,yy+10,1.55+wob(t,.05,.4,2)),wob(t,.012,.5,3),36 if not VT else 28); return dict(L=[(2.5,58,16,1,1,'sun',90)])
+            PAD.location=(x+.62,y-.75+.28*c,.42-.10*math.cos(t*2.1)); PAD.rotation_euler=(-.35-.5*c,-.38,0); yy=y-5.6; look((cv(yy)*.7+.35+wob(t,.05,.4),yy,1.75+wob(t,.04,.5,4)),(cv(yy+10)*.85,yy+10,.55+wob(t,.05,.4,2)),wob(t,.012,.5,3),36 if not VT else 28); return dict(L=[(2.5,58,16,1,1,'sun',90)])
     else:
         M=[Man(0,0,0,0,False)]; LAN=lamp('POINT',26,(1,.62,.25),.05); ln=emp(); cap(ln,(0,0,0),(0,0,.12),.045,mat('lan',(1,.6,.2),(9,4.6,1.2))); cap(ln,(0,0,-.03),(0,0,-.015),.06,MET); cap(ln,(0,0,.15),(0,0,.17),.05,MET); BE=Beast(-3.4,15.0,math.pi-.25,.8); FIL=lamp('AREA',26,(.45,.75,.80),1); FIL.data.size=4; aimat(FIL,(-5,3,5),(0,7,.6))
         def pose(t):
@@ -59,14 +61,18 @@ if shot=='boar':
     for e in(-1,1):
         mesh('ear',[Vector(p) for p in((e*.08,.44,.16),(e*.20,.50,.13),(e*.21,.38,.30))],[(0,1,2)],PIG).parent=BR
         for y0,a in((-.38,-.35),(.26,.30)): cap(BR,(e*.12,y0,-.18),(e*.12,y0+a*.5,-.42),.075,PIG,.045); cap(BR,(e*.12,y0+a*.5,-.42),(e*.12,y0+a*.75,-.66),.040,PIG,.026); cap(BR,(e*.12,y0+a*.75,-.68),(e*.12,y0+a*.80,-.71),.028,PUP,.022)
+    for o in bpy.data.objects:
+        if o.parent==BR: o.pass_index=3
     M=[Man(-1.75,6.0,-1.1,0,False),Man(-.25,7.2,math.pi-.10,1)]; KEY=lamp('AREA',90,(1,.92,.70),1); KEY.data.size=2.4; aimat(KEY,(-3.0,3.6,2.3),(.3,4.9,.3)); KE2=lamp('AREA',26,(1,.90,.68),1); KE2.data.size=1.2; aimat(KE2,(-.7,3.0,2.4),(-.5,7.0,1.7)); WET=mat('wet',(.010,.013,.010),None,.06,.6)
-    for x,y,a,sc_,mi,dp in FOOT: v=[Vector((.24*sc_*math.cos(j*.3927),.24*sc_*math.sin(j*.3927),0)) for j in range(16)]; o=mesh('wt',v,[tuple(range(16))],WET,False); o.location=(x,y,min(H(x+dx,y+dy) for dx in(-.02,0,.02) for dy in(-.03,0,.03))+.022)
+    for x,y,a,sc_,mi,dp in FOOT:
+        v_,f_=foot_mesh(); c_,s_=math.cos(a),math.sin(a); vv=[]
+        for p in v_: u_=(-p[0] if mi else p[0])*sc_; w_=p[1]*sc_; X_,Y_=x+u_*c_-w_*s_,y+u_*s_+w_*c_; vv.append((X_,Y_,max(H(X_,Y_),H(x,y)-.02)+.030-abs(p[2])*.0))
+        o=mesh('wt',vv,f_,WET,False); o.pass_index=4
     def pose(t):
         wat(W_,t); M[0].pose(0,0,.12,-.25+.1*math.sin(t*.7),-.30,0,1.05,t,arms=((.95,0,.05),(.95,0,-.35),(1.35+.05*math.sin(t*1.6),0,-.1),(.35,0,0))); M[1].pose(0,0,.04,.30+.12*math.sin(t*.8),-.20,0,.0,t); q=ss(0,9,t); look((-.45+.40*q+wob(t,.02,.6),.25+.62*q,1.85-.15*q+wob(t,.02,.7,4)),(.0,5.2,.62+.06*q),wob(t,.008,.7,3),31+2*q if not VT else 28); return dict(L=[(2,46,13,1,.7,'sun',90)])
-def handset(P,e=1,sk=None):
-    sk=sk or SK; cap(P,(0,-.02,0),(0,.035,0),.036,sk,.034,(1.1,1,.62))
-    for f in range(4): x=(f-1.5)*.020; cap(P,(x,.05,.0),(x*1.05,.092-.004*abs(f-1.4),-.012),.0098,sk,.009); cap(P,(x*1.05,.092-.004*abs(f-1.4),-.012),(x*1.05,.108-.004*abs(f-1.4),-.042),.009,sk,.0075)
-    cap(P,(-e*.036,.0,-.004),(-e*.056,.040,-.028),.011,sk,.0085)
+def handset(P,e=1,sk=None):        # a real right hand and sleeve, wrist at the origin, fingers toward +y, palm down
+    d=loadnpz('man0'); V=(d['V1']*.75+d['V2']*.25).astype(np.float64); W=d['W']; J={n:v for n,v in zip(d['JN'],d['J'])}; w=J['wrist.R'].astype(np.float64); sel=W[:,14]+W[:,13]>.5; ob=d['M']//100; Fc=[(tuple(int(q) for q in f if q>=0),int(o)) for f,o in zip(d['F'],ob) if sel[f[f>=0]].all() and o in(0,3)]; used=sorted({q for f,_ in Fc for q in f}); ix={q:i for i,q in enumerate(used)}
+    U=V[used]-w; co_=np.stack([U[:,1],-U[:,2],U[:,0]],1); o=mesh('hand',co_,[tuple(ix[q] for q in f) for f,_ in Fc],[SK,CO[0]]); o.data.polygons.foreach_set('material_index',np.int32([0 if k==0 else 1 for _,k in Fc])); m=o.modifiers.new('s','SUBSURF'); m.levels=m.render_levels=2; o.parent=P; o.pass_index=3; return o
 if MACRO:
     if shot=='pour': FOOT[:]=[(0,.02,.12,1.,0,-.040)]
     G_=ground(); GB=[v.co.z for v in G_.data.vertices]; W_=water(-.045 if shot=='pour' else -.026,.97); 
@@ -78,7 +84,7 @@ if MACRO:
         import numpy as _n
         U=_n.linspace(-.17,.17,150); Vv=_n.linspace(-.17,.21,166); from foot import prof as _pf
         pv=[(u,v,0) for v in Vv for u in U]; pf=[(j*150+i,j*150+i+1,j*150+151+i,j*150+150+i) for j in range(165) for i in range(149)]; PL=mesh('pl',pv,pf,PLA); HH=_n.array([[H(u,v) for u in U] for v in Vv]); _c,_s=math.cos(-.12),math.sin(-.12); _g=_n.meshgrid(U,Vv); _a,_b=_g[0],_g[1]-.02; OUTS=_pf(_a*_c-_b*_s,_a*_s+_b*_c)[1]>.010
-        CUP=emp(); V=[];F=[]; tube(V,F,[Vector((0,0,z)) for z in(0,.005,.06,.115,.118)],.042,.042,24); me=mesh('cup',V,F,TIN); me.parent=CUP; [(tube(rv,rf,[Vector((0,0,zz)),Vector((0,0,zz+.004))],.0445,.0445,24),setattr(mesh('rib',rv,rf,TIN),'parent',CUP)) for zz in(.022,.040,.058,.076,.112) for rv,rf in[([],[])]]; cap(CUP,(0,0,.030),(0,0,.030001),.036,TIN); ball(CUP,(0,0,.092),.040,PLA,(1,1,.12)); HN=emp(CUP,(.075,-.055,.060)); HN.rotation_euler=(1.5,.5,1.0); handset(HN,1); cap(HN,(0,-.03,0),(0,-.09,.01),.030,SK,.030); cap(HN,(0,-.085,.01),(.02,-.40,.03),.043,CO[0],.062); STR=emp(); cap(STR,(0,0,0),(0,0,-1),.0085,PLA,.0065); RUL=box(None,(-.205,.02,.012),(.034,.30,.006),WD)
+        CUP=emp(); V=[];F=[]; tube(V,F,[Vector((0,0,z)) for z in(0,.005,.06,.115,.118)],.042,.042,24); me=mesh('cup',V,F,TIN); me.parent=CUP; [(tube(rv,rf,[Vector((0,0,zz)),Vector((0,0,zz+.004))],.0445,.0445,24),setattr(mesh('rib',rv,rf,TIN),'parent',CUP)) for zz in(.022,.040,.058,.076,.112) for rv,rf in[([],[])]]; cap(CUP,(0,0,.030),(0,0,.030001),.036,TIN); ball(CUP,(0,0,.092),.040,PLA,(1,1,.12)); V=[];F=[]; tube(V,F,[Vector((.040,0,.098)),Vector((.060,0,.100)),Vector((.070,0,.085)),Vector((.070,0,.045)),Vector((.060,0,.026)),Vector((.040,0,.026))],.0045,.0045,10); hd_=mesh('hdl',V,F,TIN); hd_.parent=CUP; hd_.pass_index=3; me.pass_index=3; HN=emp(CUP,(.139,-.026,.060)); HN.rotation_euler=Matrix(((0,-1,0),(0,0,-1),(1,0,0))).to_euler(); handset(HN,1); STR=emp(); cap(STR,(0,0,0),(0,0,-1),.0085,PLA,.0065); RUL=box(None,(-.205,.02,.012),(.034,.30,.006),WD)
         for i in range(11): box(None,(-.205+.008,-.125+i*.029,.0155),(.016,.0016,.001),PUP)
         def pose(t):
             wat(W_,t); f=ss(1.8,8.0,t); lv=-.058+.062*f; r=.03+.30*ss(1.8,7.2,t); px,py=.012*math.sin(t*1.7),.02+.055*math.sin(t*.9)*ss(2,3.5,t); gu=_n.meshgrid(U,Vv); wv=.0012*_n.sin(gu[0]*60+t*2)*_n.sin(gu[1]*50-t*1.6)
@@ -105,6 +111,8 @@ if shot in('shoe','stomp'):
         [cap(P,(0,-.055,.118),(e*.034,-.03,.112),.0022,LAC) for e in(-1,1)]; [cap(P,(e*.034,-.03,.112),(e*.045,-.015,.082),.0022,LAC) for e in(-1,1)]
         v,f=foot_mesh(th=.034); K=1.28; o=mesh('res',[(-a*K,(b)*K+.022,-.015-c*1.25) for a,b,c in v],f,RES); o.parent=P; [cap(P,(x,y,-.052),(x,y,-.0585),.006,MET) for x,y in((0,-.06),(0,.045))]; return P
     SH_=shoe()
+for o in bpy.data.objects:
+    if shot in('shoe','stomp') and o.parent==SH_: o.pass_index=3
 if shot=='shoe':
     TB=vary(mat('tb',(.20,.125,.065),None,.45,.4),(.13,.080,.042),3,.4,.6,.2,40); box(None,(0,.6,-.03),(3.2,2.4,.06),TB); [box(None,(0,y,.0005),(3.2,.004,.002),PUP) for y in(-.12,.18,.48,.78)]; box(None,(0,2.4,.9),(6,.1,2.4),mat('wall',(.055,.060,.045))); LK=spot(34,(1,.80,.52),58); aimat(LK,(-.55,-.35,1.05),(0,.05,.12)); RM=lamp('AREA',7,(.45,.80,.70),1); RM.data.size=.6; aimat(RM,(.8,.75,.55),(0,.05,.12)); PV=emp(); SH_.parent=PV
     def pose(t):
@@ -112,9 +120,13 @@ if shot=='shoe':
 if shot=='stomp':
     LG=emp(); cap(LG,(0,-.088,.12),(0,-.10,.75),.047,PT[1],.075); LG.parent=SH_; vz=G_.data.vertices; import numpy as _n; co_=_n.zeros(len(vz)*3,_n.float32); vz.foreach_get('co',co_); co_=co_.reshape(-1,3); near=_n.nonzero((abs(co_[:,0])<.34)&(abs(co_[:,1]-.02)<.36))[0]; from foot import prof as _pf; K=1.28
     YA=2.55; c_,s_=math.cos(-YA),math.sin(-YA); dx,dy=co_[near,0],co_[near,1]-.0; u_=(dx*c_-dy*s_)/K; v_=(dx*s_+dy*c_-.022)/K; p_,d_=_pf(-u_,v_); prf=p_-.22*_n.exp(-((d_-.016)/.011)**2)*(d_>0); SPL=[(emp(),R.uniform(0,6.28),R.uniform(.25,.85),R.uniform(.5,1.2),R.uniform(.004,.010)) for _ in range(34)]; [ball(e,(0,0,0),r,MUD) for e,_,_,_,r in SPL]; KEY=lamp('AREA',5,(1,.92,.72),1); KEY.data.size=.6; aimat(KEY,(-.9,-.5,.8),(0,.02,0))
+    v_,f_=foot_mesh(); vv=[]
+    from mathutils.kdtree import KDTree; kd=KDTree(len(near)); [kd.insert((co_[q,0],co_[q,1],0),i_) for i_,q in enumerate(near)]; kd.balance()
+    for a_,b_,_c in v_: X_,Y_=-a_*K,b_*K+.022; X_,Y_=X_*math.cos(YA)-Y_*math.sin(YA),X_*math.sin(YA)+Y_*math.cos(YA); r_=kd.find((X_,Y_,0)); vv.append((X_,Y_,float(co_[near[r_[1]],2]-.045*prf[r_[1]]*1.1)+.004))
+    PRN=mesh('prn',vv,f_,MUD,False); PRN.pass_index=5
     def pose(t):
         wat(W_,t); T0,T1=1.15,3.4; dn=ss(-.5,T0,t)**2; up=ss(T1,T1+1.5,t); z=.27*(1-dn)+.50*up; pr=clampf((t-T0+.10)/.16)*(1-.0)
-        SH_.location=(.05*(1-dn)-.06*up,.12*(1-dn)+.30*up,.030+z-.040*pr*(1-up)); SH_.rotation_euler=(.25*(1-dn)-.40*math.sin(up*math.pi*.5),0,YA); c=co_.copy(); c[near,2]-=.045*prf*pr*(1+.10*ss(T0,T0+1,t)); vz.foreach_set('co',c.ravel()); G_.data.update()
+        SH_.location=(.05*(1-dn)-.06*up,.12*(1-dn)+.30*up,.030+z-.040*pr*(1-up)); SH_.rotation_euler=(.25*(1-dn)-.40*math.sin(up*math.pi*.5),0,YA); PRN.hide_render=t<T0+.3; c=co_.copy(); c[near,2]-=.045*prf*pr*(1+.10*ss(T0,T0+1,t)); vz.foreach_set('co',c.ravel()); G_.data.update()
         for e,a,sp,vu,r in SPL: q=t-T0; on=0<q<1.; e.location=(math.cos(a)*(.12+sp*q),.02+math.sin(a)*(.15+sp*q),max(-.02,.01+vu*q-2.9*q*q)) if on else (9,-9,-9)
         k=.012*math.exp(-max(0,t-T0)*7)*(t>T0); look((-.16+.10*ss(0,8,t)+wob(t,.004,.6)+k*math.sin(t*60),-.74+.30*ss(3.6,6.5,t),(.36+.36*ss(3.6,6.0,t))+k*math.cos(t*50)),(.0,-.05*ss(3.6,6,t),.06-.06*ss(3.6,5.5,t)),wob(t,.008,.6,3),38-3*ss(4,6,t) if not VT else 32); return dict(L=[(3,40,16,1,.35,'sun',90)])
 if shot=='blind':
@@ -124,6 +136,10 @@ if shot=='blind':
     for e in(-1,1):
         for y0 in(-.27,.24): cap(BD,(e*.075,y0,-.10),(e*.08,y0+(.02 if y0<0 else 0),-.32),.045,GO,.026); cap(BD,(e*.08,y0+(.02 if y0<0 else 0),-.32),(e*.08,y0,-.52),.024,GO,.020)
     cap(BD,(0,-.40,.10),(0,-.48,.16),.025,GO,.015); NK=emp(BD,(0,.28,.10)); cap(NK,(0,0,0),(0,.16,.22),.075,GO,.055); HG=emp(NK,(0,.18,.27)); cap(HG,(0,-.01,.02),(0,.17,-.05),.060,GO,.034); [cap(HG,(e*.05,-.02,.04),(e*.14,-.05,.0),.018,GO,.010) for e in(-1,1)]; [cap(HG,(e*.025,-.02,.07),(e*.05,-.13,.17),.014,HORN,.005) for e in(-1,1)]; fur(HG,(0,.12,-.06),(0,.13,-.10),.015,26,.10,m=GO2,down=(0,-.1,-1)); [ball(HG,(e*.050,.05,.025),.010,PUP) for e in(-1,1)]; cap(None,(gx-1.05,gy-.55,-.1),(gx-1.05,gy-.55,.62),.028,WD); ROPE=[Vector((gx-1.05,gy-.55,.40)).lerp(Vector((gx-.36,gy-.02,H(gx,gy)+.76)),s/8)-Vector((0,0,.30*math.sin(s/8*math.pi))) for s in range(9)]; V=[];F=[]; tube(V,F,ROPE,.009,.009,6); mesh('rope',V,F,LAC if 'LAC' in globals() else CNV)
+    for o in bpy.data.objects:
+        q=o
+        while q.parent: q=q.parent
+        if q in(GT,PF) and o.type!='EMPTY': o.pass_index=3
     K1=lamp('AREA',55,(.50,.80,.88),1); K1.data.size=3; aimat(K1,(-4.5,2.5,6.5),(.3,6,1.5)); K2=lamp('AREA',30,(.55,.85,.90),1); K2.data.size=1.5; aimat(K2,(-1.6,3.4,3.6),(1.4,5.3,3.6)); K3=lamp('AREA',16,(.70,.90,.90),1); K3.data.size=1.; aimat(K3,(-2.2,3.2,2.2),(gx,gy,.6))
     def pose(t):
         wat(W_,t); M[0].pose(0,0,.10,.35*math.sin(t*.6),-.30,.15,1.0,t,z0=3.07-.46); NK.rotation_euler=(-.5*ss(1,2,t)*(1-ss(4.2,4.8,t))+.05*math.sin(t*1.6),0,.7*ss(4.6,5.2,t)); HG.rotation_euler=(.10*math.sin(t*5)*(t<4.2),0,.6*ss(4.9,5.4,t)); q=ss(0,8,t); look((-2.6+.7*q+wob(t,.04,.4),-1.6+.3*q,1.25+.35*q),(.25,6.0,1.95+.05*q),wob(t,.008,.5,3),29 if not VT else 27); return dict(L=[(-5,46,17,1,.55,'moon',90)])
