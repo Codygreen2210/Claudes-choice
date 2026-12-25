@@ -576,6 +576,13 @@
    "status": "built",
    "style": "toon2d-hype",
    "scene": "studio/toon/shorts/perubus.py"
+  },
+  {
+   "id": "newyear27",
+   "title": "This Island Hits 2027 First... and You Can Do It TWICE",
+   "status": "sent",
+   "style": "hyped",
+   "scene": "studio/toon/shorts/newyear27.py"
   }
  ]
 }
