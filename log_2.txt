@@ -1,0 +1,7 @@
+cores 4
+frame cpu ['AMD EPYC 9V45 96-Core Processor']
+00:03.278  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 2 hang 4757 7.5
+frame 3 hang 8987 7.4
+rendered 2 frames
+chunk 2-4 in 24 s

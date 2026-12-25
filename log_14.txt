@@ -1,0 +1,7 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:04.170  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 14 betty 2252 10.0
+frame 15 betty 8840 9.6
+rendered 2 frames
+chunk 14-16 in 31 s

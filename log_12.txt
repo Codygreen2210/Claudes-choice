@@ -1,0 +1,7 @@
+cores 4
+frame cpu ['Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz']
+00:04.179  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 12 inside 4565 10.4
+frame 13 inside 7327 10.3
+rendered 2 frames
+chunk 12-14 in 32 s
