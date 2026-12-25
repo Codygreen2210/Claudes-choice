@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:03.582  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 2000 bed 1980 6.2
+frame 2001 bed 2013 6.0
+frame 2002 bed 2047 6.1
+frame 2003 bed 2080 6.0
+frame 2004 bed 2113 6.1
+frame 2005 bed 2147 6.1
+frame 2006 bed 2180 6.1
+frame 2007 bed 2213 6.0
+frame 2008 bed 2247 6.0
+frame 2009 bed 2280 6.0
+frame 2010 bed 2313 6.1
+frame 2011 bed 2347 6.1
+frame 2012 bed 2380 6.0
+frame 2013 bed 2413 6.0
+frame 2014 bed 2447 6.0
+frame 2015 bed 2480 6.0
+frame 2016 bed 2513 6.1
+frame 2017 bed 2547 6.0
+frame 2018 bed 2580 6.0
+frame 2019 bed 2609 6.0
+frame 2020 bed 2613 6.1
+frame 2021 bed 2643 6.0
+frame 2022 bed 2647 6.0
+frame 2023 bed 2676 6.0
+frame 2024 bed 2680 6.0
+frame 2025 bed 2709 6.0
+frame 2026 bed 2713 6.0
+frame 2027 bed 2743 6.1
+frame 2028 bed 2747 6.1
+frame 2029 bed 2776 6.0
+frame 2030 bed 2780 6.1
+frame 2031 bed 2809 6.0
+frame 2032 bed 2813 6.0
+frame 2033 bed 2843 6.1
+frame 2034 bed 2847 6.1
+frame 2035 bed 2876 6.0
+frame 2036 bed 2880 6.0
+frame 2037 bed 2909 6.0
+frame 2038 bed 2913 6.1
+frame 2039 bed 2943 6.0
+frame 2040 bed 2947 6.1
+frame 2041 bed 2976 6.1
+frame 2042 bed 2980 6.1
+frame 2043 bed 3009 6.1
+frame 2044 bed 3013 6.0
+frame 2045 bed 3043 6.0
+frame 2046 bed 3047 6.0
+frame 2047 bed 3076 6.0
+frame 2048 bed 3080 6.0
+frame 2049 bed 3109 6.0
+rendered 50 frames
+chunk 2000-2050 in 315 s

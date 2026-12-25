@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:04.197  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 5150 twelve 1680 7.4
+frame 5151 twelve 1713 6.7
+frame 5152 twelve 1747 6.7
+frame 5153 twelve 1780 6.7
+frame 5154 twelve 1813 6.7
+frame 5155 twelve 1847 6.7
+frame 5156 twelve 1880 6.7
+frame 5157 twelve 1913 6.7
+frame 5158 twelve 1947 6.7
+frame 5159 twelve 1980 7.1
+frame 5160 twelve 2013 6.7
+frame 5161 twelve 2047 6.7
+frame 5162 twelve 2080 6.7
+frame 5163 twelve 2113 6.7
+frame 5164 twelve 2147 6.7
+frame 5165 twelve 2180 6.7
+frame 5166 twelve 2213 6.7
+frame 5167 twelve 2247 6.7
+frame 5168 twelve 2280 7.1
+frame 5169 twelve 2313 6.7
+frame 5170 twelve 2347 6.7
+frame 5171 twelve 2380 6.7
+frame 5172 twelve 2413 6.7
+frame 5173 twelve 2447 6.7
+frame 5174 twelve 2480 6.7
+frame 5175 twelve 2513 6.7
+frame 5176 twelve 2547 6.7
+frame 5177 twelve 2580 7.1
+frame 5178 twelve 2613 6.7
+frame 5179 twelve 2647 6.7
+frame 5180 twelve 2680 6.7
+frame 5181 twelve 2713 6.7
+frame 5182 twelve 2747 6.8
+frame 5183 twelve 2780 6.7
+frame 5184 twelve 2813 6.8
+frame 5185 twelve 2847 6.8
+frame 5186 twelve 2880 7.0
+frame 5187 twelve 2913 6.8
+frame 5188 twelve 2947 6.7
+frame 5189 twelve 2980 6.7
+frame 5190 twelve 3013 6.8
+frame 5191 twelve 3047 6.8
+frame 5192 twelve 3080 6.8
+frame 5193 twelve 3113 6.8
+frame 5194 twelve 3147 6.8
+frame 5195 twelve 3180 6.8
+frame 5196 twelve 3213 6.7
+frame 5197 twelve 3247 6.8
+frame 5198 twelve 3280 6.7
+frame 5199 twelve 3313 6.8
+rendered 50 frames
+chunk 5150-5200 in 355 s

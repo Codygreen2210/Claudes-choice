@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V45 96-Core Processor']
+00:03.607  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 2350 brake 1544 7.4
+frame 2351 brake 1571 7.0
+frame 2352 brake 1597 7.1
+frame 2353 brake 1624 7.1
+frame 2354 brake 1651 7.0
+frame 2355 brake 1677 7.2
+frame 2356 brake 1704 7.2
+frame 2357 brake 1731 7.2
+frame 2358 brake 1757 7.0
+frame 2359 brake 1784 7.0
+frame 2360 brake 1811 6.9
+frame 2361 brake 1837 7.1
+frame 2362 brake 1864 6.9
+frame 2363 brake 1891 7.0
+frame 2364 brake 1917 7.0
+frame 2365 brake 1944 7.0
+frame 2366 brake 1971 7.0
+frame 2367 brake 1997 7.0
+frame 2368 brake 2024 7.0
+frame 2369 brake 2051 6.9
+frame 2370 brake 2077 6.9
+frame 2371 brake 2104 7.0
+frame 2372 brake 2131 7.0
+frame 2373 brake 2157 7.0
+frame 2374 brake 2184 6.9
+frame 2375 brake 2211 7.0
+frame 2376 brake 2237 7.0
+frame 2377 brake 2264 6.9
+frame 2378 brake 2291 7.1
+frame 2379 brake 2317 7.0
+frame 2380 brake 2344 6.9
+frame 2381 brake 2371 7.1
+frame 2382 brake 2397 7.1
+frame 2383 brake 2424 6.9
+frame 2384 brake 2451 7.0
+frame 2385 brake 2477 7.2
+frame 2386 brake 2504 7.0
+frame 2387 brake 2531 7.1
+frame 2388 brake 2557 7.1
+frame 2389 brake 2584 7.2
+frame 2390 brake 2611 7.1
+frame 2391 brake 2637 7.1
+frame 2392 brake 2664 7.1
+frame 2393 brake 2691 7.1
+frame 2394 brake 2717 7.1
+frame 2395 brake 2744 7.2
+frame 2396 brake 2771 7.1
+frame 2397 brake 2797 7.1
+frame 2398 brake 2824 7.1
+frame 2399 brake 2851 7.0
+rendered 50 frames
+chunk 2350-2400 in 364 s

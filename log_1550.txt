@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V45 96-Core Processor']
+00:02.914  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1550 swarm 653 4.2
+frame 1551 swarm 666 4.0
+frame 1552 swarm 679 3.9
+frame 1553 swarm 692 3.9
+frame 1554 swarm 705 3.9
+frame 1555 swarm 718 3.9
+frame 1556 swarm 731 3.9
+frame 1557 swarm 744 4.1
+frame 1558 swarm 757 4.1
+frame 1559 swarm 770 4.1
+frame 1560 swarm 783 4.1
+frame 1561 swarm 796 4.1
+frame 1562 swarm 809 4.1
+frame 1563 swarm 822 4.1
+frame 1564 swarm 835 4.1
+frame 1565 swarm 848 4.1
+frame 1566 swarm 861 4.1
+frame 1567 swarm 874 4.1
+frame 1568 swarm 887 4.1
+frame 1569 swarm 900 4.1
+frame 1570 swarm 913 4.1
+frame 1571 swarm 926 4.1
+frame 1572 swarm 939 4.1
+frame 1573 swarm 952 4.1
+frame 1574 swarm 965 4.1
+frame 1575 swarm 978 4.1
+frame 1576 swarm 991 4.1
+frame 1577 swarm 1004 4.0
+frame 1578 swarm 1017 4.0
+frame 1579 swarm 1030 4.1
+frame 1580 swarm 1043 4.1
+frame 1581 swarm 1056 4.0
+frame 1582 swarm 1069 4.0
+frame 1583 swarm 1082 3.9
+frame 1584 swarm 1095 4.0
+frame 1585 swarm 1108 4.0
+frame 1586 swarm 1121 4.0
+frame 1587 swarm 1134 4.0
+frame 1588 swarm 1147 4.0
+frame 1589 swarm 1160 4.0
+frame 1590 swarm 1173 4.1
+frame 1591 swarm 1186 3.9
+frame 1592 swarm 1199 3.9
+frame 1593 swarm 1212 4.0
+frame 1594 swarm 1225 4.1
+frame 1595 swarm 1237 4.0
+frame 1596 swarm 1238 3.9
+frame 1597 swarm 1251 4.0
+frame 1598 swarm 1264 4.0
+frame 1599 swarm 1277 4.1
+rendered 50 frames
+chunk 1550-1600 in 212 s

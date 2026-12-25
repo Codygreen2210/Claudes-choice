@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:04.177  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 5650 v_betty 26 11.0
+frame 5651 v_betty 59 10.4
+frame 5652 v_betty 92 10.4
+frame 5653 v_betty 126 10.4
+frame 5654 v_betty 159 10.4
+frame 5655 v_betty 192 10.5
+frame 5656 v_betty 226 10.4
+frame 5657 v_betty 259 10.4
+frame 5658 v_betty 292 10.4
+frame 5659 v_betty 326 10.4
+frame 5660 v_betty 359 10.4
+frame 5661 v_betty 392 10.7
+frame 5662 v_betty 426 10.4
+frame 5663 v_betty 459 10.4
+frame 5664 v_betty 492 10.5
+frame 5665 v_betty 526 10.5
+frame 5666 v_betty 559 10.5
+frame 5667 v_betty 592 11.0
+frame 5668 v_betty 626 10.6
+frame 5669 v_betty 659 10.5
+frame 5670 v_betty 692 10.5
+frame 5671 v_betty 726 10.5
+frame 5672 v_betty 759 10.5
+frame 5673 v_betty 792 10.9
+frame 5674 v_betty 826 10.7
+frame 5675 v_betty 859 10.6
+frame 5676 v_betty 892 10.6
+frame 5677 v_betty 926 10.6
+frame 5678 v_betty 959 10.9
+frame 5679 v_betty 992 10.5
+frame 5680 v_betty 1026 10.6
+frame 5681 v_betty 1059 10.6
+frame 5682 v_betty 1092 10.5
+frame 5683 v_betty 1126 10.6
+frame 5684 v_betty 1159 10.9
+frame 5685 v_betty 1192 10.5
+frame 5686 v_betty 1226 10.5
+frame 5687 v_betty 1259 10.6
+frame 5688 v_betty 1292 10.6
+frame 5689 v_betty 1326 10.5
+frame 5690 v_betty 1359 10.7
+frame 5691 v_betty 1392 10.5
+frame 5692 v_betty 1426 10.6
+frame 5693 v_betty 1459 10.5
+frame 5694 v_betty 1492 10.6
+frame 5695 v_betty 1526 11.0
+frame 5696 v_betty 1559 10.5
+frame 5697 v_betty 1592 10.6
+frame 5698 v_betty 1626 10.6
+frame 5699 v_betty 1659 10.6
+rendered 50 frames
+chunk 5650-5700 in 543 s

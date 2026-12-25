@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:04.232  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 500 drive 6301 8.9
+frame 501 drive 6310 8.6
+frame 502 drive 6325 8.6
+frame 503 drive 6333 8.5
+frame 504 drive 6343 8.6
+frame 505 drive 6358 8.6
+frame 506 drive 6367 8.6
+frame 507 drive 6377 8.7
+frame 508 drive 6392 8.6
+frame 509 drive 6400 8.6
+frame 510 drive 6410 8.6
+frame 511 drive 6425 8.6
+frame 512 drive 6433 8.5
+frame 513 drive 6443 8.5
+frame 514 drive 6458 8.6
+frame 515 drive 6467 8.6
+frame 516 drive 6477 8.5
+frame 517 drive 6492 8.5
+frame 518 drive 6500 8.6
+frame 519 drive 6510 8.6
+frame 520 drive 6525 8.6
+frame 521 drive 6533 8.6
+frame 522 drive 6543 8.6
+frame 523 drive 6558 8.6
+frame 524 drive 6567 8.6
+frame 525 drive 6577 8.5
+frame 526 drive 6592 8.6
+frame 527 drive 6600 8.6
+frame 528 drive 6610 8.5
+frame 529 drive 6625 8.5
+frame 530 drive 6633 8.5
+frame 531 drive 6643 8.5
+frame 532 drive 6658 8.5
+frame 533 drive 6667 8.5
+frame 534 drive 6677 8.5
+frame 535 drive 6692 8.5
+frame 536 drive 6700 8.5
+frame 537 drive 6710 8.5
+frame 538 drive 6725 8.5
+frame 539 drive 6733 8.5
+frame 540 drive 6743 8.5
+frame 541 drive 6758 8.5
+frame 542 drive 6767 8.5
+frame 543 drive 6777 8.4
+frame 544 drive 6792 8.4
+frame 545 drive 6800 8.4
+frame 546 drive 6810 8.5
+frame 547 drive 6825 8.5
+frame 548 drive 6833 8.5
+frame 549 drive 6843 8.5
+rendered 50 frames
+chunk 500-550 in 444 s

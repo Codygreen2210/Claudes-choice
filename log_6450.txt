@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:03.815  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 6450 v_twelve 1503 4.9
+frame 6451 v_twelve 1537 4.7
+frame 6452 v_twelve 1570 4.7
+frame 6453 v_twelve 1603 4.7
+frame 6454 v_twelve 1637 4.6
+frame 6455 v_twelve 1670 4.7
+frame 6456 v_twelve 1703 4.7
+frame 6457 v_twelve 1737 4.7
+frame 6458 v_twelve 1770 4.7
+frame 6459 v_twelve 1803 4.7
+frame 6460 v_twelve 1837 4.7
+frame 6461 v_twelve 1870 4.7
+frame 6462 v_twelve 1903 4.7
+frame 6463 v_twelve 1937 4.7
+frame 6464 v_twelve 1970 4.7
+frame 6465 v_twelve 2003 4.7
+frame 6466 v_twelve 2037 4.7
+frame 6467 v_twelve 2070 4.7
+frame 6468 v_twelve 2103 4.7
+frame 6469 v_twelve 2137 4.7
+frame 6470 v_twelve 2170 4.7
+frame 6471 v_twelve 2203 4.7
+frame 6472 v_twelve 2237 4.7
+frame 6473 v_twelve 2270 4.7
+frame 6474 v_twelve 2303 4.7
+frame 6475 v_twelve 2337 4.7
+frame 6476 v_twelve 2370 4.7
+frame 6477 v_twelve 2403 4.7
+frame 6478 v_twelve 2437 4.7
+frame 6479 v_twelve 2470 4.7
+frame 6480 v_twelve 2503 4.7
+frame 6481 v_twelve 2537 4.7
+frame 6482 v_twelve 2570 4.7
+frame 6483 v_twelve 2603 4.7
+frame 6484 v_twelve 2637 4.7
+frame 6485 v_twelve 2670 4.7
+frame 6486 v_twelve 2703 4.7
+frame 6487 v_twelve 2737 4.7
+frame 6488 v_twelve 2770 4.7
+frame 6489 v_twelve 2803 4.7
+frame 6490 v_twelve 2837 4.7
+frame 6491 v_twelve 2870 4.7
+frame 6492 v_twelve 2903 4.8
+frame 6493 v_twelve 2937 4.7
+frame 6494 v_twelve 2970 4.7
+frame 6495 v_twelve 3003 4.8
+frame 6496 v_twelve 3037 4.8
+frame 6497 v_twelve 3070 4.7
+frame 6498 v_twelve 3103 4.8
+frame 6499 v_twelve 3137 4.7
+rendered 50 frames
+chunk 6450-6500 in 248 s

@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V45 96-Core Processor']
+00:03.029  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 5550 v_close 5614 4.8
+frame 5551 v_close 5647 4.5
+frame 5552 v_close 5680 4.4
+frame 5553 v_close 5714 4.4
+frame 5554 v_close 5747 4.4
+frame 5555 v_close 5780 4.4
+frame 5556 v_close 5814 4.4
+frame 5557 v_close 5847 4.4
+frame 5558 v_close 5880 4.4
+frame 5559 v_close 5914 4.4
+frame 5560 v_close 5947 4.3
+frame 5561 v_close 5980 4.4
+frame 5562 v_close 6014 4.4
+frame 5563 v_close 6047 4.4
+frame 5564 v_close 6080 4.4
+frame 5565 v_close 6114 4.3
+frame 5566 v_close 6147 4.3
+frame 5567 v_close 6180 4.4
+frame 5568 v_close 6214 4.4
+frame 5569 v_close 6247 4.4
+frame 5570 v_close 6280 4.4
+frame 5571 v_close 6314 4.4
+frame 5572 v_close 6347 4.5
+frame 5573 v_close 6380 4.4
+frame 5574 v_close 6414 4.4
+frame 5575 v_close 6447 4.4
+frame 5576 v_close 6480 4.4
+frame 5577 v_close 6514 4.4
+frame 5578 v_close 6547 4.3
+frame 5579 v_close 6580 4.3
+frame 5580 v_close 6614 4.4
+frame 5581 v_close 6647 4.4
+frame 5582 v_close 6680 4.4
+frame 5583 v_close 6714 4.3
+frame 5584 v_close 6747 4.5
+frame 5585 v_close 6780 4.4
+frame 5586 v_close 6814 4.3
+frame 5587 v_close 6847 4.3
+frame 5588 v_close 6880 4.4
+frame 5589 v_close 6914 4.3
+frame 5590 v_close 6947 4.4
+frame 5591 v_close 6980 4.4
+frame 5592 v_close 7014 4.3
+frame 5593 v_close 7047 4.3
+frame 5594 v_close 7080 4.3
+frame 5595 v_close 7114 4.4
+frame 5596 v_close 7147 4.3
+frame 5597 v_close 7180 4.3
+frame 5598 v_close 7214 4.3
+frame 5599 v_close 7247 4.4
+rendered 50 frames
+chunk 5550-5600 in 231 s

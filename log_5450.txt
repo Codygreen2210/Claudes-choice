@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:04.399  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 5450 v_hang 5483 10.7
+frame 5451 v_hang 5517 10.5
+frame 5452 v_hang 5550 10.8
+frame 5453 v_hang 5583 10.4
+frame 5454 v_hang 5617 10.4
+frame 5455 v_hang 5650 10.4
+frame 5456 v_hang 5683 10.5
+frame 5457 v_hang 5717 10.5
+frame 5458 v_hang 5750 10.8
+frame 5459 v_hang 5783 10.4
+frame 5460 v_hang 5817 10.4
+frame 5461 v_hang 5850 10.4
+frame 5462 v_hang 5883 10.4
+frame 5463 v_hang 5917 10.4
+frame 5464 v_hang 5950 10.8
+frame 5465 v_hang 5983 10.5
+frame 5466 v_hang 6017 10.4
+frame 5467 v_hang 6050 10.6
+frame 5468 v_hang 6083 10.5
+frame 5469 v_hang 6117 10.7
+frame 5470 v_hang 6150 10.4
+frame 5471 v_hang 6183 10.4
+frame 5472 v_hang 9217 10.5
+frame 5473 v_hang 9250 10.5
+frame 5474 v_hang 9283 10.5
+frame 5475 v_hang 9317 11.1
+frame 5476 v_hang 9350 10.7
+frame 5477 v_hang 9383 10.7
+frame 5478 v_hang 9417 10.6
+frame 5479 v_hang 9450 10.6
+frame 5480 v_hang 9483 10.5
+frame 5481 v_hang 9517 10.9
+frame 5482 v_hang 9550 10.5
+frame 5483 v_hang 9583 10.5
+frame 5484 v_hang 9617 10.6
+frame 5485 v_hang 9650 10.5
+frame 5486 v_hang 9683 10.9
+frame 5487 v_hang 9717 10.6
+frame 5488 v_hang 9750 10.6
+frame 5489 v_hang 9783 10.6
+frame 5490 v_hang 9817 10.6
+frame 5491 v_hang 9850 10.5
+frame 5492 v_hang 9883 10.9
+frame 5493 v_hang 9917 10.5
+frame 5494 v_hang 9950 10.5
+frame 5495 v_hang 9983 10.6
+frame 5496 v_hang 10017 10.5
+frame 5497 v_hang 10050 10.5
+frame 5498 v_hang 10083 10.7
+frame 5499 v_hang 10117 10.5
+rendered 50 frames
+chunk 5450-5500 in 545 s

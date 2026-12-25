@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz']
+00:04.091  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1850 swarm 5993 5.9
+frame 1851 swarm 6027 5.5
+frame 1852 swarm 6060 5.5
+frame 1853 swarm 6093 5.5
+frame 1854 swarm 6127 5.6
+frame 1855 swarm 6160 5.5
+frame 1856 swarm 6193 5.6
+frame 1857 swarm 6227 5.5
+frame 1858 swarm 6260 5.5
+frame 1859 swarm 6293 5.6
+frame 1860 swarm 6327 5.5
+frame 1861 swarm 6360 5.5
+frame 1862 swarm 6393 5.5
+frame 1863 swarm 6427 5.5
+frame 1864 swarm 6460 5.5
+frame 1865 swarm 6493 5.6
+frame 1866 swarm 6527 5.6
+frame 1867 swarm 6560 5.5
+frame 1868 swarm 6593 5.5
+frame 1869 swarm 6627 5.5
+frame 1870 swarm 6660 5.6
+frame 1871 swarm 6693 5.5
+frame 1872 swarm 6727 5.5
+frame 1873 swarm 6760 5.5
+frame 1874 swarm 6793 5.5
+frame 1875 swarm 6827 5.5
+frame 1876 swarm 6860 5.5
+frame 1877 swarm 6893 5.5
+frame 1878 swarm 6927 5.5
+frame 1879 swarm 6960 5.4
+frame 1880 swarm 6993 5.5
+frame 1881 swarm 7027 5.5
+frame 1882 swarm 7060 5.5
+frame 1883 swarm 7093 5.5
+frame 1884 swarm 7127 5.5
+frame 1885 swarm 7160 5.5
+frame 1886 swarm 7193 5.5
+frame 1887 swarm 7227 5.5
+frame 1888 swarm 7260 5.4
+frame 1889 swarm 7293 5.4
+frame 1890 swarm 7327 5.5
+frame 1891 swarm 7360 5.5
+frame 1892 swarm 7393 5.6
+frame 1893 swarm 7427 5.6
+frame 1894 swarm 7460 5.6
+frame 1895 swarm 7493 5.5
+frame 1896 swarm 7527 5.4
+frame 1897 swarm 7560 5.4
+frame 1898 swarm 7593 5.4
+frame 1899 swarm 7627 5.5
+rendered 50 frames
+chunk 1850-1900 in 291 s

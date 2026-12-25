@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V45 96-Core Processor']
+00:02.994  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 3950 chin 3237 1.8
+frame 3951 chin 3254 1.7
+frame 3952 chin 3270 1.7
+frame 3953 chin 3287 1.7
+frame 3954 chin 3303 1.7
+frame 3955 chin 3321 1.7
+frame 3956 chin 3337 1.7
+frame 3957 chin 3354 1.7
+frame 3958 chin 3370 1.6
+frame 3959 chin 3387 1.7
+frame 3960 chin 3403 1.6
+frame 3961 chin 3421 1.7
+frame 3962 chin 3437 1.6
+frame 3963 chin 3454 1.7
+frame 3964 chin 3470 1.6
+frame 3965 chin 3487 1.7
+frame 3966 chin 3503 1.7
+frame 3967 chin 3521 1.6
+frame 3968 chin 3537 1.7
+frame 3969 chin 3554 1.7
+frame 3970 chin 3570 1.7
+frame 3971 chin 3587 1.7
+frame 3972 chin 3603 1.6
+frame 3973 chin 3621 1.6
+frame 3974 chin 3637 1.6
+frame 3975 chin 3654 1.7
+frame 3976 chin 3670 1.7
+frame 3977 chin 3687 1.6
+frame 3978 chin 3703 1.7
+frame 3979 chin 3721 1.7
+frame 3980 chin 3737 1.6
+frame 3981 chin 3754 1.6
+frame 3982 chin 3770 1.6
+frame 3983 chin 3787 1.6
+frame 3984 chin 3803 1.6
+frame 3985 chin 3821 1.6
+frame 3986 chin 3837 1.7
+frame 3987 chin 3854 1.7
+frame 3988 chin 3870 1.7
+frame 3989 chin 3887 1.6
+frame 3990 chin 3903 1.6
+frame 3991 chin 3921 1.6
+frame 3992 chin 3937 1.6
+frame 3993 chin 3954 1.6
+frame 3994 chin 3970 1.6
+frame 3995 chin 3987 1.6
+frame 3996 chin 4003 1.6
+frame 3997 chin 4021 1.6
+frame 3998 chin 4037 1.6
+frame 3999 chin 4054 1.6
+rendered 50 frames
+chunk 3950-4000 in 92 s

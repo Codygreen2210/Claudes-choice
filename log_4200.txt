@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:03.511  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4200 chin 6703 3.1
+frame 4201 chin 6720 2.9
+frame 4202 chin 6721 2.9
+frame 4203 chin 6737 2.9
+frame 4204 chin 6753 2.9
+frame 4205 chin 6754 2.9
+frame 4206 chin 6770 2.9
+frame 4207 chin 6787 2.9
+frame 4208 chin 6803 2.9
+frame 4209 chin 6820 2.9
+frame 4210 chin 6821 3.0
+frame 4211 chin 6837 2.9
+frame 4212 chin 6853 2.9
+frame 4213 chin 6854 3.0
+frame 4214 chin 6870 2.9
+frame 4215 chin 6887 3.0
+frame 4216 chin 6903 3.0
+frame 4217 chin 6920 3.0
+frame 4218 chin 6921 3.0
+frame 4219 chin 6937 3.0
+frame 4220 chin 6953 3.0
+frame 4221 chin 6954 3.0
+frame 4222 chin 6970 3.0
+frame 4223 chin 6987 3.0
+frame 4224 chin 7003 3.0
+frame 4225 chin 7020 3.0
+frame 4226 chin 7021 3.0
+frame 4227 chin 7037 3.0
+frame 4228 chin 7053 3.0
+frame 4229 chin 7054 3.1
+frame 4230 chin 7070 3.0
+frame 4231 chin 7087 3.0
+frame 4232 chin 7103 3.1
+frame 4233 chin 7121 3.1
+frame 4234 chin 7137 3.1
+frame 4235 chin 7154 3.0
+frame 4236 chin 7170 3.1
+frame 4237 chin 7187 3.1
+frame 4238 chin 7203 3.1
+frame 4239 chin 7221 3.1
+frame 4240 chin 7237 3.1
+frame 4241 chin 7254 3.2
+frame 4242 chin 7270 3.2
+frame 4243 chin 7287 3.2
+frame 4244 chin 7303 3.2
+frame 4245 chin 7321 3.2
+frame 4246 chin 7337 3.2
+frame 4247 chin 7354 3.3
+frame 4248 chin 7370 3.2
+frame 4249 chin 7387 3.2
+rendered 50 frames
+chunk 4200-4250 in 164 s

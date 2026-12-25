@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['INTEL(R) XEON(R) PLATINUM 8573C']
+00:03.842  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1500 swarm 4 5.8
+frame 1501 swarm 17 5.6
+frame 1502 swarm 30 5.6
+frame 1503 swarm 43 5.6
+frame 1504 swarm 56 5.6
+frame 1505 swarm 69 5.6
+frame 1506 swarm 82 5.5
+frame 1507 swarm 95 5.5
+frame 1508 swarm 108 5.5
+frame 1509 swarm 121 5.5
+frame 1510 swarm 134 5.5
+frame 1511 swarm 147 5.6
+frame 1512 swarm 160 5.5
+frame 1513 swarm 173 5.5
+frame 1514 swarm 186 5.5
+frame 1515 swarm 199 5.5
+frame 1516 swarm 212 5.6
+frame 1517 swarm 225 5.5
+frame 1518 swarm 238 5.5
+frame 1519 swarm 251 5.6
+frame 1520 swarm 264 5.6
+frame 1521 swarm 277 5.6
+frame 1522 swarm 290 5.6
+frame 1523 swarm 303 5.6
+frame 1524 swarm 316 5.5
+frame 1525 swarm 329 5.5
+frame 1526 swarm 342 5.5
+frame 1527 swarm 355 5.6
+frame 1528 swarm 368 5.5
+frame 1529 swarm 381 5.6
+frame 1530 swarm 394 5.5
+frame 1531 swarm 406 5.5
+frame 1532 swarm 419 5.5
+frame 1533 swarm 432 5.6
+frame 1534 swarm 445 5.5
+frame 1535 swarm 458 5.5
+frame 1536 swarm 471 5.5
+frame 1537 swarm 484 5.5
+frame 1538 swarm 497 5.5
+frame 1539 swarm 510 5.5
+frame 1540 swarm 523 5.5
+frame 1541 swarm 536 5.5
+frame 1542 swarm 549 5.5
+frame 1543 swarm 562 5.5
+frame 1544 swarm 575 5.6
+frame 1545 swarm 588 5.6
+frame 1546 swarm 601 5.5
+frame 1547 swarm 614 5.5
+frame 1548 swarm 627 5.5
+frame 1549 swarm 640 5.5
+rendered 50 frames
+chunk 1500-1550 in 291 s

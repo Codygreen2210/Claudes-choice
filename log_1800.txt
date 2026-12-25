@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V45 96-Core Processor']
+00:02.959  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1800 swarm 4993 3.3
+frame 1801 swarm 5017 3.1
+frame 1802 swarm 5027 3.3
+frame 1803 swarm 5060 3.1
+frame 1804 swarm 5062 3.1
+frame 1805 swarm 5093 3.1
+frame 1806 swarm 5107 3.1
+frame 1807 swarm 5127 3.2
+frame 1808 swarm 5152 3.1
+frame 1809 swarm 5160 3.1
+frame 1810 swarm 5193 3.1
+frame 1811 swarm 5197 3.1
+frame 1812 swarm 5227 3.1
+frame 1813 swarm 5242 3.1
+frame 1814 swarm 5260 3.2
+frame 1815 swarm 5287 3.2
+frame 1816 swarm 5293 3.2
+frame 1817 swarm 5327 3.1
+frame 1818 swarm 5332 3.2
+frame 1819 swarm 5360 3.2
+frame 1820 swarm 5377 3.2
+frame 1821 swarm 5393 3.2
+frame 1822 swarm 5422 3.1
+frame 1823 swarm 5427 3.1
+frame 1824 swarm 5460 3.2
+frame 1825 swarm 5467 3.2
+frame 1826 swarm 5493 3.2
+frame 1827 swarm 5512 3.1
+frame 1828 swarm 5527 3.1
+frame 1829 swarm 5557 3.1
+frame 1830 swarm 5560 3.1
+frame 1831 swarm 5593 3.1
+frame 1832 swarm 5602 3.2
+frame 1833 swarm 5627 3.1
+frame 1834 swarm 5647 3.1
+frame 1835 swarm 5660 3.1
+frame 1836 swarm 5692 3.1
+frame 1837 swarm 5693 3.2
+frame 1838 swarm 5727 3.2
+frame 1839 swarm 5737 3.1
+frame 1840 swarm 5760 3.1
+frame 1841 swarm 5782 3.1
+frame 1842 swarm 5793 3.1
+frame 1843 swarm 5827 3.0
+frame 1844 swarm 5860 3.1
+frame 1845 swarm 5872 3.1
+frame 1846 swarm 5893 3.1
+frame 1847 swarm 5917 3.1
+frame 1848 swarm 5927 3.1
+frame 1849 swarm 5960 3.1
+rendered 50 frames
+chunk 1800-1850 in 167 s

@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V45 96-Core Processor']
+00:03.537  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 2500 brake 5228 7.7
+frame 2501 brake 5248 7.5
+frame 2502 brake 5269 7.5
+frame 2503 brake 5290 7.6
+frame 2504 brake 5311 7.6
+frame 2505 brake 5332 7.5
+frame 2506 brake 5353 7.5
+frame 2507 brake 5374 7.5
+frame 2508 brake 5395 7.5
+frame 2509 brake 5416 7.5
+frame 2510 brake 5436 7.5
+frame 2511 brake 5457 7.5
+frame 2512 brake 5478 7.6
+frame 2513 brake 5499 7.5
+frame 2514 brake 5520 7.5
+frame 2515 brake 5541 7.5
+frame 2516 brake 5562 7.5
+frame 2517 brake 5583 7.5
+frame 2518 brake 5604 7.4
+frame 2519 brake 5624 7.5
+frame 2520 brake 5645 7.6
+frame 2521 brake 5666 7.6
+frame 2522 brake 5687 7.6
+frame 2523 brake 5708 7.9
+frame 2524 brake 5729 7.9
+frame 2525 brake 5750 7.9
+frame 2526 brake 5771 7.9
+frame 2527 brake 5792 8.0
+frame 2528 brake 5812 7.7
+frame 2529 brake 5833 7.8
+frame 2530 brake 5854 7.7
+frame 2531 brake 5875 7.8
+frame 2532 brake 5896 7.7
+frame 2533 brake 5917 7.7
+frame 2534 brake 5938 7.7
+frame 2535 brake 5959 7.7
+frame 2536 brake 5980 7.7
+frame 2537 brake 6001 7.7
+frame 2538 brake 6021 7.8
+frame 2539 brake 6042 7.8
+frame 2540 brake 6063 7.7
+frame 2541 brake 6084 7.7
+frame 2542 brake 6105 7.9
+frame 2543 brake 6126 7.8
+frame 2544 brake 6147 7.7
+frame 2545 brake 6168 7.6
+frame 2546 brake 6189 7.6
+frame 2547 brake 6209 7.5
+frame 2548 brake 6230 7.5
+frame 2549 brake 6251 7.5
+rendered 50 frames
+chunk 2500-2550 in 394 s

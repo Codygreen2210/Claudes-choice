@@ -1,0 +1,50 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:04.185  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 5800 v_handle 1640 7.7
+frame 5801 v_handle 1673 7.6
+frame 5802 v_handle 1707 7.5
+frame 5803 v_handle 1740 7.6
+frame 5804 v_handle 1773 7.5
+frame 5805 v_handle 1807 7.6
+frame 5806 v_handle 1840 7.5
+frame 5807 v_handle 1873 7.5
+frame 5808 v_handle 1907 7.5
+frame 5809 v_handle 1940 7.5
+frame 5810 v_handle 1973 7.5
+frame 5811 v_handle 2007 7.6
+frame 5812 v_handle 2040 7.5
+frame 5813 v_handle 2073 7.6
+frame 5814 v_handle 2107 7.5
+frame 5815 v_handle 2140 7.5
+frame 5816 v_handle 2173 7.5
+frame 5817 v_handle 2207 7.5
+frame 5818 v_handle 2240 7.5
+frame 5819 v_handle 2273 7.5
+frame 5820 v_handle 2307 7.5
+frame 5821 v_handle 2340 7.6
+frame 5822 v_handle 2373 7.5
+frame 5823 v_handle 2407 7.5
+frame 5824 v_handle 2440 7.5
+frame 5825 v_handle 2473 7.5
+frame 5826 v_handle 2507 7.5
+frame 5827 v_handle 2540 7.5
+frame 5828 v_handle 2573 7.5
+frame 5829 v_handle 2607 7.6
+frame 5830 v_handle 2640 7.5
+frame 5831 v_handle 2673 7.5
+frame 5832 v_handle 2707 7.6
+frame 5833 v_handle 2740 7.6
+frame 5834 v_handle 2773 7.6
+frame 5835 v_handle 2807 7.5
+frame 5836 v_handle 2840 7.6
+frame 5837 v_handle 2873 7.6
+frame 5838 v_handle 2907 7.6
+frame 5839 v_handle 2940 7.6
+frame 5840 v_handle 2973 7.6
+frame 5841 v_handle 3007 7.6
+frame 5842 v_handle 3040 7.6
+frame 5843 v_handle 3073 7.6
+frame 5844 v_handle 3107 7.6
+rendered 45 frames
+chunk 5800-5850 in 354 s

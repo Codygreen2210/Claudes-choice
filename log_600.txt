@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:04.596  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 600 drive 7492 10.9
+frame 601 drive 7500 10.6
+frame 602 drive 7525 10.5
+frame 603 drive 7533 10.5
+frame 604 drive 7558 10.5
+frame 605 drive 7567 10.9
+frame 606 drive 7592 10.4
+frame 607 drive 7600 10.5
+frame 608 drive 7625 10.4
+frame 609 drive 7633 10.5
+frame 610 drive 7658 10.5
+frame 611 drive 7667 10.8
+frame 612 drive 7692 10.5
+frame 613 drive 7700 10.4
+frame 614 drive 7725 10.5
+frame 615 drive 7733 10.5
+frame 616 drive 7758 10.6
+frame 617 drive 7767 10.5
+frame 618 drive 7792 10.5
+frame 619 drive 7800 10.5
+frame 620 drive 7825 10.5
+frame 621 drive 7833 10.6
+frame 622 drive 7858 10.9
+frame 623 drive 7867 10.5
+frame 624 drive 7892 10.6
+frame 625 drive 7900 10.6
+frame 626 drive 7925 10.5
+frame 627 drive 7933 10.6
+frame 628 drive 7958 10.9
+frame 629 drive 7967 10.6
+frame 630 drive 7992 10.6
+frame 631 drive 8000 10.6
+frame 632 drive 8025 10.5
+frame 633 drive 8033 10.5
+frame 634 drive 8058 10.6
+frame 635 drive 8067 10.5
+frame 636 drive 8092 10.5
+frame 637 drive 8100 10.5
+frame 638 drive 8125 10.5
+frame 639 drive 8133 10.8
+frame 640 drive 8158 10.4
+frame 641 drive 8167 10.4
+frame 642 drive 8192 10.4
+frame 643 drive 8200 10.4
+frame 644 drive 8225 10.3
+frame 645 drive 8233 10.7
+frame 646 drive 8258 10.3
+frame 647 drive 8267 10.4
+frame 648 drive 8292 10.3
+frame 649 drive 8300 10.3
+rendered 50 frames
+chunk 600-650 in 543 s

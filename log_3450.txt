@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V45 96-Core Processor']
+00:03.253  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 3450 betty 1685 5.5
+frame 3451 betty 1718 5.3
+frame 3452 betty 1752 5.4
+frame 3453 betty 1785 5.4
+frame 3454 betty 1818 5.3
+frame 3455 betty 1852 5.3
+frame 3456 betty 1885 5.4
+frame 3457 betty 1918 5.4
+frame 3458 betty 1952 5.4
+frame 3459 betty 1985 5.5
+frame 3460 betty 2018 5.4
+frame 3461 betty 2052 5.4
+frame 3462 betty 2085 5.4
+frame 3463 betty 2118 5.4
+frame 3464 betty 2152 5.4
+frame 3465 betty 2185 5.3
+frame 3466 betty 2218 5.3
+frame 3467 betty 2252 5.3
+frame 3468 betty 2285 5.3
+frame 3469 betty 2318 5.2
+frame 3470 betty 2352 5.3
+frame 3471 betty 2385 5.3
+frame 3472 betty 2418 5.3
+frame 3473 betty 2452 5.4
+frame 3474 betty 2485 5.4
+frame 3475 betty 2518 5.4
+frame 3476 betty 2552 5.2
+frame 3477 betty 2585 5.3
+frame 3478 betty 2618 5.2
+frame 3479 betty 2652 5.3
+frame 3480 betty 2685 5.3
+frame 3481 betty 2718 5.3
+frame 3482 betty 2752 5.4
+frame 3483 betty 2785 5.3
+frame 3484 betty 2818 5.3
+frame 3485 betty 2852 5.4
+frame 3486 betty 2885 5.5
+frame 3487 betty 2918 5.4
+frame 3488 betty 2952 5.4
+frame 3489 betty 2985 5.3
+frame 3490 betty 3018 5.4
+frame 3491 betty 3052 5.4
+frame 3492 betty 3085 5.3
+frame 3493 betty 3118 5.3
+frame 3494 betty 3152 5.3
+frame 3495 betty 3185 5.2
+frame 3496 betty 3218 5.2
+frame 3497 betty 3252 5.4
+frame 3498 betty 3285 5.4
+frame 3499 betty 3318 5.3
+rendered 50 frames
+chunk 3450-3500 in 278 s

@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['INTEL(R) XEON(R) PLATINUM 8573C']
+00:04.681  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 0 drive 200 12.3
+frame 1 drive 233 12.1
+frame 2 drive 267 12.1
+frame 3 drive 300 11.9
+frame 4 drive 333 12.0
+frame 5 drive 367 12.1
+frame 6 drive 400 12.1
+frame 7 drive 433 12.1
+frame 8 drive 467 12.1
+frame 9 drive 500 12.0
+frame 10 drive 533 12.0
+frame 11 drive 567 12.0
+frame 12 drive 600 12.1
+frame 13 drive 633 12.1
+frame 14 drive 667 12.2
+frame 15 drive 700 12.2
+frame 16 drive 733 12.1
+frame 17 drive 767 12.2
+frame 18 drive 800 12.1
+frame 19 drive 833 12.1
+frame 20 drive 867 12.3
+frame 21 drive 900 12.2
+frame 22 drive 933 12.2
+frame 23 drive 967 12.1
+frame 24 drive 1000 12.1
+frame 25 drive 1001 12.0
+frame 26 drive 1033 11.9
+frame 27 drive 1034 12.1
+frame 28 drive 1067 11.9
+frame 29 drive 1100 11.9
+frame 30 drive 1101 12.0
+frame 31 drive 1133 11.9
+frame 32 drive 1134 12.1
+frame 33 drive 1167 12.0
+frame 34 drive 1200 12.0
+frame 35 drive 1201 12.0
+frame 36 drive 1233 12.0
+frame 37 drive 1234 12.1
+frame 38 drive 1267 11.9
+frame 39 drive 1300 12.0
+frame 40 drive 1301 12.0
+frame 41 drive 1333 11.9
+frame 42 drive 1334 12.0
+frame 43 drive 1367 12.0
+frame 44 drive 1400 11.9
+frame 45 drive 1401 11.9
+frame 46 drive 1433 11.8
+frame 47 drive 1434 11.9
+frame 48 drive 1467 11.8
+frame 49 drive 1500 11.8
+rendered 50 frames
+chunk 0-50 in 620 s

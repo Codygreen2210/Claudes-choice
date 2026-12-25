@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V45 96-Core Processor']
+00:03.098  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 3800 dash 2004 4.8
+frame 3801 dash 2042 4.5
+frame 3802 dash 2080 4.6
+frame 3803 dash 2118 4.6
+frame 3804 dash 2156 4.6
+frame 3805 dash 2194 4.6
+frame 3806 dash 2231 4.6
+frame 3807 dash 2269 4.5
+frame 3808 dash 2307 4.5
+frame 3809 dash 2345 4.5
+frame 3810 dash 2383 4.6
+frame 3811 dash 2421 4.5
+frame 3812 dash 2459 4.6
+frame 3813 dash 2497 4.5
+frame 3814 dash 2535 4.6
+frame 3815 dash 2573 4.5
+frame 3816 dash 2611 4.5
+frame 3817 dash 2649 4.6
+frame 3818 dash 2687 4.6
+frame 3819 dash 2725 4.6
+frame 3820 dash 2763 4.5
+frame 3821 dash 2801 4.6
+frame 3822 dash 2839 4.6
+frame 3823 dash 2877 4.6
+frame 3824 dash 2915 4.7
+frame 3825 dash 2953 4.6
+frame 3826 dash 2991 4.6
+frame 3827 dash 3029 4.6
+frame 3828 dash 3067 4.6
+frame 3829 dash 3105 4.6
+frame 3830 dash 3143 4.7
+frame 3831 dash 3181 4.6
+frame 3832 dash 3219 4.7
+frame 3833 dash 3257 4.6
+frame 3834 dash 3295 4.6
+frame 3835 dash 3333 4.6
+frame 3836 dash 3371 4.7
+frame 3837 dash 3409 4.6
+frame 3838 dash 3447 4.6
+frame 3839 dash 3485 4.6
+frame 3840 dash 3523 4.7
+frame 3841 dash 3561 4.8
+frame 3842 dash 3599 4.7
+frame 3843 dash 3637 4.7
+frame 3844 dash 3675 4.7
+frame 3845 dash 3713 4.7
+frame 3846 dash 3751 4.6
+frame 3847 dash 3789 4.6
+frame 3848 dash 3827 4.6
+frame 3849 dash 3865 4.7
+rendered 50 frames
+chunk 3800-3850 in 243 s

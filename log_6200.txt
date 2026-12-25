@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V45 96-Core Processor']
+00:02.904  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 6200 v_empty 10857 5.0
+frame 6201 v_empty 10890 4.9
+frame 6202 v_empty 10923 4.9
+frame 6203 v_empty 10957 4.9
+frame 6204 v_empty 10990 4.8
+frame 6205 v_empty 11023 4.9
+frame 6206 v_empty 11057 4.8
+frame 6207 v_empty 11090 4.8
+frame 6208 v_empty 11123 4.9
+frame 6209 v_empty 11157 4.8
+frame 6210 v_empty 11190 4.8
+frame 6211 v_empty 11223 4.8
+frame 6212 v_empty 11257 4.8
+frame 6213 v_empty 11290 4.8
+frame 6214 v_empty 11323 4.8
+frame 6215 v_empty 11357 4.8
+frame 6216 v_empty 11390 4.8
+frame 6217 v_empty 11423 4.9
+frame 6218 v_empty 11457 4.9
+frame 6219 v_empty 11490 5.0
+frame 6220 v_empty 11523 4.8
+frame 6221 v_empty 11557 4.8
+frame 6222 v_empty 11590 4.8
+frame 6223 v_empty 11623 4.8
+frame 6224 v_empty 11657 4.9
+frame 6225 v_empty 11690 4.9
+frame 6226 v_empty 11723 4.9
+frame 6227 v_empty 11757 4.9
+frame 6228 v_empty 11790 4.9
+frame 6229 v_empty 11823 4.9
+frame 6230 v_empty 11857 4.9
+frame 6231 v_empty 11890 4.8
+frame 6232 v_empty 11923 4.9
+frame 6233 v_empty 11957 4.9
+frame 6234 v_empty 11990 4.9
+frame 6235 v_empty 12023 5.0
+frame 6236 v_empty 12057 5.0
+frame 6237 v_empty 12090 5.0
+frame 6238 v_empty 12123 4.9
+frame 6239 v_empty 12157 4.9
+frame 6240 v_empty 12190 4.9
+frame 6241 v_empty 12223 4.9
+frame 6242 v_empty 12257 4.9
+frame 6243 v_empty 12290 4.9
+frame 6244 v_empty 12323 4.9
+frame 6245 v_empty 12357 4.9
+frame 6246 v_empty 12390 4.9
+frame 6247 v_empty 12423 4.8
+frame 6248 v_empty 12457 4.7
+frame 6249 v_empty 12490 4.8
+rendered 50 frames
+chunk 6200-6250 in 254 s

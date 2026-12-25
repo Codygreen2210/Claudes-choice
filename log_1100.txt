@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:03.969  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1100 hang 5123 10.9
+frame 1101 hang 5153 10.7
+frame 1102 hang 5157 10.7
+frame 1103 hang 5187 10.4
+frame 1104 hang 5190 10.5
+frame 1105 hang 5220 10.5
+frame 1106 hang 5223 10.5
+frame 1107 hang 5253 10.5
+frame 1108 hang 5257 10.4
+frame 1109 hang 5287 10.4
+frame 1110 hang 5290 10.4
+frame 1111 hang 5320 10.5
+frame 1112 hang 5323 10.5
+frame 1113 hang 5353 10.4
+frame 1114 hang 5357 10.4
+frame 1115 hang 5387 10.4
+frame 1116 hang 5390 10.4
+frame 1117 hang 5420 10.5
+frame 1118 hang 5423 10.4
+frame 1119 hang 5453 10.4
+frame 1120 hang 5457 10.5
+frame 1121 hang 5487 10.4
+frame 1122 hang 5490 10.3
+frame 1123 hang 5520 10.3
+frame 1124 hang 5523 10.3
+frame 1125 hang 5553 10.3
+frame 1126 hang 5557 10.3
+frame 1127 hang 5587 10.3
+frame 1128 hang 5590 10.3
+frame 1129 hang 5620 10.3
+frame 1130 hang 5623 10.3
+frame 1131 hang 5653 10.3
+frame 1132 hang 5657 10.3
+frame 1133 hang 5687 10.3
+frame 1134 hang 5690 10.3
+frame 1135 hang 5720 10.3
+frame 1136 hang 5723 10.2
+frame 1137 hang 5753 10.3
+frame 1138 hang 5757 10.3
+frame 1139 hang 5787 10.3
+frame 1140 hang 5790 10.3
+frame 1141 hang 5820 10.3
+frame 1142 hang 5823 10.3
+frame 1143 hang 5853 10.3
+frame 1144 hang 5857 10.3
+frame 1145 hang 5887 10.3
+frame 1146 hang 5890 10.4
+frame 1147 hang 5920 10.3
+frame 1148 hang 5923 10.3
+frame 1149 hang 5953 10.3
+rendered 50 frames
+chunk 1100-1150 in 534 s

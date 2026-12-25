@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['INTEL(R) XEON(R) PLATINUM 8573C']
+00:04.666  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 5950 v_leave 623 10.6
+frame 5951 v_leave 679 10.2
+frame 5952 v_leave 736 10.2
+frame 5953 v_leave 793 10.2
+frame 5954 v_leave 849 10.2
+frame 5955 v_leave 906 10.1
+frame 5956 v_leave 963 10.1
+frame 5957 v_leave 1019 10.1
+frame 5958 v_leave 1076 10.0
+frame 5959 v_leave 1133 10.0
+frame 5960 v_leave 1189 10.2
+frame 5961 v_leave 1246 10.1
+frame 5962 v_leave 1303 10.0
+frame 5963 v_leave 1359 10.0
+frame 5964 v_leave 1416 10.0
+frame 5965 v_leave 1473 10.0
+frame 5966 v_leave 1529 10.1
+frame 5967 v_leave 1586 10.0
+frame 5968 v_leave 1643 10.1
+frame 5969 v_leave 1699 10.2
+frame 5970 v_leave 1756 10.1
+frame 5971 v_leave 1813 10.0
+frame 5972 v_leave 1869 10.0
+frame 5973 v_leave 1926 9.9
+frame 5974 v_leave 1983 9.9
+frame 5975 v_leave 2039 9.9
+frame 5976 v_leave 2096 9.9
+frame 5977 v_leave 2153 9.8
+frame 5978 v_leave 2209 9.9
+frame 5979 v_leave 2266 9.9
+frame 5980 v_leave 2323 9.8
+frame 5981 v_leave 2379 9.9
+frame 5982 v_leave 2436 9.9
+frame 5983 v_leave 2493 9.9
+frame 5984 v_leave 2549 10.0
+frame 5985 v_leave 2606 9.9
+frame 5986 v_leave 2663 9.8
+frame 5987 v_leave 2719 9.9
+frame 5988 v_leave 2776 9.9
+frame 5989 v_leave 2833 9.8
+frame 5990 v_leave 2889 9.9
+frame 5991 v_leave 2946 9.8
+frame 5992 v_leave 3003 9.9
+frame 5993 v_leave 3059 9.8
+frame 5994 v_leave 3116 9.8
+frame 5995 v_leave 3173 9.8
+frame 5996 v_leave 3229 9.9
+frame 5997 v_leave 3286 9.9
+frame 5998 v_leave 3343 9.8
+frame 5999 v_leave 3399 9.8
+rendered 50 frames
+chunk 5950-6000 in 516 s

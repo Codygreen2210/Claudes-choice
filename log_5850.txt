@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:04.203  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 5850 v_swarm 1409 6.4
+frame 5851 v_swarm 1467 6.1
+frame 5852 v_swarm 1525 6.1
+frame 5853 v_swarm 1584 6.2
+frame 5854 v_swarm 1642 6.2
+frame 5855 v_swarm 1700 6.1
+frame 5856 v_swarm 1759 6.1
+frame 5857 v_swarm 1817 6.1
+frame 5858 v_swarm 1875 6.1
+frame 5859 v_swarm 1934 6.4
+frame 5860 v_swarm 1992 6.0
+frame 5861 v_swarm 2050 6.0
+frame 5862 v_swarm 2109 6.0
+frame 5863 v_swarm 2167 5.9
+frame 5864 v_swarm 2225 6.0
+frame 5865 v_swarm 2284 5.9
+frame 5866 v_swarm 2342 5.9
+frame 5867 v_swarm 2400 6.0
+frame 5868 v_swarm 2459 6.0
+frame 5869 v_swarm 2517 6.3
+frame 5870 v_swarm 2575 5.9
+frame 5871 v_swarm 2634 5.9
+frame 5872 v_swarm 2692 6.0
+frame 5873 v_swarm 2750 5.9
+frame 5874 v_swarm 2809 5.9
+frame 5875 v_swarm 2867 5.9
+frame 5876 v_swarm 2925 5.8
+frame 5877 v_swarm 2984 5.7
+frame 5878 v_swarm 3042 5.7
+frame 5879 v_swarm 3100 6.0
+frame 5880 v_swarm 3159 5.8
+frame 5881 v_swarm 3217 5.9
+frame 5882 v_swarm 3275 5.9
+frame 5883 v_swarm 3334 5.8
+frame 5884 v_swarm 3392 5.8
+frame 5885 v_swarm 3450 5.8
+frame 5886 v_swarm 3509 5.9
+frame 5887 v_swarm 3567 5.8
+frame 5888 v_swarm 3625 5.7
+frame 5889 v_swarm 3684 5.7
+frame 5890 v_swarm 3742 5.9
+frame 5891 v_swarm 3800 5.8
+frame 5892 v_swarm 3859 5.7
+frame 5893 v_swarm 3917 5.8
+frame 5894 v_swarm 3975 5.9
+frame 5895 v_swarm 4034 6.0
+frame 5896 v_swarm 4092 5.9
+frame 5897 v_swarm 4150 5.9
+frame 5898 v_swarm 4209 5.9
+frame 5899 v_swarm 4267 5.9
+rendered 50 frames
+chunk 5850-5900 in 315 s
