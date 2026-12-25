@@ -28,7 +28,7 @@ def drawing(t,k):
         L.append((*p,l[3],l[4]*vis,l[5],l[6]))
     if 'dm' in globals() and dm.f>.02 and dm.p.z>0:
         q=dm.fire(); a,b=pr(q['a']),pr(q['b']); k=cam.lens/36*max(WH)
-        if a[2]>0 and b[2]>0: ex['F']=dict(a=(a[0]*WH[0],(1-a[1])*WH[1]),b=(b[0]*WH[0],(1-b[1])*WH[1]),w0=q['w0']*k/a[2],w1=q['w1']*k/b[2],z=a[2],f=q['f'],t=t)
+        if a[2]>0 and b[2]>0: ex['F']=dict(a=(a[0]*WH[0],(1-a[1])*WH[1]),b=(b[0]*WH[0],(1-b[1])*WH[1]),w0=q['w0']*k/a[2],w1=q['w1']*k/b[2],z=a[2],zb=b[2],f=q['f'],t=t)
     [print(q,ex[q],flush=True) for q in('near','seen','gap') if q in ex and not FARM]; ex['L']=L; sc.render.filepath=tmp; bpy.ops.render.render(write_still=True); d=rd(tmp); c=np.clip(d['ViewLayer.Combined'][...,:3].astype(np.float32),0,None); z=d['ViewLayer.Depth.Z'].astype(np.float32); nn=np.dstack([d['ViewLayer.Normal.'+a] for a in 'XYZ']).astype(np.float32); ix=next(d[q] for q in d if 'Index' in q); return IK.draw(shot,c,z,nn,ex,t,k,*WH,ix)
 if FARM:          # FARMIDX {slot: [ms, pass]} : one drawing per slot
     TT=[]
