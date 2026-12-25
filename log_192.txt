@@ -1,0 +1,29 @@
+cores 4
+frame cpu ['INTEL(R) XEON(R) PLATINUM 8573C']
+00:04.363  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 192 inside 5765 9.8
+frame 193 inside 5793 9.5
+frame 194 inside 5798 9.6
+frame 195 inside 5827 9.5
+frame 196 inside 5832 9.5
+frame 197 inside 5860 9.5
+frame 198 inside 5865 9.5
+frame 199 inside 5893 9.5
+frame 200 inside 5898 9.6
+frame 201 inside 5927 9.5
+frame 202 inside 5932 9.5
+frame 203 inside 5960 9.5
+frame 204 inside 5965 9.5
+frame 205 inside 5993 9.5
+frame 206 inside 5998 9.6
+frame 207 inside 6027 9.5
+frame 208 inside 6032 9.5
+frame 209 inside 6060 9.5
+frame 210 inside 6065 9.5
+frame 211 inside 6093 9.5
+frame 212 inside 6098 9.6
+frame 213 inside 6127 9.5
+frame 214 inside 6132 9.5
+frame 215 inside 6160 9.5
+rendered 24 frames
+chunk 192-216 in 243 s
