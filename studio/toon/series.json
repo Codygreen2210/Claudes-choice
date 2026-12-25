@@ -583,6 +583,13 @@
    "status": "sent",
    "style": "hyped",
    "scene": "studio/toon/shorts/newyear27.py"
+  },
+  {
+   "id": "xmashippo",
+   "title": "A Baby Hippo Showed Up for Christmas!",
+   "status": "sent",
+   "style": "hyped",
+   "scene": "studio/toon/shorts/xmashippo.py"
   }
  ]
 }
