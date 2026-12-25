@@ -545,3 +545,10 @@ Copy the way the lines are built, never his actual lines, his name, logo or shir
 - Narrator from here on: Kokoro am_onyx 80% + am_fenrir 20%, then richv.py.
 - Small labels must be dark on cream paper and light on black; check them at full size.
 - Clipping again (Cody, Dec 24: hand through the cup in the plaster pour). A stock fist pushed onto a prop always clips. For any hand holding something close up, use grip.py: it bends each finger joint until it stops 1 mm off the prop, then measures the smallest gap after smoothing (must be above 0). Look at every close-up at full size before the farm run.
+- Still Unexplained 04 (Cash-Landrum, built Dec 25): tools in studio/samples/unexplained/cashlandrum, farm driver in studio/samples/blender/roadsketch (base/cast/car/air/world + shots, shots2). 5,984 drawings in 63 minutes, then about 1,190 redrawn for hands.
+- Hands: the MakeHuman curl angle is NEGATIVE to close the fingers (mk4 settings in cashlandrum/mk_people.py). Check on every close-up: thumb on the right side for that hand, relaxed fingers bending toward the palm. clip.py measures how deep any body goes into another body or the car; `part(a,b)` in cast.py lays touching cloth and skin back on the surface.
+- Fire is drawn in ink.py (`fire()`): a torn cone of chalk streaks from the nozzle to the ground. Blob flames look like carrots.
+- Night scenes stay chalk grey except the story's own lights: `kp` in ink.py drops every color that isn't fire or lamp light. Lights meant for aircraft only use `only([...])` so the ground doesn't glow green.
+- Sound now follows the scene clock (scn.py reads rec_*.json): fire roar, helicopters, car and touches start on the frame they are drawn, so a retimed shot retimes its own sound.
+- Captions sit at y 1344-1470 on Shorts: aim tall shots so people and cars stay above that band.
+- Metricool free plan stops at 20 posts a calendar month. Count the month's posts before promising an upload.

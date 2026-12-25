@@ -18,7 +18,7 @@ def fire(o,F,z,W,H):
     if x1-x0<4 or y1-y0<4: return
     Y_,X_=np.mgrid[y0:y1,x0:x1].astype(np.float32); u=((X_-a[0])*d[0]+(Y_-a[1])*d[1])/Ln; v=((X_-a[0])*nx[0]+(Y_-a[1])*nx[1]); t=F['t']; wd=F['w0']+(F['w1']-F['w0'])*np.clip(u,0,1)**.85
     g=lambda N,sx,sy,sp,q:cv2.remap(N,(v/F['w1']*sx+1000+q).astype(np.float32),((u*sy-t*sp)%2200).astype(np.float32),1,borderMode=cv2.BORDER_WRAP)
-    v=v+F['w1']*.16*(g(NF3,240,420,900,0)-.5)*np.clip(u*1.6,0,1); vv=np.abs(v)/wd; n=.52*g(NF1,330,560,1700,0)+.48*g(NF2,250,460,2150,333); f=F['f']; I=(1-vv**1.9)*1.15-np.clip(u,0,2)**1.5*(1.15-.25*f)+(n-.5)*(.55+1.5*np.clip(u,0,1)); I=np.where(u<-.004,-1,I); al=np.clip((I-.10)*4.5,0,1); zz=cv2.resize(z,(W,H),interpolation=1)[y0:y1,x0:x1]; al*=(zz>F['z']*.93)*min(1,f*3)
+    v=v+F['w1']*.16*(g(NF3,240,420,900,0)-.5)*np.clip(u*1.6,0,1); vv=np.abs(v)/wd; n=.52*g(NF1,330,560,1700,0)+.48*g(NF2,250,460,2150,333); f=F['f']; I=(1-vv**1.9)*1.15-np.clip(u,0,2)**1.5*(1.15-.25*f)+(n-.5)*(.55+1.5*np.clip(u,0,1)); I=np.where(u<-.004,-1,I); al=np.clip((I-.10)*4.5,0,1); zz=cv2.resize(z,(W,H),interpolation=1)[y0:y1,x0:x1]; al*=(zz>(F['z']+(F['zb']-F['z'])*np.clip(u,0,1))*.95)*min(1,f*3)
     gr=GR[y0:y1,x0:x1]; h=np.clip(I*.95+.18*(1-u)-(gr-.5)*.30,0,1)[...,None]; st=np.float32([[30,62,214],[34,112,246],[52,164,255],[120,222,255],[226,246,255]]); q=h*4; i=np.clip(q.astype(int),0,3)[...,0]; fr=q-i[...,None]; c=st[i]*(1-fr)+st[i+1]*fr; al*=np.clip(1.25-gr*.55*(1-h[...,0]),0,1); r=o[y0:y1,x0:x1]; r+=(c-r)*al[...,None]
 sm=lambda a,b,x:np.clip((x-a)/(b-a),0,1)
 _g={}
