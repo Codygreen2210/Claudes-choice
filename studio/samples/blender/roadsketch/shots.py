@@ -48,13 +48,13 @@ if shot=='brake':          # she sees it over the road, and stops short of it
 if shot=='betty':
     night(.020,.10); road(-40,120); pines(4); forest(-60,6,9.5,30); car=Car(1.7,0); P1=Person('betty',.30,1.35,0); KEY=lamp('AREA',0,(1,.56,.22),5); KW=lamp('AREA',0,(.92,.95,1),6)
     def pose(t):
-        f=burst(t+.5,BST); fk=f*(1+.12*math.sin(t*29)+.08*math.sin(t*17)); aimat(KEY,(-3.5,13,7),(.3,1.3,1.2)); KEY.data.energy=1700*fk; aimat(KW,(1.5,15,10),(.3,1.3,1.2)); KW.data.energy=850
+        f=burst(t+.5,BST); fk=f*(1+.12*math.sin(t*29)+.08*math.sin(t*17)); aimat(KEY,(-3.5,13,7),(.3,1.3,1.2)); KEY.data.energy=1700*fk; aimat(KW,(1.5,15,10),(.3,1.3,1.2)); KW.data.energy=1300
         car.set(doors=(1.02,1.02)); a=ss(.2,1.0,t)*(1-ss(3.1,3.9,t))+ss(4.5,5.2,t)*(1-ss(7.4,8.2,t)); P1.pose(0,0,-.07*a,.05*math.sin(t*.6)-.10*a,.22-.10*a,.04,0,t,twist=.0)
         P1.limb(1,(lerp(.52,.36,a),lerp(1.42,1.76,a),lerp(.80,1.55,a)),(1,.0,-.4)); P1.ha[1].rotation_euler=(.3*a,.9*a,0); P1.put(); q=ss(0,9,t); look((-.55+.25*q+wob(t,.015,.5),3.55-.25*q,1.30+wob(t,.012,.6,4)),(.42,1.2,1.33),wob(t,.006,.5,3),37 if not VT else 34); return dict(L=[],stars=1)
 if shot=='inside':         # through where the windshield would be: grandmother and boy on the front seat
     night(.022,.05); car=Car(0,0); P2=Person('vickie',.44,-.02,.10); P3=Person('colby',.095,.02,-.35); road(-30,20); pines(3); forest(-50,-6,9.5,24); KEY=lamp('AREA',0,(1,.56,.22),2.4); KW=lamp('AREA',0,(.92,.95,1),3)
     def pose(t):
-        f=burst(t+.4,BST); fk=f*(1+.14*math.sin(t*29)+.09*math.sin(t*17)); aimat(KEY,(-1.4,7,3.2),(.3,0,1.0)); KEY.data.energy=300*fk; aimat(KW,(1.0,8,4.6),(.3,0,1)); KW.data.energy=170; r=.035*math.sin(t*1.5)
+        f=burst(t+.4,BST); fk=f*(1+.14*math.sin(t*29)+.09*math.sin(t*17)); aimat(KEY,(-1.4,7,3.2),(.3,0,1.0)); KEY.data.energy=300*fk; aimat(KW,(1.0,8,4.6),(.3,0,1)); KW.data.energy=260; r=.035*math.sin(t*1.5)
         P2.pose(0,0,.02+r*.6,-.30+.45*ss(4.4,5.4,t)*(1-ss(7.6,8.6,t)),-.24+.20*ss(4.4,5.4,t)*(1-ss(7.6,8.6,t)),.05,.55-P2.hz,t,sit=1,side=-.05); P3.pose(0,0,.10+r,-.75,-.22,.05,.575-P3.hz,t,sit=1,side=.17)
         P2.limb(0,(-.088+.17*r,-.005,.955),(-.5,-.9,.25)); P2.handto(0,Matrix.Rotation(.30,3,'X')@Matrix.Rotation(-.10,3,'Y')); P2.limb(1,(.235,.235,.85),(1,.1,-.6)); P2.handto(1,Matrix(((0,-.2,1),(1,0,0),(0,1,.2)))); P3.limb(1,(.20,.24,.66),(.6,.2,-.6)); P3.limb(0,(.02,.27,.66),(-.9,.2,-.6)); P2.put(); P3.put(); part(P3,P2); part(P2,P3); part(P3,P2)
         q=ss(0,9,t); look((-.16+.20*q+wob(t,.010,.5),1.95-.20*q,1.17+wob(t,.008,.6,4)),(.24,0,.98),wob(t,.006,.5,3),43 if not VT else 36); return dict(L=[])
