@@ -1,0 +1,42 @@
+cores 4
+frame cpu ['Intel(R) Xeon(R) 6975P-C']
+00:06.926  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 7950 v_crowd 2680 6.0
+frame 7951 v_crowd 2713 5.7
+frame 7952 v_crowd 2747 5.7
+frame 7953 v_crowd 2780 5.7
+frame 7954 v_crowd 2813 5.7
+frame 7955 v_crowd 2847 5.7
+frame 7956 v_crowd 2880 5.7
+frame 7957 v_crowd 2913 5.7
+frame 7958 v_crowd 2947 5.7
+frame 7959 v_crowd 2980 5.7
+frame 7960 v_crowd 3013 5.7
+frame 7961 v_crowd 3047 5.7
+frame 7962 v_crowd 3080 5.7
+frame 7963 v_crowd 3113 5.7
+frame 7964 v_crowd 3147 5.7
+frame 7965 v_crowd 3180 5.7
+frame 7966 v_crowd 3213 5.6
+frame 7967 v_crowd 3247 5.6
+frame 7968 v_crowd 3280 5.6
+frame 7969 v_crowd 3313 5.6
+frame 7970 v_crowd 3347 5.6
+frame 7971 v_crowd 3380 5.6
+frame 7972 v_crowd 3413 5.7
+frame 7973 v_crowd 3447 5.7
+frame 7974 v_crowd 3480 5.6
+frame 7975 v_crowd 3513 5.6
+frame 7976 v_crowd 3547 5.7
+frame 7977 v_crowd 3580 5.7
+frame 7978 v_crowd 3613 5.6
+frame 7979 v_crowd 3647 5.6
+frame 7980 v_crowd 3680 5.6
+frame 7981 v_crowd 3713 5.6
+frame 7982 v_crowd 3747 5.7
+frame 7983 v_crowd 3780 5.6
+frame 7984 v_crowd 3813 5.7
+frame 7985 v_crowd 3847 5.6
+frame 7986 v_crowd 3880 5.7
+rendered 37 frames
+chunk 7950-8000 in 226 s

@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V45 96-Core Processor']
+00:03.336  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 6500 sweep 5512 5.8
+frame 6501 sweep 5523 5.6
+frame 6502 sweep 5545 5.6
+frame 6503 sweep 5557 5.6
+frame 6504 sweep 5578 5.6
+frame 6505 sweep 5590 5.6
+frame 6506 sweep 5612 5.6
+frame 6507 sweep 5623 5.5
+frame 6508 sweep 5645 5.6
+frame 6509 sweep 5657 5.6
+frame 6510 sweep 5678 5.6
+frame 6511 sweep 5690 5.5
+frame 6512 sweep 5712 5.5
+frame 6513 sweep 5723 5.6
+frame 6514 sweep 5745 5.5
+frame 6515 sweep 5757 5.5
+frame 6516 sweep 5778 5.5
+frame 6517 sweep 5790 5.6
+frame 6518 sweep 5812 5.5
+frame 6519 sweep 5823 5.6
+frame 6520 sweep 5845 5.6
+frame 6521 sweep 5857 5.6
+frame 6522 sweep 5878 5.5
+frame 6523 sweep 5890 5.5
+frame 6524 sweep 5912 5.6
+frame 6525 sweep 5923 5.6
+frame 6526 sweep 5945 5.5
+frame 6527 sweep 5957 5.5
+frame 6528 sweep 5978 5.6
+frame 6529 sweep 5990 5.5
+frame 6530 sweep 6012 5.6
+frame 6531 sweep 6023 5.5
+frame 6532 sweep 6045 5.6
+frame 6533 sweep 6057 5.5
+frame 6534 sweep 6078 5.5
+frame 6535 sweep 6090 5.5
+frame 6536 sweep 6112 5.6
+frame 6537 sweep 6123 5.6
+frame 6538 sweep 6145 5.6
+frame 6539 sweep 6157 5.6
+frame 6540 sweep 6178 5.6
+frame 6541 sweep 6190 5.6
+frame 6542 sweep 6212 5.5
+frame 6543 sweep 6223 5.5
+frame 6544 sweep 6245 5.6
+frame 6545 sweep 6257 5.5
+frame 6546 sweep 6278 5.6
+frame 6547 sweep 6290 5.7
+frame 6548 sweep 6312 5.6
+frame 6549 sweep 6323 5.5
+rendered 50 frames
+chunk 6500-6550 in 289 s

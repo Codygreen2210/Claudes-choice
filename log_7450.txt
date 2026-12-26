@@ -1,0 +1,48 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:05.287  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 7450 v_stand 16 11.0
+frame 7451 v_stand 56 10.8
+frame 7452 v_stand 96 10.8
+frame 7453 v_stand 136 10.7
+frame 7454 v_stand 176 10.8
+frame 7455 v_stand 216 10.8
+frame 7456 v_stand 256 10.7
+frame 7457 v_stand 296 10.8
+frame 7458 v_stand 336 10.7
+frame 7459 v_stand 376 10.8
+frame 7460 v_stand 416 10.7
+frame 7461 v_stand 456 10.6
+frame 7462 v_stand 496 10.7
+frame 7463 v_stand 536 10.7
+frame 7464 v_stand 576 10.7
+frame 7465 v_stand 616 10.6
+frame 7466 v_stand 656 10.6
+frame 7467 v_stand 696 10.6
+frame 7468 v_stand 736 10.7
+frame 7469 v_stand 776 10.6
+frame 7470 v_stand 816 10.6
+frame 7471 v_stand 856 10.6
+frame 7472 v_stand 896 10.6
+frame 7473 v_stand 936 10.7
+frame 7474 v_stand 976 10.5
+frame 7475 v_stand 1016 10.6
+frame 7476 v_stand 1056 10.6
+frame 7477 v_stand 1096 10.6
+frame 7478 v_stand 1136 10.6
+frame 7479 v_stand 1176 10.5
+frame 7480 v_stand 1216 10.6
+frame 7481 v_stand 1256 10.6
+frame 7482 v_stand 1296 10.6
+frame 7483 v_stand 1336 10.7
+frame 7484 v_stand 1376 10.6
+frame 7485 v_stand 1416 10.6
+frame 7486 v_stand 1456 10.5
+frame 7487 v_stand 1496 10.6
+frame 7488 v_stand 1536 10.6
+frame 7489 v_stand 1576 10.6
+frame 7490 v_stand 1616 10.6
+frame 7491 v_stand 1656 10.6
+frame 7492 v_stand 1696 10.6
+rendered 43 frames
+chunk 7450-7500 in 472 s

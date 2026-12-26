@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:05.502  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 7350 v_cruise 2683 9.1
+frame 7351 v_cruise 2717 8.8
+frame 7352 v_cruise 2750 8.7
+frame 7353 v_cruise 2783 8.7
+frame 7354 v_cruise 2817 8.7
+frame 7355 v_cruise 2850 8.7
+frame 7356 v_cruise 2883 9.0
+frame 7357 v_cruise 2917 8.7
+frame 7358 v_cruise 2950 8.7
+frame 7359 v_cruise 2983 8.7
+frame 7360 v_cruise 3017 8.6
+frame 7361 v_cruise 3050 8.6
+frame 7362 v_cruise 3083 8.6
+frame 7363 v_cruise 3117 9.0
+frame 7364 v_cruise 3150 8.6
+frame 7365 v_cruise 3183 8.6
+frame 7366 v_cruise 3217 8.6
+frame 7367 v_cruise 3250 8.5
+frame 7368 v_cruise 3283 8.5
+frame 7369 v_cruise 3317 8.5
+frame 7370 v_cruise 3350 8.9
+frame 7371 v_cruise 3383 8.5
+frame 7372 v_cruise 3417 8.5
+frame 7373 v_cruise 3450 8.4
+frame 7374 v_cruise 3483 8.5
+frame 7375 v_cruise 3517 8.5
+frame 7376 v_cruise 3550 8.5
+frame 7377 v_cruise 3583 8.9
+frame 7378 v_cruise 3617 8.5
+frame 7379 v_cruise 3650 8.4
+frame 7380 v_cruise 3683 8.3
+frame 7381 v_cruise 3717 8.3
+frame 7382 v_cruise 3750 8.3
+frame 7383 v_cruise 3783 8.2
+frame 7384 v_cruise 3817 8.7
+frame 7385 v_cruise 3850 8.2
+frame 7386 v_cruise 3883 8.2
+frame 7387 v_cruise 3917 8.2
+frame 7388 v_cruise 3950 8.2
+frame 7389 v_cruise 3983 8.2
+frame 7390 v_cruise 4017 8.2
+frame 7391 v_cruise 4050 8.6
+frame 7392 v_cruise 4083 8.2
+frame 7393 v_cruise 4117 8.3
+frame 7394 v_cruise 4150 8.3
+frame 7395 v_cruise 4183 8.2
+frame 7396 v_cruise 4217 8.2
+frame 7397 v_cruise 4250 8.2
+frame 7398 v_cruise 4283 8.5
+frame 7399 v_cruise 4317 8.2
+rendered 50 frames
+chunk 7350-7400 in 442 s

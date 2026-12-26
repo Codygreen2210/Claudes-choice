@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz']
+00:04.458  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1000 face 3550 11.0
+frame 1001 face 3583 10.6
+frame 1002 face 3607 10.7
+frame 1003 face 3617 10.7
+frame 1004 face 3640 10.8
+frame 1005 face 3650 10.7
+frame 1006 face 3673 10.6
+frame 1007 face 3683 10.7
+frame 1008 face 3707 10.7
+frame 1009 face 3717 10.6
+frame 1010 face 3740 10.6
+frame 1011 face 3750 10.7
+frame 1012 face 3773 10.6
+frame 1013 face 3783 10.6
+frame 1014 face 3807 10.7
+frame 1015 face 3817 10.7
+frame 1016 face 3840 10.7
+frame 1017 face 3850 10.6
+frame 1018 face 3873 10.7
+frame 1019 face 3883 10.6
+frame 1020 face 3907 10.6
+frame 1021 face 3917 10.6
+frame 1022 face 3940 10.7
+frame 1023 face 3950 10.7
+frame 1024 face 3973 10.8
+frame 1025 face 3983 10.7
+frame 1026 face 4007 10.6
+frame 1027 face 4017 10.7
+frame 1028 face 4040 10.7
+frame 1029 face 4050 10.6
+frame 1030 face 4073 10.6
+frame 1031 face 4083 10.6
+frame 1032 face 4107 10.6
+frame 1033 face 4117 10.7
+frame 1034 face 4140 10.6
+frame 1035 face 4150 10.6
+frame 1036 face 4173 10.6
+frame 1037 face 4183 10.6
+frame 1038 face 4207 10.6
+frame 1039 face 4217 10.7
+frame 1040 face 4240 10.7
+frame 1041 face 4250 10.6
+frame 1042 face 4273 10.6
+frame 1043 face 4283 10.6
+frame 1044 face 4307 10.7
+frame 1045 face 4317 10.6
+frame 1046 face 4340 10.7
+frame 1047 face 4350 10.6
+frame 1048 face 4373 10.6
+frame 1049 face 4383 10.6
+rendered 50 frames
+chunk 1000-1050 in 546 s

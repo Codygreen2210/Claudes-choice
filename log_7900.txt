@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:09.771  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 7900 v_crowd 1013 9.8
+frame 7901 v_crowd 1047 9.3
+frame 7902 v_crowd 1080 9.2
+frame 7903 v_crowd 1113 9.2
+frame 7904 v_crowd 1147 9.4
+frame 7905 v_crowd 1180 9.2
+frame 7906 v_crowd 1213 9.3
+frame 7907 v_crowd 1247 9.3
+frame 7908 v_crowd 1280 9.2
+frame 7909 v_crowd 1313 9.2
+frame 7910 v_crowd 1347 9.3
+frame 7911 v_crowd 1380 9.6
+frame 7912 v_crowd 1413 9.2
+frame 7913 v_crowd 1447 9.2
+frame 7914 v_crowd 1480 9.2
+frame 7915 v_crowd 1513 9.3
+frame 7916 v_crowd 1547 9.4
+frame 7917 v_crowd 1580 9.7
+frame 7918 v_crowd 1613 9.3
+frame 7919 v_crowd 1647 9.4
+frame 7920 v_crowd 1680 9.4
+frame 7921 v_crowd 1713 9.5
+frame 7922 v_crowd 1747 9.4
+frame 7923 v_crowd 1780 9.5
+frame 7924 v_crowd 1813 10.1
+frame 7925 v_crowd 1847 9.6
+frame 7926 v_crowd 1880 9.6
+frame 7927 v_crowd 1913 9.4
+frame 7928 v_crowd 1947 9.3
+frame 7929 v_crowd 1980 9.3
+frame 7930 v_crowd 2013 9.7
+frame 7931 v_crowd 2047 9.2
+frame 7932 v_crowd 2080 9.3
+frame 7933 v_crowd 2113 9.3
+frame 7934 v_crowd 2147 9.3
+frame 7935 v_crowd 2180 9.3
+frame 7936 v_crowd 2213 9.5
+frame 7937 v_crowd 2247 9.3
+frame 7938 v_crowd 2280 9.3
+frame 7939 v_crowd 2313 9.3
+frame 7940 v_crowd 2347 9.3
+frame 7941 v_crowd 2380 9.2
+frame 7942 v_crowd 2413 9.3
+frame 7943 v_crowd 2447 9.6
+frame 7944 v_crowd 2480 9.4
+frame 7945 v_crowd 2513 9.2
+frame 7946 v_crowd 2547 9.2
+frame 7947 v_crowd 2580 9.2
+frame 7948 v_crowd 2613 9.2
+frame 7949 v_crowd 2647 9.5
+rendered 50 frames
+chunk 7900-7950 in 489 s

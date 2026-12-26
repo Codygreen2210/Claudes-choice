@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['INTEL(R) XEON(R) PLATINUM 8573C']
+00:03.562  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 2850 river 6237 4.2
+frame 2851 river 6250 4.0
+frame 2852 river 6270 4.0
+frame 2853 river 6283 4.0
+frame 2854 river 6303 4.0
+frame 2855 river 6317 4.0
+frame 2856 river 6337 4.0
+frame 2857 river 6350 4.0
+frame 2858 river 6370 4.0
+frame 2859 river 6383 3.9
+frame 2860 river 6403 4.0
+frame 2861 river 6417 4.0
+frame 2862 river 6437 3.9
+frame 2863 river 6450 3.9
+frame 2864 river 6470 3.9
+frame 2865 river 6483 4.0
+frame 2866 river 6503 3.9
+frame 2867 river 6517 4.0
+frame 2868 river 6537 4.0
+frame 2869 river 6550 3.9
+frame 2870 river 6570 4.0
+frame 2871 river 6583 4.0
+frame 2872 river 6603 4.0
+frame 2873 river 6617 4.0
+frame 2874 river 6637 3.9
+frame 2875 river 6650 4.0
+frame 2876 river 6670 4.0
+frame 2877 river 6683 4.0
+frame 2878 river 6703 3.9
+frame 2879 river 6717 3.9
+frame 2880 river 6737 3.9
+frame 2881 river 6750 3.9
+frame 2882 river 6770 3.9
+frame 2883 river 6783 4.0
+frame 2884 river 6803 4.0
+frame 2885 river 6817 3.9
+frame 2886 river 6837 4.0
+frame 2887 river 6850 3.9
+frame 2888 river 6870 4.0
+frame 2889 river 6883 4.0
+frame 2890 river 6903 4.0
+frame 2891 river 6917 4.0
+frame 2892 river 6937 4.0
+frame 2893 river 6950 4.0
+frame 2894 river 6970 3.9
+frame 2895 river 6983 3.9
+frame 2896 river 7003 4.0
+frame 2897 river 7017 3.9
+frame 2898 river 7037 3.9
+frame 2899 river 7050 3.9
+rendered 50 frames
+chunk 2850-2900 in 211 s

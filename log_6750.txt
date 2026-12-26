@@ -1,0 +1,56 @@
+cores 4
+WARNING: Retrying (Retry(total=4, connect=None, read=None, redirect=None, status=None)) after connection broken by 'ReadTimeoutError("HTTPSConnectionPool(host='pypi.org', port=443): Read timed out. (read timeout=15)")': /simple/openexr/
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:04.699  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 6750 lineup 606 8.4
+frame 6751 lineup 639 8.2
+frame 6752 lineup 672 8.1
+frame 6753 lineup 706 8.2
+frame 6754 lineup 739 8.2
+frame 6755 lineup 772 8.2
+frame 6756 lineup 806 8.6
+frame 6757 lineup 839 8.2
+frame 6758 lineup 872 8.2
+frame 6759 lineup 906 8.2
+frame 6760 lineup 939 8.2
+frame 6761 lineup 972 8.2
+frame 6762 lineup 1006 8.1
+frame 6763 lineup 1039 8.5
+frame 6764 lineup 1072 8.2
+frame 6765 lineup 1106 8.2
+frame 6766 lineup 1139 8.2
+frame 6767 lineup 1172 8.2
+frame 6768 lineup 1206 8.2
+frame 6769 lineup 1239 8.2
+frame 6770 lineup 1272 8.5
+frame 6771 lineup 1306 8.2
+frame 6772 lineup 1339 8.2
+frame 6773 lineup 1372 8.2
+frame 6774 lineup 1406 8.2
+frame 6775 lineup 1439 8.2
+frame 6776 lineup 1472 8.2
+frame 6777 lineup 1506 8.2
+frame 6778 lineup 1539 8.6
+frame 6779 lineup 1572 8.2
+frame 6780 lineup 1606 8.2
+frame 6781 lineup 1639 8.2
+frame 6782 lineup 1672 8.2
+frame 6783 lineup 1706 8.2
+frame 6784 lineup 1739 8.2
+frame 6785 lineup 1772 8.3
+frame 6786 lineup 1806 8.2
+frame 6787 lineup 1839 8.1
+frame 6788 lineup 1872 8.1
+frame 6789 lineup 1906 8.2
+frame 6790 lineup 1939 8.2
+frame 6791 lineup 1972 8.1
+frame 6792 lineup 2006 8.5
+frame 6793 lineup 2039 8.1
+frame 6794 lineup 2072 8.2
+frame 6795 lineup 2106 8.1
+frame 6796 lineup 2139 8.1
+frame 6797 lineup 2172 8.2
+frame 6798 lineup 2206 8.2
+frame 6799 lineup 2239 8.3
+rendered 50 frames
+chunk 6750-6800 in 440 s

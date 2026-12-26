@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['INTEL(R) XEON(R) PLATINUM 8573C']
+00:05.529  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 150 cruise 5500 8.8
+frame 151 cruise 5521 8.6
+frame 152 cruise 5533 8.5
+frame 153 cruise 5554 8.5
+frame 154 cruise 5567 8.4
+frame 155 cruise 5587 8.3
+frame 156 cruise 5600 8.3
+frame 157 cruise 5621 8.3
+frame 158 cruise 5633 8.4
+frame 159 cruise 5654 8.4
+frame 160 cruise 5667 8.4
+frame 161 cruise 5687 8.4
+frame 162 cruise 5700 8.4
+frame 163 cruise 5721 8.3
+frame 164 cruise 5733 8.3
+frame 165 cruise 5754 8.4
+frame 166 cruise 5767 8.3
+frame 167 cruise 5787 8.3
+frame 168 cruise 5800 8.3
+frame 169 cruise 5821 8.3
+frame 170 cruise 5833 8.3
+frame 171 cruise 5854 8.3
+frame 172 cruise 5867 8.4
+frame 173 cruise 5887 8.4
+frame 174 cruise 5900 8.4
+frame 175 cruise 5921 8.5
+frame 176 cruise 5933 8.3
+frame 177 cruise 5954 8.3
+frame 178 cruise 5967 8.3
+frame 179 cruise 5987 8.3
+frame 180 cruise 6000 8.4
+frame 181 cruise 6021 8.4
+frame 182 cruise 6033 8.3
+frame 183 cruise 6054 8.3
+frame 184 cruise 6067 8.3
+frame 185 cruise 6087 8.3
+frame 186 cruise 6100 8.3
+frame 187 cruise 6121 8.3
+frame 188 cruise 6133 8.3
+frame 189 cruise 6154 8.2
+frame 190 cruise 6167 8.2
+frame 191 cruise 6187 8.2
+frame 192 cruise 6200 8.2
+frame 193 cruise 6221 8.2
+frame 194 cruise 6233 8.3
+frame 195 cruise 6254 8.1
+frame 196 cruise 6267 8.2
+frame 197 cruise 6287 8.2
+frame 198 cruise 6300 8.2
+frame 199 cruise 6321 8.2
+rendered 50 frames
+chunk 150-200 in 434 s

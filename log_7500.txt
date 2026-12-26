@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:04.403  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 7500 v_spread 1620 10.5
+frame 7501 v_spread 1660 10.2
+frame 7502 v_spread 1700 10.1
+frame 7503 v_spread 1741 10.2
+frame 7504 v_spread 1781 10.1
+frame 7505 v_spread 1821 10.5
+frame 7506 v_spread 1861 10.1
+frame 7507 v_spread 1901 10.2
+frame 7508 v_spread 1942 10.1
+frame 7509 v_spread 1982 10.1
+frame 7510 v_spread 2022 10.1
+frame 7511 v_spread 2062 10.5
+frame 7512 v_spread 2102 10.2
+frame 7513 v_spread 2143 10.1
+frame 7514 v_spread 2183 10.1
+frame 7515 v_spread 2223 10.1
+frame 7516 v_spread 2263 10.2
+frame 7517 v_spread 2303 10.2
+frame 7518 v_spread 2343 10.3
+frame 7519 v_spread 2384 10.2
+frame 7520 v_spread 2424 10.1
+frame 7521 v_spread 2464 10.1
+frame 7522 v_spread 2504 10.4
+frame 7523 v_spread 2544 10.1
+frame 7524 v_spread 2585 10.1
+frame 7525 v_spread 2625 10.1
+frame 7526 v_spread 2665 10.1
+frame 7527 v_spread 2705 10.1
+frame 7528 v_spread 2745 10.5
+frame 7529 v_spread 2786 10.1
+frame 7530 v_spread 2826 10.1
+frame 7531 v_spread 2866 10.1
+frame 7532 v_spread 2906 10.1
+frame 7533 v_spread 2946 10.1
+frame 7534 v_spread 2987 10.5
+frame 7535 v_spread 3027 10.2
+frame 7536 v_spread 3067 10.1
+frame 7537 v_spread 3107 10.1
+frame 7538 v_spread 3147 10.1
+frame 7539 v_spread 3187 10.2
+frame 7540 v_spread 3228 10.5
+frame 7541 v_spread 3268 10.1
+frame 7542 v_spread 3322 10.1
+frame 7543 v_spread 3433 10.1
+frame 7544 v_spread 3544 10.1
+frame 7545 v_spread 3656 10.1
+frame 7546 v_spread 3767 10.5
+frame 7547 v_spread 3878 10.2
+frame 7548 v_spread 3989 10.2
+frame 7549 v_spread 4100 10.2
+rendered 50 frames
+chunk 7500-7550 in 525 s

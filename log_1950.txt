@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['INTEL(R) XEON(R) PLATINUM 8573C']
+00:04.394  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1950 span 7 4.2
+frame 1951 span 40 3.9
+frame 1952 span 73 3.9
+frame 1953 span 107 3.9
+frame 1954 span 140 3.9
+frame 1955 span 173 3.9
+frame 1956 span 207 3.9
+frame 1957 span 240 3.9
+frame 1958 span 273 3.9
+frame 1959 span 307 3.9
+frame 1960 span 340 3.9
+frame 1961 span 373 3.9
+frame 1962 span 407 3.9
+frame 1963 span 440 3.9
+frame 1964 span 473 3.9
+frame 1965 span 507 4.0
+frame 1966 span 540 3.9
+frame 1967 span 573 3.9
+frame 1968 span 607 3.9
+frame 1969 span 640 3.9
+frame 1970 span 673 3.9
+frame 1971 span 707 3.9
+frame 1972 span 740 3.9
+frame 1973 span 773 3.9
+frame 1974 span 807 3.9
+frame 1975 span 840 3.9
+frame 1976 span 873 3.9
+frame 1977 span 907 3.9
+frame 1978 span 940 3.9
+frame 1979 span 973 3.9
+frame 1980 span 1003 4.0
+frame 1981 span 1007 3.9
+frame 1982 span 1037 3.9
+frame 1983 span 1040 3.9
+frame 1984 span 1071 3.9
+frame 1985 span 1073 3.9
+frame 1986 span 1105 3.9
+frame 1987 span 1107 3.9
+frame 1988 span 1139 3.9
+frame 1989 span 1140 3.9
+frame 1990 span 1172 3.9
+frame 1991 span 1173 3.9
+frame 1992 span 1206 3.9
+frame 1993 span 1207 3.9
+frame 1994 span 1240 3.9
+frame 1995 span 1273 4.0
+frame 1996 span 1274 3.9
+frame 1997 span 1307 3.9
+frame 1998 span 1308 3.9
+frame 1999 span 1340 3.9
+rendered 50 frames
+chunk 1950-2000 in 210 s

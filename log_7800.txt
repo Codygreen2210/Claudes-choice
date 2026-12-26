@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:05.014  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 7800 v_inside 303 9.2
+frame 7801 v_inside 337 8.9
+frame 7802 v_inside 370 9.2
+frame 7803 v_inside 403 8.8
+frame 7804 v_inside 437 8.8
+frame 7805 v_inside 470 8.7
+frame 7806 v_inside 503 8.7
+frame 7807 v_inside 537 8.7
+frame 7808 v_inside 570 8.6
+frame 7809 v_inside 603 8.9
+frame 7810 v_inside 637 8.5
+frame 7811 v_inside 670 8.4
+frame 7812 v_inside 703 8.4
+frame 7813 v_inside 737 8.4
+frame 7814 v_inside 770 8.4
+frame 7815 v_inside 803 8.4
+frame 7816 v_inside 837 8.9
+frame 7817 v_inside 870 8.5
+frame 7818 v_inside 903 8.6
+frame 7819 v_inside 937 8.6
+frame 7820 v_inside 970 8.6
+frame 7821 v_inside 1003 8.6
+frame 7822 v_inside 1037 8.7
+frame 7823 v_inside 1070 9.2
+frame 7824 v_inside 1103 8.9
+frame 7825 v_inside 1137 8.9
+frame 7826 v_inside 1170 8.9
+frame 7827 v_inside 1203 8.8
+frame 7828 v_inside 1237 8.8
+frame 7829 v_inside 1270 8.9
+frame 7830 v_inside 1303 8.7
+frame 7831 v_inside 1337 8.8
+frame 7832 v_inside 1370 8.7
+frame 7833 v_inside 1403 8.7
+frame 7834 v_inside 1437 8.8
+frame 7835 v_inside 1470 8.9
+frame 7836 v_inside 1503 9.1
+frame 7837 v_inside 1537 8.8
+frame 7838 v_inside 1570 8.8
+frame 7839 v_inside 1603 8.9
+frame 7840 v_inside 1637 9.0
+frame 7841 v_inside 1670 9.0
+frame 7842 v_inside 1703 9.0
+frame 7843 v_inside 1737 9.3
+frame 7844 v_inside 1770 8.9
+frame 7845 v_inside 1803 8.9
+frame 7846 v_inside 1837 8.9
+frame 7847 v_inside 1870 8.8
+frame 7848 v_inside 1903 8.7
+frame 7849 v_inside 1937 8.8
+rendered 50 frames
+chunk 7800-7850 in 457 s

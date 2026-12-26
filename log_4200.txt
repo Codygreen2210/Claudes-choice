@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:04.451  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4200 inside 8432 7.9
+frame 4201 inside 8465 7.7
+frame 4202 inside 8499 7.7
+frame 4203 inside 8532 7.8
+frame 4204 inside 8565 7.6
+frame 4205 inside 8599 7.7
+frame 4206 inside 8632 7.7
+frame 4207 inside 8665 7.8
+frame 4208 inside 8699 7.6
+frame 4209 inside 8732 7.6
+frame 4210 inside 8765 7.6
+frame 4211 inside 8799 7.6
+frame 4212 inside 8832 7.5
+frame 4213 inside 8865 7.5
+frame 4214 inside 8899 7.6
+frame 4215 inside 8932 7.7
+frame 4216 inside 8965 7.7
+frame 4217 inside 8999 7.7
+frame 4218 inside 9032 7.6
+frame 4219 inside 9065 7.7
+frame 4220 inside 9099 7.7
+frame 4221 inside 9132 7.6
+frame 4222 inside 9165 7.6
+frame 4223 inside 9199 7.6
+frame 4224 inside 9232 7.6
+frame 4225 inside 9265 7.6
+frame 4226 inside 9299 7.6
+frame 4227 inside 9332 7.6
+frame 4228 inside 9365 7.6
+frame 4229 inside 9399 7.6
+frame 4230 inside 9432 7.7
+frame 4231 inside 9465 7.6
+frame 4232 inside 9499 7.6
+frame 4233 inside 9532 7.6
+frame 4234 inside 9565 7.6
+frame 4235 inside 9599 7.6
+frame 4236 inside 9632 7.5
+frame 4237 inside 9665 7.6
+frame 4238 inside 9699 7.7
+frame 4239 inside 9732 7.6
+frame 4240 inside 9765 7.6
+frame 4241 inside 9799 7.6
+frame 4242 inside 9832 7.6
+frame 4243 inside 9865 7.6
+frame 4244 inside 9899 7.7
+frame 4245 inside 9932 7.7
+frame 4246 inside 9965 7.7
+frame 4247 inside 9999 7.7
+frame 4248 inside 10032 7.6
+frame 4249 inside 10065 7.7
+rendered 50 frames
+chunk 4200-4250 in 398 s

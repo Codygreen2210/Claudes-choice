@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:04.776  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4600 grave 1 8.7
+frame 4601 grave 11 8.4
+frame 4602 grave 21 8.5
+frame 4603 grave 30 8.5
+frame 4604 grave 40 8.5
+frame 4605 grave 50 8.7
+frame 4606 grave 60 8.5
+frame 4607 grave 70 8.5
+frame 4608 grave 80 8.5
+frame 4609 grave 90 8.5
+frame 4610 grave 99 8.4
+frame 4611 grave 109 8.4
+frame 4612 grave 119 8.6
+frame 4613 grave 129 8.5
+frame 4614 grave 139 8.5
+frame 4615 grave 149 8.5
+frame 4616 grave 159 8.5
+frame 4617 grave 168 8.5
+frame 4618 grave 178 8.5
+frame 4619 grave 188 8.6
+frame 4620 grave 198 8.9
+frame 4621 grave 208 8.5
+frame 4622 grave 218 8.5
+frame 4623 grave 228 8.5
+frame 4624 grave 237 8.5
+frame 4625 grave 247 8.5
+frame 4626 grave 257 8.6
+frame 4627 grave 267 8.5
+frame 4628 grave 277 8.5
+frame 4629 grave 287 8.5
+frame 4630 grave 297 8.6
+frame 4631 grave 307 8.5
+frame 4632 grave 316 8.5
+frame 4633 grave 326 8.5
+frame 4634 grave 336 8.5
+frame 4635 grave 346 8.5
+frame 4636 grave 356 8.5
+frame 4637 grave 366 8.6
+frame 4638 grave 376 8.6
+frame 4639 grave 385 8.5
+frame 4640 grave 395 8.5
+frame 4641 grave 405 8.7
+frame 4642 grave 415 8.5
+frame 4643 grave 425 8.5
+frame 4644 grave 435 8.5
+frame 4645 grave 445 8.5
+frame 4646 grave 454 8.5
+frame 4647 grave 464 8.5
+frame 4648 grave 474 8.9
+frame 4649 grave 484 8.5
+rendered 50 frames
+chunk 4600-4650 in 443 s

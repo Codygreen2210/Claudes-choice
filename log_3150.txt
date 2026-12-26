@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:05.741  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 3150 gone 3617 14.4
+frame 3151 gone 3631 13.8
+frame 3152 gone 3650 13.7
+frame 3153 gone 3664 13.8
+frame 3154 gone 3683 13.7
+frame 3155 gone 3698 14.1
+frame 3156 gone 3717 13.7
+frame 3157 gone 3731 13.7
+frame 3158 gone 3750 13.7
+frame 3159 gone 3764 14.1
+frame 3160 gone 3783 13.7
+frame 3161 gone 3798 13.7
+frame 3162 gone 3817 13.7
+frame 3163 gone 3831 14.1
+frame 3164 gone 3850 13.7
+frame 3165 gone 3864 13.6
+frame 3166 gone 3883 13.7
+frame 3167 gone 3898 13.7
+frame 3168 gone 3917 14.2
+frame 3169 gone 3931 13.8
+frame 3170 gone 3950 13.9
+frame 3171 gone 3964 13.9
+frame 3172 gone 3983 14.3
+frame 3173 gone 3998 13.8
+frame 3174 gone 4017 13.8
+frame 3175 gone 4031 13.8
+frame 3176 gone 4050 14.1
+frame 3177 gone 4064 13.9
+frame 3178 gone 4083 13.8
+frame 3179 gone 4098 13.9
+frame 3180 gone 4117 13.8
+frame 3181 gone 4131 14.2
+frame 3182 gone 4150 13.8
+frame 3183 gone 4164 13.9
+frame 3184 gone 4183 13.9
+frame 3185 gone 4198 14.3
+frame 3186 gone 4217 13.8
+frame 3187 gone 4231 13.8
+frame 3188 gone 4250 13.7
+frame 3189 gone 4264 14.1
+frame 3190 gone 4283 13.7
+frame 3191 gone 4298 13.7
+frame 3192 gone 4317 13.7
+frame 3193 gone 4331 13.7
+frame 3194 gone 4350 14.0
+frame 3195 gone 4364 13.7
+frame 3196 gone 4383 13.7
+frame 3197 gone 4398 13.7
+frame 3198 gone 4417 14.0
+frame 3199 gone 4431 13.7
+rendered 50 frames
+chunk 3150-3200 in 709 s

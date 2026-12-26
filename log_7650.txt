@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V45 96-Core Processor']
+00:03.684  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 7650 v_face 3010 7.0
+frame 7651 v_face 3043 6.8
+frame 7652 v_face 3077 6.8
+frame 7653 v_face 3110 6.8
+frame 7654 v_face 3143 6.8
+frame 7655 v_face 3177 6.7
+frame 7656 v_face 3210 6.7
+frame 7657 v_face 3243 6.7
+frame 7658 v_face 3277 6.6
+frame 7659 v_face 3310 6.4
+frame 7660 v_face 3343 6.3
+frame 7661 v_face 3377 6.4
+frame 7662 v_face 3410 6.4
+frame 7663 v_face 3443 6.3
+frame 7664 v_face 3477 6.3
+frame 7665 v_face 3510 6.4
+frame 7666 v_face 3543 6.4
+frame 7667 v_face 3577 6.5
+frame 7668 v_face 3610 6.4
+frame 7669 v_face 3643 6.4
+frame 7670 v_face 3677 6.4
+frame 7671 v_face 3710 6.5
+frame 7672 v_face 3743 6.5
+frame 7673 v_face 3777 6.6
+frame 7674 v_face 3810 6.8
+frame 7675 v_face 3843 6.8
+frame 7676 v_face 3877 6.8
+frame 7677 v_face 3910 6.8
+frame 7678 v_face 3943 6.8
+frame 7679 v_face 3977 6.8
+frame 7680 v_face 4010 6.8
+frame 7681 v_face 4043 6.8
+frame 7682 v_face 4077 6.8
+frame 7683 v_face 4110 6.8
+frame 7684 v_face 4143 6.8
+frame 7685 v_face 4177 6.8
+frame 7686 v_face 4210 6.8
+frame 7687 v_face 4243 6.8
+frame 7688 v_face 4277 6.8
+frame 7689 v_face 4310 6.8
+frame 7690 v_face 4343 6.9
+frame 7691 v_face 4377 6.8
+frame 7692 v_face 4410 6.8
+frame 7693 v_face 4443 6.8
+frame 7694 v_face 4477 6.8
+frame 7695 v_face 4510 6.9
+frame 7696 v_face 4543 6.9
+frame 7697 v_face 4577 7.0
+frame 7698 v_face 4610 6.9
+frame 7699 v_face 4643 7.0
+rendered 50 frames
+chunk 7650-7700 in 348 s

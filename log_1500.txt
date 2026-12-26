@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['INTEL(R) XEON(R) PLATINUM 8573C']
+00:05.980  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1500 chase 4717 7.4
+frame 1501 chase 4750 7.0
+frame 1502 chase 4783 7.1
+frame 1503 chase 4816 7.1
+frame 1504 chase 4817 7.1
+frame 1505 chase 4850 7.2
+frame 1506 chase 4883 7.2
+frame 1507 chase 4916 7.2
+frame 1508 chase 4950 7.0
+frame 1509 chase 4983 6.9
+frame 1510 chase 5016 6.8
+frame 1511 chase 5050 6.8
+frame 1512 chase 5083 6.7
+frame 1513 chase 5116 6.9
+frame 1514 chase 5150 6.9
+frame 1515 chase 5183 6.8
+frame 1516 chase 5216 6.8
+frame 1517 chase 5217 6.8
+frame 1518 chase 5250 6.7
+frame 1519 chase 5283 6.7
+frame 1520 chase 5316 6.6
+frame 1521 chase 5317 6.6
+frame 1522 chase 5350 6.5
+frame 1523 chase 5383 6.7
+frame 1524 chase 5416 6.5
+frame 1525 chase 5417 6.5
+frame 1526 chase 5450 6.5
+frame 1527 chase 5483 6.4
+frame 1528 chase 5516 6.4
+frame 1529 chase 5517 6.5
+frame 1530 chase 5550 6.5
+frame 1531 chase 5583 6.5
+frame 1532 chase 5616 6.6
+frame 1533 chase 5617 6.4
+frame 1534 chase 5650 6.4
+frame 1535 chase 5683 6.5
+frame 1536 chase 5716 6.5
+frame 1537 chase 5717 6.5
+frame 1538 chase 5750 6.4
+frame 1539 chase 5783 6.3
+frame 1540 chase 5816 6.3
+frame 1541 chase 5817 6.4
+frame 1542 chase 5850 6.3
+frame 1543 chase 5883 6.2
+frame 1544 chase 5916 6.2
+frame 1545 chase 5917 6.2
+frame 1546 chase 5950 6.2
+frame 1547 chase 5983 6.2
+frame 1548 chase 6016 6.2
+frame 1549 chase 6017 6.2
+rendered 50 frames
+chunk 1500-1550 in 350 s

@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:04.306  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4950 dog 397 10.1
+frame 4951 dog 405 9.8
+frame 4952 dog 413 9.8
+frame 4953 dog 421 9.9
+frame 4954 dog 429 10.3
+frame 4955 dog 437 9.9
+frame 4956 dog 444 9.9
+frame 4957 dog 452 9.8
+frame 4958 dog 460 9.8
+frame 4959 dog 468 9.8
+frame 4960 dog 476 10.3
+frame 4961 dog 484 9.9
+frame 4962 dog 492 9.9
+frame 4963 dog 500 9.9
+frame 4964 dog 508 9.8
+frame 4965 dog 516 9.9
+frame 4966 dog 524 10.2
+frame 4967 dog 532 9.9
+frame 4968 dog 540 9.9
+frame 4969 dog 548 9.8
+frame 4970 dog 556 9.8
+frame 4971 dog 563 9.9
+frame 4972 dog 571 10.2
+frame 4973 dog 579 9.8
+frame 4974 dog 587 9.8
+frame 4975 dog 595 9.8
+frame 4976 dog 603 9.8
+frame 4977 dog 611 9.9
+frame 4978 dog 619 10.1
+frame 4979 dog 627 9.9
+frame 4980 dog 635 9.9
+frame 4981 dog 643 9.9
+frame 4982 dog 651 9.9
+frame 4983 dog 659 9.8
+frame 4984 dog 667 10.0
+frame 4985 dog 675 9.9
+frame 4986 dog 683 9.8
+frame 4987 dog 690 9.8
+frame 4988 dog 698 9.8
+frame 4989 dog 706 9.8
+frame 4990 dog 714 10.0
+frame 4991 dog 722 9.9
+frame 4992 dog 730 10.0
+frame 4993 dog 738 9.9
+frame 4994 dog 746 9.9
+frame 4995 dog 754 9.9
+frame 4996 dog 762 9.9
+frame 4997 dog 770 10.0
+frame 4998 dog 778 10.0
+frame 4999 dog 786 9.9
+rendered 50 frames
+chunk 4950-5000 in 512 s

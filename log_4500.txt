@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['INTEL(R) XEON(R) PLATINUM 8573C']
+00:04.293  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4500 deputy 4790 8.7
+frame 4501 deputy 4823 8.3
+frame 4502 deputy 4857 8.4
+frame 4503 deputy 4890 8.5
+frame 4504 deputy 4923 8.5
+frame 4505 deputy 4957 8.4
+frame 4506 deputy 4990 8.6
+frame 4507 deputy 5023 8.5
+frame 4508 deputy 5057 8.4
+frame 4509 deputy 5090 8.5
+frame 4510 deputy 5123 8.4
+frame 4511 deputy 5157 8.3
+frame 4512 deputy 5190 8.3
+frame 4513 deputy 5223 8.4
+frame 4514 deputy 5257 8.3
+frame 4515 deputy 5290 8.4
+frame 4516 deputy 5323 8.5
+frame 4517 deputy 5357 8.5
+frame 4518 deputy 5390 8.5
+frame 4519 deputy 5423 8.5
+frame 4520 deputy 5457 8.6
+frame 4521 deputy 5490 8.6
+frame 4522 deputy 5523 8.5
+frame 4523 deputy 5557 8.5
+frame 4524 deputy 5590 8.5
+frame 4525 deputy 5623 8.5
+frame 4526 deputy 5657 8.5
+frame 4527 deputy 5690 8.6
+frame 4528 deputy 5723 8.6
+frame 4529 deputy 5757 8.6
+frame 4530 deputy 5790 8.5
+frame 4531 deputy 5823 8.5
+frame 4532 deputy 5857 8.5
+frame 4533 deputy 5890 8.5
+frame 4534 deputy 5923 8.6
+frame 4535 deputy 5957 8.5
+frame 4536 deputy 5990 8.5
+frame 4537 deputy 6023 8.5
+frame 4538 deputy 6057 8.5
+frame 4539 deputy 6090 8.5
+frame 4540 deputy 6123 8.5
+frame 4541 deputy 6157 8.6
+frame 4542 deputy 6190 8.5
+frame 4543 deputy 6223 8.5
+frame 4544 deputy 6257 8.5
+frame 4545 deputy 6290 8.4
+frame 4546 deputy 6323 8.5
+frame 4547 deputy 6357 8.5
+frame 4548 deputy 6390 8.4
+frame 4549 deputy 6423 8.3
+rendered 50 frames
+chunk 4500-4550 in 439 s

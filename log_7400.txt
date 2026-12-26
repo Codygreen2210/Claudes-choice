@@ -1,0 +1,33 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:04.725  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 7400 v_cruise 4350 6.7
+frame 7401 v_cruise 4383 6.3
+frame 7402 v_cruise 4417 6.3
+frame 7403 v_cruise 4450 6.3
+frame 7404 v_cruise 4483 6.3
+frame 7405 v_cruise 4517 6.3
+frame 7406 v_cruise 4550 6.4
+frame 7407 v_cruise 4583 6.3
+frame 7408 v_cruise 4617 6.3
+frame 7409 v_cruise 4650 6.3
+frame 7410 v_cruise 4683 6.3
+frame 7411 v_cruise 4717 6.3
+frame 7412 v_cruise 4750 6.3
+frame 7413 v_cruise 4783 6.3
+frame 7414 v_cruise 4817 6.3
+frame 7415 v_cruise 4850 6.3
+frame 7416 v_cruise 4883 6.3
+frame 7417 v_cruise 4917 6.3
+frame 7418 v_cruise 4950 6.3
+frame 7419 v_cruise 4983 6.3
+frame 7420 v_cruise 5017 6.3
+frame 7421 v_cruise 5050 6.3
+frame 7422 v_cruise 5083 6.2
+frame 7423 v_cruise 5117 6.3
+frame 7424 v_cruise 5150 6.2
+frame 7425 v_cruise 5183 6.3
+frame 7426 v_cruise 5217 6.2
+frame 7427 v_cruise 5250 6.2
+rendered 28 frames
+chunk 7400-7450 in 190 s

@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:06.022  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 8550 v_gone 1001 13.9
+frame 8551 v_gone 1034 13.4
+frame 8552 v_gone 1067 13.8
+frame 8553 v_gone 1101 13.4
+frame 8554 v_gone 1134 13.4
+frame 8555 v_gone 1167 13.4
+frame 8556 v_gone 1201 13.8
+frame 8557 v_gone 1234 13.3
+frame 8558 v_gone 1267 13.4
+frame 8559 v_gone 1301 13.4
+frame 8560 v_gone 1334 13.4
+frame 8561 v_gone 1367 13.7
+frame 8562 v_gone 1401 13.4
+frame 8563 v_gone 1434 13.4
+frame 8564 v_gone 1467 13.3
+frame 8565 v_gone 1501 13.7
+frame 8566 v_gone 1534 13.4
+frame 8567 v_gone 1567 13.5
+frame 8568 v_gone 1601 13.5
+frame 8569 v_gone 1634 13.4
+frame 8570 v_gone 1667 13.4
+frame 8571 v_gone 1701 13.4
+frame 8572 v_gone 1734 13.3
+frame 8573 v_gone 1767 13.3
+frame 8574 v_gone 1801 13.8
+frame 8575 v_gone 1834 13.2
+frame 8576 v_gone 1867 13.3
+frame 8577 v_gone 1901 13.3
+frame 8578 v_gone 1934 13.4
+frame 8579 v_gone 1967 13.4
+frame 8580 v_gone 2001 13.3
+frame 8581 v_gone 2034 13.3
+frame 8582 v_gone 2067 13.3
+frame 8583 v_gone 2101 13.7
+frame 8584 v_gone 2134 13.3
+frame 8585 v_gone 2167 13.5
+frame 8586 v_gone 2201 13.4
+frame 8587 v_gone 2234 13.4
+frame 8588 v_gone 2267 13.3
+frame 8589 v_gone 2301 13.3
+frame 8590 v_gone 2334 13.3
+frame 8591 v_gone 2367 13.3
+frame 8592 v_gone 2401 13.7
+frame 8593 v_gone 2434 13.3
+frame 8594 v_gone 2467 13.3
+frame 8595 v_gone 2501 13.2
+frame 8596 v_gone 2534 13.4
+frame 8597 v_gone 2567 13.2
+frame 8598 v_gone 2601 13.3
+frame 8599 v_gone 2634 13.3
+rendered 50 frames
+chunk 8550-8600 in 688 s

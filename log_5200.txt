@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['Intel(R) Xeon(R) Platinum 8370C CPU @ 2.80GHz']
+00:04.202  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 5200 dog 5690 10.2
+frame 5201 dog 5723 9.9
+frame 5202 dog 5757 9.8
+frame 5203 dog 5790 9.9
+frame 5204 dog 5823 9.8
+frame 5205 dog 5857 9.9
+frame 5206 dog 5890 9.9
+frame 5207 dog 5923 9.9
+frame 5208 dog 5957 9.8
+frame 5209 dog 5990 9.8
+frame 5210 dog 6023 9.8
+frame 5211 dog 6057 9.8
+frame 5212 dog 6090 9.9
+frame 5213 dog 6123 9.9
+frame 5214 dog 6157 9.9
+frame 5215 dog 6190 9.8
+frame 5216 dog 6223 9.9
+frame 5217 dog 6257 9.8
+frame 5218 dog 6290 9.9
+frame 5219 dog 6323 9.8
+frame 5220 dog 6357 9.9
+frame 5221 dog 6390 9.9
+frame 5222 dog 6423 10.0
+frame 5223 dog 6457 9.9
+frame 5224 dog 6490 10.1
+frame 5225 dog 6523 10.0
+frame 5226 dog 6557 10.0
+frame 5227 dog 6590 9.9
+frame 5228 dog 6623 9.9
+frame 5229 dog 6657 9.9
+frame 5230 dog 6690 10.0
+frame 5231 dog 6723 9.9
+frame 5232 dog 6757 10.0
+frame 5233 dog 6790 10.0
+frame 5234 dog 6823 10.0
+frame 5235 dog 6857 10.0
+frame 5236 dog 6890 10.0
+frame 5237 dog 6923 9.9
+frame 5238 dog 6957 10.0
+frame 5239 dog 6990 10.0
+frame 5240 dog 7023 9.9
+frame 5241 dog 7057 9.9
+frame 5242 dog 7090 9.9
+frame 5243 dog 7123 9.9
+frame 5244 dog 7157 10.0
+frame 5245 dog 7190 10.0
+frame 5246 dog 7223 10.0
+frame 5247 dog 7257 10.0
+frame 5248 dog 7290 10.0
+frame 5249 dog 7323 10.1
+rendered 50 frames
+chunk 5200-5250 in 512 s

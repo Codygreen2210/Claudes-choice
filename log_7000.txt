@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:05.621  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 7000 v_chase 2667 8.3
+frame 7001 v_chase 2670 8.4
+frame 7002 v_chase 2700 8.0
+frame 7003 v_chase 2703 8.0
+frame 7004 v_chase 2733 8.0
+frame 7005 v_chase 2737 7.9
+frame 7006 v_chase 2767 7.9
+frame 7007 v_chase 2770 7.9
+frame 7008 v_chase 2800 7.9
+frame 7009 v_chase 2803 8.2
+frame 7010 v_chase 2833 7.9
+frame 7011 v_chase 2837 7.9
+frame 7012 v_chase 2867 7.9
+frame 7013 v_chase 2870 7.9
+frame 7014 v_chase 2900 7.9
+frame 7015 v_chase 2903 7.9
+frame 7016 v_chase 2933 8.2
+frame 7017 v_chase 2937 7.9
+frame 7018 v_chase 2967 7.9
+frame 7019 v_chase 2970 7.9
+frame 7020 v_chase 3000 8.0
+frame 7021 v_chase 3003 7.9
+frame 7022 v_chase 3033 7.9
+frame 7023 v_chase 3037 7.9
+frame 7024 v_chase 3067 8.3
+frame 7025 v_chase 3070 7.9
+frame 7026 v_chase 3100 8.0
+frame 7027 v_chase 3103 8.0
+frame 7028 v_chase 3133 8.0
+frame 7029 v_chase 3137 8.0
+frame 7030 v_chase 3167 8.1
+frame 7031 v_chase 3170 8.6
+frame 7032 v_chase 3200 8.1
+frame 7033 v_chase 3203 8.0
+frame 7034 v_chase 3233 8.0
+frame 7035 v_chase 3237 8.0
+frame 7036 v_chase 3267 8.0
+frame 7037 v_chase 3270 8.0
+frame 7038 v_chase 3300 8.0
+frame 7039 v_chase 3303 8.3
+frame 7040 v_chase 3333 8.0
+frame 7041 v_chase 3337 7.9
+frame 7042 v_chase 3367 8.0
+frame 7043 v_chase 3370 8.0
+frame 7044 v_chase 3400 8.0
+frame 7045 v_chase 3403 7.9
+frame 7046 v_chase 3433 8.3
+frame 7047 v_chase 3437 7.9
+frame 7048 v_chase 3467 7.8
+frame 7049 v_chase 3470 7.8
+rendered 50 frames
+chunk 7000-7050 in 418 s

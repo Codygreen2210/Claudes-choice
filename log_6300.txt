@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:04.374  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 6300 field 6693 8.4
+frame 6301 field 6726 8.4
+frame 6302 field 6759 8.2
+frame 6303 field 6793 8.2
+frame 6304 field 6826 8.1
+frame 6305 field 6859 8.2
+frame 6306 field 6893 8.2
+frame 6307 field 6926 8.2
+frame 6308 field 6959 8.2
+frame 6309 field 6993 8.6
+frame 6310 field 7026 8.2
+frame 6311 field 7059 8.2
+frame 6312 field 7093 8.2
+frame 6313 field 7126 8.2
+frame 6314 field 7159 8.2
+frame 6315 field 7193 8.2
+frame 6316 field 7226 8.6
+frame 6317 field 7259 8.2
+frame 6318 field 7293 8.2
+frame 6319 field 7326 8.2
+frame 6320 field 7359 8.2
+frame 6321 field 7393 8.2
+frame 6322 field 7426 8.2
+frame 6323 field 7459 8.6
+frame 6324 field 7493 8.2
+frame 6325 field 7526 8.2
+frame 6326 field 7559 8.2
+frame 6327 field 7593 8.2
+frame 6328 field 7626 8.2
+frame 6329 field 7659 8.3
+frame 6330 field 7693 8.5
+frame 6331 field 7726 8.2
+frame 6332 field 7759 8.2
+frame 6333 field 7793 8.2
+frame 6334 field 7826 8.2
+frame 6335 field 7859 8.2
+frame 6336 field 7893 8.2
+frame 6337 field 7926 8.2
+frame 6338 field 7959 8.6
+frame 6339 field 7993 8.2
+frame 6340 field 8026 8.2
+frame 6341 field 8059 8.2
+frame 6342 field 8093 8.2
+frame 6343 field 8126 8.2
+frame 6344 field 8159 8.2
+frame 6345 field 8193 8.5
+frame 6346 field 8226 8.1
+frame 6347 field 8259 8.1
+frame 6348 field 8293 8.2
+frame 6349 field 8326 8.2
+rendered 50 frames
+chunk 6300-6350 in 428 s

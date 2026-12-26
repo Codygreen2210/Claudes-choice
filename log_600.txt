@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:05.350  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 600 cruise 18153 9.9
+frame 601 cruise 18187 9.1
+frame 602 cruise 18220 9.2
+frame 603 cruise 18253 9.1
+frame 604 cruise 18287 9.1
+frame 605 cruise 18320 9.2
+frame 606 cruise 18353 9.5
+frame 607 cruise 18387 9.3
+frame 608 cruise 18420 9.3
+frame 609 cruise 18453 9.3
+frame 610 cruise 18487 9.4
+frame 611 cruise 18520 9.3
+frame 612 cruise 18553 9.3
+frame 613 cruise 18587 9.7
+frame 614 cruise 18620 9.3
+frame 615 cruise 18653 9.3
+frame 616 cruise 18687 9.3
+frame 617 cruise 18720 9.2
+frame 618 cruise 18753 9.2
+frame 619 cruise 18787 9.6
+frame 620 cruise 18820 9.3
+frame 621 cruise 18853 9.3
+frame 622 cruise 18887 9.2
+frame 623 cruise 18920 9.2
+frame 624 cruise 18953 9.3
+frame 625 cruise 18987 9.3
+frame 626 cruise 19020 9.5
+frame 627 cruise 19053 9.3
+frame 628 cruise 19087 9.2
+frame 629 cruise 19120 9.3
+frame 630 cruise 19153 9.2
+frame 631 cruise 19187 9.2
+frame 632 cruise 19220 9.6
+frame 633 cruise 19253 9.2
+frame 634 cruise 19287 9.2
+frame 635 cruise 19320 9.2
+frame 636 cruise 19353 9.2
+frame 637 cruise 21023 9.2
+frame 638 cruise 21056 9.2
+frame 639 cruise 21090 9.4
+frame 640 cruise 21123 9.2
+frame 641 cruise 21156 9.2
+frame 642 cruise 21190 9.2
+frame 643 cruise 21223 9.3
+frame 644 cruise 21256 9.2
+frame 645 cruise 21290 9.5
+frame 646 cruise 21323 9.1
+frame 647 cruise 21356 9.2
+frame 648 cruise 21390 9.2
+frame 649 cruise 21423 9.1
+rendered 50 frames
+chunk 600-650 in 481 s

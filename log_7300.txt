@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V45 96-Core Processor']
+00:03.711  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 7300 v_cruise 1017 4.7
+frame 7301 v_cruise 1050 4.5
+frame 7302 v_cruise 1083 4.4
+frame 7303 v_cruise 1117 4.5
+frame 7304 v_cruise 1150 4.4
+frame 7305 v_cruise 1183 4.5
+frame 7306 v_cruise 1217 4.4
+frame 7307 v_cruise 1250 4.4
+frame 7308 v_cruise 1283 4.4
+frame 7309 v_cruise 1317 4.4
+frame 7310 v_cruise 1350 4.4
+frame 7311 v_cruise 1383 4.4
+frame 7312 v_cruise 1417 4.5
+frame 7313 v_cruise 1450 4.5
+frame 7314 v_cruise 1483 4.4
+frame 7315 v_cruise 1517 4.4
+frame 7316 v_cruise 1550 4.4
+frame 7317 v_cruise 1583 4.5
+frame 7318 v_cruise 1617 4.4
+frame 7319 v_cruise 1650 4.4
+frame 7320 v_cruise 1683 4.4
+frame 7321 v_cruise 1717 4.5
+frame 7322 v_cruise 1750 4.5
+frame 7323 v_cruise 1783 4.5
+frame 7324 v_cruise 1817 4.5
+frame 7325 v_cruise 1850 4.5
+frame 7326 v_cruise 1883 4.5
+frame 7327 v_cruise 1917 4.5
+frame 7328 v_cruise 1950 4.5
+frame 7329 v_cruise 1983 4.5
+frame 7330 v_cruise 2017 4.5
+frame 7331 v_cruise 2050 4.5
+frame 7332 v_cruise 2083 4.5
+frame 7333 v_cruise 2117 4.5
+frame 7334 v_cruise 2150 4.5
+frame 7335 v_cruise 2183 4.5
+frame 7336 v_cruise 2217 4.5
+frame 7337 v_cruise 2250 4.4
+frame 7338 v_cruise 2283 4.4
+frame 7339 v_cruise 2317 4.4
+frame 7340 v_cruise 2350 4.4
+frame 7341 v_cruise 2383 4.4
+frame 7342 v_cruise 2417 4.4
+frame 7343 v_cruise 2450 4.4
+frame 7344 v_cruise 2483 4.4
+frame 7345 v_cruise 2517 4.4
+frame 7346 v_cruise 2550 4.4
+frame 7347 v_cruise 2583 4.4
+frame 7348 v_cruise 2617 4.4
+frame 7349 v_cruise 2650 4.4
+rendered 50 frames
+chunk 7300-7350 in 233 s

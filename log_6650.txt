@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:04.086  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 6650 owl 480 11.2
+frame 6651 owl 513 11.0
+frame 6652 owl 547 11.4
+frame 6653 owl 580 11.0
+frame 6654 owl 613 11.0
+frame 6655 owl 647 11.1
+frame 6656 owl 680 11.1
+frame 6657 owl 713 11.2
+frame 6658 owl 747 11.1
+frame 6659 owl 780 11.1
+frame 6660 owl 813 11.1
+frame 6661 owl 847 11.2
+frame 6662 owl 880 11.2
+frame 6663 owl 913 11.6
+frame 6664 owl 947 11.2
+frame 6665 owl 980 11.2
+frame 6666 owl 1013 11.3
+frame 6667 owl 1047 11.2
+frame 6668 owl 1080 11.4
+frame 6669 owl 1113 11.1
+frame 6670 owl 1147 11.1
+frame 6671 owl 1180 11.1
+frame 6672 owl 1213 11.1
+frame 6673 owl 1247 11.3
+frame 6674 owl 1280 11.2
+frame 6675 owl 1313 11.2
+frame 6676 owl 1347 11.1
+frame 6677 owl 1380 11.2
+frame 6678 owl 1413 11.2
+frame 6679 owl 1447 11.6
+frame 6680 owl 1480 11.2
+frame 6681 owl 1513 11.2
+frame 6682 owl 1547 11.2
+frame 6683 owl 1580 11.2
+frame 6684 owl 1613 11.5
+frame 6685 owl 1647 11.1
+frame 6686 owl 1680 11.1
+frame 6687 owl 1713 11.2
+frame 6688 owl 1747 11.2
+frame 6689 owl 1780 11.2
+frame 6690 owl 1813 11.3
+frame 6691 owl 1847 11.1
+frame 6692 owl 1880 11.2
+frame 6693 owl 1913 11.2
+frame 6694 owl 1947 11.2
+frame 6695 owl 1980 11.6
+frame 6696 owl 2013 11.1
+frame 6697 owl 2047 11.1
+frame 6698 owl 2080 11.2
+frame 6699 owl 2113 11.2
+rendered 50 frames
+chunk 6650-6700 in 575 s

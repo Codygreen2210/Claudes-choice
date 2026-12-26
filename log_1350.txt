@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 7763 64-Core Processor']
+00:05.789  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1350 chase 316 9.5
+frame 1351 chase 350 8.8
+frame 1352 chase 383 8.7
+frame 1353 chase 416 8.6
+frame 1354 chase 450 8.5
+frame 1355 chase 483 8.5
+frame 1356 chase 516 8.5
+frame 1357 chase 550 9.0
+frame 1358 chase 583 8.6
+frame 1359 chase 616 8.7
+frame 1360 chase 650 8.8
+frame 1361 chase 683 8.8
+frame 1362 chase 716 8.8
+frame 1363 chase 750 8.9
+frame 1364 chase 783 9.1
+frame 1365 chase 816 9.0
+frame 1366 chase 850 9.1
+frame 1367 chase 883 9.0
+frame 1368 chase 916 9.0
+frame 1369 chase 950 8.9
+frame 1370 chase 983 9.5
+frame 1371 chase 1016 9.0
+frame 1372 chase 1050 8.8
+frame 1373 chase 1083 8.8
+frame 1374 chase 1116 8.8
+frame 1375 chase 1150 8.8
+frame 1376 chase 1183 8.9
+frame 1377 chase 1216 9.1
+frame 1378 chase 1250 8.6
+frame 1379 chase 1283 8.5
+frame 1380 chase 1316 8.6
+frame 1381 chase 1350 8.7
+frame 1382 chase 1383 8.8
+frame 1383 chase 1416 8.8
+frame 1384 chase 1450 9.2
+frame 1385 chase 1483 8.8
+frame 1386 chase 1516 8.7
+frame 1387 chase 1550 8.6
+frame 1388 chase 1583 8.5
+frame 1389 chase 1616 8.5
+frame 1390 chase 1650 8.4
+frame 1391 chase 1683 8.8
+frame 1392 chase 1716 8.3
+frame 1393 chase 1750 8.2
+frame 1394 chase 1783 8.2
+frame 1395 chase 1816 8.2
+frame 1396 chase 1850 8.2
+frame 1397 chase 1883 8.4
+frame 1398 chase 1916 8.8
+frame 1399 chase 1950 8.4
+rendered 50 frames
+chunk 1350-1400 in 455 s

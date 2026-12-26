@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V45 96-Core Processor']
+00:03.205  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 6100 field 26 4.5
+frame 6101 field 59 4.3
+frame 6102 field 93 4.3
+frame 6103 field 126 4.3
+frame 6104 field 159 4.3
+frame 6105 field 193 4.3
+frame 6106 field 226 4.3
+frame 6107 field 259 4.3
+frame 6108 field 293 4.3
+frame 6109 field 326 4.2
+frame 6110 field 359 4.2
+frame 6111 field 393 4.3
+frame 6112 field 426 4.3
+frame 6113 field 459 4.3
+frame 6114 field 493 4.3
+frame 6115 field 526 4.3
+frame 6116 field 559 4.2
+frame 6117 field 593 4.3
+frame 6118 field 626 4.3
+frame 6119 field 659 4.3
+frame 6120 field 693 4.4
+frame 6121 field 726 4.3
+frame 6122 field 759 4.3
+frame 6123 field 793 4.3
+frame 6124 field 826 4.3
+frame 6125 field 859 4.4
+frame 6126 field 893 4.3
+frame 6127 field 926 4.3
+frame 6128 field 959 4.3
+frame 6129 field 993 4.3
+frame 6130 field 1026 4.4
+frame 6131 field 1059 4.4
+frame 6132 field 1093 4.3
+frame 6133 field 1126 4.4
+frame 6134 field 1159 4.4
+frame 6135 field 1193 4.4
+frame 6136 field 1226 4.4
+frame 6137 field 1259 4.4
+frame 6138 field 1293 4.4
+frame 6139 field 1326 4.4
+frame 6140 field 1359 4.4
+frame 6141 field 1393 4.4
+frame 6142 field 1426 4.4
+frame 6143 field 1459 4.4
+frame 6144 field 1493 4.5
+frame 6145 field 1526 4.5
+frame 6146 field 1559 4.4
+frame 6147 field 1593 4.4
+frame 6148 field 1626 4.4
+frame 6149 field 1659 4.4
+rendered 50 frames
+chunk 6100-6150 in 228 s

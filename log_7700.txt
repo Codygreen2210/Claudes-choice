@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:04.041  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 7700 v_face 5030 9.2
+frame 7701 v_face 5063 9.0
+frame 7702 v_face 5097 8.9
+frame 7703 v_face 5130 8.9
+frame 7704 v_face 5163 8.9
+frame 7705 v_face 5197 8.9
+frame 7706 v_face 5230 8.9
+frame 7707 v_face 5263 8.9
+frame 7708 v_face 5297 8.9
+frame 7709 v_face 5330 8.9
+frame 7710 v_face 5363 8.9
+frame 7711 v_face 5397 8.9
+frame 7712 v_face 5430 8.9
+frame 7713 v_face 5463 9.0
+frame 7714 v_face 5497 8.9
+frame 7715 v_face 5530 8.9
+frame 7716 v_face 5563 8.9
+frame 7717 v_face 5597 9.0
+frame 7718 v_face 5630 8.9
+frame 7719 v_face 5663 8.9
+frame 7720 v_face 5697 8.9
+frame 7721 v_face 5730 8.9
+frame 7722 v_face 5763 8.9
+frame 7723 v_face 5797 8.9
+frame 7724 v_face 5830 8.9
+frame 7725 v_face 5863 8.9
+frame 7726 v_face 5897 8.9
+frame 7727 v_face 5930 9.0
+frame 7728 v_face 5963 9.0
+frame 7729 v_face 5997 8.9
+frame 7730 v_face 6030 8.9
+frame 7731 v_face 6063 8.9
+frame 7732 v_face 6097 8.9
+frame 7733 v_face 6130 9.0
+frame 7734 v_face 6163 8.9
+frame 7735 v_face 6197 8.9
+frame 7736 v_face 6230 8.9
+frame 7737 v_face 6263 8.9
+frame 7738 v_face 6297 8.9
+frame 7739 v_face 6330 8.9
+frame 7740 v_face 6363 9.0
+frame 7741 v_face 6397 8.9
+frame 7742 v_face 6430 8.9
+frame 7743 v_face 6463 8.9
+frame 7744 v_face 6497 8.9
+frame 7745 v_face 6530 9.0
+frame 7746 v_face 6563 8.9
+frame 7747 v_face 6597 9.0
+frame 7748 v_face 6630 8.9
+frame 7749 v_face 6663 8.9
+rendered 50 frames
+chunk 7700-7750 in 461 s

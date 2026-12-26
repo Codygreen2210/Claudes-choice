@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V45 96-Core Processor']
+00:04.223  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 7150 v_chase 4903 4.5
+frame 7151 v_chase 4928 4.3
+frame 7152 v_chase 4933 4.2
+frame 7153 v_chase 4937 4.3
+frame 7154 v_chase 4961 4.3
+frame 7155 v_chase 4970 4.3
+frame 7156 v_chase 4994 4.2
+frame 7157 v_chase 5003 4.3
+frame 7158 v_chase 5028 4.3
+frame 7159 v_chase 5037 4.4
+frame 7160 v_chase 5061 4.3
+frame 7161 v_chase 5070 4.3
+frame 7162 v_chase 5094 4.3
+frame 7163 v_chase 5103 4.2
+frame 7164 v_chase 5128 4.2
+frame 7165 v_chase 5137 4.3
+frame 7166 v_chase 5161 4.2
+frame 7167 v_chase 5170 4.2
+frame 7168 v_chase 5194 4.2
+frame 7169 v_chase 5203 4.2
+frame 7170 v_chase 5228 4.2
+frame 7171 v_chase 5237 4.2
+frame 7172 v_chase 5261 4.3
+frame 7173 v_chase 5270 4.3
+frame 7174 v_chase 5294 4.4
+frame 7175 v_chase 5303 4.4
+frame 7176 v_chase 5328 4.4
+frame 7177 v_chase 5337 4.4
+frame 7178 v_chase 5361 4.3
+frame 7179 v_chase 5370 4.3
+frame 7180 v_chase 5394 4.3
+frame 7181 v_chase 5403 4.3
+frame 7182 v_chase 5428 4.3
+frame 7183 v_chase 5437 4.2
+frame 7184 v_chase 5461 4.2
+frame 7185 v_chase 5470 4.3
+frame 7186 v_chase 5494 4.3
+frame 7187 v_chase 5503 4.2
+frame 7188 v_chase 5528 4.2
+frame 7189 v_chase 5537 4.2
+frame 7190 v_chase 5561 4.1
+frame 7191 v_chase 5570 4.1
+frame 7192 v_chase 5594 4.1
+frame 7193 v_chase 5603 4.1
+frame 7194 v_chase 5628 4.1
+frame 7195 v_chase 5637 4.1
+frame 7196 v_chase 5661 4.1
+frame 7197 v_chase 5670 4.1
+frame 7198 v_chase 5694 4.1
+frame 7199 v_chase 5703 4.1
+rendered 50 frames
+chunk 7150-7200 in 225 s

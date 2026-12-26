@@ -1,0 +1,45 @@
+cores 4
+frame cpu ['Intel(R) Xeon(R) 6975P-C']
+00:04.641  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 850 stand 3333 9.1
+frame 851 stand 3367 8.8
+frame 852 stand 3400 9.0
+frame 853 stand 3433 8.9
+frame 854 stand 3467 8.8
+frame 855 stand 3500 8.9
+frame 856 stand 3533 8.9
+frame 857 stand 3567 8.8
+frame 858 stand 3600 8.8
+frame 859 stand 3633 8.8
+frame 860 stand 3667 8.8
+frame 861 stand 3700 8.8
+frame 862 stand 3733 9.0
+frame 863 stand 3767 8.9
+frame 864 stand 3800 8.9
+frame 865 stand 3833 8.9
+frame 866 stand 3867 8.9
+frame 867 stand 3900 9.2
+frame 868 stand 3933 9.2
+frame 869 stand 3967 9.1
+frame 870 stand 4000 9.0
+frame 871 stand 4033 9.0
+frame 872 stand 4067 8.9
+frame 873 stand 4100 8.9
+frame 874 stand 4133 9.0
+frame 875 stand 4167 8.9
+frame 876 stand 4200 9.0
+frame 877 stand 4233 9.0
+frame 878 stand 4267 8.9
+frame 879 stand 4300 9.0
+frame 880 stand 4333 8.9
+frame 881 stand 4367 8.8
+frame 882 stand 4400 8.9
+frame 883 stand 4433 8.9
+frame 884 stand 4467 8.8
+frame 885 stand 4500 9.0
+frame 886 stand 4533 8.9
+frame 887 stand 4567 8.9
+frame 888 stand 4600 8.9
+frame 889 stand 4633 8.9
+rendered 40 frames
+chunk 850-900 in 370 s

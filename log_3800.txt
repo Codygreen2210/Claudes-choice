@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V45 96-Core Processor']
+00:04.582  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 3800 rise 2268 7.2
+frame 3801 rise 2306 6.8
+frame 3802 rise 2311 7.0
+frame 3803 rise 2339 7.0
+frame 3804 rise 2354 6.9
+frame 3805 rise 2372 6.8
+frame 3806 rise 2398 6.7
+frame 3807 rise 2406 6.7
+frame 3808 rise 2439 6.8
+frame 3809 rise 2442 6.7
+frame 3810 rise 2472 6.8
+frame 3811 rise 2486 6.8
+frame 3812 rise 2506 6.8
+frame 3813 rise 2530 6.8
+frame 3814 rise 2539 6.7
+frame 3815 rise 2572 6.8
+frame 3816 rise 2574 6.7
+frame 3817 rise 2606 6.7
+frame 3818 rise 2618 6.7
+frame 3819 rise 2639 6.8
+frame 3820 rise 2662 6.7
+frame 3821 rise 2672 6.8
+frame 3822 rise 2706 6.8
+frame 3823 rise 2739 6.8
+frame 3824 rise 2750 6.7
+frame 3825 rise 2772 6.6
+frame 3826 rise 2794 6.6
+frame 3827 rise 2806 6.8
+frame 3828 rise 2838 6.9
+frame 3829 rise 2839 7.0
+frame 3830 rise 2872 6.8
+frame 3831 rise 2882 6.8
+frame 3832 rise 2906 6.9
+frame 3833 rise 2925 7.1
+frame 3834 rise 2939 7.1
+frame 3835 rise 2969 6.8
+frame 3836 rise 2972 6.8
+frame 3837 rise 3006 6.8
+frame 3838 rise 3013 6.8
+frame 3839 rise 3039 6.7
+frame 3840 rise 3057 6.7
+frame 3841 rise 3072 6.7
+frame 3842 rise 3101 6.7
+frame 3843 rise 3106 6.7
+frame 3844 rise 3139 6.7
+frame 3845 rise 3145 6.7
+frame 3846 rise 3172 6.6
+frame 3847 rise 3189 6.7
+frame 3848 rise 3233 6.6
+frame 3849 rise 3277 6.6
+rendered 50 frames
+chunk 3800-3850 in 353 s

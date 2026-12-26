@@ -1,0 +1,51 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:07.921  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 1900 crowd 5065 9.8
+frame 1901 crowd 5099 9.3
+frame 1902 crowd 5132 9.3
+frame 1903 crowd 5165 9.3
+frame 1904 crowd 5199 9.3
+frame 1905 crowd 5232 9.3
+frame 1906 crowd 5265 9.3
+frame 1907 crowd 5299 9.3
+frame 1908 crowd 5332 9.3
+frame 1909 crowd 5365 9.2
+frame 1910 crowd 5399 9.3
+frame 1911 crowd 5432 9.3
+frame 1912 crowd 5465 9.3
+frame 1913 crowd 5499 9.3
+frame 1914 crowd 5532 9.3
+frame 1915 crowd 5565 9.3
+frame 1916 crowd 5599 9.3
+frame 1917 crowd 5632 9.3
+frame 1918 crowd 5665 9.4
+frame 1919 crowd 5699 9.4
+frame 1920 crowd 5732 9.4
+frame 1921 crowd 5765 9.4
+frame 1922 crowd 5799 9.4
+frame 1923 crowd 5832 9.3
+frame 1924 crowd 5865 9.3
+frame 1925 crowd 5899 9.4
+frame 1926 crowd 5932 9.5
+frame 1927 crowd 5965 9.4
+frame 1928 crowd 5999 9.4
+frame 1929 crowd 6032 9.4
+frame 1930 crowd 6065 9.3
+frame 1931 crowd 6099 9.3
+frame 1932 crowd 6132 9.3
+frame 1933 crowd 6165 9.3
+frame 1934 crowd 6199 9.3
+frame 1935 crowd 6232 9.3
+frame 1936 crowd 6265 9.4
+frame 1937 crowd 6299 9.5
+frame 1938 crowd 6332 9.4
+frame 1939 crowd 6365 9.4
+frame 1940 crowd 6399 9.5
+frame 1941 crowd 6432 9.4
+frame 1942 crowd 6465 9.5
+frame 1943 crowd 6499 9.4
+frame 1944 crowd 6532 9.4
+frame 1945 crowd 6565 9.5
+rendered 46 frames
+chunk 1900-1950 in 448 s

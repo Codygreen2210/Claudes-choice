@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['INTEL(R) XEON(R) PLATINUM 8573C']
+00:04.037  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 8450 v_river 1630 4.6
+frame 8451 v_river 1663 4.3
+frame 8452 v_river 1697 4.3
+frame 8453 v_river 1730 4.3
+frame 8454 v_river 1763 4.3
+frame 8455 v_river 1797 4.3
+frame 8456 v_river 1830 4.4
+frame 8457 v_river 1863 4.3
+frame 8458 v_river 1897 4.3
+frame 8459 v_river 1930 4.3
+frame 8460 v_river 1963 4.3
+frame 8461 v_river 1997 4.3
+frame 8462 v_river 2030 4.3
+frame 8463 v_river 2063 4.3
+frame 8464 v_river 2097 4.3
+frame 8465 v_river 2130 4.3
+frame 8466 v_river 2163 4.3
+frame 8467 v_river 2197 4.3
+frame 8468 v_river 2230 4.3
+frame 8469 v_river 2263 4.3
+frame 8470 v_river 2297 4.3
+frame 8471 v_river 2330 4.3
+frame 8472 v_river 2363 4.3
+frame 8473 v_river 2397 4.3
+frame 8474 v_river 2430 4.3
+frame 8475 v_river 2463 4.4
+frame 8476 v_river 2497 4.3
+frame 8477 v_river 2530 4.3
+frame 8478 v_river 2563 4.3
+frame 8479 v_river 2597 4.4
+frame 8480 v_river 2630 4.3
+frame 8481 v_river 2663 4.5
+frame 8482 v_river 2697 4.3
+frame 8483 v_river 2730 4.4
+frame 8484 v_river 2763 4.4
+frame 8485 v_river 2797 4.4
+frame 8486 v_river 2830 4.3
+frame 8487 v_river 2863 4.4
+frame 8488 v_river 2897 4.3
+frame 8489 v_river 2930 4.4
+frame 8490 v_river 2963 4.5
+frame 8491 v_river 2997 4.4
+frame 8492 v_river 3030 4.4
+frame 8493 v_river 3063 4.3
+frame 8494 v_river 3097 4.3
+frame 8495 v_river 3130 4.4
+frame 8496 v_river 3163 4.3
+frame 8497 v_river 3197 4.3
+frame 8498 v_river 3230 4.3
+frame 8499 v_river 3263 4.3
+rendered 50 frames
+chunk 8450-8500 in 231 s

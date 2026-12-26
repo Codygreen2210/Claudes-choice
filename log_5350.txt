@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['INTEL(R) XEON(R) PLATINUM 8573C']
+00:05.909  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 5350 mom 1392 14.1
+frame 5351 mom 1419 13.5
+frame 5352 mom 1447 13.6
+frame 5353 mom 1475 13.7
+frame 5354 mom 1503 13.8
+frame 5355 mom 1531 13.4
+frame 5356 mom 1558 13.8
+frame 5357 mom 1586 14.0
+frame 5358 mom 1617 14.1
+frame 5359 mom 1650 13.6
+frame 5360 mom 1683 13.5
+frame 5361 mom 1717 13.9
+frame 5362 mom 1750 13.6
+frame 5363 mom 1783 13.4
+frame 5364 mom 1817 13.3
+frame 5365 mom 1850 13.7
+frame 5366 mom 1883 13.4
+frame 5367 mom 1917 13.2
+frame 5368 mom 1950 13.4
+frame 5369 mom 1983 13.7
+frame 5370 mom 2017 13.5
+frame 5371 mom 2050 13.7
+frame 5372 mom 2083 13.5
+frame 5373 mom 2117 13.6
+frame 5374 mom 2150 14.1
+frame 5375 mom 2183 13.9
+frame 5376 mom 2217 13.6
+frame 5377 mom 2250 13.5
+frame 5378 mom 2283 13.6
+frame 5379 mom 2317 13.5
+frame 5380 mom 2350 13.8
+frame 5381 mom 2383 13.6
+frame 5382 mom 2417 13.5
+frame 5383 mom 2450 13.6
+frame 5384 mom 2483 13.6
+frame 5385 mom 2517 13.6
+frame 5386 mom 2550 13.4
+frame 5387 mom 2583 13.7
+frame 5388 mom 2617 13.6
+frame 5389 mom 2650 13.7
+frame 5390 mom 2683 13.3
+frame 5391 mom 2717 13.5
+frame 5392 mom 2750 13.3
+frame 5393 mom 2783 13.2
+frame 5394 mom 2817 13.6
+frame 5395 mom 2850 13.6
+frame 5396 mom 2883 13.9
+frame 5397 mom 2917 13.6
+frame 5398 mom 2950 13.7
+frame 5399 mom 2983 13.8
+rendered 50 frames
+chunk 5350-5400 in 701 s

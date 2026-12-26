@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:04.808  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 0 cruise 1000 8.2
+frame 1 cruise 1033 7.8
+frame 2 cruise 1067 7.8
+frame 3 cruise 1100 7.9
+frame 4 cruise 1133 7.8
+frame 5 cruise 1167 7.9
+frame 6 cruise 1200 7.9
+frame 7 cruise 1233 7.9
+frame 8 cruise 1267 7.9
+frame 9 cruise 1300 7.8
+frame 10 cruise 1333 7.9
+frame 11 cruise 1367 7.8
+frame 12 cruise 1400 7.8
+frame 13 cruise 1433 7.8
+frame 14 cruise 1467 7.8
+frame 15 cruise 1500 7.8
+frame 16 cruise 1533 7.9
+frame 17 cruise 1567 7.9
+frame 18 cruise 1600 7.8
+frame 19 cruise 1633 7.8
+frame 20 cruise 1667 7.8
+frame 21 cruise 1700 7.8
+frame 22 cruise 1733 7.8
+frame 23 cruise 1767 7.8
+frame 24 cruise 1800 7.8
+frame 25 cruise 1833 8.0
+frame 26 cruise 1867 7.9
+frame 27 cruise 1900 7.8
+frame 28 cruise 1933 7.8
+frame 29 cruise 1967 7.8
+frame 30 cruise 2000 7.7
+frame 31 cruise 2033 7.7
+frame 32 cruise 2067 7.7
+frame 33 cruise 2100 7.7
+frame 34 cruise 2133 7.7
+frame 35 cruise 2167 7.7
+frame 36 cruise 2200 7.7
+frame 37 cruise 2233 7.7
+frame 38 cruise 2267 7.7
+frame 39 cruise 2300 7.7
+frame 40 cruise 2333 7.7
+frame 41 cruise 2367 7.7
+frame 42 cruise 2400 7.7
+frame 43 cruise 2433 7.6
+frame 44 cruise 2467 7.7
+frame 45 cruise 2500 7.6
+frame 46 cruise 2533 7.7
+frame 47 cruise 2567 7.7
+frame 48 cruise 2600 7.7
+frame 49 cruise 2633 7.7
+rendered 50 frames
+chunk 0-50 in 406 s

@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:03.314  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 8050 v_span 2683 4.4
+frame 8051 v_span 2716 4.2
+frame 8052 v_span 2749 4.2
+frame 8053 v_span 2783 4.3
+frame 8054 v_span 2816 4.2
+frame 8055 v_span 2849 4.2
+frame 8056 v_span 2883 4.2
+frame 8057 v_span 2916 4.2
+frame 8058 v_span 2949 4.2
+frame 8059 v_span 2983 4.2
+frame 8060 v_span 3016 4.2
+frame 8061 v_span 3049 4.2
+frame 8062 v_span 3083 4.2
+frame 8063 v_span 3116 4.2
+frame 8064 v_span 3149 4.2
+frame 8065 v_span 3183 4.2
+frame 8066 v_span 3216 4.2
+frame 8067 v_span 3249 4.3
+frame 8068 v_span 3283 4.2
+frame 8069 v_span 3316 4.2
+frame 8070 v_span 3349 4.2
+frame 8071 v_span 3383 4.2
+frame 8072 v_span 3416 4.2
+frame 8073 v_span 3449 4.2
+frame 8074 v_span 3483 4.2
+frame 8075 v_span 3516 4.2
+frame 8076 v_span 3549 4.2
+frame 8077 v_span 3583 4.2
+frame 8078 v_span 3616 4.2
+frame 8079 v_span 3649 4.2
+frame 8080 v_span 3683 4.2
+frame 8081 v_span 3716 4.2
+frame 8082 v_span 3749 4.2
+frame 8083 v_span 3783 4.2
+frame 8084 v_span 3816 4.2
+frame 8085 v_span 3849 4.2
+frame 8086 v_span 3883 4.2
+frame 8087 v_span 3916 4.2
+frame 8088 v_span 3949 4.2
+frame 8089 v_span 3983 4.2
+frame 8090 v_span 4016 4.2
+frame 8091 v_span 4049 4.2
+frame 8092 v_span 4083 4.2
+frame 8093 v_span 4116 4.2
+frame 8094 v_span 4149 4.2
+frame 8095 v_span 4183 4.3
+frame 8096 v_span 4216 4.2
+frame 8097 v_span 4249 4.2
+frame 8098 v_span 4283 4.2
+frame 8099 v_span 4316 4.2
+rendered 50 frames
+chunk 8050-8100 in 226 s

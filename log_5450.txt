@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:04.484  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 5450 mom 4683 9.6
+frame 5451 mom 4717 9.4
+frame 5452 mom 4750 9.4
+frame 5453 mom 4783 9.5
+frame 5454 mom 4817 9.4
+frame 5455 mom 4850 9.5
+frame 5456 mom 4883 9.4
+frame 5457 mom 4917 9.4
+frame 5458 mom 4950 9.5
+frame 5459 mom 4983 9.4
+frame 5460 mom 5017 9.4
+frame 5461 mom 5050 9.5
+frame 5462 mom 5083 9.4
+frame 5463 mom 5117 9.5
+frame 5464 mom 5150 9.5
+frame 5465 mom 5183 9.5
+frame 5466 mom 5217 9.5
+frame 5467 mom 5250 9.5
+frame 5468 mom 5283 9.5
+frame 5469 mom 5317 9.5
+frame 5470 mom 5350 9.5
+frame 5471 mom 5383 9.5
+frame 5472 mom 5417 9.5
+frame 5473 mom 5450 9.5
+frame 5474 mom 5483 9.6
+frame 5475 mom 5517 9.7
+frame 5476 mom 5550 9.5
+frame 5477 mom 5583 9.5
+frame 5478 mom 5617 9.5
+frame 5479 mom 5650 9.5
+frame 5480 mom 5683 9.4
+frame 5481 mom 5717 9.4
+frame 5482 mom 5750 9.5
+frame 5483 mom 5783 9.5
+frame 5484 mom 5817 9.5
+frame 5485 mom 5850 9.5
+frame 5486 mom 5883 9.4
+frame 5487 mom 5917 9.5
+frame 5488 mom 5950 9.5
+frame 5489 mom 5983 9.5
+frame 5490 mom 6017 9.5
+frame 5491 mom 6050 9.5
+frame 5492 mom 6083 9.5
+frame 5493 mom 6117 9.5
+frame 5494 mom 6150 9.5
+frame 5495 mom 6183 9.5
+frame 5496 mom 6217 9.5
+frame 5497 mom 6250 9.4
+frame 5498 mom 6283 9.5
+frame 5499 mom 6317 9.5
+rendered 50 frames
+chunk 5450-5500 in 489 s

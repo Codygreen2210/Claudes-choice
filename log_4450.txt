@@ -1,0 +1,55 @@
+cores 4
+frame cpu ['AMD EPYC 9V74 80-Core Processor']
+00:04.900  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 4450 deputy 3168 11.1
+frame 4451 deputy 3200 10.7
+frame 4452 deputy 3231 10.6
+frame 4453 deputy 3263 10.6
+frame 4454 deputy 3294 10.6
+frame 4455 deputy 3325 10.8
+frame 4456 deputy 3357 10.7
+frame 4457 deputy 3388 10.6
+frame 4458 deputy 3420 10.6
+frame 4459 deputy 3451 10.6
+frame 4460 deputy 3482 10.6
+frame 4461 deputy 3514 10.7
+frame 4462 deputy 3545 10.6
+frame 4463 deputy 3577 10.6
+frame 4464 deputy 3608 10.6
+frame 4465 deputy 3639 10.6
+frame 4466 deputy 3671 10.6
+frame 4467 deputy 3702 10.7
+frame 4468 deputy 3734 10.6
+frame 4469 deputy 3765 10.6
+frame 4470 deputy 3796 10.6
+frame 4471 deputy 3828 10.6
+frame 4472 deputy 3859 10.7
+frame 4473 deputy 3891 10.6
+frame 4474 deputy 3923 10.6
+frame 4475 deputy 3957 10.6
+frame 4476 deputy 3990 10.6
+frame 4477 deputy 4023 10.6
+frame 4478 deputy 4057 10.7
+frame 4479 deputy 4090 10.6
+frame 4480 deputy 4123 10.6
+frame 4481 deputy 4157 10.6
+frame 4482 deputy 4190 10.6
+frame 4483 deputy 4223 10.7
+frame 4484 deputy 4257 10.7
+frame 4485 deputy 4290 10.6
+frame 4486 deputy 4323 10.6
+frame 4487 deputy 4357 10.6
+frame 4488 deputy 4390 10.7
+frame 4489 deputy 4423 10.7
+frame 4490 deputy 4457 10.7
+frame 4491 deputy 4490 10.7
+frame 4492 deputy 4523 10.6
+frame 4493 deputy 4557 10.7
+frame 4494 deputy 4590 10.7
+frame 4495 deputy 4623 10.7
+frame 4496 deputy 4657 10.6
+frame 4497 deputy 4690 10.6
+frame 4498 deputy 4723 10.6
+frame 4499 deputy 4757 10.6
+rendered 50 frames
+chunk 4450-4500 in 548 s
