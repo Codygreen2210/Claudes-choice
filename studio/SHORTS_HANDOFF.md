@@ -552,3 +552,7 @@ Copy the way the lines are built, never his actual lines, his name, logo or shir
 - Sound now follows the scene clock (scn.py reads rec_*.json): fire roar, helicopters, car and touches start on the frame they are drawn, so a retimed shot retimes its own sound.
 - Captions sit at y 1344-1470 on Shorts: aim tall shots so people and cars stay above that band.
 - Metricool free plan stops at 20 posts a calendar month. Count the month's posts before promising an upload.
+- Still Unexplained 05 (Mothman, built Dec 26): tools in studio/samples/unexplained/mothman, farm driver in studio/samples/blender/mothsketch (base/cast/beast/car/world/extra + shots 1-3). 8,650 drawings in 71 minutes, after a 68-frame pilot that caught the over-bright creature.
+- When a case touches real deaths, give the proven cause straight, name the count once with respect, and keep the legend clearly marked as a story.
+- Say which drawings come from witness words and which were drawn for the film; mark anything drawn bigger than life.
+- Map labels: keep the line off the names, and keep names away from the frame edge, where the dark border swallows them.

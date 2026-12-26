@@ -1,0 +1,10 @@
+import sys; from eng import *
+f=cv2.imread('/tmp/th.jpg'); z=1.22; cx,cy=960,520; A=np.float32([[z,0,1370-z*cx],[0,z,560-z*cy]]); f=cv2.warpAffine(f,A,(W,H),flags=cv2.INTER_CUBIC,borderMode=cv2.BORDER_REFLECT)
+b=cv2.imread('/tmp/th2.jpg'); b[:70]=b[140:70:-1]; b=cv2.warpAffine(b,np.float32([[.86,0,-260],[0,.86,250]]),(W,H),flags=cv2.INTER_AREA,borderMode=cv2.BORDER_REFLECT).astype(np.float32)
+yy,xx=np.mgrid[0:H,0:W].astype(np.float32); m=np.clip((980-xx)/260,0,1)[...,None]; f=f*(1-m)+np.clip(b*1.35,0,255)*m; f=f.astype(np.uint8)
+g=cv2.GaussianBlur(f,(0,0),2.4); f=cv2.addWeighted(f,1.45,g,-.45,0); f=cv2.convertScaleAbs(f,alpha=1.22,beta=-4)
+red=((f[...,2].astype(int)-f[...,1])>110); gl=cv2.GaussianBlur((red*255).astype(np.uint8),(0,0),38).astype(np.float32)[...,None]/255; f=np.clip(f+gl*np.float32([30,20,210])*.75,0,255).astype(np.uint8)
+v=np.clip(1.15-((xx-1370)/1700)**2*.6-((yy-520)/1000)**2*.35,.4,1.1)[...,None]; f=np.clip(f*v,0,255).astype(np.uint8)
+text(f,'WAS IT A',60,310,200,'cond',(245,250,252),1,'l',2)
+cv2.rectangle(f,(50,350),(905,632),(30,26,190),-1); text(f,'WARNING?',478,562,184,'cond',(245,250,252),1,'c',1,False)
+cv2.imwrite(B+'out/thumb.jpg',cv2.resize(f,(1280,720),interpolation=cv2.INTER_AREA),[1,93])
