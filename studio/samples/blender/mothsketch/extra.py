@@ -11,7 +11,7 @@ class Dog:
             for y,fr in((.27,1),(-.33,0)):
                 a=emp(s.bd,(k*.075,y,-.04)); cap(a,(0,0,.02),(0,(-.03 if fr else .05),-.24),.062 if not fr else .050,C1,.030,ix=2); b=emp(a,(0,(-.03 if fr else .05),-.24)); cap(b,(0,0,0),(0,(.02 if fr else -.07),-.24),.030,C2,.020,ix=2); cap(b,(0,(.02 if fr else -.07),-.25),(0,(.08 if fr else -.01),-.262),.026,C2,.022,ix=2); s.lg.append((a,b,k,fr))
     def set(s,p,yaw,ph=0.,run=1.):
-        s.root.location=p; s.root.rotation_euler=(0,0,yaw); c=math.cos(ph); s.bd.location=(0,0,.56+.06*run*math.sin(ph+.6)); s.bd.rotation_euler=(.14*run*math.sin(ph),0,0); s.nk.rotation_euler=(-.10*run*math.sin(ph)-.62*(1-run)-.25*run,0,0); s.tl.rotation_euler=(-.25*run-.5+.15*math.sin(ph),0,.2*math.sin(ph*.7))
+        s.root.location=p; s.root.rotation_euler=(0,0,yaw); c=math.cos(ph); s.bd.location=(0,0,.56+.06*run*math.sin(ph+.6)); s.bd.rotation_euler=(.14*run*math.sin(ph),0,0); s.nk.rotation_euler=(-.10*run*math.sin(ph)-.36*(1-run)-.22*run,0,0); s.tl.rotation_euler=(-.25*run-.5+.15*math.sin(ph),0,.2*math.sin(ph*.7))
         for a,b,k,fr in s.lg: q=math.sin(ph+(0 if fr else 2.6)+k*.35); r=math.cos(ph+(0 if fr else 2.6)+k*.35); a.rotation_euler=(.85*run*q,0,0); b.rotation_euler=((-.9 if fr else -.55)*run*max(0,r)-.05,0,0)
 class Owl:
     def __init__(s,k=1.):
