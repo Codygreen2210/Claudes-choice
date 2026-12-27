@@ -1,0 +1,4 @@
+{"hook":"BRAKES GONE","hookEnd":true,"subButton":false,
+ "layout":{"hookY":505,"hookSize":128,"labelY":505,"labelScale":0.86},
+ "labels":[[2,0.52,1.0,"BRAKE FLUID: BOILING","red"],[3,0.05,1.0,"NO PRESSURE","red"],[4,0.5,1.0,"PRESSURE BUILDING"],[5,0.28,0.97,"LOW GEAR"],[6,0.16,0.5,"PULL SLOWLY"],[6,0.53,0.86,"DON'T YANK IT","red"],[8,0.40,0.98,"DEEP GRAVEL"]],
+ "cap":{"size":90,"y":1255,"x":500,"maxW":860,"stroke":11,"case":"upper","hot":["quit","floor","boiled","bubbles","pump","low","gear","slowly","yank","spin","ramp","gravel","swallows","stop","send"],"yAt":[[18.9,22.95,1335]]}}
