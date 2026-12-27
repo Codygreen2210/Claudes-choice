@@ -1,0 +1,3 @@
+ok ph mountainside 1k ['Diffuse', 'Rough', 'nor_gl', 'AO', 'arm', 'gltf']
+ok ph rock_face_02 1k ['Diffuse', 'Rough', 'nor_gl', 'AO', 'arm', 'gltf']
+ok ph boulder_01 1k ['Diffuse', 'Rough', 'nor_gl', 'AO', 'arm', 'gltf']
