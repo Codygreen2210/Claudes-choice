@@ -597,6 +597,13 @@
    "status": "sent",
    "style": "hyped",
    "scene": "studio/toon/shorts/betababy.py"
+  },
+  {
+   "id": "babybones",
+   "title": "Babies Have 100 MORE Bones Than You!",
+   "status": "sent",
+   "style": "hyped",
+   "scene": "studio/toon/shorts/babybones.py"
   }
  ]
 }
