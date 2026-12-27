@@ -1,0 +1,3 @@
+ok ph pizzo_pernice 1k ['hdr']
+ok ph versveldpas 1k ['hdr']
+ok ph lago_disola 1k ['hdr']
