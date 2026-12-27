@@ -556,3 +556,10 @@ Copy the way the lines are built, never his actual lines, his name, logo or shir
 - When a case touches real deaths, give the proven cause straight, name the count once with respect, and keep the legend clearly marked as a story.
 - Say which drawings come from witness words and which were drawn for the film; mark anything drawn bigger than life.
 - Map labels: keep the line off the names, and keep names away from the frame edge, where the dark border swallows them.
+- Channel check (Dec 27): 56 of the last 96 Shorts stopped at 1.0-1.4k views (the test batch). "What happens if..." danger titles passed 2k 5 times in 14; other titles 11 in 82. Next 10 Shorts: all "what happens if" dangers, 3D look, 25-35 s, the danger moving in frame one.
+- Brakes Short ("What Happens If Your Brakes Fail Going Downhill?", built Dec 27): scene in studio/samples/blender/brakes (path.py is the speed and road, shared by picture, speed box and sound). Car = Car Concept by Khronos Group (CC BY 4.0, from Unity Fan's CC0 model): credit it in the description. kit.blend and textures only go on the render branch (farm.sh).
+- Contact is checked with real triangles BEFORE anything is shown to Cody, for hands AND feet AND every prop: handclip.py (fingers), footclip.py (shoes on pedals, mat, floor, plus how flat the sole sits), ghostclip.py (the red car against the rail). He caught the hands, then the fingers, then the foot, one at a time; run all of them on the first pose. A shoe belongs to the pedal's own frame (footfit.py), so it stays flat however the pedal turns.
+- The camera can clip too: check every camera move frame by frame for flying through a tube, an arm or a wheel, and add a key that goes over it.
+- An image repainted with pixels.foreach_set does not refresh in Cycles with persistent data (the dash read 74 while the car did 63). Make a new image per reading and swap it on the node.
+- Glowing metal: make the base color dark as it heats up or the sun washes the glow out to cream.
+- A small preview of every third frame on the farm (305 frames at .35 size) takes 9 minutes and shows every camera and timing problem. Always do it before the full run.
