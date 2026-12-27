@@ -1,0 +1,14 @@
+ph fir_tree_01 1k
+ph pine_sapling_medium 1k
+ph fir_sapling_medium 1k
+ph mountainside 1k
+ph rock_face_02 1k
+ph boulder_01 1k
+ph asphalt_02 1k
+ph rock_face_03 1k
+ph gravel_floor 1k
+ph aerial_grass_rock 1k
+ph forrest_ground_01 1k
+ph pizzo_pernice 1k
+ph versveldpas 1k
+ph lago_disola 1k
