@@ -1,0 +1,5 @@
+ph asphalt_02 1k
+ph rock_face_03 1k
+ph gravel_floor 1k
+ph aerial_grass_rock 1k
+ph forrest_ground_01 1k
