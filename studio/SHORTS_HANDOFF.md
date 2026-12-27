@@ -563,3 +563,5 @@ Copy the way the lines are built, never his actual lines, his name, logo or shir
 - An image repainted with pixels.foreach_set does not refresh in Cycles with persistent data (the dash read 74 while the car did 63). Make a new image per reading and swap it on the node.
 - Glowing metal: make the base color dark as it heats up or the sun washes the glow out to cream.
 - A small preview of every third frame on the farm (305 frames at .35 size) takes 9 minutes and shows every camera and timing problem. Always do it before the full run.
+- Loose bits clip as well: flung stones went through the wheel. stoneclip.py checks them; fx.py slides anything in the air along the outside of the car. Check debris close up before the full run, not after.
+- Farm speed is uneven: 15 heavy frames took 19 to 50 minutes. Use chunks of about 7 frames so one slow machine can't hold up the whole video.
