@@ -81,8 +81,8 @@ T=float(os.environ.get('LUFS',-15.)); y=mix*db(T-loud(mix)); print('peaks before
 def limit(x,top):                                       # looks 2 ms ahead and turns the level down for a moment instead of flattening the hit; works round the ring
     g=np.minimum(1,top/np.maximum(np.abs(x).max(1),1e-9)); w=int(.004*SR)|1; g=minimum_filter1d(g,w,mode='wrap'); g=uniform_filter1d(uniform_filter1d(g,w,mode='wrap'),w//2|1,mode='wrap'); return x*g[:,None],g
 for _ in range(4):
-    c=db(1.2); a=np.abs(y); k=.7*c; y=np.where(a>k,np.sign(y)*(k+(c-k)*np.tanh((a-k)/(c-k))),y); y,g=limit(y,db(-1.6)); y*=db(np.clip(T-loud(y),-1.,1.))
-y,g=limit(y,db(-1.6)); print('most turned down',round(20*np.log10(g.min()),1),'dB, for',round((g<db(-3)).mean()*100,1),'% of the time')
+    c=db(.0); a=np.abs(y); k=.7*c; y=np.where(a>k,np.sign(y)*(k+(c-k)*np.tanh((a-k)/(c-k))),y); y,g=limit(y,db(-2.6)); y*=db(np.clip(T-loud(y),-1.5,1.5))
+y,g=limit(y,db(-2.6)); print('most turned down',round(20*np.log10(g.min()),1),'dB, for',round((g<db(-3)).mean()*100,1),'% of the time')
 if tp(y)>-2.: y*=db(-2.-tp(y))          # AAC adds up to half a dB of peak
 f=lambda x:20*np.log10(np.sqrt((x**2).mean())+1e-9)
 print('loudness',round(loud(y),1),'peak',round(tp(y),2),'join step',np.abs(y[0]-y[-1]).max().round(4),'usual',np.abs(np.diff(y,axis=0)).mean().round(4),'largest',np.abs(np.diff(y,axis=0)).max().round(3))
