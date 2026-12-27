@@ -1,0 +1,11 @@
+cores 4
+00:05.483  cycles           | WARNING CUEW initialization failed: Error opening the library
+frame 681 187.0
+frame 682 101.1
+frame 683 96.1
+frame 684 95.9
+frame 685 96.4
+frame 686 98.5
+frame 687 100.7
+rendered 7 frames
+chunk 681-688 in 784 s
