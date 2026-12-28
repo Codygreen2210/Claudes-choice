@@ -1,0 +1,32 @@
+[
+ {
+  "name": "mon_x86_Q8_0",
+  "prompt": "Classic 1960s American superhero comic book panel, flat 2D ink drawing, bold black brush inks, hard spotted shadows, cross-hatching, flat saturated colors, very high contrast, printed comic look, no 3D shading. Night on a foggy hilltop. A towering original creature twice as tall as a man stands beside a big dark oak tree, lit from below by a flashlight beam. Tall pointed black hood shaped like the ace of spades around a round smooth blood-red face with no nose and no mouth, two round glowing greenish-orange eyes shooting pale beams of light, dark green body like heavy hanging metal drapes with deep vertical folds, small thin claws held in front. Pale mist curls around it, red glow behind the hill. Low camera looking up, creature on the right side, empty dark blue night sky and oak branches on the left. No text, no words, no speech bubbles, no border.",
+  "w": 1024,
+  "h": 576,
+  "steps": 8,
+  "seed": 712,
+  "runs_on": "x86",
+  "quant": "Q8_0"
+ },
+ {
+  "name": "mon_arm_Q8_0",
+  "prompt": "Classic 1960s American superhero comic book panel, flat 2D ink drawing, bold black brush inks, hard spotted shadows, cross-hatching, flat saturated colors, very high contrast, printed comic look, no 3D shading. Night on a foggy hilltop. A towering original creature twice as tall as a man stands beside a big dark oak tree, lit from below by a flashlight beam. Tall pointed black hood shaped like the ace of spades around a round smooth blood-red face with no nose and no mouth, two round glowing greenish-orange eyes shooting pale beams of light, dark green body like heavy hanging metal drapes with deep vertical folds, small thin claws held in front. Pale mist curls around it, red glow behind the hill. Low camera looking up, creature on the right side, empty dark blue night sky and oak branches on the left. No text, no words, no speech bubbles, no border.",
+  "w": 1024,
+  "h": 576,
+  "steps": 8,
+  "seed": 712,
+  "runs_on": "arm",
+  "quant": "Q8_0"
+ },
+ {
+  "name": "mon_arm_Q4_0",
+  "prompt": "Classic 1960s American superhero comic book panel, flat 2D ink drawing, bold black brush inks, hard spotted shadows, cross-hatching, flat saturated colors, very high contrast, printed comic look, no 3D shading. Night on a foggy hilltop. A towering original creature twice as tall as a man stands beside a big dark oak tree, lit from below by a flashlight beam. Tall pointed black hood shaped like the ace of spades around a round smooth blood-red face with no nose and no mouth, two round glowing greenish-orange eyes shooting pale beams of light, dark green body like heavy hanging metal drapes with deep vertical folds, small thin claws held in front. Pale mist curls around it, red glow behind the hill. Low camera looking up, creature on the right side, empty dark blue night sky and oak branches on the left. No text, no words, no speech bubbles, no border.",
+  "w": 1024,
+  "h": 576,
+  "steps": 8,
+  "seed": 712,
+  "runs_on": "arm",
+  "quant": "Q4_0"
+ }
+]

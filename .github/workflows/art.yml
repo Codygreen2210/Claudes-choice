@@ -1,0 +1,82 @@
+# Art farm: draws comic panels with the open model Z-Image-Turbo (Apache 2.0) on free runners, no daily limit.
+# A push to art/in-<id> carries art/jobs.json: [{"name","prompt","w","h","steps","seed","runs_on","quant"}, ...]
+# One runner per drawing. All pictures land together on branch art/out-<id>. Client: studio/art/artfarm.py
+name: Art farm
+on:
+  push:
+    branches: ['art/in-*']
+permissions:
+  contents: write
+concurrency:
+  group: ${{ github.ref }}
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs:
+      m: ${{ steps.p.outputs.m }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: art }
+      - id: p
+        run: |
+          python3 - <<'EOF' >> "$GITHUB_OUTPUT"
+          import json
+          J = json.load(open('art/jobs.json'))
+          print('m=' + json.dumps([{'i': i, 'os': {'arm': 'ubuntu-24.04-arm'}.get(j.get('runs_on'), 'ubuntu-24.04')} for i, j in enumerate(J)]))
+          EOF
+  draw:
+    needs: plan
+    strategy:
+      fail-fast: false
+      matrix:
+        j: ${{ fromJSON(needs.plan.outputs.m) }}
+    runs-on: ${{ matrix.j.os }}
+    timeout-minutes: 340
+    env:
+      IDX: ${{ matrix.j.i }}
+    steps:
+      - uses: actions/checkout@v4
+        with: { sparse-checkout: art }
+      - name: Room on disk
+        run: sudo rm -rf /usr/share/dotnet /usr/local/lib/android /opt/ghc || true; df -h / | tail -1
+      - uses: actions/cache@v4
+        id: bin
+        with:
+          path: sdbin
+          key: sdcpp-v2-${{ runner.arch }}
+      - name: Build the drawing engine
+        if: steps.bin.outputs.cache-hit != 'true'
+        run: |
+          git clone -q --depth 1 --recursive --shallow-submodules https://github.com/leejet/stable-diffusion.cpp sd
+          ARCH=$([ "${{ runner.arch }}" = ARM64 ] && echo "-DGGML_NATIVE=OFF -DGGML_CPU_ARM_ARCH=armv8.6-a+dotprod+i8mm+sve2+fp16" || echo "-DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_FMA=ON -DGGML_F16C=ON -DGGML_BMI2=ON")
+          cmake -S sd -B sd/b -DCMAKE_BUILD_TYPE=Release $ARCH > c.log 2>&1 || (tail -40 c.log; exit 1)
+          cmake --build sd/b -j4 --config Release > b.log 2>&1 || (tail -60 b.log; exit 1)
+          mkdir -p sdbin; cp sd/b/bin/sd* sdbin/; find sd/b -name '*.so*' -exec cp -P {} sdbin/ \; ; ls -la sdbin
+      - name: Get the model and draw
+        run: |
+          python3 - <<'EOF'
+          import json, os, subprocess, time
+          j = json.load(open('art/jobs.json'))[int(os.environ['IDX'])]; q = j.get('quant', 'Q8_0'); H = 'https://huggingface.co/'
+          M = {'dit.gguf': f'{H}leejet/Z-Image-Turbo-GGUF/resolve/main/z_image_turbo-{q}.gguf', 'llm.gguf': H + 'unsloth/Qwen3-4B-Instruct-2507-GGUF/resolve/main/Qwen3-4B-Instruct-2507-Q8_0.gguf', 'ae.safetensors': H + 'Comfy-Org/z_image_turbo/resolve/main/split_files/vae/ae.safetensors'}
+          os.makedirs('m', exist_ok=True); os.makedirs('out', exist_ok=True)
+          for f, u in M.items(): subprocess.run(['curl', '-fsSL', '--retry', '4', '-o', 'm/' + f, u], check=True); print(f, os.path.getsize('m/' + f) // 2**20, 'MB', flush=True)
+          exe = 'sdbin/sd-cli' if os.path.exists('sdbin/sd-cli') else 'sdbin/sd'; t = time.time(); n = j['name']
+          c = [exe, '--diffusion-model', 'm/dit.gguf', '--llm', 'm/llm.gguf', '--vae', 'm/ae.safetensors', '--vae-tiling', '-p', j['prompt'], '--cfg-scale', '1', '--steps', str(j.get('steps', 8)), '-W', str(j.get('w', 1280)), '-H', str(j.get('h', 720)), '-s', str(j.get('seed', 1)), '-t', '4', '-o', f'out/{n}.png']
+          if j.get('init'): c += ['-i', 'art/' + j['init'], '--strength', str(j.get('strength', .6))]
+          e = dict(os.environ, LD_LIBRARY_PATH='sdbin'); r = subprocess.run(c, env=e, stdout=open('out/%s.log' % n, 'w'), stderr=subprocess.STDOUT)
+          open('out/%s.log' % n, 'a').write('\nexit %d seconds %d\n' % (r.returncode, time.time() - t)); L = open('out/%s.log' % n, errors='replace').read(); open('out/%s.log' % n, 'w').write(L[-3000:]); print(L[-1500:])
+          EOF
+      - uses: actions/upload-artifact@v4
+        with: { name: 'p${{ matrix.j.i }}', path: out }
+  gather:
+    needs: draw
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { path: got, merge-multiple: true }
+      - run: |
+          B="art/out-${GITHUB_REF_NAME#art/in-}"
+          git config user.name "art farm"; git config user.email "actions@github.com"
+          git checkout -q --orphan "$B"; git rm -rfq --cached . ; mkdir -p pics; mv got/* pics/; git add -f pics; git commit -qm "Drawings"; git push -qf origin "$B"
