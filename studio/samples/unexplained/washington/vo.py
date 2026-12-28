@@ -8,7 +8,7 @@ say.update(json.load(open(R+'tools/say.json'))); OUT=R+'vo/'; START=1.6
 if len(sys.argv)>1:
     for w in ('Nugent','Pierman','Holcomb','Ruppelt','Samford','Keyhoe','Cocklin','Barnes','radars','B twenty five','F ninety four','Delaware','newsreel','Casey'): print(w,ph(w))
     sys.exit()
-SPD=float(os.environ.get('SPD','.80')); IX=int(os.environ.get('IX','240')); st=np.repeat(st[IX:IX+1],st.shape[0],0)     # one steady style for every take, so pace and tone do not jump between them
+SPD=float(os.environ.get('SPD','.95')); IX=int(os.environ.get('IX','240')); st=np.repeat(st[IX:IX+1],st.shape[0],0)     # one steady style for every take, so pace and tone do not jump between them
 say['dc']='dˌiːsˈiː'
 def block(t,sp):            # one model pass, its own pauses kept. only pauses longer than .52 s are trimmed, nothing is added
     y,n=read(t,sp); g=gaps(y,mn=.14); head=g[0][0]+g[0][1] if g[0][0]<.05 else 0; tail=g[-1][0] if g[-1][0]+g[-1][1]>len(y)/SR-.05 else len(y)/SR; out=[];p=int(max(0,head-.04)*SR)

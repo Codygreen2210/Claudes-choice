@@ -10,7 +10,7 @@ def add(a,b,fn,n): fn.nm=n; fn.oi=len(SH)-(len(SH)>28); SH.append((a,b,fn))
 def ex_(f,extra,t,T):
     if extra: [e(f,t,T) for e in (extra if isinstance(extra,(list,tuple)) else [extra])]
 COMIC=[0]; _ty,_tx0=typed,text
-def typed(*a,**k): return caption(*a,**k) if COMIC[0] else _ty(*a,**k)
+def typed(f,s,x,y,sz,T,T0,cps=26,*a,**k): T0,cps=fit(len(s),T0,cps); return (caption if COMIC[0] else _ty)(f,s,x,y,sz,T,T0,cps,*a,**k)
 def text(f,txt,x,y,size,font='type',col=CREAM,a=1.,anchor='l',*r,**k): return caption(f,txt,x,y,size,9,0,99,font,col,anchor=anchor) if COMIC[0] and font=='cond' else _tx0(f,txt,x,y,size,font,col,a,anchor,*r,**k)
 def upto(d,q): return lambda f,t,T: q(f,t,T) if t<d else None
 def sklabel(f,a=1.):
@@ -117,13 +117,13 @@ RUP=who("RAN THE SAUCER FILES",'CAPT. ED RUPPELT','U.S. Air Force, Project Blue 
 d1=w('a0','And')-.12; d2=w('a0','He')-.12
 desk_(tb,d1,[dict(im=page(1234),x=-560,y=120,w=900,r=-6),dict(im=page(1241),x=560,y=260,w=860,r=5),dict(im=RUP,x=30,y=-20,w=1050,r=-2,t0=w('a0','Captain')-.2-tb,clip=.5)],((0,40,.92,1),(0,0,1.08,-.6)),None,'Papers from the case file, National Archives. '+CR['cards'])
 sk(d1,d2,'city',lambda t,k:X.city(t,k,[],a=(1180,520,1.9),b=(1240,500,2.05),T=11.),qt(['"Within the next few days,',"they're going to blow up.",'You\'re going to have the granddaddy','of all UFO sightings."'],w('a0','within')-.1,y=250,sz=66,cps=17),2)
-full(d2,ST('a1')-.25,'dc',(.36,.27,1.30),(.33,.27,1.62),CR['hs'],[big_('WASHINGTON... OR NEW YORK',w('a0','Washington')-.1,y=880,sz=96,cps=11),big_('PROBABLY WASHINGTON',w('a0','Probably')-.1,y=1000,sz=70,cps=18,col=YL)])
-e1=w('a1','And')-.12; e2=w('a1','in')-.12; e3=w('a1','By')-.15; e4=w('a1','And',1)-.12; e5=ST('a2')-1.05
-full(ST('a1')-.25,e1,'tower',(.5,.42,1.02),(.5,.36,1.14),CR['jd'],tl_('NATIONAL AIRPORT',ST('a1')+.3,sz=100))
+full(d2,ST('a1')-.65,'dc',(.36,.27,1.30),(.33,.27,1.62),CR['hs'],[big_('WASHINGTON... OR NEW YORK',w('a0','Washington')-.1,y=880,sz=96,cps=11),big_('PROBABLY WASHINGTON',w('a0','Probably')-.1,y=1000,sz=70,cps=18,col=YL)])
+e1=w('a1','And')-.12; e2=w('a1','in')-.12; e3=w('a1','By')-.15; e4=w('a1','And',1)-.12; e5=ST('a2')-1.3
+full(ST('a1')-.65,e1,'tower',(.5,.42,1.02),(.5,.36,1.14),CR['jd'],tl_('NATIONAL AIRPORT',ST('a1')+.3,sz=100))
 full(e1,e3,'back',(.55,.52,1.04),(.60,.54,1.22),CR['jd'],tl_('1941',w('a1','nineteen')-.1,sz=130,cps=8)); full(e2,e2,'plane',(.45,.50,1.12),(.55,.48,1.04),CR['jd'])
 full(e3,e4,'console',(.52,.55,1.05),(.56,.62,1.20),CR['jd'],tl_('SMALL RADAR: IN THE TOWER',w('a1','small')-.2,sz=80))
 def far(f,t,T):
-    if T>w('a1','hundred')-.2: typed(f,'100 MILES',1330,1000,110,T,w('a1','hundred')-.1,12,'cond',YL,box=True)
+    if T>w('a1','hundred')-1.3: typed(f,'100 MILES',1330,1000,110,T,w('a1','hundred')-.1,12,'cond',YL,box=True)
 full(e4,e5,'scope48',(.5,.5,1.03),(.52,.50,1.22),CR['c48'],[tl_('BIG RADAR: IN ANOTHER ROOM',w('a1','big')-.2,sz=80),far])
 f1=w('a2','when')-.12; f2=ST('a3')-.25; f0=w('a2','A',0)-.12
 sk(e5,f0,'tower',lambda t,k:X.tower(t,k,lambda t:[],man=True),tl_('11:40 PM',ST('a2')+.35,sz=150,cps=9),2)
@@ -156,14 +156,14 @@ j1=w('a7','Over')-.15; j2=w('a7','a')-.2; j3=ST('a8')-.3
 sk(i5,j2,'map',lambda t,k:X.dcmap(k,t,c=(-76.95,38.86),z=4700+150*t,glow=[(PT['NAT'],12,WHT,1.),(PT['AND'],13,ORA,ss(1.8,2.4,t))],rings=[(PT['AND'],36+4*math.sin(t*3),ss(1.8,2.4,t)),(PT['CAP'],12,1.)])[0],[ty('ANDREWS AIR FORCE BASE',1020,930,50,w('a7','Andrews')-.1,24,'cond'),ty('NATIONAL AIRPORT',210,590,38,i5+.4,28,'type'),ty('CAPITOL',860,330,34,i5+.7,28,'type')],2)
 sk(j2,j3,'roof',lambda t,k:X.roof(t,k)[0])
 PIE=who('17 YEARS IN THE AIR','CAPT. CASEY PIERMAN','Capital Airlines pilot',44,1040)
-l1=w('a8','The',1)-.15; l2=w('a8','And',1)-.15; l3=w('a8','He',1)-.15; l4=ST('a9')-.35; s1=w('a8','go')-l2; s2=w('a8','another')-l2-.1; s3=w('a8','another',1)-l2-.1
+l1=w('a8','The',1)-.4; l2=w('a8','And',1)-.15; l3=w('a8','He',1)-.15; l4=ST('a9')-.35; s1=w('a8','go')-l2; s2=w('a8','another')-l2-.1; s3=w('a8','another',1)-l2-.1
 sk(j3,l1,'dc4',lambda t,k:X.airliner(t,k),[ty('CAPT. CASEY PIERMAN',92,170,84,w('a8','Casey')-.1,20,'cond'),ty('17 years as a pilot',96,245,50,w('a8','seventeen')-.1,20,'type')])
 doc(l1,l2,1251,1500,[(l1,(1550,1180,1.0)),(l2,(1450,1210,1.18))],[('h',290,1192,900,66,l1+1.7)])
 sk(l2,l3,'dc4',lambda t,k:X.airliner(t+3,k,(s1+3,s2+3,s3+3)))
 sk(l3,l4,'dc4',lambda t,k:X.airliner(t+1.,k,(1.15,2.35,3.6)),qt(['"Falling stars without tails."'],w('a8','falling')-.1,y=930,sz=72,cps=16))
 m1=ST('a10')-.25; v9=w('a9','disappear')-l4-.05
 sk(l4,m1,'scope',lambda t,k:X.bigscope(t,k,mv(BL8[1:],t)+[[*blip(.40,-.16,s=1.3)[:4],1.6*(1-ss(v9,v9+.35,t)),0]],.5,.5,.44+.006*t,ph=.25,spin=3.4,ringm=True),lambda f,t,T:ring(f,np.float32([[1,0,0],[0,1,0]]),W*.5+.40*H*.445,H*.5+.16*H*.445,96,90,(T-w('a9','one')+.2)/.5,col=YL,th=5))
-n1=w('a10','And',1)-.15; n2=w('a10',"It's")-.2; n3=w('a10','He',1)-.15; n4=ST('a11')-.35
+n1=w('a10','And',1)-.15; n2=w('a10',"It's")-.2; n3=w('a10','He',1)-.15; n4=ST('a11')-.75
 reel(m1,n1,SKY,218.1,KF,KCR); full(n1,n2,'console',(.40,.62,1.45),(.46,.60,1.30),CR['jd'],dk=.25)
 doc(n2,n4,1199,1500,[(n2,(1500,1200,.85)),(n3,(1500,1000,.95)),(n3+1.6,(1500,640,1.30)),(w('a10','officer'),(1500,640,1.30)),(w('a10','officer')+1.4,(1800,630,1.72))],[('h',1880,620,2600,64,w('a10','gone')-.2)],extra=[tl_('5:05 AM',w('a10','five')-.1,sz=130,cps=9)])
 o1=w('a11','And',1)-.15 if 0 else w('a11','And',0)+2.2; o2=EN('a11')+.45; ACT=lambda n,ti,sd:card(((f'{n}',150,INKR,'cond'),(ti,76 if len(ti)<14 else 66,INK,'cond')),760,420,sd,False,top=190,align='c')
@@ -206,13 +206,13 @@ reel(v3,x1,SKY,224.75,KF,KCR,z=(1.03,1.03)); full(x1,xm,'f94',(.52,.42,1.02),(.5
 def NCM(t,k):          # one smooth pull back: even zoom, fixed point, nothing on the map pops in or out
     zA,zB=3900.,760.; t1=w('b4','torn')-x2; t2=w('b4','way')-x2; e=ss(t1,t2,t); z=zA*(zB/zA)**e; q=(1/z-1/zA)/(1/zB-1/zA); return X.dcmap(k,t,c=(lerp(-76.9,-76.32,q),lerp(38.85,39.27,q)),z=z,glow=[(PT['NAT'],11,WHT,1.),(PT['AND'],12,X.RDC,ss(.5,.9,t)),(PT['NCS'],15,GRN,ss(t2-.5,t2,t))],paths=[(PT['NCS'],PT['AND'],ss(t2,x3-x2-.3,t),GRN)],rings=[(PT['AND'],24,1.),(PT['NCS'],30,ss(t2-.5,t2,t))])[0]
 sk(x2,x3,'map',NCM,[ty('ANDREWS: RUNWAYS CLOSED',92,170,84,w('b4','Andrews')-.1,20,'cond',RD),ty('JETS FROM DELAWARE: ABOUT 90 MILES',92,290,70,w('b4','from')-.3,22,'cond',GRNT)],2)
-doc(x3,ST('b6')-1.1,1375,1500,[(x3,(1500,1650,1.08)),(EN('b5')+.5,(1500,1815,1.34))],[('h',575,1772,2660,66,w('b5','reporters')-.2),('h',575,1834,1500,66,w('b5','leave')-.1)],extra=ty('10:14 PM',92,170,96,x3+.3,14,'cond'))
-y0=ST('b6')-1.1; y1=w('b6','And',0)-.15; y2=w('b6','They',0)-.15; y3=ST('b7')-.4; 
+doc(x3,ST('b6')-1.3,1375,1500,[(x3,(1500,1650,1.08)),(EN('b5')+.5,(1500,1815,1.34))],[('h',575,1772,2660,66,w('b5','reporters')-.2),('h',575,1834,1500,66,w('b5','leave')-.1)],extra=ty('10:14 PM',92,170,96,x3+.3,14,'cond'))
+y0=ST('b6')-1.3; y1=w('b6','And',0)-.15; y2=w('b6','They',0)-.15; y3=ST('b7')-.4; 
 sk(y0,y1,'jets',lambda t,k:X.jets(t+1.5,k))
 JB=[blip(.22,.34),blip(.36,.26),blip(.24,.14),blip(.42,.42),blip(.40,.08),blip(.50,.20),blip(.12,.44)]
 def thru(f,t,T): 
     if T<y2: typed(f,'TWO JETS',92,190,80,T,y1+.5,18,'cond',(255,235,215),box=True)
-    if T>w('b6','see')-.3: typed(f,'NOTHING THERE',92,190,110,T,w('b6','see')-.2,18,'cond',YL,box=True)
+    if T>w('b6','see')-1.3: typed(f,'NOTHING THERE',92,190,110,T,w('b6','see')-.2,18,'cond',YL,box=True)
 sk(y1,y3,'scope',lambda t,k:X.bigscope(t,k,mv(JB,t),.5,.5,.44,ph=.8,spin=3.2,extra=[(W*.5+(-.62+.155*t+dx)*H*.44,H*.5-(-.30+.085*t+dy)*H*.44,15,WHT,ss(.3,.8,t)*(1-ss(7.4,8.2,t)),1.) for dx,dy in((0,0),(-.055,.045))]),thru)
 z1=w('b7','And')-.2; z2=ST('b8')-.25
 PAT=who('F-94 PILOT','LT. WILLIAM PATTERSON','Out of New Castle, Delaware',48,1080)
@@ -220,16 +220,16 @@ sk(y3,z1,'chase',lambda t,k:X.patt(t,k,'chase',vis0=2.),[ty('LT. WILLIAM PATTERS
 doc(z1,z2,1375,1500,[(z1,(1250,2650,1.25)),(z1+1.2,(1150,2720,1.75))],[('h',560,2720,1740,80,w('b7','Sighted')-.1)],extra=ty('10:33 PM',92,170,96,z1+.3,14,'cond'))
 A2=ST('b9')-.35
 sk(z2,A2,'chase',lambda t,k:X.patt(t+3,k,'chase'),qt(['"I saw no chance','of overtaking them."'],w('b8','I')-.1,x=960,y=890,sz=66,cps=14))
-B1=w('b9',"They're")-.3; B2=w('b9','And',2)-.15; B3=ST('b10')-.4
+B1=w('b9','asked')-.1; B2=w('b9','And',2)-.15; B3=ST('b10')-.4
 CHO=who('AIR FORCE PRESS MAN','AL CHOP','Was in the radar room that night',49,1000)
-sk(A2,B1,'crowd',lambda t,k:X.room_crowd(t+2,k),upto(4.78,ty('AL CHOP, AIR FORCE PRESS MAN',92,985,66,w('b9','Chop')-.1,22,'cond')))
-sk(B1,B2,'round',lambda t,k:X.patt(t,k,'round'),qt(['"They\'re all around me.','What should I do?"'],B1+.25,y=925,sz=62,cps=14))
+sk(A2,B1,'crowd',lambda t,k:X.room_crowd(t+2,k),upto(4.58,ty('AL CHOP, AIR FORCE PRESS MAN',92,985,66,w('b9','Chop')-.1,22,'cond')))
+sk(B1,B2,'round',lambda t,k:X.patt(t,k,'round'),qt(['"They\'re all around me.','What should I do?"'],w('b9',"They're")-.1,y=925,sz=62,cps=14))
 tn=w('b9','looked')-B2-.2
 sk(B2,B3,'crowd',lambda t,k:X.room_crowd(t,k,tn))
 C1=w('b10','Lights')-.3; C2=EN('b10')+.2; C3=ST('b11')-.3
 doc(B3,C2,1376,1500,[(B3,(1300,600,1.2)),(C1+.3,(1150,430,1.85))],[('h',500,420,1360,74,w('b10','Lights')-.05)],extra=ty('10:50 PM',92,170,96,B3+.3,14,'cond'))
 sk(C2,C3,'out',lambda t,k:X.patt(t,k,'out'))
-D1=w('b11','And')-.2; D2=w('b11','And',1)-.15; D3=w('b11','President')-.15; D4=EN('b11')+.5
+D1=w('b11','And')-.2; D2=w('b11','And',1)-.35; D3=w('b11','President')-.15; D4=EN('b11')+.5
 HEAD=card((('FIERY OBJECTS OUTRUN JETS',96,INK,'cond'),('OVER CAPITAL',96,INK,'cond'),('Newspaper headline, July 28, 1952',44,(70,66,150))),1240,430,51,False,top=140,align='c')
 desk_(C3,D1,[dict(im=PP('capn',900),x=-520,y=-190,w=880,r=-6),dict(im=PP('dc',1500),x=520,y=270,w=1050,r=4),dict(im=HEAD,x=0,y=20,w=1320,r=-1.5,t0=w('b11','Fiery')-C3-.35)],((0,0,.92,.6),(0,0,1.08,-.5)),None,CR['cards']+'. The words are the real headline')
 desk_(D1,D2,[dict(im=RUP,x=0,y=-20,w=1100,r=2,clip=.5)],((0,0,1.0,-.5),(0,0,1.14,.5)),lambda f,M,t,T:typed(f,'TUESDAY: THE PHONE RINGS',960,960,84,T,w('b11','Tuesday')-.1,20,'cond',anchor='c',box=True),CR['cards'])
@@ -261,15 +261,15 @@ def jl(f,t,T):
     if T>I2+TK: typed(f,'DOT TWO',980,190,60,T,I2+TK,14,'cond',YL,box=True)
     if T>w('c5','jumped')-.4: arrow(f,(W*.5+.41*H*.46,H*.5+.10*H*.46),(W*.5-.0*H,H*.5-.46*H*.46),(T-w('c5','jumped')+.4)/.5,col=YL,th=6,bend=-.18)
 sk(I2,I4,'scope',lambda t,k:jump(t,k,TJ,TK,ph=.35,spin=3.6),jl,2)
-J1=w('c6','Two')-.2; J2=ST('c7')-.3; MT=w('c6','falling')-I4-.3
+J1=w('c6','Two')-.4; J2=ST('c7')-.3; MT=w('c6','falling')-I4-.3
 sk(I4,J1,'city',lambda t,k:X.city(t,k,([(.86-.42*(t-MT)/.9,.07+.16*(t-MT)/.9,17,WHT,1.15*min(1,(t-MT)*9,(MT+.9-t)*6))] if MT<t<MT+.9 else [])+[(x,y,11,c,(.85+.2*math.sin(t*5+i*2))*ss(MT+2.,MT+2.6,t)) for i,(x,y,c) in enumerate(((.22,.40,WRM),(.66,.42,WHT),(.86,.41,ORA)))],a=(1500,560,1.6),b=(1480,540,1.7),T=10.),[tl_('FALLING STARS',w('c6','falling')-.1,sz=84),ty('STARS IN THE HAZE',92,290,84,w('c6','plain')-.1,18,'cond')],2)
-UC=(240,0,1680,1080); UCR='Universal Newsreel, August 11, 1952. National Archives'; jm=w('c6','flying')-.1; jn=w('c6','This')+.1
+UC=(240,0,1680,1080); UCR='Universal Newsreel, August 11, 1952. National Archives'; jm=w('c6','saucers')-.1; jn=w('c6','This')+.75
 reel(J1,jm,'un586.mp4',213.1,24.,UCR,crop=UC); reel(jm,jn,'un586.mp4',220.1,24.,UCR,crop=UC); reel(jn,J2,'un586.mp4',231.2,24.,UCR,crop=UC,extra=big_('MADE IN A LAB, AUGUST 1952',EN('c6')+.3,y=960,sz=70))
 K1=w('c7','Holcomb')-.2; K2=ST('c8')-.25
 sk(J2,K1,'crowd',lambda t,k:X.room_crowd(t+6,k,7.))
 doc(K1,K2,1242,1500,[(K1,(1500,1640,1.12)),(K1+1.4,(1500,1740,1.45)),(w('c7','He')-.2,(1500,1740,1.45)),(w('c7','He')+1,(1500,1840,1.55))],[('h',500,1740,2560,62,K1+1.4),('h',500,1800,810,62,w('c7','one')-.2),('h',1770,1800,2490,62,w('c7','He')),('h',500,1858,2560,62,w('c7','think')-.1)],extra=big_('ABOUT 1 DEGREE',w('c7','one')-.1,y=960,sz=110,cps=16))
 L1=w('c8','Something')-.15; L2=w('c8','And',1)-.2; L3=ST('c9')-.25
-sk(K2,L2,'crowd',lambda t,k:X.room_crowd(t+3,k,3.6),[upto(2.58,ty('MAJ. DEWEY FOURNET',92,985,70,K2+.5,20,'cond')),ty('"SOLID"',1330,960,120,w('c8','solid')-.1,12,'cond')])
+sk(K2,L2,'crowd',lambda t,k:X.room_crowd(t+3,k,3.6),[upto(2.28,ty('MAJ. DEWEY FOURNET',92,985,70,K2+.5,20,'cond')),ty('"SOLID"',1330,960,120,w('c8','solid')-.1,12,'cond')])
 desk_(L2,L3,[dict(im=FOU,x=-360,y=-140,w=980,r=-4,clip=.5),dict(im=HOL,x=370,y=150,w=980,r=3,clip=.5)],((0,0,1.0,.7),(0,10,1.08,-.4)),lambda f,M,t,T:stamp4(f,'NOT THERE',960,900,130,T,w('c8','was')-.05),CR['cards'])
 M1=w('c9','But')-.15; M2=ST('c10')-.25
 reel(L3,M1,SAM,63,SF,SCR,big_('"PROBABLY"',w('c9','probably')-.1,y=960,sz=110,cps=14)); reel(M1,M2,SAM,140,SF,SCR,big_('"ABOUT 50-50"',w('c9','fifty')-.3,y=960,sz=130,cps=14,col=YL))

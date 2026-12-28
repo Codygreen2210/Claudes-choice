@@ -13,7 +13,9 @@ def table(items,cam,u,t):
     return Z,M
 hl=lambda f,A,x0,y,x1,h,u,*a,**k: log('hl',(int(x0),str(y)),.3+abs(x1-x0)/2200) if A is not None and u>0 else None
 ring=lambda f,A,cx,cy,rx,ry,u,*a,seed=1,**k: log('ring',(int(rx),seed),.4) if A is not None and u>0 else None
-typed=lambda f,txt,x,y,size,t,t0,cps=26,*a,**k: log('type',(txt,),len(txt)/cps,n=len(txt)) if (t-t0)*cps>=1 else None
+def typed(f,txt,x,y,size,t,t0,cps=26,*a,**k):
+    t0,cps=film.fit(len(txt),t0,cps)
+    if (t-t0)*cps>=1: log('type',(txt,),len(txt)/cps,n=len(txt))
 stamp4=lambda f,s,x,y,sz,T,T0,*a,**k: log('stamp',(s,),.2) if T>=T0 else None
 arrow=lambda f,p,q,u,*a,**k: log('arrow',(int(p[0]),),.4) if u>0 else None
 def scope(t,k,blips,cx=.5,cy=.5,R=.44,spin=5.2,ph=0.,extra=(),gain=1.,ringm=True,clu=None,h0=0):
