@@ -46,7 +46,7 @@ for k in range(4): t=Q['out']+.9+.42*k; swish(t,-24,.3,200,1800,(-.4,-.15,.1,.35
 fl={q[0]:q for q in WJ['film']}
 def mu_(t0,t1,mood,prog,bar,db=0): bed(t0,t1,mood,prog,bar,db)
 A=lambda i:SH[i][0]
-mu_(0,SB('cold2')-.3,'mystery',P4,2.6,1); mu_(SB('cold2')-.2,SB('cold3')-.4,'pulse',(Dm,Eb),2.3,1); boom(A(5),-16); mu_(A(5),A(8)-.1,'drive',(Dm,Eb,A7),2.3,-1); mu_(fl['@A'][2]+.4,Q['tm']-.1,'mystery',(Dm,A7),2.6,1); mu_(A(8),fl['@A'][1]-.5,'pulse',(Dm,Eb),2.2,1)
+mu_(0,SB('cold2')-.3,'mystery',P4,2.6,1); mu_(SB('cold2')-.2,SB('cold3')-.4,'pulse',(Dm,Eb),2.3,1); c3_=SB('cold3')-.25; c4_=SB('cold4')-.2; boom(c3_,-16); mu_(c3_,c4_-.1,'drive',(Dm,Eb,A7),2.3,-1); mu_(fl['@A'][2]+.4,Q['tm']-.1,'mystery',(Dm,A7),2.6,1); mu_(c4_,fl['@A'][1]-.5,'pulse',(Dm,Eb),2.2,1)
 tm=Q['tm']; mu_(tm,tm+1.4,'mystery',(Dm,),2.,-2); swell(tm+1.55,1.3,-16); boom(tm+1.55,-8.5); rec('MECHClik_USALightSwitch_On05',tm+1.5,-12,.2)
 for t,m in((2.0,74),(2.45,69),(2.9,65),(3.35,64),(4.2,62),(5.1,57)): piano(tm+t,m,-16.5,3.4)
 pad(tm+1.6,tm+6.7,Dm,-19)
@@ -60,7 +60,7 @@ mu_(a('r1'),a('r2')-.1,'light',P3,2.5,1.5); mu_(a('r2'),a('r3')-.2,'light',P2,2.
 mu_(a('b9'),w('b9',"They're")-.4,'pulse',(Dm,Eb),2.5,1); pad(w('b9',"They're")-.3,w('b9','looked')-.2,(38,45,51),-20,520,.4,.8); boom(w('b9','looked')-.05,-17); mu_(a('b10'),w('b10','Lights')-.3,'mystery',(Dm,),1.6,0)
 mu_(a('b11'),w('b11','White')-.3,'pulse',P1,2.6,1); boom(w('b11','White')-.05,-16); mu_(w('b11','White')+.1,EB('b11')+.2,'sad',(Bb,A7),2.7,1)
 mu_(a('c1'),fl['@B'][1]-.5,'pulse',P2,2.6,1); mu_(fl['@B'][2]+.4,fl['@C'][1]-.5,'mystery',(Dm,Eb),2.7,.5); mu_(fl['@C'][2]+.5,a('c4')-.1,'light',P3,2.7,1.5); mu_(a('c4'),a('c5')-.1,'pulse',P2,2.6,.5); mu_(a('c5'),a('c6')-.1,'light',(F,C,Dm,A7),2.6,1.5); mu_(a('c6'),EB('c6')+2.6,'light',P2,2.6,1.5); mu_(a('c7'),a('c9')-.1,'mystery',P4,2.75,1); mu_(a('c9'),a('c10')-.1,'pulse',(Dm,Eb,A7),2.6,1); mu_(a('c10'),fl['@E'][1]-.5,'mystery',(Dm,A7),2.6,1); mu_(fl['@E'][2]+.6,EB('c11')+.4,'mystery',(Dm,),2.4,1)
-mu_(a('d1'),a('d2')-.1,'sad',(Dm,Bb,F,A7),2.7,1); mu_(a('d2'),a('d3')-.2,'sad',(Bb,F,Gm,A7,Dm),2.7,1); mu_(a('d3'),EB('d3')+1.,'mystery',P4,2.9,1); mu_(a('d4')-.1,w('d4','This')-.3,'pulse',(Dm,A7),2.,1); te=w('d4','This')-.1; swell(te,.8,-24); boom(EB('d4')+.12,-15); [piano(te+.5*j,m,-17,2.6) for j,m in enumerate((74,69,65,62))]; pad(te,Q['R2']-.2,Dm,-20,700,.3,.5)
+mu_(a('d1'),a('d2')-.1,'sad',(Dm,Bb,F,A7),2.7,1); mu_(a('d2'),a('d3')-.2,'sad',(Bb,F,Gm,A7,Dm),2.7,1); mu_(a('d3'),EB('d3')+1.,'mystery',P4,2.9,1); mu_(a('d4')-.1,w('d4','or')-.2,'pulse',(Dm,A7),2.,1); te=EB('d4')+.15; boom(te,-15); [piano(te+.5*j,m,-17,2.6) for j,m in enumerate((74,69,65))]; pad(w('d4','or')-.1,Q['R2']-.1,Dm,-20,700,.3,.5)
 ey=Q['eyes']; mu_(a('next')+.2,ey-.2,'mystery',(Dm,Eb),2.6,1); swell(ey,1.4,-20); boom(ey+.02,-18); boom(EB('next')+.35,-9.5); pad(ey+.1,T-1.2,(38,45,51),-18,520,.2,.6); rec('MONSTER Yeti breathe 05',EB('next')+.9,-16,2.4,.1,-5,at='start',fin=.1,fout=.8,lp=2600); rec('MECHClik_USALightSwitch_On05',T-.5,-12,.25)
 # ---------- the general's own voice: 1952 film sound, hiss cut, level matched
 g,s=sf.read(D+'raw/s48.wav'); g=g if g.ndim==1 else g.mean(1); g=sg.sosfilt(sg.butter(4,[110,5200],'bp',fs=s,output='sos'),g)

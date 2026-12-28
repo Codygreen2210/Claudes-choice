@@ -31,14 +31,16 @@ S=dict(table=table,hl=hl,ring=ring,typed=typed,arrow=arrow,stamp4=stamp4,photo=l
 for n,g in S.items(): setattr(film,n,g); setattr(eng4,n,g) if hasattr(eng4,n) else None
 film.cv2=type('C',(),{**{k:getattr(film.cv2,k) for k in dir(film.cv2) if not k.startswith('__')},'rectangle':staticmethod(lambda *a,**k:None)})
 for n in 'city jets patt nose airliner bomber room_two room_crowd tower'.split(): setattr(X,n,lambda *a,**k:Z)
+X=film.X; film.bang=lambda *a,**k:None; film.caption=lambda *a,**k:None
+for n in 'city jets patt nose airliner bomber room_two room_crowd tower'.split(): setattr(X,n,lambda *a,**k:Z)
 X.roof=X.hill=lambda *a,**k:(Z,0); X.bigscope=scope; X.dcmap=dc; X.warm=warm
 for si,(a,b,fn) in enumerate(film.SH):
-    now[1]=si; t=a
+    now[1]=si; t=a; film.CUR[:]=[a,b]
     while t<min(b,film.TOTAL):
         now[0]=t
         try: fn(min(1,(t-a)/(b-a)),t-a,t)
         except Exception as e:
             if t==a: print('shot',si,fn.nm,repr(e)[:160])
         t+=1/30
-ev=sorted(EV.values(),key=lambda e:e['t']); json.dump(dict(ev=ev,shots=[[a,b,f.nm] for a,b,f in film.SH],cue=dict(j9=film.v9+film.l4,tm=film.te,run=film.i2-4.2,s=[film.l2+q for q in(film.s1,film.s2,film.s3)],mt=film.I4+film.MT,jump=[film.I2+film.TJ,film.I2+film.TK],eyes=film.w('next','already')-.1,R2=film.R2,out=film.C2)),open('/root/vt/doc7/events.json','w')); print(len(ev))
+ev=sorted(EV.values(),key=lambda e:e['t']); json.dump(dict(ev=ev,shots=[[a,b,f.nm] for a,b,f in film.SH],cue=dict(j9=film.v9+film.l4,tm=film.te,run=film.i2-5.1,s=[film.l2+q for q in(film.s1,film.s2,film.s3)],mt=film.I4+film.MT,jump=[film.I2+film.TJ,film.I2+film.TK],eyes=film.w('next','already')-.1,R2=film.R2,out=film.C2)),open('/root/vt/doc7/events.json','w')); print(len(ev))
 from collections import Counter; print(Counter(e['k'] for e in ev))

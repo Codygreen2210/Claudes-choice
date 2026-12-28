@@ -402,27 +402,34 @@ def _glasses():
 # ---------- the map, comic colors
 import scenes as X0
 def dcmap(k,t,c=(-76.985,38.878),z=4300.,dots=(),paths=(),glow=(),rings=(),labels=()):
-    p=Pad(); d=p.c; m1=X0.merc(c,z); m=lambda q:m1(q)*2; d.set_source_rgba(*hx('2f6a4a')); d.paint(); r=np.random.default_rng(4); zz=z/4300.
-    for i in range(190): q=m((r.normal(-76.98,.55 if z<2000 else .16),r.normal(38.95,.42 if z<2000 else .12))); s=r.uniform(40,210)*max(.35,zz**.5); -300<q[0]<W+300 and -300<q[1]<H+300 and fill(d,curve([(q[0]+s*math.cos(a)*r.uniform(.6,1.2),q[1]+s*.6*math.sin(a)*r.uniform(.6,1.2)) for a in np.linspace(0,5.5,7)],True,5),hx(['28593f','387a55','245038'][i%3]))
+    p=Pad(); d=p.c; m1=X0.merc(c,z); m=lambda q:m1(q)*2; d.set_source_rgba(*hx('2f6a4a')); d.paint(); r=np.random.default_rng(4); zz=z/4300.; far_=1-ss(1500,3300,z); near=1-far_*.999
+    for sx,sy,sz,n_,al,sd in((.16,.12,1.,190,near,4),(.95,.62,5.2,230,far_,5)):
+        r=np.random.default_rng(sd)
+        for i in range(n_):
+            g=(r.normal(-76.98 if sd==4 else -76.4,sx),r.normal(38.95 if sd==4 else 39.1,sy)); s=r.uniform(40,210)*sz*zz; U=r.uniform(.6,1.2,14)
+            if al<.02: continue
+            q=m(g)
+            if -300<q[0]<W+300 and -300<q[1]<H+300: fill(d,curve([(q[0]+s*math.cos(a)*U[2*j],q[1]+s*.6*math.sin(a)*U[2*j+1]) for j,a in enumerate(np.linspace(0,5.5,7))],True,5),hx(['28593f','387a55','245038'][i%3],min(1,al)))
     RV=[(-77.30,39.02),(-77.22,38.985),(-77.16,38.962)]+X0.RIV+[(-77.046,38.72),(-77.09,38.66)]; AN=X0.ANA+[(-76.936,38.942),(-76.931,38.965),(-76.915,39.0)]; B=[m(b) for b in X0.BOR]; dc=[tuple(b) for b in B]+[tuple(m(q)) for q in X0.RIV[::-1] if 38.80<q[1]<38.935]; fill(d,dc,hx('5a8f6a'))
     for a0 in np.arange(-77.12,-76.90,.0085):     # the city's streets
         for P in([m((a0,38.79)),m((a0,39.0))],): d.save(); 
         from draw2d import path as pth
         pth(d,dc); d.clip(); d.set_line_width(max(1.5,4*zz)); d.set_source_rgba(*hx('86b98e')); d.move_to(*P[0]); d.line_to(*P[1]); d.stroke(); b0=38.79+(a0+77.12)*.95; Q=[m((-77.13,b0)),m((-76.90,b0))]; d.move_to(*Q[0]); d.line_to(*Q[1]); d.stroke(); d.restore()
     sm=lambda Q:cv2.GaussianBlur(np.float32([X0.along_(Q,u)[-1] for u in np.linspace(0,1,90)])[None],(9,1),2,borderType=cv2.BORDER_REPLICATE)[0]
-    for Q,w0,w1 in((RV,.0045,.0104),(AN,.0050,.0012)):
+    LO=[(-77.09,38.66),(-77.17,38.58),(-77.26,38.46),(-77.24,38.36),(-77.05,38.36),(-76.97,38.27),(-76.78,38.20),(-76.55,38.10),(-76.36,37.98)]; UP=[(-77.92,39.42),(-77.74,39.32),(-77.56,39.27),(-77.46,39.14),(-77.36,39.06),(-77.30,39.02)]
+    for Q,w0,w1 in(((LO,.0104,.052),(UP,.0030,.0045)) if far_>.001 else ())+((RV,.0045,.0104),(AN,.0050,.0012)):
         C_=sm(np.float32(Q)); g_=np.gradient(C_,axis=0); n=np.column_stack([-g_[:,1],g_[:,0]]); n/=np.linalg.norm(n,axis=1,keepdims=True); w=np.linspace(w0,w1,90)[:,None]; a=[tuple(m(x)) for x in C_+n*w]; b=[tuple(m(x)) for x in C_-n*w]; fill(d,a+b[::-1],hx('2f86d8')); f=max(4,11*zz**.5); brush(d,a,f,f*1.2,f); brush(d,b,f*1.2,f*1.5,f*1.2); q=[tuple(m(x)) for x in C_+n*w*.45]; brush(d,q,0,f*.9,0,hx('8fcaff'))
     B2=B+[B[0]]
     for a,b in zip(B2,B2[1:4]):
         for i in range(14): u=lambda s:tuple(a+(b-a)*s); brush(d,[u(i/14),u((i+.3)/14),u((i+.6)/14)],13,13,13); brush(d,[u((i+.05)/14),u((i+.3)/14),u((i+.55)/14)],7,7,7,hx('ffe25c'))
-    if z<2600:
+    if 1:
         CB=[(-76.06,39.57),(-76.24,39.36),(-76.42,39.22),(-76.45,39.0),(-76.48,38.85),(-76.53,38.6),(-76.42,38.35),(-76.32,38.05),(-76.3,37.6),(-75.95,37.6),(-76.1,38.2),(-76.3,38.45),(-76.32,38.7),(-76.3,38.95),(-76.18,39.12),(-76.03,39.35),(-75.97,39.56)]; DB=[(-75.44,39.82),(-75.57,39.66),(-75.55,39.5),(-75.42,39.35),(-75.4,39.1),(-75.16,38.86),(-75.05,38.75),(-75.05,37.6),(-73.6,37.6),(-73.6,39.6),(-74.4,39.35),(-74.95,38.95),(-74.92,39.16),(-75.14,39.2),(-75.36,39.4),(-75.51,39.56),(-75.40,39.80)]
         for Q in(CB,DB): q=curve([tuple(m(x)) for x in Q],True,8,.35); fill(d,q,hx('2f86d8')); outline(d,q,9); 
         r=np.random.default_rng(6)
-        for i in range(60): a=m((r.uniform(-76.5,-73.8),r.uniform(37.8,39.5))); l=r.uniform(30,90); I_=[cv2.pointPolygonTest(np.float32([m(x) for x in Q]),(float(a[0]),float(a[1])),False)>0 for Q in(CB,DB)]; any(I_) and brush(d,[(a[0],a[1]),(a[0]+l/2,a[1]+4),(a[0]+l,a[1])],0,7,0,hx('8fcaff'))
+        for i in range(60): a=m((r.uniform(-76.5,-73.8),r.uniform(37.8,39.5))); l=r.uniform(30,90); I_=[cv2.pointPolygonTest(np.float32([m(x) for x in Q]),(float(a[0]),float(a[1])),False)>0 for Q in(CB,DB)]; any(I_) and brush(d,[(a[0],a[1]),(a[0]+l/2,a[1]+4),(a[0]+l,a[1])],0,7,0,hx('8fcaff',far_)) if far_>.02 else None
     r=np.random.default_rng(6)
-    if z>2600:
-        for i in range(260): q=m((-77.02+r.normal(0,.034),38.905+r.normal(0,.030))); s=r.uniform(7,15)*zz; d.rectangle(q[0],q[1],s,s*.8); d.set_source_rgba(*hx('ffe25c' if i%3 else 'fff8dc')); d.fill()
+    if near>.02:
+        for i in range(260): q=m((-77.02+r.normal(0,.034),38.905+r.normal(0,.030))); s=r.uniform(7,15)*zz; d.rectangle(q[0],q[1],s,s*.8); d.set_source_rgba(*hx('ffe25c' if i%3 else 'fff8dc',near)); d.fill()
     G=[]
     for a,b,u,col in paths:
         if u<=0: continue
