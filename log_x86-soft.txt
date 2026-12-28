@@ -1,0 +1,18 @@
+00:00.501  blend            | Read blend: "/home/runner/work/Claudes-choice/Claudes-choice/studio/samples/blender/brakes/kit.blend"
+/home/runner/work/Claudes-choice/Claudes-choice/studio/samples/blender/brakes/brakes.py:10: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w=D.worlds.new('w'); sc.world=w; w.use_nodes=True; nt=w.node_tree; bg=nt.nodes['Background']; e=nt.nodes.new('ShaderNodeTexEnvironment'); import glob; e.image=D.images.load(glob.glob(AST+'/pizzo_pernice/*.hdr')[0]); m=nt.nodes.new('ShaderNodeMapping'); m.inputs['Rotation'].default_value=(0,0,math.radians(SKYROT)); t=nt.nodes.new('ShaderNodeTexCoord'); nt.links.new(t.outputs['Generated'],m.inputs[0]); nt.links.new(m.outputs[0],e.inputs[0]); nt.links.new(e.outputs[0],bg.inputs[0]); bg.inputs[1].default_value=SKYS
+<string>:7: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+trees 1516
+<string>:98: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+world 1.5
+<string>:54: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:57: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:73: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:3: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+disc axis 0 centre [-0.048  0.    -0.   ] outer 0.201 inner 0.092
+ready 3.6
+00:04.583  cycles           | WARNING CUEW initialization failed: Error opening the library
+02:36.826  render           | Saved: '/home/runner/work/Claudes-choice/Claudes-choice/out/swarm_30.png'
+BENCH swarm 1.0 152.4
+19:54.312  render           | Saved: '/home/runner/work/Claudes-choice/Claudes-choice/out/soft8s60_30.png'
+BENCH soft8s60 1.0 1037.3

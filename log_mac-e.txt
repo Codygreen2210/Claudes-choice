@@ -1,0 +1,39 @@
+00:00.933  blend            | Read blend: "/Users/runner/work/Claudes-choice/Claudes-choice/studio/samples/blender/brakes/kit.blend"
+/Users/runner/work/Claudes-choice/Claudes-choice/studio/samples/blender/brakes/brakes.py:10: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w=D.worlds.new('w'); sc.world=w; w.use_nodes=True; nt=w.node_tree; bg=nt.nodes['Background']; e=nt.nodes.new('ShaderNodeTexEnvironment'); import glob; e.image=D.images.load(glob.glob(AST+'/pizzo_pernice/*.hdr')[0]); m=nt.nodes.new('ShaderNodeMapping'); m.inputs['Rotation'].default_value=(0,0,math.radians(SKYROT)); t=nt.nodes.new('ShaderNodeTexCoord'); nt.links.new(t.outputs['Generated'],m.inputs[0]); nt.links.new(m.outputs[0],e.inputs[0]); nt.links.new(e.outputs[0],bg.inputs[0]); bg.inputs[1].default_value=SKYS
+<string>:7: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+trees 1516
+<string>:98: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+world 1.7
+<string>:54: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:57: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:73: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:3: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+disc axis 0 centre [-0.048  0.    -0.   ] outer 0.201 inner 0.092
+ready 3.9
+00:53.652  render           | Saved: '/Users/runner/work/Claudes-choice/Claudes-choice/out/ewarm_30.png'
+BENCH ewarm 1.0 48.6
+01:16.606  render           | Saved: '/Users/runner/work/Claudes-choice/Claudes-choice/out/e8mb_30.png'
+BENCH e8mb 1.0 22.6
+01:35.388  render           | Saved: '/Users/runner/work/Claudes-choice/Claudes-choice/out/e8mb_480.png'
+BENCH e8mb 16.0 18.6
+01:48.123  render           | Saved: '/Users/runner/work/Claudes-choice/Claudes-choice/out/e8mb_780.png'
+BENCH e8mb 26.0 12.4
+02:20.189  render           | Saved: '/Users/runner/work/Claudes-choice/Claudes-choice/out/e12rt_30.png'
+BENCH e12rt 1.0 31.9
+02:48.828  render           | Saved: '/Users/runner/work/Claudes-choice/Claudes-choice/out/e12rt_480.png'
+BENCH e12rt 16.0 28.5
+03:05.954  render           | Saved: '/Users/runner/work/Claudes-choice/Claudes-choice/out/e12rt_780.png'
+BENCH e12rt 26.0 16.8
+03:22.091  render           | Saved: '/Users/runner/work/Claudes-choice/Claudes-choice/out/e8s60_30.png'
+BENCH e8s60 1.0 16.1
+03:40.107  render           | Saved: '/Users/runner/work/Claudes-choice/Claudes-choice/out/e8s60_480.png'
+BENCH e8s60 16.0 17.8
+03:51.458  render           | Saved: '/Users/runner/work/Claudes-choice/Claudes-choice/out/e8s60_780.png'
+BENCH e8s60 26.0 11.1
+04:03.727  render           | Saved: '/Users/runner/work/Claudes-choice/Claudes-choice/out/e5s60_30.png'
+BENCH e5s60 1.0 11.8
+04:16.391  render           | Saved: '/Users/runner/work/Claudes-choice/Claudes-choice/out/e5s60_480.png'
+BENCH e5s60 16.0 12.9
+04:25.555  render           | Saved: '/Users/runner/work/Claudes-choice/Claudes-choice/out/e5s60_780.png'
+BENCH e5s60 26.0 8.2
