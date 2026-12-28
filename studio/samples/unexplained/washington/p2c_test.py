@@ -49,7 +49,14 @@ class Tower(Base):
         o=s.out.copy(); h,w=s.sky.shape
         for x,y,r,p in s.st:
             if math.sin(t*2.4+p)>-.6: cv2.circle(o,(int(x*8),int(y*8)),int(r*8),(255,240,215),-1,16,3)
-        c=cv2.warpAffine(s.cl,np.float32([[1,0,-9*t],[0,1,0]]),(w,h)); ov(o,cv2.min(c,s.skyb),(44,20,12),.93)
+        c=cv2.warpAffine(s.cl,np.float32([[1,0,-9*t],[0,1,0]]),(w,h)); PO=getattr(s,'pop',0); B=[(x-22*t+16*math.sin(t*.9+i*1.7),y+12*math.sin(t*1.3+i*2.1)) for i,(x,y) in enumerate(((1130,235),(1350,150),(1660,255),(480,190),(250,285)))]
+        if PO:
+            f=np.full((h//4+1,w//4+1),9.,np.float32); yy,xx=np.mgrid[0:h//4+1,0:w//4+1].astype(np.float32)*4
+            for bx,by in B: f=np.minimum(f,np.hypot(xx-bx,(yy-by)*1.15)/250)
+            f=cv2.resize(f,(w,h)); sk=lambda q,r,v:np.where((q<r)&(s.skyb>0),v,0).astype(np.uint8); ov(o,sk(f,.95,90),(150,70,30)); ov(o,sk(f,.55,110),(140,80,96))
+        ov(o,cv2.min(c,s.skyb),(16,6,5) if PO else (44,20,12),.96)
+        if PO:
+            for dx,dy,q,cl_,al in((3,-7,1.25,(30,60,150),1.),(2,-4,.8,(40,130,250),1.)): e=cv2.subtract(c,cv2.warpAffine(c,np.float32([[1,0,dx],[0,1,-dy]]),(w,h))); ov(o,cv2.min(cv2.GaussianBlur(e,(0,0),.8),sk(f,q,255)),cl_,al)
         for x,y,r,i in s.rw:
             if (i+int(t*5))%9: cv2.circle(o,(int(x*8),int(y*8)),int(r*8),(90,215,255) if i%4 else (90,110,255),-1,16,3)
         for i,(x,y,r) in enumerate(((1130,235,34),(1350,150,27),(1660,255,30),(480,190,30),(250,285,24))): ball(o,x-22*t+16*math.sin(t*.9+i*1.7),y+12*math.sin(t*1.3+i*2.1),r,t,i+1,L.ORANGE,(r*1.7*math.cos(-.4),r*1.7*math.sin(-.4)) if i%2==0 else(0,0),s.skyb)

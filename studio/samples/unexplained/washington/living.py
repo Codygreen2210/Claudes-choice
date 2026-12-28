@@ -2,6 +2,7 @@
 import cv2,numpy as np,math,sys,subprocess,time,os
 from PIL import Image,ImageDraw,ImageFont
 cv2.setNumThreads(2); A_='/root/vt/doc7/art/'; W,H=2048,1152
+CREW='crew.png'
 ss=lambda a,b,x:(lambda u:u*u*(3-2*u))(min(1.,max(0.,(x-a)/(b-a))))
 lerp=lambda a,b,u:a+(b-a)*u
 YY,XX=np.mgrid[0:H,0:W].astype(np.float32)
@@ -70,7 +71,7 @@ class Crew(Panel):
     cam=((.5,.55,1.0),(.46,.60,1.07)); par=15
     warp=((335,330,95,2.6,3.0,2.3,0.),(757,360,110,1.2,3.2,1.7,1.),(1085,210,80,1.6,2.8,1.9,2.4),(1440,330,110,2.2,2.6,1.6,3.6))
     def __init__(s,P0=-2.0,per=4.2):
-        im=cv2.imread(A_+'crew.png'); s.d=depth('crew',im); s.p0,s.per=P0,per
+        im=cv2.imread(A_+CREW); s.d=depth('crew',im); s.p0,s.per=P0,per
         im=wipe(im,310,335,9,16); m=np.zeros((H,W),np.uint8); cv2.ellipse(m,(421,323),(5,10),0,0,360,255,-1); over(im,cv2.GaussianBlur(m,(0,0),1.),tuple(int(v) for v in np.median(im[318:328,402:412].reshape(-1,3),0)))
         s.c=(738,1026)       # centre pin off the glass
         m=np.zeros((H,W),np.uint8); cv2.ellipse(m,(738,1022),(34,17),0,0,360,255,-1); s.b=cv2.inpaint(im,m,7,cv2.INPAINT_TELEA); cv2.ellipse(s.b,s.c,(7,4),0,0,360,(214,255,226),-1,16)
@@ -109,7 +110,6 @@ class Pilot(Panel):
         src=o.copy(); d=dart(t,[(0,(0,0)),(9.9,(-9,2)),(11.,(7,-1)),(12.2,(1,-5)),(13.4,(8,1))]); [eye(o,src,x,y,r,*[v*k for v in d]) for x,y,r,k in((657,472,33,1),(952,455,30,.8))]
         for x,y,v,sz,ph in((588,588,80,13,.2),(1020,540,34,9,1.3),(660,300,24,8,2.2)): u=((t+ph)/3.8)%1; drop(o,x-6*u,y+v*u**2,sz*min(1,u*5)*(1 if u<.94 else(1-u)/.06),(90,120,190)) if .02<u<.99 else None
         return o
-F_={}
 def cap(lines,size,col=(255,226,92)):
     f=ImageFont.truetype('/root/vt/doc7/npm/comicb.ttf',size); p=int(size*.55); w=int(max(f.getlength(l) for l in lines)+2*p); h=int(len(lines)*size*1.14+p*1.5); im=Image.new('RGB',(w,h),(25,20,30)); d=ImageDraw.Draw(im); b=max(4,int(size*.08)); d.rectangle((b,b,w-b-1,h-b-1),fill=col); [d.text((p,int(p*.66+i*size*1.14)),l,font=f,fill=(25,20,30)) for i,l in enumerate(lines)]; return np.array(im)[:,:,::-1].copy()
 if __name__=='__main__':
