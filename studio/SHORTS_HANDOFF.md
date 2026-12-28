@@ -572,3 +572,10 @@ Copy the way the lines are built, never his actual lines, his name, logo or shir
 - Cody on the Endless Cube's first sound (music-box notes, pads, soft hits): make it "more mechanical and tactile, lots of clicking and locking together". For machine and satisfying videos start with no music: close recordings of latches, magazines, ratchets, bolts, each lock in four parts (ratchet in, line-up click, slide, ka-CHUNK with a second latch 55 ms later, then dials winding home). endless/sound_mech.py has the cutter that lines each click up on its own attack.
 - Dense clicks overshoot in ffmpeg's AAC (up to +2 dB of true peak): encode with -aac_pns 0 -aac_ms 0 -aac_is 0 and measure the finished file, not the wav.
 - Then: "deeper strong clicks and heavier gear turn sounds" (endless/sound_heavy.py). Real clicks slowed to about half to two thirds speed, a trace of the original click kept on top for bite, slowed cast-iron gear recording driven in its low half so phones carry it. Weight comes from 120-1000 Hz, not from sub-bass thumps (first try was 80% bass and just boomed).
+
+- Washington 1952 (Dec 28, samples/unexplained/washington): TV-style long video in 4K rendered right here. Write the per-pixel work in C (px.c) and 4K costs less than the old farm trips.
+- Always transcribe an old film bite and read it back before locking it. The "Keyhoe answers" clip I had marked was only the question; his answer started two seconds later.
+- Check the frame rate of every archive file (the newsreel was 24, not 29.97) or the clip you picked turns into a different story. It showed soldiers eating lunch instead of the glass jar.
+- Any title in quotes on a card has to be the real title. Look it up, don't shorten it.
+- After moving one cue, list the length of every shot: one had shrunk to a third of a second.
+- The render streams hold about 2 GB each. Sound for ten minutes has to be float32 and cleaned clip by clip or the machine kills it.

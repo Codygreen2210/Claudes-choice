@@ -15,3 +15,10 @@ Lessons
 - If a scan can't be fetched, retype the line on a card and mark it "(retyped)".
 - Credit every picture on screen, and say when a photo is from another year (the courthouse is 2009).
 - Give each normal explanation its best case first, then the problem with it.
+
+## Episode 6, "The Night UFOs Flew Over Washington" (July 1952). 10:06, true 4K, `washington/`
+The first one made as a TV show: cold open, title, three acts with a card between them, a "next time" at the end. Made on this machine only, no render farm.
+- `px.c` is the whole drawing core in C: z-buffer, lights with shadow maps, pencil edges, the chalk pass, glows, a radar scope with real afterglow. `gx.py` wraps it and holds the mesh builders. A 4K drawing takes .3 s (jets, maps, scopes) to 1.6 s (four people), so ten minutes renders in about an hour and a half on two cores.
+- `scenes.py` one function per drawn scene (t, frame) -> finished 4K picture. `eng4.py` desk, photos, cards and type in 1920x1080 units drawn at twice the size. `film.py` shot list timed off the words, `screen()` shows old film in its own frame shape.
+- `fin.py` renders one file per shot; run it twice and the two share the list through lock files. Join with concat and `-c copy`.
+- `clip.py` checks people against each other and the table before the render.
