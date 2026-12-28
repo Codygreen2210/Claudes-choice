@@ -30,7 +30,9 @@ class Scope(Base):
             q+=.05*math.sin(t*.5+i)-.035*t; x,y=s.e(r,q); l=((th-q)%(2*math.pi))/(2*math.pi); f=max(.35,1-1.2*l); R=10+5*max(0,1-7*l)
             for rr,c,k in((2.,(110,250,255),.45*f),(1.3,(14,30,16),1),(1.,(30+30*f,130+60*f,255),1),(.5,(150,250,255),f)): m=np.zeros(s.gl.shape,np.uint8); cv2.ellipse(m,(int(x*16),int(y*16)),(int(R*rr*16),int(R*rr*.75*16)),-24,0,360,255,-1,16,4); ov(o,m,c,k)
         ov(o,s.lt,(160,255,170),.16+.12*math.cos(th-math.pi)); 
-        if math.sin(t*5)<0: ov(o,s.lm,(22,12,84),.8)
+        Z=getattr(s,'G',None)
+        if Z: Z[0].lampset(o,Z[1],t,Z[2],Z[3])
+        elif math.sin(t*5)<0: ov(o,s.lm,(22,12,84),.8)
         return s.warp(o,t)
     def cam(s,t): u=ss(0,7,t); return lerp(926,900,u),lerp(545,770,u),lerp(1846,1640,u)
 def N_g(o):
@@ -60,8 +62,8 @@ class Tower(Base):
         for x,y,r,i in s.rw:
             if (i+int(t*5))%9: cv2.circle(o,(int(x*8),int(y*8)),int(r*8),(90,215,255) if i%4 else (90,110,255),-1,16,3)
         for i,(x,y,r) in enumerate(((1130,235,34),(1350,150,27),(1660,255,30),(480,190,30),(250,285,24))): ball(o,x-22*t+16*math.sin(t*.9+i*1.7),y+12*math.sin(t*1.3+i*2.1),r,t,i+1,L.ORANGE,(r*1.7*math.cos(-.4),r*1.7*math.sin(-.4)) if i%2==0 else(0,0),s.skyb)
-        d=10*(ss(0,7,t)-.5)*2; o=cv2.warpAffine(o,np.float32([[1,0,d],[0,1,0]]),(w,h),borderMode=1); j=s.in_.copy(); ov(j,s.lt,(60,150,255),.20+.07*math.sin(t*9)+.04*math.sin(t*21)); o=mix(j,o,s.inn); return s.warp(o,t)
-    def cam(s,t): u=ss(0,7,t); return lerp(1008,1120,u),lerp(610,610,u),lerp(2000,1700,u)
+        d=10*(ss(0,7,t)-.5)*2; o=cv2.warpAffine(o,np.float32([[1,0,d],[0,1,0]]),(w,h),borderMode=1); j=s.in_.copy(); Z=getattr(s,'G',None); Z and Z[0].lampset(j,Z[1],t,Z[2],Z[3]); ov(j,s.lt,(60,150,255),.20+.07*math.sin(t*9)+.04*math.sin(t*21)); o=mix(j,o,s.inn); return s.warp(o,t)
+    def cam(s,t): u=ss(0,7,t); return lerp(1008,1082,u),lerp(690,645,u),lerp(2000,1860,u)
 def frame(p,t):
     a,b,c_,T=.9,1.7,2.7,6.6; v=p.cam(t); f=lambda im:p.view(im,*v)
     wipe=lambda t0,t1:lerp(-260,OW+260,ss(t0,t1,t)); edge=lambda X:np.uint8(255*np.clip((X-(XX+(.28*(YY-OH/2))))/3+.5,0,1))
