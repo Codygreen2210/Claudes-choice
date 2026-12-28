@@ -1,4 +1,4 @@
-import sys,subprocess; sys.path.insert(0,'/root/vt/doc7/tools'); from eng4 import *; import eng4,scenes as X
+import sys,subprocess; sys.path.insert(0,'/root/vt/doc7/tools'); from eng4 import *; import eng4,csx as X; from cs import caption,bang
 from scenes import blip,lerp,WHT,ORA,GRN,WRM,PT
 VO=json.load(open(B+'vo/words.json')); TOTAL=VO['total']; NF=int(TOTAL*30); SH=[]
 def w(b,word,k=0,end=0):
@@ -9,8 +9,18 @@ FR=lambda T:int(round(T*30))
 def add(a,b,fn,n): fn.nm=n; SH.append((a,b,fn))
 def ex_(f,extra,t,T):
     if extra: [e(f,t,T) for e in (extra if isinstance(extra,(list,tuple)) else [extra])]
+COMIC=[0]; _ty,_tx0=typed,text
+def typed(*a,**k): return caption(*a,**k) if COMIC[0] else _ty(*a,**k)
+def text(f,txt,x,y,size,font='type',col=CREAM,a=1.,anchor='l',*r,**k): return caption(f,txt,x,y,size,9,0,99,font,col,anchor=anchor) if COMIC[0] and font=='cond' else _tx0(f,txt,x,y,size,font,col,a,anchor,*r,**k)
+def upto(d,q): return lambda f,t,T: q(f,t,T) if t<d else None
+def sklabel(f,a=1.):
+    s='DRAWN FROM THE WITNESS REPORTS' if a<1.5 else 'DRAWN FOR THIS FILM'; w_=int(mask(s,'condl',48,2.4)[1][-1]); r=f[2040:2104,3736-w_-22:3758]; r[:]=cv2.convertScaleAbs(r,alpha=.30); _tx0(f,s,1868,1044,24,'condl',(226,226,222),.95,'r',1.2,False)
 def sk(a,b,n,s,extra=None,lab=1):                 # a drawn scene: s(t,k)
-    def fn(u,t,T): f=s(t,FR(T)); ex_(f,extra,t,T); lab and sklabel(f,float(lab)); return f
+    def fn(u,t,T):
+        f=s(t,FR(T)); COMIC[0]=1
+        try: ex_(f,extra,t,T)
+        finally: COMIC[0]=0
+        lab and sklabel(f,float(lab)); return f
     add(a,b,fn,'sketch_'+n)
 def full(a,b,n,p,q,cr='',extra=None,par=22,dk=0,):
     def fn(u,t,T): f=photo(n,u,p,q,par); f=dark(f,dk) if dk else f; ex_(f,extra,t,T); credit(f,cr); return f
@@ -81,7 +91,7 @@ sk(a2,a4,'scope',lambda t,k:X.bigscope(t,k,mv(BL5,t),.5,.5,.44+.006*t,ph=.70))
 full(a4,a5,'radios',(.42,.52,1.05),(.36,.50,1.16),CR['jd'],dk=.18)
 sk(a5,a6,'map',lambda t,k:X.dcmap(k,t,c=(-76.965,38.872),z=4300+60*t,glow=[(PT['NAT'],13,WHT,1.)]+[((PT['AND'][0]+dx,PT['AND'][1]+dy),9,GRN,(.75+.25*math.sin(t*4+i))*ss(.2+.18*i,.5+.18*i,t)) for i,(dx,dy) in enumerate(((-.012,.010),(.006,.022),(.018,-.004),(-.022,-.012),(.0,-.020)))])[0],[ty('NATIONAL AIRPORT',250,700,40,a5+.2,30,'type'),ty('THE DOTS',1420,560,56,w('cold2','edge')-.2,18,'cond',GRNT)],2)
 b1=w('cold3','Fighter')-.15; b2=w('cold3','And')-.15; b3=ST('cold4')-.2
-sk(a6,b1,'crowd',lambda t,k:X.room_crowd(t,k),tl_('ONE WEEK LATER',a6+.2,sz=110))
+sk(a6,b1,'crowd',lambda t,k:X.room_crowd(t,k),tl_('ONE WEEK LATER',a6+.2,y=985,sz=110))
 sk(b1,b2,'jets',X.jets); sk(b2,b3,'round',lambda t,k:X.patt(t+1.2,k,'round'))
 fa=ST('@A'); fb=EN('@A')
 reel(b3,fa-.12,SAM,20,SF,SCR); reel(fa-.12,fb+.35,SAM,42.83,SF,SCR,sub([('"I am here to discuss the so-called flying saucers."',fa,fb+.3)]))
@@ -90,10 +100,9 @@ full(fb+.35,c1,'dc',(.33,.27,1.42),(.35,.27,1.52),CR['hs'],[tl_('JULY 19',w('col
 full(c1,c2,'capn',(.5,.42,1.02),(.5,.42,1.16),CR['hs'])
 sk(c2,te,'crowd',lambda t,k:X.room_crowd(t+4,k,5.2))
 def title(u,t,T):
-    f=X.city(t+2,FR(T),[(.18+.17*i+.02*math.sin(t*.5+i),.15+.05*math.sin(i*2.2),19,WHT,ss(.25+.22*i,.6+.22*i,t)) for i in range(5)],a=(1500,560,1.55),b=(1500,530,1.75)); on=ss(1.5,1.6,t); f=tint(f,1-.62*on)
-    if t>1.55: j=1+.10*(1-out((t-1.55)/.35)); text(f,'STILL UNEXPLAINED',960,520,int(196*j),'cond',(236,242,246),1,'c',track=6)
-    if t>2.1: w_=2080*out((t-2.1)/.4); cv2.rectangle(f,(int(W/2-w_/2),1166),(int(W/2+w_/2),1178),RED,-1)
-    typed(f,'CASE 6:  THE NIGHTS OVER WASHINGTON',960,690,58,t,2.5,22,anchor='c'); fd=ss(6.6,7.3,t); return tint(f,1-fd) if fd>0 else f
+    f=X.city(t+2,FR(T),[(.18+.17*i+.02*math.sin(t*.5+i),.15+.05*math.sin(i*2.2),19,WHT,ss(.25+.22*i,.6+.22*i,t)) for i in range(5)])
+    if t>1.5: on=ss(1.5,1.6,t); f=tint(f,1-.30*on); bang(f,'STILL UNEXPLAINED',1920,1000,440,t-1.55)
+    caption(f,'CASE 6: THE NIGHTS OVER WASHINGTON',960,732,62,t,2.5,22,anchor='c'); fd=ss(6.6,7.3,t); return tint(f,1-fd) if fd>0 else f
 add(te,tb,title,'title')
 # =================== act one
 RUP=who("RAN THE SAUCER FILES",'CAPT. ED RUPPELT','U.S. Air Force, Project Blue Book',41,1000)
@@ -110,10 +119,10 @@ def far(f,t,T):
 full(e4,e5,'scope48',(.5,.5,1.03),(.52,.50,1.22),CR['c48'],[tl_('BIG RADAR: IN ANOTHER ROOM',w('a1','big')-.2,sz=80),far])
 f1=w('a2','And')-.12; f2=ST('a3')-.25; f0=w('a2','A',0)-.12
 sk(e5,f0,'tower',lambda t,k:X.tower(t,k,lambda t:[],man=True),tl_('11:40 PM',ST('a2')+.35,sz=150,cps=9),2)
-sk(f0,f1,'room',lambda t,k:X.room_two(t,k,0.),ty('ED NUGENT, RADAR MAN',92,150,60,w('a2','Ed')-.1,20,'cond'))
+sk(f0,f1,'room',lambda t,k:X.room_two(t,k,0.),ty('ED NUGENT, RADAR MAN',92,985,60,w('a2','Ed')-.1,20,'cond'))
 sk(f1,f2,'scope',lambda t,k:X.bigscope(t,k,[[*b[:4],ss(.3+.42*i,.5+.42*i,t),0] for i,b in enumerate(BL8)],.5,.5,.44+.008*t,ph=.62,spin=4.4))
 g1=ST('a4')-.25
-sk(f2,g1,'room',lambda t,k:X.room_two(t,k,ss(-.4,2.5,t),joke=w('a3','says')-f2+.1),[ty('HARRY BARNES, HIS BOSS',1080,150,60,w('a3','Harry')-.1,20,'cond'),qt(['"Here\'s a fleet of','flying saucers for you."'],w('a3',"here's")-.1,y=900,sz=66,cps=17)])
+sk(f2,g1,'room',lambda t,k:X.room_two(t,k,ss(-.4,2.5,t),joke=w('a3','says')-f2+.1),[(lambda q:lambda f,t,T:q(f,t,T) if T<w('a3','says')-.1 else None)(ty('HARRY BARNES, HIS BOSS',1160,960,60,w('a3','Harry')-.1,20,'cond')),qt(['"Here\'s a fleet of','flying saucers for you."'],w('a3',"here's")-.1,y=900,sz=66,cps=17)])
 BAR=who('RAN THE RADAR ROOM','HARRY BARNES','Washington National Airport',7)
 q1=w('a4','He',1)-.2; q2=w('a4','They')-.2; q3=w('a4','He',2)-.2
 doc(g1,ST('a5')-.25,1198,1500,[(g1,(1560,1300,.62)),(w('a4','report'),(1560,1300,.62)),(w('a4','that'),(1500,520,1.22)),(q2,(1500,520,1.22)),(q2+.8,(1900,600,1.35)),(q3,(1900,600,1.35)),(q3+1.,(1500,1200,1.28))],[('h',1455,(472,498),2500,70,w('a4','eight')-.2),('h',2540,(640,650),2860,62,w('a4','hundred')-.4),('h',565,(617,622),800,62,w('a4','hundred')),('h',555,(1176,1222),2650,66,w('a4','working')-.4)],extra=[big_('EIGHT OF THEM',w('a4','eight')-.1,y=930,sz=110,cps=16)])
@@ -143,7 +152,7 @@ l1=w('a8','The',1)-.15; l2=w('a8','And',1)-.15; l3=w('a8','He',1)-.15; l4=ST('a9
 sk(j3,l1,'dc4',lambda t,k:X.airliner(t,k),[ty('CAPT. CASEY PIERMAN',92,170,84,w('a8','Casey')-.1,20,'cond'),ty('17 years as a pilot',96,245,50,w('a8','seventeen')-.1,20,'type')])
 doc(l1,l2,1251,1500,[(l1,(1550,1180,1.0)),(l2,(1450,1210,1.18))],[('h',290,1192,900,66,l1+1.7)])
 sk(l2,l3,'dc4',lambda t,k:X.airliner(t+3,k,(s1+3,s2+3,s3+3)))
-sk(l3,l4,'dc4',lambda t,k:X.airliner(t+1.,k,(3.7+1.,4.9+1.,6.1+1)),qt(['"Falling stars without tails."'],w('a8','falling')-.1,y=930,sz=72,cps=16))
+sk(l3,l4,'dc4',lambda t,k:X.airliner(t+1.,k,(1.15,2.35,3.6)),qt(['"Falling stars without tails."'],w('a8','falling')-.1,y=930,sz=72,cps=16))
 m1=ST('a10')-.25; v9=w('a9','disappear')-l4-.05
 sk(l4,m1,'scope',lambda t,k:X.bigscope(t,k,mv(BL8[1:],t)+[[*blip(.40,-.16,s=1.3)[:4],1.6*(1-ss(v9,v9+.35,t)),0]],.5,.5,.44+.006*t,ph=.25,spin=3.4,ringm=True),lambda f,t,T:ring(f,np.float32([[1,0,0],[0,1,0]]),W*.5+.40*H*.445,H*.5+.16*H*.445,96,90,(T-w('a9','one')+.2)/.5,col=YL,th=5))
 n1=w('a10','And',1)-.15; n2=w('a10',"It's")-.2; n3=w('a10','He',1)-.15; n4=ST('a11')-.35
@@ -177,7 +186,7 @@ desk_(u3,u4,[dict(im=FOU,x=-360,y=-120,w=980,r=-4,t0=w('b1','two')-u3-.1,clip=.5
 v1=ST('b3')-.25
 doc(u4,v1,1375,1500,[(u4,(1500,1500,.80)),(w('b2','And')-.2,(1500,1200,.92)),(w('b2','first')-.1,(1250,520,1.62))],[('h',395,484,1100,74,w('b2','targets')-.15)],extra=[ty('9:08 PM',92,170,96,w('b2','first')+.2,14,'cond')])
 v2=w('b3','And')-.15; v3=ST('b4')-.3
-sk(v1,v2,'crowd',lambda t,k:X.room_crowd(t+1,k),ty('LT. JOHN HOLCOMB',92,150,70,w('b3','Holcomb')-.1,20,'cond'))
+sk(v1,v2,'crowd',lambda t,k:X.room_crowd(t+1,k),ty('LT. JOHN HOLCOMB',92,985,70,w('b3','Holcomb')-.1,20,'cond'))
 BL7=[blip(.38,.28),blip(.52,.20),blip(.30,.05),blip(.60,.36),blip(.56,-.02),blip(.22,.34),blip(.45,.44)]
 def count7(f,t,T):
     q=w('b3','seven')-.1
@@ -201,10 +210,10 @@ PAT=who('F-94 PILOT','LT. WILLIAM PATTERSON','Out of New Castle, Delaware',48,10
 sk(y3,z1,'chase',lambda t,k:X.patt(t,k,'chase',vis0=2.),[ty('LT. WILLIAM PATTERSON',92,960,84,w('b7','William')-.1,20,'cond')])
 doc(z1,z2,1375,1500,[(z1,(1250,2650,1.25)),(z1+1.2,(1150,2720,1.75))],[('h',560,2720,1740,80,w('b7','Sighted')-.1)],extra=ty('10:33 PM',92,170,96,z1+.3,14,'cond'))
 A2=ST('b9')-.35
-sk(z2,A2,'chase',lambda t,k:X.patt(t+3,k,'chase'),qt(['"I saw no chance','of overtaking them."'],w('b8','I')-.1,x=520,y=470,sz=66,cps=14))
+sk(z2,A2,'chase',lambda t,k:X.patt(t+3,k,'chase'),qt(['"I saw no chance','of overtaking them."'],w('b8','I')-.1,x=960,y=890,sz=66,cps=14))
 B1=w('b9',"They're")-.3; B2=w('b9','And',2)-.15; B3=ST('b10')-.4
 CHO=who('AIR FORCE PRESS MAN','AL CHOP','Was in the radar room that night',49,1000)
-sk(A2,B1,'crowd',lambda t,k:X.room_crowd(t+2,k),ty('AL CHOP, AIR FORCE PRESS MAN',92,150,66,w('b9','Chop')-.1,22,'cond'))
+sk(A2,B1,'crowd',lambda t,k:X.room_crowd(t+2,k),upto(4.38,ty('AL CHOP, AIR FORCE PRESS MAN',92,985,66,w('b9','Chop')-.1,22,'cond')))
 sk(B1,B2,'round',lambda t,k:X.patt(t,k,'round'),qt(['"They\'re all around me.','What should I do?"'],B1+.25,y=925,sz=62,cps=14))
 tn=w('b9','looked')-B2-.2
 sk(B2,B3,'crowd',lambda t,k:X.room_crowd(t,k,tn))
@@ -251,7 +260,7 @@ K1=w('c7','Holcomb')-.2; K2=ST('c8')-.25
 sk(J2,K1,'crowd',lambda t,k:X.room_crowd(t+6,k,7.))
 doc(K1,K2,1242,1500,[(K1,(1500,1640,1.12)),(K1+1.4,(1500,1740,1.45)),(w('c7','He')-.2,(1500,1740,1.45)),(w('c7','He')+1,(1500,1840,1.55))],[('h',500,1740,2560,62,K1+1.4),('h',500,1800,810,62,w('c7','one')-.2),('h',1770,1800,2490,62,w('c7','He')),('h',500,1858,2560,62,w('c7','think')-.1)],extra=big_('ABOUT 1 DEGREE',w('c7','one')-.1,y=960,sz=110,cps=16))
 L1=w('c8','Something')-.15; L2=w('c8','And',1)-.2; L3=ST('c9')-.25
-sk(K2,L2,'crowd',lambda t,k:X.room_crowd(t+3,k,3.6),[ty('MAJ. DEWEY FOURNET',92,150,70,K2+.5,20,'cond'),big_('"SOLID"',w('c8','solid')-.1,y=960,sz=120,cps=12)])
+sk(K2,L2,'crowd',lambda t,k:X.room_crowd(t+3,k,3.6),[upto(2.28,ty('MAJ. DEWEY FOURNET',92,985,70,K2+.5,20,'cond')),ty('"SOLID"',1330,960,120,w('c8','solid')-.1,12,'cond')])
 desk_(L2,L3,[dict(im=FOU,x=-360,y=-140,w=980,r=-4,clip=.5),dict(im=HOL,x=370,y=150,w=980,r=3,clip=.5)],((0,0,1.0,.7),(0,10,1.08,-.4)),lambda f,M,t,T:stamp4(f,'NOT THERE',960,900,130,T,w('c8','was')-.05),CR['cards'])
 M1=w('c9','But')-.15; M2=ST('c10')-.25
 reel(L3,M1,SAM,63,SF,SCR,big_('"PROBABLY"',w('c9','probably')-.1,y=960,sz=110,cps=14)); reel(M1,M2,SAM,140,SF,SCR,big_('"ABOUT 50-50"',w('c9','fifty')-.3,y=960,sz=130,cps=14,col=YL))
@@ -270,7 +279,7 @@ full(P3,P4,'dc',(.42,.27,1.50),(.36,.27,1.30),CR['hs'],[qt(['"The Washington Nat
 Q1=w('d3','His')-.2; Q2=w('d3','And',1)-.2; Q3=ST('d4')-.4; Q15=w('d3','And')if 0 else w('d3','He',0)-.15
 full(P4,Q1,'tower',(.5,.44,1.16),(.5,.36,1.02),CR['jd'],tl_('50 YEARS LATER',w('d3','Fifty')-.1,sz=110))
 full(Q1,Q15,'console',(.50,.45,1.2),(.52,.47,1.1),CR['jd'],ty('HOWARD COCKLIN',92,170,90,w('d3','Howard')-.1,18,'cond'))
-sk(Q15,Q3,'tower',lambda t,k:X.tower(t,k,lambda s:[(.64+.10*ss(0,11,s),.30-.05*math.sin(s*.45),24+2*math.sin(s*3),WHT,ss(w('d3','screen')-Q15-1.,w('d3','screen')-Q15,s)*(1-ss(Q3-Q15-1.1,Q3-Q15-.5,s)))],T=12.),qt(['"I saw it on the screen.','And out the window."'],w('d3','I')-.1,y=880,sz=70,cps=12))
+sk(Q15,Q3,'tower',lambda t,k:X.tower(t,k,lambda s:[(.64+.10*ss(0,11,s),.30-.05*math.sin(s*.45),24+2*math.sin(s*3),WHT,ss(w('d3','screen')-Q15-1.,w('d3','screen')-Q15,s)*(1-ss(Q3-Q15-1.1,Q3-Q15-.5,s)))],T=12.,mid=(w('d3','screen')-Q15-1.35,w('d3','screen')-Q15+.45)),qt(['"I saw it on the screen.','And out the window."'],w('d3','I')-.1,y=880,sz=70,cps=12))
 R1=w('d4','Or')-.15; R2=EN('d4')+1.2; R3=ST('next')-.2
 sk(Q3,R1,'scope',lambda t,k:X.bigscope(t,k,mv(BL8,t),.5,.5,.44,ph=.4),big_('WARM AIR?',w('d4','warm')-.1,y=960,sz=110,cps=14)); 
 def endc(u,t,T):
@@ -280,14 +289,14 @@ def endc(u,t,T):
 add(R1,R2,endc,'end')
 def nxt(f,t,T): typed(f,'NEXT TIME',92,190,130,T,ST('next')-.05,12,'cond',YL,box=True); typed(f,'SEVEN WEEKS LATER',96,275,50,T,w('next','seven')-.1,20,'type',box=True)
 def hill(u,t,T):
-    f=X.hill(t,FR(T),T=12.,seen=w('next','already')-R2-.1)[0]; nxt(f,t,T) if T>ST('next')-.1 and T<w('next','And',0)+30 else None; sklabel(f); fd=max(1-ss(R2,R2+.9,T),ss(TOTAL-1.0,TOTAL-.1,T)); return tint(f,1-fd) if fd>0 else f
+    f=X.hill(t,FR(T),T=18.,seen=w('next','already')-R2-.1)[0]; COMIC[0]=1; nxt(f,t,T) if T>ST('next')-.1 and T<w('next','seven')+5.5 else None; COMIC[0]=0; sklabel(f); fd=max(1-ss(R2,R2+.9,T),ss(TOTAL-1.0,TOTAL-.1,T)); return tint(f,1-fd) if fd>0 else f
 add(R2,TOTAL,hill,'sketch_hill')
 SH.sort(key=lambda s:s[0]); SH=[(a,b,f) for a,b,f in SH if b>a+.02]
 def at_(T):
     for i in range(len(SH)-1,-1,-1):
         if T>=SH[i][0]-1e-6: return i
     return 0
-CUT=[max(0,math.ceil(a*30-1e-6)) for a,_,_ in SH]+[NF]
+CUT=[max(0,math.ceil(a*30-1e-6)) for a,_,_ in SH]+[NF]; X.CUT=CUT
 def frame(i):
     T=i/30; j=max(q for q in range(len(SH)) if CUT[q]<=i); a,b,fn=SH[j]; f=fn(min(1,(T-a)/(b-a)),T-a,T); d=fn.nm.startswith('sketch') or fn.nm=='title'; f=grade(f,i,not d,not d)
     fi=min(1,T/.9); return tint(f,fi) if fi<1 else f

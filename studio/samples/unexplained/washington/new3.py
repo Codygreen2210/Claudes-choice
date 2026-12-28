@@ -43,9 +43,9 @@ def scope(full=0,dots=1):
     im=cv2.imread(A+'arm4.png'); mm=np.zeros(im.shape[:2],np.uint8); cv2.circle(mm,(1547,925),24,255,-1); im=cv2.inpaint(im,mm,7,cv2.INPAINT_TELEA); P=soft(P); g,m=cut(im,P,1.28,27,(1090*s,895*s),(2120,1120)); PT=tr(P,1.28,27,(1090*s,895*s),(2120,1120)); g=cv2.addWeighted(g,1.0,g,0,0); sh=np.roll(np.roll(m,62,0),-38,1); d=np.empty_like(o); d[:]=(38,74,18); d2=np.empty_like(o); d2[:]=(60,30,40); YX=np.mgrid[0:H,0:W]; ins=(np.hypot(YX[1]-cx,YX[0]-cy)<R).astype(np.uint8)*255; o=lay(o,d,cv2.min(sh,ins)); pre=o; o=lay(o,g,m); p=Pad(); outline(p.c,PT,17,(-.4,.9),.8); o=p.on(o); return (o,pre,ins,(cx,cy,R),cv2.max(m,cv2.dilate(p.arr()[...,3],np.ones((3,3))))) if full else o
 def cloud(o,al=1.,flip=False,tint=(66,30,16),x=0,y=0,sc=1.):
     q=cv2.imread(A+'cloud4.png'); m=((q.max(2)<78)*255).astype(np.uint8); m=cv2.GaussianBlur(m,(0,0),2); m=m[:,::-1].copy() if flip else m; M=np.float32([[sc,0,x],[0,sc,y]]); m=cv2.warpAffine(m,M,(W,H)); t=np.empty_like(o); t[:]=tint; return lay(o,t,cv2.convertScaleAbs(m,alpha=al))
-def jet():
+def jet(tr=(330,1010,-.13,2.05)):
     """F-94 Starfire, traced by hand from the 1950s side-view photo (gear up, canopy shut, Air Force star)"""
-    p=Pad(3840,2160); c=p.c; c.translate(330,1010); c.rotate(-.13); c.scale(2.05,2.05); c.translate(0,-250)
+    p=Pad(3840,2160); c=p.c; c.translate(tr[0],tr[1]); c.rotate(tr[2]); c.scale(tr[3],tr[3]); c.translate(0,-250)
     ME,HI,SH,DK=(.70,.76,.84,1),(.95,.98,1,1),(.36,.45,.62,1),(.10,.11,.20,1)
     # far wing + tank, behind the body
     fw=curve([(700,330,1),(880,318),(1000,262,1),(1040,262,1),(960,345,1)]); 
