@@ -579,3 +579,5 @@ Copy the way the lines are built, never his actual lines, his name, logo or shir
 - Any title in quotes on a card has to be the real title. Look it up, don't shorten it.
 - After moving one cue, list the length of every shot: one had shrunk to a third of a second.
 - The render streams hold about 2 GB each. Sound for ten minutes has to be float32 and cleaned clip by clip or the machine kills it.
+
+- **Comic panels (Washington 1952, Dec 28):** a comic filter on 3D models still reads as 3D. Draw each panel as true flat 2D art, then add small motion on top (`living.py`: sweep, burning lights, sweat, eye darts, slow push). Every face needs an expression that fits the scene; a blank face breaks the mood. Check hands that touch, and gear that is too new for the year. The free art tool gives about seven drawings a day.
