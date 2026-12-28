@@ -588,3 +588,4 @@ Copy the way the lines are built, never his actual lines, his name, logo or shir
 - **Bodies must read (Cody):** if a photo hides an arm, the traced shape can look sliced off. Draw the missing shoulder, sleeve and elbow. Also check the last frame of a camera push for mirrored edges.
 - **Pacing (Cody):** shots where people face the camera stay under about 2.5 seconds. Cut to a close-up, a hand, the scope or a wide shot. One group panel gives 3 or 4 close-ups (`pace_test.py`, sharpened 4x).
 - **Match both sides of a body (Cody):** shoulders and arms should slope the same on both sides, and the shading should run across the whole shirt, not stop at a seam.
+- **Back views (Cody):** shoulders slope like an upside-down V that meets at the neck bone. If the arm reaches forward, show only a sliver of sleeve past the side of the back, no elbow. Keep side folds few and uneven, an even row looks like gills.
