@@ -49,8 +49,9 @@ def seams(h,w):
     "the sleeve drawn as cloth: armhole, rolled cuff, folds"
     from draw2d import Pad,brush,curve
     p=Pad(w,h); c=p.c; B=lambda P_,a,b,z=0.:brush(c,curve(P_,False),a,b,z)
-    B([(2590,1690),(2535,1790),(2516,1900),(2522,2020),(2532,2150)],3,14,8); B([(2330,2150),(2420,2182),(2514,2164)],9,10,8); B([(2338,2184),(2420,2212),(2510,2194)],8,11,8)
-    B([(2520,2010),(2470,2035),(2420,2028)],12,8); B([(2526,2085),(2455,2112),(2385,2092)],13,9); B([(2336,2060),(2370,2085),(2415,2086)],11,7); B([(2355,1905),(2380,1950),(2392,2005)],8,6); B([(2470,1740),(2440,1800),(2430,1860)],7,6); B([(2350,2120),(2380,2135),(2410,2134)],8,5)
+    B([(2668,1742),(2640,1840),(2612,1940),(2584,2040),(2556,2134)],4,17,11); B([(2384,2150),(2452,2186),(2540,2188)],8,10,8); B([(2380,2180),(2448,2214),(2532,2216)],8,11,8)
+    B([(2590,2040),(2530,2058),(2482,2044)],12,8); B([(2572,2100),(2512,2122),(2448,2098)],12,9); B([(2414,2040),(2440,2068),(2482,2078)],10,6); B([(2476,1870),(2492,1920),(2494,1972)],8,6); B([(2640,1850),(2600,1880),(2585,1930)],9,6); B([(2590,1700),(2562,1750),(2554,1800)],6,5)
+    B([(2562,2090),(2620,2150),(2700,2180)],12,9); B([(2536,2190),(2590,2262),(2672,2300)],10,8); B([(2512,2290),(2560,2340),(2620,2362)],9,6)
     return (p.arr()[...,3]>110).astype(np.uint8)
 def tower():
     _,lab,nm,Dl=P.tower(); im=cv2.imread(A+'ph_back2.png'); g=im[...,0]; h,w=g.shape; I=lambda *n:np.isin(lab,[i+1 for i,k in enumerate(nm) if k in n]); Y,X=np.mgrid[0:h,0:w].astype(np.float32); D=detail(g,3.2,40)
@@ -60,16 +61,16 @@ def tower():
     o=P.paint(im,lab,nm,PAL).astype(np.float32)
     ins=I('desk','machine','rdesk','sill','chair','paper','box','screen','gauge','note','dial','rdial','binoc','sign'); f=np.clip((Y-1700)/950,0,1)+.30*np.clip(np.abs(X-1800)/2000-.45,0,1)+.35*D; q=np.digitize(f,[.36,.62,.86]); mul=S(np.array([1.12,.80,.52,.30])[q]); o=np.where(ins[...,None],o*mul[...,None],o)
     man=I('shirt','hair','skin','hand','arm','elbow','chair','binoc'); gm=I('desk','dial','gauge','note','machine','screen','rdesk','rdial','box')|((Y>1760)&I('sill')&(X>1000)&(Y>1905-.0*X)); GR=gear.tower_gear(); a=GR.arr(); ok=(gm&~man); ga=cv2.GaussianBlur(a[...,3]/255.*ok,(0,0),1.); mg=np.maximum(mul,.50)[...,None]; o=o*(1-ga[...,None])+np.minimum(255,a[...,:3].astype(np.float32)*mg)*ok[...,None]; tower.gear=GR; tower.mask=(ok*255).astype(np.uint8)
-    L=(-.45,-1.); sh=I('shirt'); ns=lamb(sh,430,L,42)+1.9*D+.00016*(1900-Y); steps(o,sh,ns,[-.40,-.12,.20,.46],['23234f','4c4f93','8f96d2','d6dcf8','ffffff'])
-    am=I('arm'); na=lamb(am,120,(-.75,-.75),14)-.00055*(Y-1900)+.8*D*0; steps(o,am,na,[-.55,-.20,.14,.46],['23234f','4c4f93','8f96d2','d6dcf8','ffffff']); el=I('elbow'); ne=lamb(el,70,(-.8,-.5),9)-.0012*(Y-2210); steps(o,el,ne,[-.40,-.02,.40],['5a1c24','a84c32','e8935a','ffc487']); bd=np.zeros((h,w),np.uint8); cv2.fillPoly(bd,[np.int32([[2325,2182],[2420,2212],[2520,2192],[2520,2222],[2420,2240],[2325,2212]])],1); o=put(o,S((bd>0)&el),'5a1c24')
+    L=(-.45,-1.); sh=I('shirt'); ns=lamb(sh|I('arm'),430,L,42)+1.9*D+.00016*(1900-Y); cs=cv2.warpAffine(I('arm').astype(np.uint8),np.float32([[1,0,62],[0,1,46]]),(w,h))>0; ns=ns-.42*cv2.GaussianBlur((cs&sh).astype(np.float32),(0,0),7); steps(o,sh,ns,[-.40,-.12,.20,.46],['23234f','4c4f93','8f96d2','d6dcf8','ffffff'])
+    am=I('arm'); un=sh|am; nu=lamb(un,430,L,42); na=.62*nu+.62*lamb(am,105,(-.55,-.85),16)-.00072*(Y-1880)+.06; steps(o,am,na,[-.62,-.26,.10,.40],['23234f','4c4f93','8f96d2','d6dcf8','ffffff']); el=I('elbow'); ne=lamb(el,70,(-.8,-.5),9)-.0012*(Y-2210); steps(o,el,ne,[-.40,-.02,.40],['5a1c24','a84c32','e8935a','ffc487']); bd=np.zeros((h,w),np.uint8); cv2.fillPoly(bd,[np.int32([[2325,2182],[2420,2212],[2520,2192],[2520,2222],[2420,2240],[2325,2212]])],1); o=put(o,S((bd>0)&el),'5a1c24')
     hd=I('skin','hair'); nd=lamb(hd,170,(-.55,-.8),18)+1.3*D; nd=nd+.16*I('skin'); steps(o,I('skin'),nd,[-.42,-.05,.30],['5a1c24','a84c32','e8935a','ffc487']); hn=I('hand'); nh=lamb(hn,60,L,9)+1.5*D; steps(o,hn,nh,[-.35,.1],['5a1c22','c0663c','ffc487'])
     hr=I('hair'); hdt=detail(g,6,22); pat=hatch(g.shape,-62,22,wob=9); hl=np.clip((nd+.8*hdt+.05)*2.4,0,1)*(pat>.42)*hr; o=put(o,S(hr),'0d090e'); o=put(o,S(hl>.35),'5b2f1c'); o=put(o,S(hl>.85),'a05e30')
     # orange edge light from the sky, on everything that faces the window
-    for nme,R,th in((('hair','skin'),60,.60),(('shirt',),70,.62),(('arm',),40,.58),(('elbow',),24,.62),(('chair',),46,.60),(('hand',),26,.6),(('binoc',),20,.5)): m=I(*nme); mm=I('hair','skin') if nme[0]=='hair' else m; o=put(o,cv2.GaussianBlur((m&(lamb(mm,R,(-.7,-1.),6)>th)).astype(np.float32),(0,0),1.6),'ffa23a',.95)
+    for nme,R,th in((('hair','skin'),60,.60),(('shirt',),70,.62),(('arm',),70,.62),(('elbow',),24,.62),(('chair',),46,.60),(('hand',),26,.6),(('binoc',),20,.5)): m=I(*nme); mm=I('hair','skin') if nme[0]=='hair' else I('shirt','arm') if nme[0] in('shirt','arm') else m; o=put(o,cv2.GaussianBlur((m&(lamb(mm,R,(-.7,-1.),6)>th)).astype(np.float32),(0,0),1.6),'ffa23a',.95)
     ed=I('desk','rdesk','sill','machine','dial','gauge','note','chair','screen'); top=ed&~(cv2.warpAffine(ed.astype(np.uint8),np.float32([[1,0,0],[0,1,15]]),(w,h),borderMode=1)>0)&(Y>1600); o=put(o,cv2.GaussianBlur(top.astype(np.float32),(0,0),1.6),'ff9a3a',.9)
     c=P.ink(g,sig=2.6,black=30); c[I('sky')]=0; c*=(1-ga); c[(I('desk','dial','gauge','note'))&(Y>1770)]=0; c[am|el]=0; k=P.ink(g,sig=3.2,black=5); gr=I('ground'); c[gr]=k[gr]*.85; 
     H=lambda t,a,b,ang,gap,m:cv2.GaussianBlur((strokes(t,a,b,hatch(g.shape,ang,gap,wob=3))*m).astype(np.float32),(0,0),1.3)
-    c=np.maximum.reduce([c,H(ns,-.75,-.16,52,30,sh),H(nd,-.7,-.02,48,20,I('skin')),H(-f,-1.2,-.40,58,24,ins&(g>44)&(ga<.5)),H(na,-.85,-.22,52,26,am),H(ne,-.7,-.05,48,18,el)]); man=(sh|hd|hn|am|el).astype(np.uint8); k=cv2.dilate(man,np.ones((15,15)))-man; k=np.maximum(k,seams(h,w)); c=np.maximum(c,cv2.GaussianBlur(k.astype(np.float32),(0,0),1.6))
+    c=np.maximum.reduce([c,H(ns,-.75,-.16,52,30,sh),H(nd,-.7,-.02,48,20,I('skin')),H(-f,-1.2,-.40,58,24,ins&(g>44)&(ga<.5)),H(na,-.95,-.30,52,28,am),H(ne,-.7,-.05,48,18,el)]); man=(sh|hd|hn|am|el).astype(np.uint8); k=cv2.dilate(man,np.ones((15,15)))-man; k=np.maximum(k,seams(h,w)); c=np.maximum(c,cv2.GaussianBlur(k.astype(np.float32),(0,0),1.6))
     o=grade(o,1.10,1.08); return P.finish(o,c),lab,nm,c
 def crew():
     "the drawn radar crew: the scope becomes the only lamp, so the room and the tops of the men fall into shadow"
