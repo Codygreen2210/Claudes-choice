@@ -296,8 +296,9 @@ def endc(u,t,T):       # the question stays up, then the preview. nothing else s
     credit(f,CR['hs']); fd=ss(R2-.45,R2,T); return tint(f,1-fd) if fd>0 else f
 add(R1,R2,endc,'end')
 def nxt(f,t,T): typed(f,'NEXT TIME',92,190,130,T,ST('next')-.05,12,'cond',YL,box=True); typed(f,'SEVEN WEEKS LATER',96,275,50,T,w('next','seven')-.1,20,'type',box=True)
+ROAR=EN('next')+.35
 def hill(u,t,T):
-    f=X.hill(t,FR(T),T=18.,seen=w('next','already')-R2-.1)[0]; COMIC[0]=1; nxt(f,t,T) if T>ST('next')-.1 and T<w('next','seven')+5.5 else None; COMIC[0]=0; sklabel(f); fd=max(1-ss(R2,R2+.9,T),ss(TOTAL-1.0,TOTAL-.1,T)); return tint(f,1-fd) if fd>0 else f
+    f=X.hill(t,FR(T),T=18.,seen=w('next','already')-R2-.1,roar=ROAR-R2)[0]; COMIC[0]=1; nxt(f,t,T) if T>ST('next')-.1 and T<w('next','seven')+5.5 else None; COMIC[0]=0; sklabel(f); fd=max(1-ss(R2,R2+.9,T),ss(ROAR+2.55,ROAR+2.62,T)); return tint(f,1-fd) if fd>0 else f
 add(R2,TOTAL,hill,'sketch_hill')
 SH.sort(key=lambda s:s[0]); KEEP=[i for i,(a,b,f) in enumerate(SH) if b>a+.02]; ORIG=[f.oi for a,b,f in (SH[i] for i in KEEP)]; SH=[SH[i] for i in KEEP]; X.ORIG=ORIG; assert all(x<y for x,y in zip(ORIG,ORIG[1:])),ORIG
 def at_(T):

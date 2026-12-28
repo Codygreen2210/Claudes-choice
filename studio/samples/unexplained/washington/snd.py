@@ -28,7 +28,7 @@ for i,(a,b,n) in enumerate(SH):
     if n=='sketch_roof': loop('Crickets 17',a,b,-29,-.2,.4,.4,1.); hum(a,b,-25,55,[(0,.3),(1.5,1),(d,.8)])
     if n=='sketch_tower': loop('Room Tone Light Household 2',a,b,-32,0,.2,.4)
     if n=='sketch_hill': 
-        loop('Crickets quiet lime hill',a+.6,Q['eyes']-.05,-27,.1,.9,.12); steps(a+1.2,b-1.4,1.75,-21,2)
+        loop('Crickets quiet lime hill',a+.6,Q['eyes']-.05,-27,.1,.9,.12); steps(a+1.2,Q['eyes']+.5,1.75,-21,2)
 # ---------- things that happen once
 for k,s in enumerate(Q['s']): swish(s+.75,-17,1.3,500,3600,(-.3,.3,0)[k]); ping(s+.2,88+k,-24,1.6,(-.4,.4,0)[k])
 swish(Q['mt']+.4,-19,.8,700,5000,.2); ping(Q['mt']+.1,91,-26,1.2,.3)
@@ -61,7 +61,11 @@ mu_(a('b9'),w('b9',"They're")-.4,'pulse',(Dm,Eb),2.5,1); pad(w('b9',"They're")-.
 mu_(a('b11'),w('b11','White')-.3,'pulse',P1,2.6,1); boom(w('b11','White')-.05,-16); mu_(w('b11','White')+.1,EB('b11')+.2,'sad',(Bb,A7),2.7,1)
 mu_(a('c1'),fl['@B'][1]-.5,'pulse',P2,2.6,1); mu_(fl['@B'][2]+.4,fl['@C'][1]-.5,'mystery',(Dm,Eb),2.7,.5); mu_(fl['@C'][2]+.5,a('c4')-.1,'light',P3,2.7,1.5); mu_(a('c4'),a('c5')-.1,'pulse',P2,2.6,.5); mu_(a('c5'),a('c6')-.1,'light',(F,C,Dm,A7),2.6,1.5); mu_(a('c6'),EB('c6')+2.6,'light',P2,2.6,1.5); mu_(a('c7'),a('c9')-.1,'mystery',P4,2.75,1); mu_(a('c9'),a('c10')-.1,'pulse',(Dm,Eb,A7),2.6,1); mu_(a('c10'),fl['@E'][1]-.5,'mystery',(Dm,A7),2.6,1); mu_(fl['@E'][2]+.6,EB('c11')+.4,'mystery',(Dm,),2.4,1)
 mu_(a('d1'),a('d2')-.1,'sad',(Dm,Bb,F,A7),2.7,1); mu_(a('d2'),a('d3')-.2,'sad',(Bb,F,Gm,A7,Dm),2.7,1); mu_(a('d3'),EB('d3')+1.,'mystery',P4,2.9,1); mu_(a('d4')-.1,w('d4','or')-.2,'pulse',(Dm,A7),2.,1); te=EB('d4')+.15; boom(te,-15); [piano(te+.5*j,m,-17,2.6) for j,m in enumerate((74,69,65))]; pad(w('d4','or')-.1,Q['R2']-.1,Dm,-20,700,.3,.5)
-ey=Q['eyes']; mu_(a('next')+.2,ey-.2,'mystery',(Dm,Eb),2.6,1); swell(ey,1.4,-20); boom(ey+.02,-18); boom(EB('next')+.35,-9.5); pad(ey+.1,T-1.2,(38,45,51),-18,520,.2,.6); rec('MONSTER Yeti breathe 05',EB('next')+.9,-16,2.4,.1,-5,at='start',fin=.1,fout=.8,lp=2600); rec('MECHClik_USALightSwitch_On05',T-.5,-12,.25)
+ey=Q['eyes']; mu_(a('next')+.2,ey-.2,'mystery',(Dm,Eb),2.6,1); swell(ey,1.4,-20); boom(ey+.02,-18); Rr=Q['roar']; pad(ey+.1,Rr+.1,(38,45,51),-18,520,.2,.3)
+rec('MONSTER Yeti breathe 05',ey+.15,-27,Rr-ey,.1,-5,at='start',fin=.2,fout=.2,lp=1800)          # breathing under the last words
+swell(Rr-.02,.5,-20); boom(Rr+.03,-9)                                                            # then he rears up
+rec('Large Beast - Taunt2Stun03',Rr,-5,2.7,0,-4,at='start',fin=.01,fout=.5); rec('DRY_T-Rex_roar_03',Rr+.04,-7,2.0,.12,-7,at='start',fin=.01,fout=.5); rec('Monster Growls 4',Rr+.1,-11,2.5,-.12,-3,at='start',fin=.05,fout=.4); rec('snake_hiss_03',Rr+.25,-15,1.9,.2,-5,at='start',fin=.08,fout=.4)
+boom(Rr+2.62,-10); rec('MECHClik_USALightSwitch_On05',Rr+2.6,-12,.25)                             # cut to black
 # ---------- the general's own voice: 1952 film sound, hiss cut, level matched
 g,s=sf.read(D+'raw/s48.wav'); g=g if g.ndim==1 else g.mean(1); g=sg.sosfilt(sg.butter(4,[110,5200],'bp',fs=s,output='sos'),g)
 ST_=lambda z:sg.stft(z.astype(np.float32),s,nperseg=2048,noverlap=1536)[2]

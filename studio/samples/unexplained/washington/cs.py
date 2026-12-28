@@ -535,28 +535,28 @@ def person(o,x,y,s,ph,kind,rim=(58,138,255),t=0.):
     for q in A_: paint(o,np.float32(q)+[e*1.1,-e*.9],rim)
     for q in A_: paint(o,q,BK_)
     return hnd
-def hill(t,k,T=18.,seen=13.,cut=6.2):
+def hill(t,k,T=18.,seen=13.,cut=6.2,roar=1e9):
     """they climb toward the glow; then something is already up there"""
-    far,ng,nm,N=_hillart(); e=ss(seen,seen+.7,t); u=min(1,t/T); o=far.copy(); fl=.5+.5*math.sin(t*2.2)*.5+.12*math.sin(t*9); q=np.full((1,1),1); lay_glow(o,t,fl)
+    far,ng,nm,N=_hillart(); e=ss(seen,seen+.7,t); u=min(1,t/T); o=far.copy(); fl=.5+.5*math.sin(t*2.2)*.5+.12*math.sin(t*9); RR=ss(roar,roar+.22,t); SH_=RR*math.exp(-max(0,t-roar)*.55); fl+=.9*RR; s1=seen+.9; tw=t if t<seen else seen+(.9*(1-(1-min(1,(t-seen)/.9))**2))/2; q=np.full((1,1),1); lay_glow(o,t,fl)
     y_=lambda x:float(np.interp(x,N[:220,0],N[:220,1])) if False else float(_ny(x))
     if e>0:   # the eyes, high up between the pines
-        bl=1 if ((t-seen)%2.9)<2.75 else .08; X,Y=3560,470+6*math.sin(t*1.1); hood=curve([(X-280,Y+1100),(X-260,Y+520),(X-225,Y+140),(X-170,Y-120),(X,Y-300),(X+170,Y-120),(X+225,Y+140),(X+260,Y+520),(X+280,Y+1100)]); paint(o,np.float32(hood)+[0,-9],(40,60,150),e); paint(o,hood,(14,8,8),e); hd=ell(X,Y,132,140); paint(o,hd,(24,14,40),e)
-        for sx in(-1,1): ball(o,X+sx*58,Y+4,34,t,9+sx,((20,60,240),(20,70,240),(40,170,255),(190,250,255)),v=e*bl,rag=.03)
+        bl=1 if ((t-seen)%2.9)<2.75 or RR>0 else .08; X,Y=3560-90*RR,470+6*math.sin(t*1.1)-150*RR; z_=1+.34*RR; hood=curve([(X+dx*z_,Y+dy*z_+(150*RR if dy>1000 else 0)) for dx,dy in((-280,1100),(-260,520),(-225,140),(-170,-120),(0,-300),(170,-120),(225,140),(260,520),(280,1100))]); paint(o,np.float32(hood)+[0,-9],(40,60,150),e); paint(o,hood,(14,8,8),e); hd=ell(X,Y,132*z_,140*z_); paint(o,hd,(24,14,40),e)
+        for sx in(-1,1): ball(o,X+sx*58*z_,Y+4,34*(1+.75*RR+.10*RR*math.sin(t*31)),t,9+sx,((20,60,240),(20,70,240),(40,170,255),(190,250,255)),v=e*bl,rag=.03)
     r=o; k3=cv2.merge([nm]*3); 
     P=[('cap',420,560,0.),('kid',800,520,1.7),('light',1190,650,.6),('mom',1560,820,2.4),('point',1960,590,3.4),('kid',2260,500,4.4)]; v=34.
     beam=None; F=[]
     for kd,x,s,ph in P:
-        X=x+v*t; Y=_ny(X)+16; F.append((kd,X,Y,s,ph))
+        X=x+v*tw-70*RR+9*SH_*math.sin(t*37+ph*3); Y=_ny(X)+16; F.append((kd,X,Y,s,ph))
     kd,X,Y,s,ph=F[2]; 
     o[:]=cv2.add(cv2.multiply(ng,k3,scale=1/255),cv2.multiply(o,cv2.bitwise_not(k3),scale=1/255))
-    h0=np.float32([X,Y-s*.50])+np.float32([s*.085,-s*.315])+np.float32([-s*.01,s*.055])+np.float32([s*.23,s*.045+.01*s*math.sin(t*3)]); h0[1]+=abs(math.cos(t*v/s*6.4+ph))*s*.012
-    ax,ay=3560,560+40*math.sin(t*.7); d=np.float32([ax-h0[0],ay-h0[1]]); d/=np.linalg.norm(d); n=np.float32([-d[1],d[0]]); L=1900
+    h0=np.float32([X,Y-s*.50])+np.float32([s*.085,-s*.315])+np.float32([-s*.01,s*.055])+np.float32([s*.23,s*.045+.01*s*math.sin(t*3)]); h0[1]+=abs(math.cos(tw*v/s*6.4+ph))*s*.012
+    ax,ay=3560,560+40*math.sin(t*.7)+60*SH_*math.sin(t*23); d=np.float32([ax-h0[0],ay-h0[1]]); d/=np.linalg.norm(d); n=np.float32([-d[1],d[0]]); L=1900
     for j in range(9): q0,q1=j/9.,(j+1)/9.; al=.30*(1-q0)**1.4; paint(o,[h0+d*L*q0+n*(10+300*q0),h0+d*L*q1+n*(10+300*q1),h0+d*L*q1-n*(10+300*q1),h0+d*L*q0-n*(10+300*q0)],(170,240,255),al)
     for kd,X,Y,s,ph in F:
-        hnd=person(o,X,Y,s,t*v/s*6.4+ph,kd,t=t)
+        hnd=person(o,X,Y,s,tw*v/s*6.4+ph,kd,t=t)
         if kd=='light' and hnd is not None: h0=hnd
     ball(o,h0[0]+14,h0[1],17,t,3,((150,230,255),(120,220,255),(200,245,255),(255,255,255)))
-    A_=(1750,1480,3300); B_=(2050,1330,3150); C_=(3060,900,2300); w=ss(seen-3.2,seen+1.2,t); cam=[lerp(lerp(a,b,ss(0,seen-2,t)),c,w) for a,b,c in zip(A_,B_,C_)]; return shoot(o,view(o,*cam)),None
+    A_=(1750,1480,3300); B_=(2050,1330,3150); C_=(3060,900,2300); w=ss(seen-3.2,seen+1.2,t); cam=[lerp(lerp(a,b,ss(0,seen-2,t)),c,w) for a,b,c in zip(A_,B_,C_)]; g_=ss(roar-.05,roar+.35,t); cam=[lerp(a,b,g_) for a,b in zip(cam,(3080,650,2200))]; cam[0]+=26*SH_*math.sin(t*41); cam[1]+=20*SH_*math.sin(t*53+1); return shoot(o,view(o,*cam)),None
 def lay_glow(o,t,v): m=_gm(); lay(o,2000,300,m,(60,150,255),.30+.30*v)
 @functools.lru_cache(1)
 def _gm(): m=np.zeros((2100,2400),np.uint8); cv2.ellipse(m,(1500,900),(880,560),0,0,360,120,-1,16); cv2.ellipse(m,(1500,930),(540,350),0,0,360,255,-1,16); return m
