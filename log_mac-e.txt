@@ -1,0 +1,109 @@
+00:00.646  blend            | Read blend: "/Users/runner/work/Claudes-choice/Claudes-choice/studio/samples/blender/brakes/kit.blend"
+/Users/runner/work/Claudes-choice/Claudes-choice/studio/samples/blender/brakes/brakes.py:10: DeprecationWarning: 'World.use_nodes' is expected to be removed in Blender 6.0
+  w=D.worlds.new('w'); sc.world=w; w.use_nodes=True; nt=w.node_tree; bg=nt.nodes['Background']; e=nt.nodes.new('ShaderNodeTexEnvironment'); import glob; e.image=D.images.load(glob.glob(AST+'/pizzo_pernice/*.hdr')[0]); m=nt.nodes.new('ShaderNodeMapping'); m.inputs['Rotation'].default_value=(0,0,math.radians(SKYROT)); t=nt.nodes.new('ShaderNodeTexCoord'); nt.links.new(t.outputs['Generated'],m.inputs[0]); nt.links.new(m.outputs[0],e.inputs[0]); nt.links.new(e.outputs[0],bg.inputs[0]); bg.inputs[1].default_value=SKYS
+<string>:7: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+trees 1516
+<string>:98: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+world 2.2
+<string>:54: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:57: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:73: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+<string>:3: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+disc axis 0 centre [-0.048  0.    -0.   ] outer 0.201 inner 0.092
+ready 4.5
+01:06.366  render           | Saved: '/Users/runner/work/Claudes-choice/Claudes-choice/out/ewarm_30.png'
+BENCH ewarm 1.0 61.0
+OUTS ['Image', 'Alpha', 'Normal', 'Diffuse Color'] ['Image', 'Albedo', 'Normal', 'HDR', 'Prefilter', 'Quality']
+01:56.743  render           | Saved: '/Users/runner/work/Claudes-choice/Claudes-choice/out/d8_30.png'
+BENCH d8 1.0 50.5
+02:32.751  render           | Saved: '/Users/runner/work/Claudes-choice/Claudes-choice/out/d8_480.png'
+BENCH d8 16.0 35.3
+03:02.646  render           | Saved: '/Users/runner/work/Claudes-choice/Claudes-choice/out/d8_780.png'
+BENCH d8 26.0 29.8
+MAT apron DITHERED False False
+MAT asphalt DITHERED False False
+MAT barrel DITHERED False False
+MAT bband DITHERED False False
+MAT Brake DITHERED True False
+MAT Brakelight DITHERED True False
+MAT bubble DITHERED True False
+MAT Dashboard DITHERED True False
+MAT Disc DITHERED True False
+MAT dust DITHERED True False
+MAT fir_sapling_medium_branches DITHERED False True
+MAT fir_sapling_medium_branches_dead DITHERED False True
+MAT fir_sapling_medium_twigs BLENDED True True
+MAT Floormat DITHERED True False
+MAT fluid DITHERED True False
+MAT ghost DITHERED True False
+MAT Glass DITHERED True False
+MAT gravel DITHERED False False
+MAT grip DITHERED False False
+MAT ground DITHERED False False
+MAT Hardware DITHERED True False
+MAT Headlight DITHERED True False
+MAT Human.body DITHERED False False
+MAT Human.ears DITHERED False False
+MAT Human.eyebrow001 DITHERED True False
+MAT Human.eyelashes01 DITHERED True False
+MAT Human.fingernails DITHERED False False
+MAT Human.genitals DITHERED False False
+MAT Human.high-poly DITHERED True False
+MAT Human.lips DITHERED False False
+MAT Human.male_casualsuit06 DITHERED True False
+MAT Human.nipple DITHERED False False
+MAT Human.shoes05 DITHERED True False
+MAT Human.short02 DITHERED True False
+MAT Human.toenails DITHERED False False
+MAT Interior 1 DITHERED True False
+MAT Interior 2 DITHERED True False
+MAT Interior 3 Carmine DITHERED True False
+MAT Interior 3 Graphite DITHERED False False
+MAT Interior 3 Pearl DITHERED False False
+MAT Material_2 DITHERED True False
+MAT Mechanical DITHERED True False
+MAT Mirror DITHERED True False
+MAT Paint 1 Carmine DITHERED True False
+MAT Paint 1 Graphite DITHERED False False
+MAT Paint 1 Pearl DITHERED False False
+MAT Paint 2 Carmine DITHERED True False
+MAT Paint 2 Graphite DITHERED False False
+MAT Paint 2 Pearl DITHERED False False
+MAT Panel Sides DITHERED True False
+MAT pipe DITHERED False False
+MAT post DITHERED False False
+MAT rail DITHERED False False
+MAT ridge0 DITHERED False False
+MAT ridge1 DITHERED False False
+MAT ridge2 DITHERED False False
+MAT Rim1 DITHERED True False
+MAT Rim2 DITHERED True False
+MAT rock DITHERED False False
+MAT seal DITHERED False False
+MAT Signallight DITHERED True False
+MAT smoke DITHERED True False
+MAT sramp DITHERED False False
+MAT steel DITHERED False False
+MAT stone DITHERED False False
+MAT Tireside DITHERED True False
+MAT Tiretread DITHERED True False
+MAT tubeglass DITHERED True False
+BLENDED 34
+03:52.206  render           | Saved: '/Users/runner/work/Claudes-choice/Claudes-choice/out/b8_30.png'
+BENCH b8 1.0 49.3
+04:32.518  render           | Saved: '/Users/runner/work/Claudes-choice/Claudes-choice/out/b8_480.png'
+BENCH b8 16.0 40.4
+05:04.423  render           | Saved: '/Users/runner/work/Claudes-choice/Claudes-choice/out/b8_780.png'
+BENCH b8 26.0 31.8
+05:44.601  render           | Saved: '/Users/runner/work/Claudes-choice/Claudes-choice/out/b5_30.png'
+BENCH b5 1.0 39.6
+06:20.341  render           | Saved: '/Users/runner/work/Claudes-choice/Claudes-choice/out/b5_480.png'
+BENCH b5 16.0 35.4
+06:46.427  render           | Saved: '/Users/runner/work/Claudes-choice/Claudes-choice/out/b5_780.png'
+BENCH b5 26.0 25.7
+07:16.694  render           | Saved: '/Users/runner/work/Claudes-choice/Claudes-choice/out/b5b_31.png'
+BENCH b5b 1.0333333333333334 30.0
+07:47.947  render           | Saved: '/Users/runner/work/Claudes-choice/Claudes-choice/out/b5b_481.png'
+BENCH b5b 16.033333333333335 31.2
+08:08.130  render           | Saved: '/Users/runner/work/Claudes-choice/Claudes-choice/out/b5b_781.png'
+BENCH b5b 26.033333333333335 20.0
