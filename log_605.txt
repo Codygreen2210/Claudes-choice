@@ -1,0 +1,5 @@
+frame 620/660 3.46 s/frame
+frame 635/660 3.09 s/frame
+frame 650/660 2.97 s/frame
+done 660 frames in 161.3 s
+chunk 605-660 in 163 s cores 4
