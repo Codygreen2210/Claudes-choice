@@ -1,0 +1,117 @@
+{
+ "open": {
+  "L": [
+   "Your escalator just let go with everybody on it.",
+   "Your water heater is about to go through the roof.",
+   "And there's a live wire throwing sparks on your truck.",
+   "Three normal days, and in every one, something breaks, and what you do in the next few seconds decides how it ends."
+  ],
+  "B": [
+   4
+  ],
+  "tail": 0.5
+ },
+ "esc": {
+  "L": [
+   "You're riding down a packed escalator when the steps let go, and all of you start racing to the bottom.",
+   "Under your feet, a motor pulls a thick chain, and that chain turns the big wheel that moves every step. That chain just snapped.",
+   "So now the only thing driving it is weight, and sixty people weigh about five tons, so it keeps going faster and faster.",
+   "The main brake can't save you, because it only grabs the motor, and the motor isn't hooked to anything.",
+   "That's why there's a second brake, a steel wedge that jams right into the big wheel and stops every step, no matter what the motor does.",
+   "But if that one fails too, people hit the bottom faster than they can get off, and everybody lands in a pile.",
+   "So don't run. Grab the rail, plant your feet, and get ready, because when that brake finally hits, it hits hard.",
+   "And if you're standing at the top or the bottom, there's a red stop button down by the rail, so hit it.",
+   "This happened in Rome in twenty eighteen. Twenty four soccer fans got hurt, and when police looked inside, they found the emergency brake tied back with plastic zip ties.",
+   "So the one part built to catch them never got the chance. Hold that rail every single time."
+  ],
+  "B": [
+   3,
+   6,
+   8,
+   10
+  ],
+  "tail": 0.9
+ },
+ "link1": {
+  "L": [
+   "That one had a second brake, and somebody tied it back. The next one is down to one little valve, and there's probably one in your house right now."
+  ],
+  "B": [
+   1
+  ],
+  "tail": 0.45
+ },
+ "heat": {
+  "L": [
+   "It's six in the morning, you're sound asleep, and your water heater comes up through the floor.",
+   "It rips a hole three feet from your bed, punches through the roof, and keeps on going.",
+   "Here's how that happens. Down in the basement, the part that shuts the heat off got stuck, so the water just kept getting hotter.",
+   "Water should boil at two hundred twelve degrees, but sealed up in a tank it can't turn to steam, so it goes way past that and stays water.",
+   "The pressure climbs and climbs, until the bottom of the tank rips open.",
+   "And all at once that water turns to steam, and steam takes up seventeen hundred times more room, so it blasts out the bottom just like a rocket.",
+   "There's one little valve that stops all of this. When the tank gets too hot, or the pressure gets too high, it pops open and dumps the water out a pipe.",
+   "But valves get stuck, and sometimes people plug them because they drip, and now there's nothing left to stop it.",
+   "In Minnesota in nineteen ninety three, one shot out of a house and landed a hundred fifty feet away in a neighbor's yard, and the man sleeping next to the hole didn't have a scratch.",
+   "So once a year, put a bucket under that pipe, stand back, and lift the little handle. If hot water comes out and then stops, your valve is ready. If nothing comes out, call a plumber."
+  ],
+  "B": [
+   3,
+   5,
+   7,
+   8,
+   10
+  ],
+  "tail": 0.8
+ },
+ "link2": {
+  "L": [
+   "That one you can check on a Saturday. The last one falls right out of the sky, and your first move is the wrong one."
+  ],
+  "B": [
+   1
+  ],
+  "tail": 0.4
+ },
+ "wire": {
+  "L": [
+   "A storm just dropped a live power line across your truck, and it's throwing sparks off the hood.",
+   "Everything in you wants to open that door and run, and that's the move that can kill you.",
+   "Right now the power is going around you, through the metal and down into the ground, and it's leaving you alone, because you're not touching the ground.",
+   "But put one foot down while your hand is still on that door, and the shortest way to the ground is you.",
+   "So stay in your seat, call nine one one, and yell at everybody to stay back until the power company shuts it off.",
+   "Then the hood catches fire, and now you have to get out.",
+   "So open the door, tuck your arms in, keep your feet together, and jump, so you never touch the truck and the ground at the same time.",
+   "But you're still not safe, because that power is spreading through the ground in rings, strong by the wire and weaker the farther it gets.",
+   "Take one normal step, and your feet land in two different rings, so the power goes up one leg and down the other.",
+   "So you shuffle, tiny steps, feet touching, never letting one foot pass the other, until you're at least thirty five feet away.",
+   "It's the silliest walk you'll ever do, and it's the one that gets you home."
+  ],
+  "B": [
+   3,
+   6,
+   9,
+   11
+  ],
+  "tail": 1.0
+ },
+ "end": {
+  "L": [
+   "A brake somebody tied back, a valve somebody plugged, and one step somebody took too soon.",
+   "Most of the time, the thing that saves you is already there. You just have to know it, and leave it alone.",
+   "So tell us which one got you the most, and what we should break next."
+  ],
+  "B": [
+   3
+  ],
+  "tail": 1.3
+ },
+ "tease": {
+  "L": [
+   "And in the full video, a water heater blows through the roof, and a live wire lands on your truck."
+  ],
+  "B": [
+   1
+  ],
+  "tail": 0.6
+ }
+}
