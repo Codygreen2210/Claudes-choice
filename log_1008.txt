@@ -1,0 +1,6 @@
+frame 1023/1080 3.77 s/frame
+frame 1038/1080 4.13 s/frame
+frame 1053/1080 4.39 s/frame
+frame 1068/1080 4.89 s/frame
+done 1080 frames in 368.4 s
+chunk 1008-1080 in 371 s cores 4
