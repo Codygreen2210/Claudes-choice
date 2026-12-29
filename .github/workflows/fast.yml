@@ -62,4 +62,4 @@ jobs:
         run: |
           mkdir -p dl out && gh run download ${{ github.run_id }} -R "${{ github.repository }}" -p 'c-*' -D dl; find dl -type f -exec cp {} out/ \;
           cd out && git init -q && git checkout -q -b out && git add -A && git -c user.name=render-farm -c user.email=render-farm@users.noreply.github.com commit -qm "fast farm"
-          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/render/fastout-${GITHUB_REF_NAME#render/fast-}
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/render/fastout-${GITHUB_REF_NAME#render/fast-}$([ ${{ github.run_attempt }} -gt 1 ] && echo -r${{ github.run_attempt }})
