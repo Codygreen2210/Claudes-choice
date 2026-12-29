@@ -9,20 +9,27 @@ def sec(t):
     i=len(SECS)-1
     while i and t<SECS[i]: i-=1
     return i
-TZ=K((0,TB),(2.52,TB),(2.60,-1.35),(2.72,-1.05),(3.6,-.35),(4.6,.12),(5.42,.62),(5.62,1.35),(5.88,2.75),(6.3,7.5),(7.0,17.),(7.55,28.))
+TZ=K((0,TB),(2.52,TB),(2.60,-1.35),(2.72,-1.05),(3.6,-.35),(4.6,.12),(5.42,.62),(5.60,1.16),(5.88,2.20),(6.3,7.5),(7.0,17.),(7.55,28.))
+LN=lambda t:ss(4.72,5.15,t)*(1-ss(5.18,5.52,t))          # it only leans while no floor or ceiling is around it
 def tank(t):
     """where the tank's foot is, and its lean"""
     s=sec(t)
-    if s==0: r=ss(.0,2.4,t)*(1 if t<2.6 else 0); return [HX+.006*r*math.sin(t*61),HY+.005*r*math.sin(t*73),TZ(t)+.012*r*abs(math.sin(t*47)),.05*math.sin(t*3)*ss(3,5,t),.10*ss(2.8,5,t)*(1-ss(5.0,5.8,t))]
+    if s==0: r=ss(.0,2.4,t)*(1 if t<2.6 else 0); return [HX+.006*r*math.sin(t*61),HY+.005*r*math.sin(t*73),TZ(t)+.012*r*abs(math.sin(t*47)),.04*math.sin(t*3)*LN(t),.055*LN(t)]
     if s==1:
         if t<T_L: r=.25*ss(17,19.5,t)+.75*ss(19.8,22.2,t); r=r if t<22.35 else 1.; return [HX+.004*r*math.sin(t*57),HY+.004*r*math.sin(t*66),TB+.006*r*abs(math.sin(t*51)),0,0]
-        g=t-T_L; return [HX,HY,TB+.35*g+2.3*g**3.0,.03*math.sin(g*6),.04*math.sin(g*5)]
+        g=t-T_L; return [HX,HY,TB+.35*g+2.3*g**3.0,0,0]
     if s==3:
         if t<T_S: return [HX,HY,TB,0,0]
         g=(t-T_S)/2.35; 
-        if g<1: return [HX+(46.-HX)*g,HY+(4.5-HY)*g,1.+ (4*15.*g*(1-g)) -1.*g+.35*g,.0,g*5.2]
+        if g<1: u=max(0,g-.045)/.955; a_=.05; k=(u-a_*(1-math.exp(-u/a_)))/(1-a_*(1-math.exp(-1/a_))); return [HX+(46.-HX)*k,HY+(4.5-HY)*k,2.2+60.*g*(1-g)-1.9*g,.0,k*5.2]      # straight up until it is clear of the roof
         h=t-T_S-2.35; return [46.+1.9*(1-math.exp(-3*h)),4.5,.27+.55*abs(math.sin(min(math.pi,h*5.5)))*math.exp(-2*h),0,5.2+1.08*(1-math.exp(-4*h))]
     return [HX,HY,TB,0,0]
+# when its top gets to each thing in the way on the launch from below: joists, ceiling, roof
+def when(z): 
+    g=0.
+    while TB+.35*g+2.3*g**3<z: g+=.001
+    return round(T_L+g,3)
+T_B2,T_C2,T_R2=when(FZ-.29-1.45),when(2.62-1.45),when(2.18)
 # ---------- the man
 BYT=(HX-.36,HY); LV0=V(HX-.36,HY,BF+1.345); LVL=.078; T_UP,T_DN=51.80,54.55
 lev=lambda t:b(66)*ss(T_UP,T_UP+.35,t)*(1-ss(T_DN,T_DN+.4,t))

@@ -20,7 +20,7 @@ TALL='TALL' in os.environ
 if TALL: RP={0:((.35,-2.3,1.75),(-.05,1.95,.80),62),2.3:((.35,-2.35,1.70),(-.02,1.95,.85),62),3.4:((.30,-2.4,1.60),(.0,1.95,.98),62),5.2:((.20,-2.4,1.35),(.10,1.95,1.25),62)}; CK=[(k[0],k[1],P_(*RP[k[0]][0]),P_(*RP[k[0]][1]),RP[k[0]][2],*k[5:]) if k[0] in RP else k for k in CK]
 cam=np.zeros((NF,11),np.float32); ap=np.zeros(NF,np.float32)
 for i in range(NF):
-    t=i/30; cam[i],ap[i]=camera_path(CK,frame_M,t); d=np.linalg.norm(cam[i,:3]-cam[i,3:6]); rum=.004*ss(.2,2.5,t)*(t<2.6)+.004*ss(19.8,22.2,t)*(t<22.4)+.004*ss(T_L,T_L+.2,t)*(t<29.4); a=.0014+rum+sum(h*math.exp(-(t-q)/.2) for q,h in((T_A,.040),(T_ROOF,.030),(22.36,.034),(T_L,.030),(T_L+.98,.03),(34.45,.012),(T_S,.02),(T_S+2.35,.016)) if t>=q); cam[i,3:6]+=a*min(d,7)*np.array([rnd(t,3,11),rnd(t,5,12),rnd(t,8,10)])
+    t=i/30; cam[i],ap[i]=camera_path(CK,frame_M,t); d=np.linalg.norm(cam[i,:3]-cam[i,3:6]); rum=.004*ss(.2,2.5,t)*(t<2.6)+.004*ss(19.8,22.2,t)*(t<22.4)+.004*ss(T_L,T_L+.2,t)*(t<29.4); a=.0014+rum+sum(h*math.exp(-(t-q)/.2) for q,h in((T_A,.040),(T_ROOF,.030),(22.36,.034),(T_L,.030),(T_B2+.02,.03),(34.45,.012),(T_S,.02),(T_S+2.35,.016)) if t>=q); cam[i,3:6]+=a*min(d,7)*np.array([rnd(t,3,11),rnd(t,5,12),rnd(t,8,10)])
 tt=np.arange(NF)/30; f=lambda g:np.array([g(x) for x in tt],np.float32)
 def shad(t):
     s=sec(t)
@@ -31,6 +31,7 @@ def shad(t):
     return [HX-.3,HY-.2,TB+.75,2.2]
 temp=K((0,150),(7.6,135),(12.9,190),(14.2,212),(17.9,300),(19.4,330),(22.3,345),(60,345)); psi=K((0,60),(13,62),(19.6,130),(21.0,230),(22.2,330),(23,330),(60,330))
 exec(open(BL+'ep2/whip.py').read()); WP=((VT+1.75,1),(7.55,1),(29.45,-1),(42.02,1),(46.75,-1),(48.95,1)); [whip(cam,q,g) for q,g in WP]; sp=np.abs(np.gradient(cam[:,:3],axis=0)).sum(1)*30; wp=lambda t:any(q-.27<t<q+.3 for q,_ in WP)
-TR.update(cam=cam,ap=ap,near=f(lambda t:.05),shut=f(lambda t:1.),expo=f(lambda t:1.),nsub=f(lambda t:2. if wp(t) else 1.7 if sp[min(NF-1,int(t*30))]>7 else 1.3 if (2.5<t<7.5 or T_L<t<29.4 or T_S<t<46.3) else 1),shad=f(shad),focus=np.linalg.norm(cam[:,:3]-cam[:,3:6],axis=1),sec=f(sec),temp=f(temp),psi=f(psi),up=f(up),bu=f(lambda t:ss(2.64,3.05,t) if t<10 else 1.),lev=f(lev),flash=f(lambda t:0.))
+TR.update(cam=cam,ap=ap,near=f(lambda t:.05),shut=f(lambda t:0. if 5.69<t<5.74 else 1.),expo=f(lambda t:1.),nsub=f(lambda t:2. if wp(t) else 1.7 if sp[min(NF-1,int(t*30))]>7 else 1.3 if (2.5<t<7.5 or T_L<t<29.4 or T_S<t<46.3) else 1),shad=f(shad),focus=np.linalg.norm(cam[:,:3]-cam[:,3:6],axis=1),sec=f(sec),temp=f(temp),psi=f(psi),up=f(up),bu=f(lambda t:ss(2.64,3.05,t) if t<10 else 1.),lev=f(lev),flash=f(lambda t:0.))
+TR['tank']=np.array([tank(i/30) for i in range(NF)],np.float32)
 if TALL: OUT='/root/vt/ep2/heatt/'
-write(TR,extra=dict(HX=HX,HY=HY,TB=TB,BF=BF,FZ=FZ,BX=BX,YP=YP,MT=MT,YF=YF,LV0=list(LV0),LVL=LVL,secs=SECS,TA=T_A,TR=T_ROOF,TL=T_L,TS=T_S,TUP=T_UP,TDN=T_DN))
+write(TR,extra=dict(HX=HX,HY=HY,TB=TB,BF=BF,FZ=FZ,BX=BX,YP=YP,MT=MT,YF=YF,LV0=list(LV0),LVL=LVL,secs=SECS,TA=T_A,TR=T_ROOF,TL=T_L,TS=T_S,TB2=T_B2,TC2=T_C2,TR2=T_R2,TUP=T_UP,TDN=T_DN))
