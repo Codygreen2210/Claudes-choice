@@ -1,0 +1,5 @@
+frame 400/440 7.90 s/frame
+frame 415/440 7.52 s/frame
+frame 430/440 7.42 s/frame
+done 440 frames in 406.6 s
+chunk 385-440 in 410 s cores 4

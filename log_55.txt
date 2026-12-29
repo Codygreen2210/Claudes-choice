@@ -1,0 +1,5 @@
+frame 70/110 5.40 s/frame
+frame 85/110 5.54 s/frame
+frame 100/110 5.61 s/frame
+done 110 frames in 310.0 s
+chunk 55-110 in 313 s cores 4
