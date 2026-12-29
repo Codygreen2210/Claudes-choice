@@ -79,10 +79,10 @@ if mode=='wide':
 else:
     W,H=1080,1920; st=part; tz='tease'; P=FD+st+'/'; T0,T1=json.load(open(P+'times.json')),json.load(open(FD+tz+'/times.json')); o=T0['total']; sh=lambda q:[[a+o,b+o] for a,b in q]
     TM=dict(total=o+T1['total'],starts=T0['starts']+[a+o for a in T1['starts']],durs=T0['durs']+T1['durs'],voice=[list(v) for v in T0['voice']]+sh(T1['voice']),words=T0['words']+[sh(w) for w in T1['words']]); LN=json.load(open(P+'lines.json'))+json.load(open(FD+tz+'/lines.json')); TOT=TM['total']; NF=int(round(TOT*30)); os.makedirs(FD+'w',exist_ok=True); w=FD+'w/'+st
-    cfg=dict(hook=LB.HOOK[st][0],hookEnd=False,subButton=False,labels=[],layout=dict(hookY=300,hookSize=128,labelY=300,labelScale=.86,labelYAt=[]),cap=dict(size=90,y=1330,x=500,maxW=860,stroke=11,case='upper',hot=LB.HOT[st],yAt=[]))
+    cfg=dict(hook=LB.HOOK[st][0],hookEnd=False,subButton=False,labels=[],layout=dict(hookY=300,hookSize=128,labelY=300,labelScale=.86,labelYAt=[[39.5,40.32,1130],[51.5,54.27,1130]]),cap=dict(size=90,y=1330,x=500,maxW=860,stroke=11,case='upper',hot=LB.HOT[st],yAt=[]))
     json.dump(TM,open(w+'_t.json','w')); json.dump(LN,open(w+'_l.json','w')); json.dump(cfg,open(w+'_c.json','w')); sys.path.insert(0,'/home/claude/claudes-choice/studio/samples'); av=sys.argv; sys.argv=['x','x',w+'_t.json',w+'_l.json','--cfg',w+'_c.json']; import qs_finish as Q   # (it reads sys.argv again later, so leave it)
     Q.B=list(Q.B); Q.DUR=list(Q.DUR); Q.B[1]=LB.HOOK[st][1]
-    for l in LB.L[st]+[(o+.25,TOT,'FULL VIDEO')]: Q.B.append(l[0]); Q.DUR.append(l[1]-l[0]); Q.LABELS.append((len(Q.B)-1,0,1,*l[2:]))
+    for l in [q for q in LB.L[st] if q[0]>LB.HOOK[st][1]]+[(o+.25,TOT,'FULL VIDEO')]: Q.B.append(l[0]); Q.DUR.append(l[1]-l[0]); Q.LABELS.append((len(Q.B)-1,0,1,*l[2:]))
     E=[(st,0.,o)]+cuts(tz); S={k:Src(k,'tall') for k in {e[0] for e in E}}
     def pic(t):
         a=0.
