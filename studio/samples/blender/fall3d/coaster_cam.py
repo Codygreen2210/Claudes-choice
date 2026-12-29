@@ -37,6 +37,7 @@ CK=[(0.,'W',W1(8.6,-7.2,4.4),WL(0.,.9),62,UPZ,.0),(.7,'W',W1(10.6,-5.6,7.6),WL(.
  (41.3,'C',P_(-.70,-1.95,1.32),P_(.0,-.14,1.20),42,DN,.006),(45.0,'C',P_(-.40,-1.85,1.38),P_(.0,-.14,1.26),42,DN,.006),
  (46.2,'W',W1(xh+7.6,yh-3.6,13.6),W1(xh+.7,yh+.5,14.4),58,UPZ,.0),(47.9,'W',W1(xh+5.0,yh-2.9,17.0),W1(xh+.4,yh+.35,18.4),50,UPZ,.002),(49.4,'W',W1(xh+3.5,yh-2.3,18.3),W1(xh+.30,yh+.25,18.75),48,UPZ,.003),(50.4,'W',W1(xh+3.7,yh-2.2,18.2),W1(xh+.4,yh+.4,18.3),48,UPZ,.003),(51.7,'W',W1(xh+3.5,yh-2.0,18.2),W1(xh+.65,yh+.65,17.85),44,UPZ,.003),
  (53.2,'W',W1(23.,25.,7.5),W1(1.0,yh+1.0,11.8),50,UPZ,.0),(56.6,'W',W1(26.,21.,6.0),W1(1.0,yh+.5,11.6),50,UPZ,.0),(57.9,'C',P_(.80,-1.75,1.42),P_(.0,-.16,1.28),38,DN,.006),(TOTAL,'C',P_(.42,-1.42,1.40),P_(.0,-.18,1.32),35,DN,.006)]
+if EP: CK=CK[:[k[0] for k in CK].index(56.6)+1]+[(59.7,'W',W1(xh+4.6,yh-2.5,18.5),W1(xh+.45,yh+.55,18.25),50,UPZ,.002),(TOTAL,'W',W1(xh+3.9,yh-2.6,18.35),W1(xh+.45,yh+.55,18.2),47,UPZ,.002)]
 cam=np.zeros((NF,11),np.float32); ap=np.zeros(NF,np.float32)
 for i in range(NF):
     t=i/30; cam[i],ap[i]=camera_path(CK,frame_M,t); d=np.linalg.norm(cam[i,:3]-cam[i,3:6]); a=.0018+sum(h*math.exp(-(t-q)/.18) for q,h in((3.18,.030),(19.75,.022),(28.75,.004),(49.62,.010)) if t>=q)+.006*(1-ss(2.6,3.2,t)); cam[i,3:6]+=a*min(d,8)*np.array([rnd(t,3,11),rnd(t,5,12),rnd(t,8,10)])
@@ -51,7 +52,10 @@ TR.update(cam=cam,ap=ap,bz=f(bz),mph=f(lambda t:abs(DS_(t+.02)-DS_(t-.02))/.04*2
  ro=f(lambda t:-DS_(t)),nsub=f(lambda t:1.7 if t<3.4 or cuts(t,(5.1,5.9),(7.0,7.7),(9.1,10.4),(16.4,17.7),(23.4,24.4),(29.9,30.8),(36.,36.7),(40.6,41.2),(45.2,46.2),(49.8,51.2),(51.9,53.),(56.8,57.8)) else 1),shad=f(shad),focus=np.linalg.norm(cam[:,:3]-cam[:,3:6],axis=1))
 idx=np.arange(0,len(P),20); write_=write
 def writeall():
-    write_({k:v_ for k,v_ in TR.items()},extra=dict(rider={},pv=[float(x) for x in PV],seat=[SX,SY,SEAT_Z],home=[float(x) for x in HOME],bk=[float(x) for x in BKP],strl=[float(x) for x in STR],lift=float(LIFT(20)),s1=float(ST[S1]),s0=float(ST[S0]))); J=json.load(open(OUT+'dat/anim.json')); buf=bytearray(open(OUT+'dat/anim.bin','rb').read())
+    global NF
+    f0=0
+    if EP: f0=1698; [TR.__setitem__(k,np.asarray(v)[f0:]) for k,v in list(TR.items())]; NF-=f0
+    write_({k:v_ for k,v_ in TR.items()},extra=dict(f0=f0,tback=T_BACK,rider={},pv=[float(x) for x in PV],seat=[SX,SY,SEAT_Z],home=[float(x) for x in HOME],bk=[float(x) for x in BKP],strl=[float(x) for x in STR],lift=float(LIFT(20)),s1=float(ST[S1]),s0=float(ST[S0]))); J=json.load(open(OUT+'dat/anim.json')); buf=bytearray(open(OUT+'dat/anim.bin','rb').read())
     def pu(a):
         while len(buf)%4: buf.append(0)
         q=len(buf); buf.extend(a.tobytes()); return [q,int(a.size)]

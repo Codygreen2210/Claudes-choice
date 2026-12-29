@@ -1,6 +1,7 @@
 # the coaster story: track, train, the rider's performance, rescue, camera -> dat/anim.json|bin.   python3 coaster.py [--cam|--fit]
-OUT='/root/vt/fall/coaster/'; BLEND='/root/vt/brk/man.blend'; exec(open('/home/claude/claudes-choice/studio/samples/blender/fall3d/core.py').read())
-QUICK='--cam' in sys.argv; FITS='--fit' in sys.argv; TOTAL=json.load(open(OUT+'times.json'))['total']; NF=int(round(TOTAL*30)); hands_on('skin'); b=math.radians
+import os; EP='EP' in os.environ     # EP=1: the episode's ending (56.6 s on), he stays in the bucket until the skydive
+OUT='/root/vt/fall/coasterep/' if EP else '/root/vt/fall/coaster/'; BLEND='/root/vt/brk/man.blend'; exec(open('/home/claude/claudes-choice/studio/samples/blender/fall3d/core.py').read())
+QUICK='--cam' in sys.argv; FITS='--fit' in sys.argv; TOTAL=63.4 if EP else json.load(open(OUT+'times.json'))['total']; NF=int(round(TOTAL*30)); hands_on('skin'); b=math.radians
 # ---------- track: y,z curve from its bend; x slides across so the way out misses the way in
 ds=.02; TP=[]; r_=lambda f:6.15+7.4*((1+math.cos(f))/2)**1.35
 def run(y,z,f,n,k):                                             # n metres with bend k(i) per metre
@@ -22,11 +23,11 @@ ST0=ST[top]; T_STOP=3.18; DS_=K((0,24.5),(.55,17.4),(1.1,11.4),(1.7,6.4),(2.3,2.
 sh=lambda t:ST0-DS_(t); carM=lambda i,t:track(sh(t)+(HC_-i)*CAR)
 LIFT=K((0,0),(2.6,.0),(3.2,.012),(3.7,.040),(49.6,.040),(60,.040)); seatM=lambda t:carM(HC_,t)@Matrix.Translation((SX,SY,SEAT_Z))
 # ---------- body
-PV=Vector(Z['r_pivot']); HB=Vector(Z['r_handle']); T_OPEN=49.62; T_OUT=50.02; T_BACK=57.05
-opn=K((0,0),(T_OPEN,0),(T_OPEN+.50,128),(T_OPEN+.68,123),(T_OPEN+.85,126),(T_BACK-.05,126),(T_BACK,0),(70,0)); push=lambda t:math.sin(max(0,t-41.05)*9.5)*ss(41.0,41.2,t)*(1-ss(42.2,42.5,t)); barM=lambda t:Matrix.Translation(PV)@Matrix.Rotation(-b(opn(t)+1.7*max(0,push(t))),4,'X')
+PV=Vector(Z['r_pivot']); HB=Vector(Z['r_handle']); T_OPEN=49.62; T_OUT=50.02; T_BACK=99. if EP else 57.05
+opn=K((0,0),(T_OPEN,0),(T_OPEN+.50,128),(T_OPEN+.68,123),(T_OPEN+.85,126),(T_BACK-.05,126),(T_BACK,0),(170,0)); push=lambda t:math.sin(max(0,t-41.05)*9.5)*ss(41.0,41.2,t)*(1-ss(42.2,42.5,t)); barM=lambda t:Matrix.Translation(PV)@Matrix.Rotation(-b(opn(t)+1.7*max(0,push(t))),4,'X')
 out=lambda t:ss(T_OUT,T_OUT+1.35,t) if t<T_BACK else 0.
 def body(t):
-    reset(); o=out(t); br=K((0,0),(43.6,0),(44.2,1),(45.3,1),(46.5,.4),(60,.4))(t); breath=math.sin(t*(2.2 if br>.3 else 3.8))*(1.2+1.6*br); lk=K((0,0),(1.6,-6),(2.6,4),(3.6,0),(4.3,30),(5.0,-26),(6.2,-18),(7.4,0),(9,0),(36,0),(38,4),(40.8,0),(41.2,0),(42.4,-14),(43.2,0),(46,-24),(48,-20),(49.2,10),(50.4,20),(51.6,30),(T_BACK-.1,30),(T_BACK,0),(58.2,10),(60.8,0),(70,0))(t); dn=K((0,10),(2.4,4),(3.05,2),(3.35,26),(3.8,-8),(4.6,0),(5.4,-12),(7.4,14),(9,8),(36,6),(41.0,16),(42.6,18),(43.4,4),(45.5,-6),(48,2),(50,0),(51.2,3),(T_BACK-.1,0),(T_BACK,6),(70,6))(t); hunch=K((0,4),(3.0,2),(3.3,13),(3.8,2),(9,2),(41.0,5),(42.4,4),(43.4,1),(49.6,3),(50.2,22),(50.9,24),(51.5,4),(T_BACK-.1,4),(T_BACK,2),(70,2))(t)
+    reset(); o=out(t); br=K((0,0),(43.6,0),(44.2,1),(45.3,1),(46.5,.4),(60,.4))(t); breath=math.sin(t*(2.2 if br>.3 else 3.8))*(1.2+1.6*br); lk=K((0,0),(1.6,-6),(2.6,4),(3.6,0),(4.3,30),(5.0,-26),(6.2,-18),(7.4,0),(9,0),(36,0),(38,4),(40.8,0),(41.2,0),(42.4,-14),(43.2,0),(46,-24),(48,-20),(49.2,10),(50.4,20),(51.6,30),(T_BACK-.1,30),(T_BACK,0),(T_BACK+1.15,10),(T_BACK+3.75,0),(T_BACK+13,0))(t); dn=K((0,10),(2.4,4),(3.05,2),(3.35,26),(3.8,-8),(4.6,0),(5.4,-12),(7.4,14),(9,8),(36,6),(41.0,16),(42.6,18),(43.4,4),(45.5,-6),(48,2),(50,0),(51.2,3),(T_BACK-.1,0),(T_BACK,6),(T_BACK+13,6))(t); hunch=K((0,4),(3.0,2),(3.3,13),(3.8,2),(9,2),(41.0,5),(42.4,4),(43.4,1),(49.6,3),(50.2,22),(50.9,24),(51.5,4),(T_BACK-.1,4),(T_BACK,2),(T_BACK+13,2))(t)
     for n,w_ in(('spine04',.3),('spine03',.35),('spine02',.35)): rx(n,(1,0,0),b((hunch+breath*.5+7*push(t))*w_)); rx(n,(0,0,1),b(lk*.10*w_))
     rx('neck01',(0,0,1),b(lk*.35)); rx('head',(0,0,1),b(lk*.60+1.5*rnd(t,3,1.3))); rx('neck01',(1,0,0),b(dn*.4)); rx('head',(1,0,0),b(dn*.6+1.2*rnd(t,8,1.6)))
 def legs(t):

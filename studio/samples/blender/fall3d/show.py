@@ -2,11 +2,11 @@
 import sys,os,json,glob,subprocess,numpy as np,cv2; from PIL import Image,ImageDraw,ImageFont,ImageFilter
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from edl import cuts,TT,SPLIT; import labels as LB; import soundfile as sf
 FD='/root/vt/fall/'; mode=sys.argv[1]; part=sys.argv[2] if len(sys.argv)>2 else ''; still=[float(x) for x in sys.argv[sys.argv.index('--still')+1].split(',')] if '--still' in sys.argv else None
-DIR={('ski','wide'):FD+'farm-ski-wide',('ski','tall'):FD+'farm-ski-tall',('coaster','wide'):FD+'farm-coaster-wide',('coaster','tall'):FD+'farm-coaster-tall',('para','wide'):'/root/vt/para/farm-v8-wide',('para','tall'):'/root/vt/para/farm-v8'}
+DIR={('ski','wide'):FD+'farm-ski-wide',('ski','tall'):FD+'farm-ski-tall',('coaster','wide'):FD+'farm-coaster-wide',('coaster','tall'):FD+'farm-coaster-tall',('coasterep','wide'):FD+'farm-coasterep-wide',('para','wide'):'/root/vt/para/farm-v8-wide',('para','tall'):'/root/vt/para/farm-v8'}
 class Src:
-    def __init__(s,story,shape): s.L=sorted(glob.glob(DIR[story,shape]+'/clip_*.mp4')); s.st=[int(p[-9:-4]) for p in s.L]; s.c=None; s.j=-1; s.at=-1; c=cv2.VideoCapture(s.L[-1]); s.N=s.st[-1]+int(c.get(7))
+    def __init__(s,story,shape): s.L=sorted(glob.glob(DIR[story,shape]+'/clip_*.mp4')); s.st=[int(p[-9:-4])+(1698 if story=='coasterep' else 0) for p in s.L]; s.c=None; s.j=-1; s.at=-1; c=cv2.VideoCapture(s.L[-1]); s.N=s.st[-1]+int(c.get(7))
     def get(s,k):
-        k=min(max(0,k),s.N-1)
+        k=min(max(s.st[0],k),s.N-1)
         if s.at==k: return s.f
         j=max(q for q in range(len(s.st)) if s.st[q]<=k)
         if j!=s.j: s.c=cv2.VideoCapture(s.L[j]); s.j=j; s.at=s.st[j]-1
