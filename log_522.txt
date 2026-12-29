@@ -1,0 +1,5 @@
+frame 537/580 2.78 s/frame
+frame 552/580 2.51 s/frame
+frame 567/580 2.43 s/frame
+done 580 frames in 139.9 s
+chunk 522-580 in 142 s cores 4
