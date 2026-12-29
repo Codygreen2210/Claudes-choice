@@ -59,8 +59,18 @@ tL,tR=along('L'),along('R'); t=np.where(bV[:,0]>0,tL,tR); arm=(hand+fore+up2)>.5
 far=np.where(keepb&arm,0,-9.); sleeve=clipf(bV,bF,bW,bU,np.minimum(np.minimum(ax-.235,.90-t)+far,.05),np.interp(t,[-1.2,-.5,0,.6,.90],[.004,.009,.0115,.010,.0085]),'sleeves','suit')
 glove=clipf(bV,bF,bW,bU,np.minimum(t-.80+far,.05),np.interp(t,[.80,.90,.97,1.05],[.0135,.0125,.005,.0016]),'gloves','glove')
 gait=clipf(bV,bF,bW,bU,np.where(keepb&(bV[:,1]>-.16)&(ax<.105),np.minimum(bV[:,2]-(1.425+.10*np.maximum(0,bV[:,1]+.02)),1.60-bV[:,2]),-1),.0045,'gaiter','glove')
-sV,sF,sW,sU=raw(D.objects['Human.male_worksuit01'],1)
-suit=add('suit','suit',sV,tris(sF),sW,sU)
+# one seamless jumpsuit straight off the body: no pockets for the harness to crush, no seam at the shoulder. Closer on the chest, looser down the legs
+_ll=grp(bW,'lowerleg'); _ul=grp(bW,'upperleg'); _z=bV[:,2]; _st=lambda a,b,x:(lambda u:u*u*(3-2*u))(np.clip((x-a)/(b-a),0,1)); _isarm=(hand+grp(bW,'lowerarm','upperarm'))>.5
+_off=.0115+.0045*_st(.92,.70,_z)*1.0+.006*_st(.55,.30,_z)-.010*_st(.24,.12,_z); _aoff=np.interp(t,[-1.2,-.5,0,.6,.90],[.0115,.0115,.0115,.010,.0085]); _off=np.where(_isarm,_aoff,_off)
+_fld=np.where(_isarm,.90-t,np.minimum(1.447+.10*np.maximum(0,bV[:,1]+.02)+np.maximum(0,ax-.075)*4-_z,_z-.085)); _fld=np.where(keepb,np.minimum(_fld,.05),-9.); OUT.remove(sleeve)
+_all=clipf(bV,bF,bW,bU,_fld,_off,'suit','suit'); OUT.remove(_all)
+def rounder(m,al=.75):
+    """split every triangle in four and round the new points off with the corner normals, so bright shoulders don't show facets"""
+    V,T,W,U,N=[m[k] for k in('V','T','W','uv','N')]; E=np.sort(np.r_[T[:,[0,1]],T[:,[1,2]],T[:,[2,0]]],1); e,iv=np.unique(E,axis=0,return_inverse=True); iv=iv.reshape(3,-1).T+len(V); a,b=e[:,0],e[:,1]; mp=(V[a]+V[b])/2; pr=lambda i:mp-((mp-V[i])*N[i]).sum(1,keepdims=True)*N[i]; q=mp*(1-al)+al*(pr(a)+pr(b))/2; n=N[a]+N[b]; n/=np.maximum(np.linalg.norm(n,axis=1,keepdims=True),1e-9)
+    m['V']=np.r_[V,q]; m['W']=np.r_[W,(W[a]+W[b])/2]; m['uv']=np.r_[U,(U[a]+U[b])/2]; m['N']=np.r_[N,n]; m['T']=np.r_[np.c_[T[:,0],iv[:,0],iv[:,2]],np.c_[iv[:,0],T[:,1],iv[:,1]],np.c_[iv[:,2],iv[:,1],T[:,2]],iv]
+rounder(_all); _aw=_all['W'][:,[i for i,n in enumerate(BONES) if 'lowerarm' in n or 'upperarm02' in n or 'wrist' in n]].sum(1)>.5; _m=_aw[_all['T']].all(1)
+def _part(name,m): u=np.unique(_all['T'][m]); mp=-np.ones(len(_all['V']),int); mp[u]=np.arange(len(u)); return add(name,'suit',_all['V'][u],mp[_all['T'][m]],_all['W'][u],_all['uv'][u],N=_all['N'][u])
+sleeve=_part('sleeves',_m); suit=_part('suit',~_m); sV,sW=suit['V'],suit['W']; print('suit',len(suit['V']),'sleeves',len(sleeve['V']))
 oV,oF,oW,oU=raw(D.objects['Human.shoes05'],1); boots=add('boots','boot',oV,tris(oF),oW,oU)
 # solid used for wrapping straps: suit + sleeves
 CV=np.vstack([sV,sleeve['V']]); CT=np.vstack([suit['T'],sleeve['T']+len(sV)]); CW=np.vstack([sW,sleeve['W']]); BVH=BVHTree.FromPolygons([tuple(v) for v in CV],[tuple(map(int,f)) for f in CT])
@@ -72,7 +82,7 @@ def cat(P,n):
     for i in range(1,len(Q)-2):
         for s in np.linspace(0,1,24,endpoint=False): a,b,c,d=Q[i-1:i+3]; out.append(.5*((2*b)+(c-a)*s+(2*a-5*b+4*c-d)*s*s+(3*b-a-3*c+d)*s**3))
     out.append(P[-1]); out=np.array(out); L=np.r_[0,np.cumsum(np.linalg.norm(np.diff(out,axis=0),axis=1))]; return np.array([[np.interp(x,L,out[:,k]) for k in range(3)] for x in np.linspace(0,L[-1],n)]),L[-1]
-def strap(name,P,w=.044,th=.0035,lift=.0015,mat='web',closed=False,ns=None):
+def strap(name,P,w=.044,th=.0035,lift=.0035,mat='web',closed=False,ns=None):
     c,L=cat(P,ns or 40); ns=len(c); nn=[]; pp=[]
     for q in c: a,b,f=near(q); pp.append(a); nn.append(b)
     pp=np.array(pp); nn=np.array(nn); ker=np.array([1,2,3,2,1])/9
@@ -179,7 +189,7 @@ for i,z in enumerate(Z):
         h=BVH.ray_cast(Vector((x*.86,1,z)),Vector((0,-1,0)),3); 
         if h[0] is None: a,b,fi=near((x*.8,.1,z)); Y[i,j]=a[1]; WB[i,j]=bary(a,fi)
         else: Y[i,j]=h[0][1]; WB[i,j]=bary(h[0],h[2])
-Y0=np.maximum(gaussian_filter(Y,5,mode='nearest'),0)+.0; Y0=Y0+max(0,(Y-Y0).max())+.001; WB=gaussian_filter(WB,(4,4,0),mode='nearest'); WB/=WB.sum(2,keepdims=True); yref=float(Y0[int(nz*.7),nx//2]); print('back y',Y.min(),Y.max(),'gap',(Y0-Y).max())
+Y0=np.maximum(gaussian_filter(Y,(12,7),mode='nearest'),0)+.0; Y0=Y0+max(0,(Y-Y0).max())+.001; WB=gaussian_filter(WB,(4,4,0),mode='nearest'); WB/=WB.sum(2,keepdims=True); yref=float(Y0[int(nz*.7),nx//2]); print('back y',Y.min(),Y.max(),'gap',(Y0-Y).max())
 zs=1.232
 def tray(z0,z1,dep,name,mat,pw=7,q=2.6,w=.146,uvs=1):
     I=[i for i,z in enumerate(Z)]; nz2,nx2=44,57; zz=np.linspace(z0,z1,nz2); xx=np.linspace(-w,w,nx2); V=[];W=[];uv=[]
@@ -226,7 +236,7 @@ def flap(name,c,along_,out,ln,wd,mat,w,taper=.72):
         for j in range(m-1): a=i*m+j; T+=[(a,a+1,a+m+1),(a,a+m+1,a+m)]
     r=add(name,mat,np.array(V),np.array(T),np.repeat(w[None],n*m,0),np.array(uv),group=name); rest[name]=(np.array(c,float),np.array([along_,out,np.cross(along_,out)],float),w)
 def ys(z,x=0): return float(Y0[np.argmin(np.abs(Z-z)),np.argmin(np.abs(X-x))])
-flap('mfT',(0,ys(1.225)+.018,1.224),(1,0,0),(0,.35,-.94),.13,.23,'packin',wm); flap('mfB',(0,ys(1.015)+.012,1.012),(1,0,0),(0,.5,-.87),.14,.23,'packin',wm); flap('mfL',(.142,ys(1.11,.142)+.010,1.11),(0,0,1),(.9,.43,0),.12,.18,'packin',wm); flap('mfR',(-.142,ys(1.11,-.142)+.010,1.11),(0,0,1),(-.9,.43,0),.12,.18,'packin',wm)
+flap('mfT',(0,ys(1.225)+.026,1.224),(1,0,0),(0,.35,-.94),.13,.23,'packin',wm); flap('mfB',(0,ys(1.015)+.012,1.012),(1,0,0),(0,.5,-.87),.14,.23,'packin',wm); flap('mfL',(.142,ys(1.11,.142)+.010,1.11),(0,0,1),(.9,.43,0),.12,.18,'packin',wm); flap('mfR',(-.142,ys(1.11,-.142)+.010,1.11),(0,0,1),(-.9,.43,0),.12,.18,'packin',wm)
 flap('rfT',(0,ys(1.455)+.016,1.462),(1,0,0),(0,.8,.6),.12,.22,'packin',wr); flap('rfB',(0,ys(1.245)+.020,1.240),(1,0,0),(0,.85,-.5),.13,.24,'packin',wr); flap('rfL',(.135,ys(1.35,.135)+.012,1.35),(0,0,1),(.85,.5,0),.12,.18,'packin',wr); flap('rfR',(-.135,ys(1.35,-.135)+.012,1.35),(0,0,1),(-.85,.5,0),.12,.18,'packin',wr)
 # ---------- inside the spare tray (rigid on the upper spine): folded spare, the box, the cutter and the loop. o = tray floor centre, +Y out
 o=np.array([0,yref+.012,1.35]); rest['pack']=(o,np.eye(3),None); BN='spine01'; E3=np.eye(3)
@@ -243,7 +253,13 @@ for m in OUT:
 HB=BVHTree.FromPolygons(np.vstack(_hv).tolist(),np.vstack(_ht).tolist())
 for m in OUT:
     if m['name'] in('suit','sleeves'):
-        cov=np.array([HB.ray_cast(Vector(v-n*.012),Vector(n),.045)[0] is not None for v,n in zip(m['V'],m['N'])]).astype(float); print(m['name'],'tucked',int(cov.sum())); m['V']=m['V']-m['N']*(cov*.011)[:,None]
+        cov=np.zeros(len(m['V']))                                  # full under the strap, easing out over 16 mm past its edge, so the cloth slopes in instead of tearing
+        for q,(v,n) in enumerate(zip(m['V'],m['N'])):
+            h=HB.find_nearest(Vector(v),.07)
+            if h[0] is None: continue
+            e=np.array(h[0])-v; up=float(e@n); td=float(np.linalg.norm(e-up*n))
+            if up>-.014: x=min(1,max(0,td/.021)); cov[q]=1-x*x*(3-2*x)
+        print(m['name'],'tucked',int(cov.sum())); m['V']=m['V']-m['N']*(cov*.017)[:,None]
 # ---------- write
 def pack(path):
     J=dict(bones=BONES,meshes=[],nb=NB); buf=bytearray()

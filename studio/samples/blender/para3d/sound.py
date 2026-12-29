@@ -2,6 +2,7 @@
 import sys,os,json,math,numpy as np,soundfile as sf
 from scipy.signal import butter,sosfilt,sosfiltfilt,resample_poly
 sys.path.insert(0,os.path.join(os.path.dirname(os.path.abspath(__file__)),'../../../senses')); from sfxlib import Lib,Bus,SR
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from tmap import st as SC,Ti,BOX0,BOX1
 def ss(a,b,x): u=min(1,max(0,(x-a)/(b-a))); return u*u*(3-2*u)
 lerp=lambda a,b,k:a+(b-a)*k
 TOT=json.load(open('/root/vt/para/times.json'))['total']; N=int(TOT*SR); L=Lib(); BY={}
@@ -22,27 +23,39 @@ def loop(x,n,xf=.5):                              # endless texture from a clip
 def warp(x,rate):                                 # play a looping clip at a changing speed
     ph=np.cumsum(rate); Lx=loop(x,int(ph[-1])+SR); i=ph.astype(int); f=(ph-i)[:,None]; return Lx[i]*(1-f)+Lx[i+1]*f
 T=np.arange(N)/SR; tt=np.arange(0,TOT+.01,.01)
-cur=lambda f:np.interp(T,tt,[f(t) for t in tt]); db=lambda d:10**(d/20)
-FX=Bus(TOT+3); fx=lambda x,t,d,pan=0.,rate=1.: FX.put(x.astype(np.float32),max(0,t),d,pan,rate)
+cur=lambda f:np.interp(T,tt,[f(SC(t)) for t in tt]); curT=lambda f:np.interp(T,tt,[f(t) for t in tt]); db=lambda d:10**(d/20)          # cur: scene time, curT: screen time
+FX=Bus(TOT+3); fT=lambda x,t,d,pan=0.,rate=1.: FX.put(x.astype(np.float32),max(0,t),d,pan,rate); fx=lambda x,t,d,pan=0.,rate=1.: fT(x,Ti(max(0,t)),d,pan,rate)
 S1='20261114-201115_r'
 # ---- the wind he falls through: a jumper's own chest mic. Muffled inside the pack, gone under the open spare
 air=rmsn(ld(S1+'6_00058.ogg',4.2,7.7)); w=loop(air,N,.8); lo_=filt(w,60,700); full=filt(w,60)
-lev=cur(lambda t:lerp(.80,1.,ss(14.7,15.2,t))*(1-.62*ss(22.0,22.5,t)*(1-ss(26.75,26.95,t)))*(1-ss(28.1,28.5,t)*.80)*(1-ss(29.7,30.3,t)*.95)*(1+.25*math.sin(t*7.5)*ss(16.4,17,t)*(1-ss(19.6,20,t)))); muf=cur(lambda t:ss(22.0,22.5,t)*(1-ss(26.75,26.95,t)))
+lev=cur(lambda t:lerp(.80,1.,ss(14.7,15.2,t))*(1-.62*ss(22.0,22.5,t)*(1-ss(26.75,26.95,t)))*(1-ss(28.1,28.5,t)*.80)*(1-ss(29.7,30.3,t)*.95)*(1+.25*math.sin(t*7.5)*ss(16.4,17,t)*(1-ss(19.6,20,t))))*curT(lambda T:1-.70*ss(11.3,12.2,T)*(1-ss(23.9,24.4,T))); muf=np.maximum(cur(lambda t:ss(22.0,22.5,t)*(1-ss(26.75,26.95,t))),curT(lambda T:ss(11.3,12.2,T)*(1-ss(23.9,24.4,T))))
 BEDW=(full*(1-muf)[:,None]+lo_*1.3*muf[:,None])*lev[:,None]*.085
 rol=cur(lambda t:.55*math.sin((t-16.4)*4.4)*ss(16.4,17.,t)*(1-ss(19.6,20.,t))); BEDW[:,0]*=1-rol; BEDW[:,1]*=1+rol
 mead=rmsn(ld('r8_00063.flac',.5,6.5)); BEDM=filt(loop(mead,N,1.),250)*cur(lambda t:ss(29.8,30.6,t))[:,None]*.030
 # ---- the bad chute cracking like a sail, whenever we can see it
 sail=ld(S1.replace('115_r','112_r')+'7_00077.ogg'); shirt=[ld('r8_00057.flac',0,.95,fo=.15),ld('r8_00057.flac',1.32,1.95,fo=.15),ld('r8_00058.flac',0,.6,fo=.1),ld('r8_00058.flac',.75,1.2,fo=.1)]; flp=ld('r7_00074.flac')
-t=0.
-while t<14.7:
+t=0.; TC=Ti(14.7)
+while t<TC:
+    if 11.7<t<24.2: t+=.1; continue
     near=1. if t<6.9 or 9.4<t<11.4 else .35
-    fx(filt(sail,160),t,-11+20*math.log10(near)+rng.uniform(-3,2),rng.uniform(-.35,.35),rng.uniform(1.15,1.75)); fx(shirt[int(rng.integers(4))],t+.09,-15+20*math.log10(near),rng.uniform(-.4,.4),rng.uniform(.9,1.3)); t+=rng.uniform(.17,.33)
+    fT(filt(sail,160),t,-11+20*math.log10(near)+rng.uniform(-3,2),rng.uniform(-.35,.35),rng.uniform(1.15,1.75)); fT(shirt[int(rng.integers(4))],t+.09,-15+20*math.log10(near),rng.uniform(-.4,.4),rng.uniform(.9,1.3)); t+=rng.uniform(.17,.33)
 dep=ld(S1+'6_00060.ogg',2.45,4.6,fi=.03,fo=.9); thud=ld('20261114-201109_r1_00005.ogg',0,1.6,fo=.8); strap=ld('20261114-201109_r1_00089.ogg'); glove=ld('20261114-201109_r1_00090.ogg'); rope=ld('20261114-201106_r5_00148.ogg',.25,1.0); gear=ld('20261114-201106_r3_00012.ogg'); rip=ld('20261114-201115_r2_00127.ogg',.0,.17); rip2=ld('20261114-201106_r6_00070.ogg')
 fx(strap,.0,-4); fx(rope,.12,-7); fx(flp,.35,-8); fx(gear,.42,-9)
 fx(dep,1.10,-3); fx(sail,1.18,-1); fx(filt(thud,None,500),1.20,-5); fx(gear,1.27,-10); fx(rope,1.5,-10,.2,.8)
 # ---- the picture moves
 wh=[ld('20261114-201109_r1_00054.ogg',.1,1.6,fi=.15,fo=.5),ld('r6_00046.flac',fi=.1,fo=.3),ld(S1+'6_00050.ogg',.6,2.4,fi=.2,fo=.6)]
-for i,(q,d,g) in enumerate(((2.35,1.,-9),(6.85,.9,-9),(8.95,.8,-13),(11.2,.7,-8),(13.95,.4,-14),(19.5,1.1,-9),(22.0,.5,-13),(24.88,.4,-13),(26.72,.6,-9),(29.18,.6,-3),(31.3,1.3,-15))): x=wh[i%3]; fx(x,q,g,.3*(-1)**i,len(x)/SR/(d+.35))
+for i,(q,d,g) in enumerate(((2.35,1.,-9),(6.85,.9,-9),(8.95,.8,-13),(13.95,.4,-14),(19.5,1.1,-9),(22.0,.5,-13),(24.88,.4,-13),(26.72,.6,-9),(29.18,.6,-3),(31.3,1.3,-15))): x=wh[i%3]; fx(x,q,g,.3*(-1)**i,len(x)/SR/(d+.35))
+# ---- inside the box: the dive in, the lid clicks off, bits of air tick on the sensor (more and more), numbers roll, the alarm, a zip down the wire, the lid snaps back, whoosh out
+bp=ld('20261114-201106_r1_00033.ogg',0,.055,fo=.02); bp2=ld('r8_00036.flac'); vel_=ld('r8_00045.flac'); zipr=ld('r7_00065.flac',1.25,1.95,fi=.02,fo=.1); wire_=ld('r7_00063.flac',2.0,2.5,fo=.2); kn_=ld('20261114-201106_r3_00083.ogg'); cork_=ld('20261114-201106_r1_00068.ogg')
+fT(wh[0],10.95,-6,0,1.35); fT(wh[2],11.9,-10,0,1.6); fT(kn_,13.02,-5,0,1.3); fT(glove,13.10,-9,0,1.3); fT(wh[1],13.12,-12,0,1.5); fT(kn_,13.98,-12,0,1.7); fT(bp2,13.40,-14)
+from para3d_dens import dens
+q=14.35
+while q<20.4: fT(bp,q,-15+5*dens(q)-6*ss(19.9,20.4,q)+rng.uniform(-3,1),rng.uniform(-.5,.5),rng.uniform(1.5,2.6)); q+=rng.uniform(.6,1.4)*lerp(.26,.045,dens(q))
+for q in np.arange(14.6,16.9,.1): fT(bp,q,-17,.0,.8)
+fT(bp2,17.85,-7,0,1.0); fT(bp2,18.95,-6,0,1.2)
+for q in(20.75,21.05,21.35,21.65,21.95): fT(bp2,q,-5,0,.75); fT(bp2,q+.09,-7,0,.75)
+for q in(22.35,22.6,22.85,23.1): fT(bp2,q,-3,0,.95); fT(bp2,q+.08,-5,0,.95)
+fT(zipr,23.10,-6,.2,1.3); fT(wire_,23.55,-7,.3,1.2); fT(kn_,23.92,-4,0,1.1); fT(cork_,23.93,-10,0,1.2); fT(wh[0],24.0,-3,0,1.3)
 # ---- the spare that would wrap: one swirl of cloth a turn
 for i,q in enumerate((9.2,9.55,9.88,10.2,10.52)): fx(filt(strap,200),q,-8,.5*(-1)**i,.55+.05*i); fx(flp,q+.05,-13,.5*(-1)**i,.8)
 fx(filt(sail,None,2500),10.72,-7,0,.8)
@@ -58,7 +71,7 @@ for q in(17.02,18.10,19.08): fx(glove,q-.05,-3,.25,.9); fx(filt(thud,None,900),q
 fx(wh[0],15.75,-8,0,1.3)
 # ---- the box: a tick for every step down, faster near the line, then it decides
 bp=ld('20261114-201106_r1_00033.ogg',0,.055,fo=.02); bp2=ld('r8_00036.flac'); fx(bp2,20.95,-14)
-q=22.45
+q=22.45; fx(bp2,22.5,-10)
 while q<24.72: fx(bp,q,-15+4*ss(22.4,24.7,q),.0,.9); q+=lerp(.30,.115,ss(22.4,24.7,q))
 fx(bp2,24.80,-8,0,1.15); fx(bp2,25.02,-7,0,1.3)
 # ---- the charge, the slug sliding, the cut, the pin springing off
@@ -87,14 +100,14 @@ def kick(t,g):
 def tick(t,g):
     n=int(.05*SR); y=filt(rng.standard_normal((n,2)),6000)*np.exp(-np.arange(n)/SR*90)[:,None]; a=int(t*SR); MU[a:a+n]+=y*g
 prog=[38,38,41,36,38,38,43,45]; i=0; t=0.
-while t<27.6:
-    root=prog[int(i//16)%8]; lv=.8 if t<14.7 else 1.; q_=22.3<t<26.7
-    if not q_: note(root+(12 if i%8 in(3,6) else 0),t,.20,.16*lv,600)
-    if i%4==0: kick(t,.34*lv)
-    if i%2==1 and not q_: tick(t,.05)
+while t<Ti(27.6):
+    u=SC(t); root=prog[int(i//16)%8]; lv=.8 if u<14.7 else 1.; q_=22.3<u<26.7; inb=11.6<t<24.2
+    if not q_: note(root+(12 if i%8 in(3,6) else 0),t,.20,(.09 if inb else .16)*lv,600 if not inb else 400)
+    if i%4==0 and not(inb and i%8): kick(t,(.18 if inb else .34)*lv)
+    if i%2==1 and not q_: tick(t,.03 if inb else .05)
     if i%16==0: [note(root+24+k,t,2.4,.035,900) for k in(0,3,7)]
     i+=1; t+=sp
-kick(28.10,.6); [note(m,28.12+j*.04,3.6,.20,1100,.003) for j,m in enumerate((50,57,62,66,69))]; [note(m,30.36+j*.03,3.,.16,1100,.003) for j,m in enumerate((55,62,67,71))]; [note(m,33.0+j*.03,1.6,.16,1100,.003) for j,m in enumerate((50,57,62,66))]
+kick(Ti(28.10),.6); [note(m,Ti(28.12)+j*.04,3.6,.20,1100,.003) for j,m in enumerate((50,57,62,66,69))]; [note(m,Ti(30.36)+j*.03,3.,.16,1100,.003) for j,m in enumerate((55,62,67,71))]; [note(m,Ti(33.2)+j*.03,1.6,.16,1100,.003) for j,m in enumerate((50,57,62,66))]
 MUS=MU[:N]*np.clip((TOT-T)/.35,0,1)[:,None]
 vo,s0=sf.read('/root/vt/para/vo/narration.wav',always_2d=True); vo=resample_poly(vo.mean(1),SR,s0) if s0!=SR else vo.mean(1); vo=np.pad(vo,(0,max(0,N-len(vo))))[:N]
 def env(x,w): k=int(w*SR); return np.sqrt(np.convolve(x**2,np.ones(k)/k,'same')+1e-12)

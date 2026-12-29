@@ -168,7 +168,7 @@ def overlay(fr, t):
     for b, f0, f1, txt, *col in LABELS:
         if HOOKEND and t > TOTAL - 0.45: break                                       # the hook word owns the top for the loop (a last label ran under it)
         if B[b] + DUR[b] * f0 <= t < B[b] + DUR[b] * f1:
-            items.append((txt, LAY.get('labelY', 150), int((88 if len(txt) > 14 else 124) * LAY.get('labelScale', 1.0)), RED if col and col[0] == 'red' else YEL, 12))
+            items.append((txt, next((y_ for a_, b_, y_ in LAY.get('labelYAt', []) if a_ <= t < b_), LAY.get('labelY', 150)), int((88 if len(txt) > 14 else 124) * LAY.get('labelScale', 1.0)), RED if col and col[0] == 'red' else YEL, 12))
     ck = clock_at(t)
     if ck:
         items.append(('[CLOCK]' + str(CLOCK.get('x', W // 2)) + '|' + ck[0], CLOCK.get('y', 330), 112, RED if ck[1] else (255, 255, 255, 255), 12))

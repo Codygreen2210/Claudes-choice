@@ -1,4 +1,200 @@
-{"hook":"IN A KNOT!","hookEnd":false,"subButton":false,
- "layout":{"hookY":330,"hookSize":128,"labelY":480,"labelScale":0.86},
- "labels":[[1,0.20,0.55,"120 MPH","red"],[1,0.62,0.98,"17 SECONDS LEFT","red"],[2,0.06,0.32,"YOUR SPARE"],[2,0.46,0.97,"IT WRAPS UP","red"],[3,0.13,0.46,"RED HANDLE"],[3,0.47,0.66,"RIP IT!"],[3,0.70,0.98,"CHUTE GONE"],[4,0.17,0.46,"SILVER HANDLE"],[4,0.50,0.97,"CAN'T FIND IT","red"],[5,0.22,0.95,"THE BACKUP BOX"],[6,0.55,0.70,"IT FIRES!","red"],[6,0.71,0.93,"LOOP CUT"],[7,0.12,0.34,"SPARE OPEN!"],[7,0.38,0.62,"2 SECONDS LEFT","red"],[8,0.62,0.98,"SWITCHED ON"]],
- "cap":{"size":90,"y":1290,"x":500,"maxW":860,"stroke":11,"case":"upper","hot":["knot","ground","seconds","spare","wrap","red","rip","loose","silver","tumbling","box","saves","life","fires","blade","free","slams","open","land","feet","switched"],"yAt":[[16.25,19.68,1118]]}}
+{
+ "hook": "IN A KNOT!",
+ "hookEnd": false,
+ "subButton": false,
+ "layout": {
+  "hookY": 330,
+  "hookSize": 128,
+  "labelY": 480,
+  "labelScale": 0.86,
+  "labelYAt": [
+   [
+    13.0,
+    24.0,
+    292
+   ]
+  ]
+ },
+ "labels": [
+  [
+   1,
+   0.2,
+   0.52,
+   "120 MPH",
+   "red"
+  ],
+  [
+   1,
+   0.6,
+   0.96,
+   "17 SECONDS LEFT",
+   "red"
+  ],
+  [
+   2,
+   0.05,
+   0.3,
+   "YOUR SPARE"
+  ],
+  [
+   2,
+   0.55,
+   0.97,
+   "IT WRAPS UP",
+   "red"
+  ],
+  [
+   3,
+   0.2,
+   0.5,
+   "THE LITTLE BOX"
+  ],
+  [
+   3,
+   0.7,
+   0.99,
+   "A TINY COMPUTER"
+  ],
+  [
+   4,
+   0.03,
+   0.15,
+   "THIN AIR"
+  ],
+  [
+   4,
+   0.17,
+   0.4,
+   "THICK AIR PUSHES IN"
+  ],
+  [
+   4,
+   0.58,
+   0.76,
+   "HOW HIGH"
+  ],
+  [
+   4,
+   0.78,
+   0.97,
+   "HOW FAST"
+  ],
+  [
+   5,
+   0.74,
+   0.98,
+   "IT WON'T WAIT",
+   "red"
+  ],
+  [
+   6,
+   0.24,
+   0.52,
+   "RED HANDLE"
+  ],
+  [
+   6,
+   0.57,
+   0.7,
+   "RIP IT!"
+  ],
+  [
+   6,
+   0.74,
+   0.97,
+   "CHUTE GONE"
+  ],
+  [
+   7,
+   0.18,
+   0.5,
+   "SILVER HANDLE"
+  ],
+  [
+   7,
+   0.58,
+   0.97,
+   "CAN'T FIND IT",
+   "red"
+  ],
+  [
+   8,
+   0.25,
+   0.95,
+   "THE LITTLE BOX"
+  ],
+  [
+   9,
+   0.36,
+   0.56,
+   "IT FIRES!",
+   "red"
+  ],
+  [
+   9,
+   0.64,
+   0.88,
+   "LOOP CUT"
+  ],
+  [
+   10,
+   0.12,
+   0.34,
+   "SPARE OPEN!"
+  ],
+  [
+   10,
+   0.42,
+   0.68,
+   "2 SECONDS LEFT",
+   "red"
+  ],
+  [
+   11,
+   0.64,
+   0.98,
+   "SWITCHED ON"
+  ]
+ ],
+ "cap": {
+  "size": 90,
+  "y": 1290,
+  "x": 500,
+  "maxW": 860,
+  "stroke": 11,
+  "case": "upper",
+  "hot": [
+   "knot",
+   "ground",
+   "seconds",
+   "spare",
+   "wrap",
+   "red",
+   "rip",
+   "loose",
+   "silver",
+   "tumbling",
+   "box",
+   "saves",
+   "life",
+   "fires",
+   "blade",
+   "free",
+   "slams",
+   "open",
+   "land",
+   "feet",
+   "switched",
+   "computer",
+   "air",
+   "thicker",
+   "lower",
+   "feel",
+   "high",
+   "fast",
+   "low",
+   "wait"
+  ],
+  "yAt": []
+ }
+}

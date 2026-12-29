@@ -42,19 +42,16 @@ def legs(t):
 CR=Vector(Z['r_red']); AR=Matrix([tuple(r) for r in Z['A_red']]); CS=Vector(Z['r_silver']); AS=Matrix([tuple(r) for r in Z['A_silver']])   # rows: side, along strap, out
 GR_=dict(R=(CR,AR),L=(CS,AS))
 def arms(t):
-    """wrist targets, elbow poles and hand frames (a: thumb side, n: out of the palm) in body coordinates"""
+    """free arms: where the wrist is, where the elbow points, where the palm looks, finger shape. The hand itself is worked out by hands.py, always inside real limits"""
     o={}
     for s,k in((1,'L'),(-1,'R')):
-        j=lambda q,f=2.3:rnd(t,q*s+q,f); hang=(.47*s+.05*j(1),-.20+.06*j(2),1.50+.07*j(3)); fly=(.50*s+.02*j(1,3),-.10+.02*j(2,3),1.50+.03*j(4,3)); tum=(.46*s+.10*j(3),-.10+.14*j(5),1.36+.14*j(6)); up=(.245*s,-.14,1.69); down=(.30*s,-.10,.83)
-        w=np.array([(1-ss(14.8,15.8,t))+ss(27.4,28.1,t)*(1-ss(28.5,29.0,t)),ss(14.8,15.8,t)*(1-ss(16.2,16.9,t))+ss(19.7,20.5,t)*(1-ss(27.4,28.1,t)),ss(16.2,16.9,t)*(1-ss(19.7,20.5,t)),ss(28.5,29.0,t)*(1-ss(30.5,31.5,t)),ss(30.5,31.5,t)]); T=Vector(sum(np.array(p)*x for p,x in zip((hang,fly,tum,up,down),w))); pole=Vector(lerp(np.array((.75*s,.35,1.05)),np.array((.55*s,.5,1.1)),w[4])); a=Vector((-s*.2,-.55,.8)).lerp(Vector((0,-1,.1)),w[4]); n=Vector((-.1*s,-.95,-.2)).lerp(Vector((-s,0,0)),w[4]).lerp(Vector((-s*.1,-1,0)),w[3]); o[k]=[T,pole,a.normalized(),n.normalized(),0.]
+        j=lambda q,f=2.3:rnd(t,q*s+q,f)
+        hang=(.44*s+.05*j(1),-.24+.05*j(2),1.58+.07*j(3)); fly=(.50*s+.02*j(1,3),-.14+.02*j(2,3),1.56+.03*j(4,3)); tum=(.44*s+.09*j(3),-.20+.10*j(5),1.42+.14*j(6)); up=(.300*s,-.20,1.70+.02*j(2)); down=(.30*s,-.09,.85+.004*j(1,.6))
+        w=np.array([(1-ss(14.8,15.8,t))+ss(27.4,28.1,t)*(1-ss(28.5,29.0,t)),ss(14.8,15.8,t)*(1-ss(16.2,16.9,t))+ss(19.7,20.5,t)*(1-ss(27.4,28.1,t)),ss(16.2,16.9,t)*(1-ss(19.7,20.5,t)),ss(28.5,29.0,t)*(1-ss(30.7,31.7,t)),ss(30.7,31.7,t)]); T=Vector(sum(np.array(p)*x for p,x in zip((hang,fly,tum,up,down),w)))
+        pole=Vector(sum(np.array(p)*x for p,x in zip(((.80*s,.30,1.05),(.85*s,.25,1.10),(.80*s,.30,1.0),(.62*s,.10,1.0),(.50*s,.60,1.1)),w))); palm=Vector(sum(np.array(p)*x for p,x in zip(((-.15*s,-.90,-.35),(0,-1,-.1),(-.25*s,-.85,-.4),(-.35*s,-.93,0),(-1.*s,-.12,0)),w)))
+        sh=mix(mix('relaxed','brace',.55+.35*j(7,1.7)),'loose',w[2]*.6); sh=mix(sh,'relaxed',w[4]); o[k]=[T,pole,palm.normalized(),sh,w[3]]
     return o
-CURL=K((0,.35),(3,.5),(11.3,.35),(40,.35))
-def curl(s,c,i=(2,3,4,5),th=.3):                            # simple finger bend, from the brakes hands: about the knuckle line toward the palm
-    F=handframe(s); a,d_,n=(Vector(F.col[i_]) for i_ in range(3)); sg=1. if (Quaternion(a,.3)@d_).dot(n)>0 else -1.
-    for f in i:
-        for j,q in((1,.8),(2,1.),(3,.7)): rx(f'finger{f}-{j}.{s}',a*sg,c*q*(1+.08*(f-3)))
-    for j,q in((2,.35),(3,.5)): rx(f'finger1-{j}.{s}',a*sg,th*q)
-HOLD={}                                                       # finger bends fitted to the pillow (fit_red below)
+exec(open('/home/claude/claudes-choice/studio/samples/blender/hands/hands.py').read())
 def body(t,extra=None):
     reset(); b=math.radians
     arch=K((0,0),(14.8,2),(16,-14),(20,-12),(26.9,-12),(28,0),(T_LAND-.2,4),(T_LAND+.2,16),(T_LAND+.9,3),(31.8,0),(40,0))(t); hdx=K((0,-18),(1.2,-24),(2.3,-10),(3.4,22),(6.8,20),(8.5,-6),(11.2,0),(11.9,24),(14.2,20),(14.8,-22),(15.6,-8),(16.6,18),(19.3,12),(20.4,-16),(27,-14),(28.2,-18),(29,20),(30.2,18),(31.3,4),(40,2))(t); hdz=K((0,0),(8,-14),(11.6,-12),(14.3,-14),(15.4,0),(17,16),(19.4,12),(20.4,0),(40,0))(t)
@@ -87,74 +84,63 @@ def skinB(): return np.einsum('bjk,bkl->bjl',np.array([np.array(gm(n)) for n in 
 glW=SKZ['W_gloves'].astype(float); glV=SKZ['V_gloves'].astype(float); isL=glV[:,0]>0
 def palm(k,S):                                                # centre of the palm and its frame in body space, from the glove skin
     F=handframe(k); m=(hd('finger3-1.'+k)*.6+hd('wrist.'+k)*.4); return m,F
-# ================= hands on the handles
-src=open('/home/claude/claudes-choice/studio/samples/blender/brakes/man.py').read(); i=src.index('def hskin'); exec(src[i:])          # hskin, fall, fsel, grasp
+# ================= hands on the handles (all through hands.py)
+src=open('/home/claude/claudes-choice/studio/samples/blender/brakes/man.py').read(); i=src.index('def hskin'); j=src.index('def grasp'); exec(src[i:j])          # hskin, fall, fsel
 SKN={}
 for k in 'LR':
     nm=[n for n in BONES if n.endswith('.'+k) and n.startswith(('finger','wrist','metacarpal'))]; W=glW[:,[BONES.index(n) for n in nm]]; ok=(isL==(k=='L'))&(W.sum(1)>.6); SKN[k]=(nm,np.c_[glV[ok],np.ones(ok.sum())],W[ok]/W[ok].sum(1,keepdims=True))
 npv=lambda v:np.array(v)
 def pillow_d(X,c,A,h=(.030,.046,.0155),r=.011):
     q=np.abs((X-npv(c))@npv(A).T)-(np.array(h)-r); return np.linalg.norm(np.maximum(q,0),axis=1)+np.minimum(q.max(1),0)-r
-def place(k,c,a,n,pole,off=(0,0,0),it=5):
-    """put the palm centre at c (+off in the hand frame: thumb side, fingers, out of palm)"""
-    T=Vector(c)
-    for _ in range(it):
-        limb('upperarm01.'+k,'lowerarm01.'+k,'wrist.'+k,T,pole); G=hand_to(k,a,n); m=hd('wrist.'+k)*.42+hd('finger3-1.'+k)*.58; T=T+(Vector(c)+G@Vector(off)-m)
-    return T,G
-def body0(t): 
-    """body without arms or curls"""
-    global arms,curl; A0,C0=arms,curl; arms=lambda t:{}; 
-    try: _body_noarm(t)
-    finally: arms=A0
-exec(open(TD0+'/anim.py').read()[0:0] if False else '')
 _src=open('/home/claude/claudes-choice/studio/samples/blender/para3d/anim.py').read(); _a=_src.index('def body(t,extra=None):'); _b=_src.index('    A=arms(t)\n',_a); exec(_src[_a:_b].replace('def body(t,extra=None):','def _body_noarm(t):'))
-FING=lambda k:[n for n in BONES if n.startswith('finger') and n.endswith('.'+k)]
-PoleR=Vector((-.75,.42,1.02)); PoleL=Vector((.75,.42,1.02))
-def frame_on(k): c,A=GR_[k]; sd,al,out=A[0],A[1],A[2]; d=sd if k=='R' else -sd; return c,d.copy(),-al,-out     # centre, finger direction, thumb side, out-of-palm
+PoleR=Vector((-.85,.30,.92)); PoleL=Vector((.85,.30,.92))
+def on_strap(which,S):
+    C,A,w=(CR,AR,Z['w_red']) if which=='R' else (CS,AS,Z['w_silver']); c,Mq=pt(S,C,w); return Vector(c),[Vector(Mq[:3,:3]@npv(A[i])) for i in range(3)]          # centre; across the strap, down it, out of it
 def fit_red():
-    _body_noarm(T_GRAB+.3); c,d,a,n=frame_on('R'); out=-n
-    S=skinB(); cc,Mq=pt(S,CR,Z['w_red']); Ap=Matrix([tuple(Mq[:3,:3]@npv(AR[i])) for i in range(3)]); out=Ap[2]; a=-Ap[1]; n=-Ap[2]
-    B,G=place('R',Vector(cc),a,n,PoleR,off=(0,-.022,-.046)); pl=lambda X:(X-npv(cc))@npv(out)+.0165
-    dist=lambda X:np.minimum(pillow_d(X,cc,Ap),pl(X)-.0065)
-    w=grasp('R',dist,gap=.0012); H={x:BAS[x].copy() for x in FING('R') if x in BAS}
-    # thumb: search the three joints for skin on the pillow, none inside
-    F=handframe('R'); ax_=[Vector(F.col[i]) for i in range(3)]; al=fall('R',1); keep=dict(BAS); best=(9,None); r=np.random.default_rng(1)
-    p0=np.zeros(5)
-    for it in range(900):
-        p=(best[1] if best[1] is not None else p0)+r.normal(size=5)*(.5 if it<350 else .12); p=np.clip(p,[-.9,-.9,-.5,-.2,-.2],[.9,.9,.5,1.1,1.1]); BAS.clear(); BAS.update(keep); MC.clear()
-        for j in range(3): rx('finger1-1.R',ax_[j],p[j])
-        f_=(tl('finger1-2.R')-hd('finger1-2.R')).normalized(); h=f_.cross(ax_[2]).normalized(); rx('finger1-2.R',h,-p[3]); rx('finger1-3.R',h,-p[4]); dd=dist(hskin('R',al)); m=dd.min(); tipv=dist(hskin('R',fsel('R',1,3))).min(); c_=6000*max(0,.0012-m)+90*min(.03,max(0,tipv-.0012))+.12*(p@p)
-        if c_<best[0]: best=(c_,p,dict(BAS),m,tipv)
-    BAS.clear(); BAS.update(best[2]); MC.clear(); print('thumb',best[0],np.round(best[1],2),'closest mm',round(best[3]*1000,1),'tip',round(best[4]*1000,1)); H={x:BAS[x].copy() for x in FING('R') if x in BAS}
-    WR=gm('wrist.R').copy(); MP=Matrix.Translation(Vector(cc))@Ap.transposed().to_4x4(); return H,WR.inverted()@MP,(0,-.022,-.046)
-H_RED,REL_RED,OFF_RED=fit_red()
-def blend_f(k,H,w):
-    for n in FING(k):
-        q=H[n].to_quaternion() if n in H else Quaternion(); q0=BAS[n].to_quaternion() if n in BAS else Quaternion(); BAS[n]=q0.slerp(q,w).to_matrix().to_4x4()
-    MC.clear()
+    """he takes the pillow like a thick sandwich: fingers over the inner edge, thumb on the outer edge, palm just off the front"""
+    _body_noarm(T_GRAB+.3); cc,(sd,dn,out)=on_strap('R',skinB()); Ap=Matrix((sd,dn,out)); loc=lambda X:(X-npv(cc))@npv(Ap).T; pl=lambda X:loc(X)[:,2]+.0165-.004; dist=lambda X:np.minimum(pillow_d(X,cc,Ap),pl(X))
+    edge=lambda x0:(lambda X:(lambda q:np.linalg.norm(np.c_[q[:,0]-x0,np.maximum(0,np.abs(q[:,1])-.040),np.maximum(0,np.abs(q[:,2]-.001)-.008)],axis=1))(loc(X))); want={i:edge(.030) for i in(2,3,4,5)}; want[1]=edge(-.030); best=None
+    PS=[v for v in range(len(SKN['R'][1])) if SKN['R'][2][v,[q for q,n in enumerate(SKN['R'][0]) if n.startswith('finger')]].sum()<.5]        # the palm's own skin
+    for back in(.018,.028,.038,.048):
+        for low in(.0,.010,.018):
+            for h in np.arange(.030,.064,.002):                    # come in until the palm just clears the front
+                off=(-low,-back,-h); T,t_,G=put('R',cc,-out,sd,PoleR,None,off,ease=2); shape_hand('R','cup'); cl_=dist(hskin('R',PS)).min()
+                if cl_>.0015: break
+            sh_=grip('R',dist,'cup',want=want,say=False); shape_hand('R',sh_); m=[min(dist(hskin('R',fall('R',i))).min(),0) for i in(1,2,3,4,5)]; w_=[want[i](hskin('R',fsel('R',i,3))).min() for i in(1,2,3,4,5)]; G2=handframe('R'); al=(G2.col[2].dot(-out),G2.col[1].dot(sd)); c_=(1-al[0])*2+(1-al[1])-sum(m)*400+sum(min(.03,x) for x in w_)*30
+            if best is None or c_<best[0]: best=(c_,off,t_,al)
+    print('red grab: palm off',best[1],'turn/bend/side',[round(x) for x in best[2]],'palm on it',round(best[3][0],2),'fingers across',round(best[3][1],2)); off=best[1]; T,t_,G=put('R',cc,-out,sd,PoleR,None,off,ease=2); sh=grip('R',dist,'cup',want=want)
+    WR=gm('wrist.R').copy(); MP=Matrix.Translation(cc)@Ap.transposed().to_4x4(); return sh,WR.inverted()@MP,off
+SH_RED,REL_RED,OFF_RED=fit_red()
+def fit_toggle(k):
+    """a fist round a steering loop: grip bar 9 mm thick lying across the palm"""
+    _body_noarm(29.6); A=arms(29.6)[k]; arm(k,A[0],A[1]); set_hand(k,*face(k,A[2]),None); F=handframe(k); a,d,n=(F.col[i].copy() for i in range(3)); best=None; PS=[v for v in range(len(SKN[k][1])) if SKN[k][2][v,[q for q,nn in enumerate(SKN[k][0]) if nn.startswith('finger')]].sum()<.5]; keep=dict(BAS)
+    for fw in(.030,.038,.046,.054):
+        for up in np.arange(.018,.05,.002):
+            c=palm_c(k)+d*fw+n*up; dist=(lambda c:lambda X:np.maximum(np.linalg.norm((X-npv(c))-np.outer((X-npv(c))@npv(a),npv(a)),axis=1)-.009,np.abs((X-npv(c))@npv(a))-.07))(c); BAS.clear(); BAS.update(keep); MC.clear()
+            if dist(hskin(k,PS)).min()>.001: break
+        sh=grip(k,dist,'fist',say=False); shape_hand(k,sh); q=sum(-min(0,dist(hskin(k,fall(k,i))).min())*400+min(.03,dist(hskin(k,fsel(k,i,3))).min())*30 for i in(1,2,3,4,5))
+        if best is None or q<best[0]: best=(q,sh,c.copy(),dist)
+    q,sh,c,dist=best; BAS.clear(); BAS.update(keep); MC.clear(); print('toggle',k,'cost',round(q,3),[[round(float(x)) for x in f] for f in sh['f']]); M=Matrix((a,d,n)).transposed().to_4x4(); M.translation=c
+    return sh,gm('wrist.'+k).inverted()@M
+SH_TOG,REL_TOG={}, {}
+for k in 'LR': SH_TOG[k],REL_TOG[k]=fit_toggle(k)
 def lvec(a,b,w): return Vector(a).lerp(Vector(b),w)
-PATS=K((16.2,(.10,-.16,.20)),(16.80,(.085,-.185,.105)),(17.02,(.085,-.185,.074)),(17.25,(.085,-.17,.105)),(17.6,(.13,.0,.16)),(17.92,(.12,.185,.075)),(18.1,(.12,.185,.046)),(18.32,(.10,.19,.085)),(18.62,(.10,.0,.16)),(18.9,(.05,-.21,.105)),(19.08,(.05,-.21,.076)),(19.3,(.08,-.19,.115)),(19.8,(.14,.0,.20)))     # medial, up the strap, height off the harness: above it, below it, never on it
-RED={}                                                       # pillow matrix in body space per time (after the grab it rides in the hand)
+PATS=K((16.2,(.10,.05,.20,-.1,1)),(16.80,(.07,.135,.105,-.1,1)),(17.02,(.07,.135,.070,-.1,1)),(17.25,(.08,.15,.105,.1,1)),(17.6,(.10,.18,.13,.3,1)),(17.92,(.12,.225,.085,.45,1)),(18.1,(.12,.225,.056,.5,1)),(18.32,(.10,.19,.105,.3,1)),(18.62,(-.02,.0,.19,-.5,.4)),(18.9,(-.085,-.16,.105,-1.,-.05)),(19.08,(-.085,-.16,.070,-1.,-.05)),(19.3,(-.07,-.14,.115,-.9,.0)),(19.8,(.10,.05,.20,-.1,1)))     # toward the middle, up the strap, height off the harness, fingers up/down, fingers inward: ribs, chest, hip. Never on the handle
+RED={}; HANDS={}                                             # pillow matrix in body space per time (after the grab it rides in the hand); hand settings per time
+bl3=lambda a,b,w:tuple(x+(y-x)*w for x,y in zip(a,b))
 def pose(t):
-    _body_noarm(t); A=arms(t); S=skinB(); cr,Mr=pt(S,CR,Z['w_red']); Apr=Matrix([tuple(Mr[:3,:3]@npv(AR[i])) for i in range(3)]).to_3x3(); REST_M=Matrix.Translation(Vector(cr))@Apr.transposed().to_4x4()
+    _body_noarm(t); A=arms(t); S=skinB(); cr,(sd,dn,out)=on_strap('R',S); REST_M=Matrix.Translation(cr)@Matrix((sd,dn,out)).transposed().to_4x4()
     for k in 'LR':
-        T,po,a,n,_=A[k]; cu=CURL(t)+.06*rnd(t,ord(k),2.)
+        T,po,pa,sh,tog=A[k]; arm(k,T,po); fr=face(k,pa); a_=palm_c(k)
+        if tog>0: sh=mix(sh,SH_TOG[k],ss(.35,.95,tog))
         if k=='R' and 11.4<t<16.9:
-            w=sm(12.05,T_GRAB,t)*(1-sm(15.0,15.9,t)); near_=sm(12.5,T_GRAB+.14,t); c=Vector(cr); ag=-Apr[1]; ng=-Apr[2]
-            pul=sm(T_RIP-.05,T_RIP+.34,t); out=Apr[2]
-            tug=.006*math.sin(t*23)*ss(T_GRAB+.1,T_GRAB+.3,t)*(1-ss(T_RIP-.1,T_RIP,t))*0
-            c=c+out*(.085*(1-near_)+.012*(1-sm(T_GRAB+.05,T_GRAB+.22,t)))+Vector((-.09,-.02,-.05))*(1-sm(12.45,T_GRAB,t))
-            path=lambda x:Vector(c)+out*(.16*math.sin(math.pi*min(1,x*1.0))*.8)+Vector((-.30,-.10,-.24))*x
-            if pul>0: c=path(pul)
-            a2=lvec(ag,(.25,-.75,.6),pul).normalized(); n2=lvec(ng,(.45,.3,.85),pul*.75).normalized(); po2=lvec(PoleR,(-.7,.55,1.0),pul)
-            T0,G=place('R',c,a2,n2,po2,off=OFF_RED); Tg,ng_,ag_=T0,n2,a2
-            limb('upperarm01.R','lowerarm01.R','wrist.R',lvec(T,Tg,w),lvec(po,po2,w)); hand_to('R',lvec(a,ag_,w).normalized(),lvec(n,ng_,w).normalized()); curl('R',cu*(1-.85*sm(12.1,12.5,t)),th=.2)
-            blend_f('R',H_RED,sm(T_GRAB-.08,T_GRAB+.12,t)*(1-sm(15.1,15.45,t)))
-            if t>=T_RIP-.05 and t<15.2: RED[round(t,4)]=gm('wrist.R')@REL_RED
+            w=sm(12.05,T_GRAB,t)*(1-sm(15.0,15.9,t)); near_=sm(12.5,T_GRAB+.10,t); pul=sm(T_RIP-.05,T_RIP+.34,t); tug=.010*max(0,math.sin((t-13.2)*9.5))*ss(13.2,13.3,t)*(1-ss(13.75,13.8,t)); c=cr+out*(.080*(1-near_)+.030*sm(12.55,12.82,t)*(1-sm(12.98,13.13,t)))+Vector((-.09,-.02,-.05))*(1-sm(12.45,T_GRAB,t)); x=pul; c=c+out*(.13*math.sin(math.pi*x))+Vector((-.27,-.13,-.20))*x; n2=lvec(-out,(.75,-.30,.45),x).normalized(); d2=lvec(sd,(.05,-.95,-.25),x).normalized(); po2=lvec(PoleR,(-.70,.55,1.0),x)
+            T0,t0_,G=put('R',c,n2,d2,po2,None,OFF_RED,ease=2); arm('R',lvec(T,T0,w),lvec(po,po2,w)); cl=sm(T_GRAB-.06,T_GRAB+.16,t)*(1-sm(15.1,15.5,t)); op=mix('brace','cup',.55); sh=mix(sh,mix(op,SH_RED,cl),sm(12.05,12.6,t)*(1-sm(15.3,16.2,t))); fr=bl3(fr,t0_,w); set_hand('R',*fr,sh)
+            if t>=T_RIP-.05 and t<15.25: RED[round(t,4)]=gm('wrist.R')@REL_RED
         elif k=='L' and 15.9<t<20.6:
-            c0,d,a0,n0=frame_on('L'); cs,Ms=pt(S,CS,Z['w_silver']); Aps=[Vector(Ms[:3,:3]@npv(AS[i])) for i in range(3)]; w=sm(16.0,16.75,t)*(1-sm(19.65,20.45,t)); q=PATS(t); med=-Aps[0]; c=Vector(cs)+med*q[0]-Aps[1]*q[1]+Aps[2]*(q[2]); a2=-Aps[1]; n2=-Aps[2]
-            T0,G=place('L',c,a2,n2,PoleL,off=(0,-.03,-.02)); limb('upperarm01.L','lowerarm01.L','wrist.L',lvec(T,T0,w),lvec(po,PoleL,w)); hand_to('L',lvec(a,a2,w).normalized(),lvec(n,n2,w).normalized()); curl('L',lerp(cu,.16+.05*math.sin(t*9),w),th=.15)
-        else: limb('upperarm01.'+k,'lowerarm01.'+k,'wrist.'+k,T,po); hand_to(k,a,n); curl(k,cu,th=.35)
+            cs,(sd2,dn2,out2)=on_strap('L',S); w=sm(16.0,16.75,t)*(1-sm(19.65,20.45,t)); q=PATS(t); med=-sd2; c=cs+med*q[0]-dn2*q[1]+out2*q[2]; T0,t0_,G=put('L',c,-out2,med*(1-abs(q[3])*.45)*q[4]-dn2*q[3],PoleL,None,(0,-.03,-.02),ease=2); arm('L',lvec(T,T0,w),lvec(po,PoleL,w)); fr=bl3(fr,t0_,w); set_hand('L',*fr,mix(sh,mix('flat','relaxed',.35+.3*math.sin(t*9)),w))
+        else: set_hand(k,*fr,sh)
+        HANDS[(k,round(t,4))]=fr
     return REST_M
 # ================= cloth and lines (all in world space)
 def grid_T(nu,nv,off=0):
