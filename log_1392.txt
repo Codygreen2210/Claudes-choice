@@ -1,0 +1,7 @@
+frame 1407/1479 2.99 s/frame
+frame 1422/1479 3.12 s/frame
+frame 1437/1479 3.43 s/frame
+frame 1452/1479 3.64 s/frame
+frame 1467/1479 3.61 s/frame
+done 1479 frames in 312.5 s
+chunk 1392-1479 in 314 s cores 4
