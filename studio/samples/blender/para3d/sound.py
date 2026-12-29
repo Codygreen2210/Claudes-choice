@@ -53,8 +53,7 @@ q=14.35
 while q<20.4: fT(bp,q,-15+5*dens(q)-6*ss(19.9,20.4,q)+rng.uniform(-3,1),rng.uniform(-.5,.5),rng.uniform(1.5,2.6)); q+=rng.uniform(.6,1.4)*lerp(.26,.045,dens(q))
 for q in np.arange(14.6,16.9,.1): fT(bp,q,-17,.0,.8)
 fT(bp2,17.85,-7,0,1.0); fT(bp2,18.95,-6,0,1.2)
-for q in(20.75,21.05,21.35,21.65,21.95): fT(bp2,q,-5,0,.75); fT(bp2,q+.09,-7,0,.75)
-for q in(22.35,22.6,22.85,23.1): fT(bp2,q,-3,0,.95); fT(bp2,q+.08,-5,0,.95)
+for n_ in range(int(20.75*30/14)+1,int(23.6*30/14)): q=n_*14/30; hi=q>22.3; fT(bp2,q,-4+hi,0,.95 if hi else .75); fT(bp2,q+.09,-6+hi,0,.95 if hi else .75)          # one alarm beep each time the screen lights up
 fT(zipr,23.10,-6,.2,1.3); fT(wire_,23.55,-7,.3,1.2); fT(kn_,23.92,-4,0,1.1); fT(cork_,23.93,-10,0,1.2); fT(wh[0],24.0,-3,0,1.3)
 # ---- the spare that would wrap: one swirl of cloth a turn
 for i,q in enumerate((9.2,9.55,9.88,10.2,10.52)): fx(filt(strap,200),q,-8,.5*(-1)**i,.55+.05*i); fx(flp,q+.05,-13,.5*(-1)**i,.8)

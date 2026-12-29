@@ -120,7 +120,7 @@ def shad(T):
     return [0,0,0,1.5]
 TR['shad']=fT(shad)
 TR['focus']=np.linalg.norm(cam[:,:3]-cam[:,3:6],axis=1)
-J=dict(nf=NF,fps=30,tracks={},geo={}); buf=bytearray()
+J=dict(bx=[float(v) for v in BX],cu=[float(v) for v in CU],nf=NF,fps=30,tracks={},geo={}); buf=bytearray()
 def put(a):
     while len(buf)%4: buf.append(0)
     q=len(buf); buf.extend(a.tobytes()); return q
