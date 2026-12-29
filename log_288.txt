@@ -1,0 +1,6 @@
+frame 303/360 4.61 s/frame
+frame 318/360 4.20 s/frame
+frame 333/360 4.09 s/frame
+frame 348/360 4.18 s/frame
+done 360 frames in 324.1 s
+chunk 288-360 in 328 s cores 4
