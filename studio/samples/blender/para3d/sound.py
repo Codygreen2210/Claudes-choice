@@ -112,6 +112,7 @@ vo,s0=sf.read('/root/vt/para/vo/narration.wav',always_2d=True); vo=resample_poly
 def env(x,w): k=int(w*SR); return np.sqrt(np.convolve(x**2,np.ones(k)/k,'same')+1e-12)
 ve=env(vo,.20); vr=np.sqrt((vo[ve>ve.max()*.25]**2).mean()); vo=vo/vr*db(-17.); talk=(env(vo,.12)>db(-41)).astype(float); k=int(.10*SR); talk=np.convolve(np.pad(talk,(k,k)),np.ones(k)/k,'same')[k:-k]; talk=np.maximum(talk,np.maximum(np.roll(talk,-int(.10*SR)),np.roll(talk,int(.10*SR))))
 bed=beds+fxb*.17; bd=bed.mean(1); be=env(bd,.18); tgt=np.where(talk>.5,db(-17-float(os.environ.get('UNDER',15.2))),db(-17-6.5)); tgt=np.convolve(np.pad(tgt,(k,k),'edge'),np.ones(k)/k,'same')[k:-k]; g=np.minimum(2.2,tgt/be); g=np.convolve(np.pad(g,(k//2,k//2),'edge'),np.ones(k//2)/(k//2),'same')[k//2:-(k//2)]
+gs=np.minimum(2.2,db(-17-6.5)/be); gs=np.convolve(np.pad(gs,(k//2,k//2),'edge'),np.ones(k//2)/(k//2),'same')[k//2:-(k//2)]; sf.write('/root/vt/para/stem.wav',(bed*gs[:,None]).astype(np.float32),SR)
 m=MUS/np.sqrt((MUS**2).mean()); mg=np.where(talk>.5,db(-17-19.),db(-17-13.)); mg=np.convolve(np.pad(mg,(4*k,4*k),'edge'),np.ones(2*k)/(2*k),'same')[4*k:-4*k]
 OUTB=Bus(TOT); y=vo[:,None]*np.ones(2)+bed*g[:,None]+m*mg[:,None]; n=int(.004*SR); y[-n:]=y[-n:]*np.linspace(1,0,n)[:,None]+y[0]*np.linspace(0,1,n)[:,None]
 OUTB.y[:N]=y; out=OUTB.render(TOT,-14.,-1.3); sf.write(sys.argv[1],out,SR,subtype='PCM_16'); sf.write('/root/vt/para/bed.wav',(bed*g[:,None]+m*mg[:,None]).astype(np.float32),SR); print('ok',len(out)/SR)
