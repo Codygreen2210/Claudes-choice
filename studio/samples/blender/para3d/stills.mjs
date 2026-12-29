@@ -1,0 +1,8 @@
+// node st.mjs prefix w h n "frames" [extra query] [js]   stills with optional JS run first
+import http from 'http'; import fs from 'fs'; import path from 'path'; import {createRequire} from 'module'; const root='/home/claude/claudes-choice/studio/samples/web/'; const {chromium}=createRequire(root)('playwright-core'); const {CHROME}=await import(root+'browser.mjs'); process.env.GALLIUM_DRIVER='llvmpipe';
+const [,,pre,w,h,n,list,q='',js='']=process.argv; const types={'.html':'text/html','.js':'text/javascript'};
+const srv=http.createServer((a,b)=>{ const p=path.join(root,decodeURIComponent(a.url.split('?')[0])); fs.readFile(p,(e,d)=>{ if(e){b.writeHead(404);b.end();return;} b.writeHead(200,{'Content-Type':types[path.extname(p)]||'application/octet-stream'}); b.end(d); }); }).listen(0);
+const br=await chromium.launch({executablePath:CHROME,args:['--use-gl=angle','--use-angle=gl-egl','--ignore-gpu-blocklist']}); const pg=await br.newPage({viewport:{width:+w,height:+h}}); pg.on('console',m=>{ if(!/GPU stall|too many errors/.test(m.text())) console.log('[p]',m.text().slice(0,600)); }); pg.on('pageerror',e=>console.log('[err]',e.message));
+await pg.goto(`http://127.0.0.1:${srv.address().port}/para3d.html?w=${w}&h=${h}&n=${n}&${q}`); await pg.waitForFunction('window.READY===true',null,{timeout:120000});
+for(const f of list.split(',')){ const [fr,v]=f.split(':'); if(js) await pg.evaluate(js.replaceAll('$V',v||0)); const t=Date.now(); const d=await pg.evaluate(i=>window.renderPNG(i),+fr); fs.writeFileSync(`${pre}_${f.replace(':','_')}.png`,Buffer.from(d.split(',')[1],'base64')); console.log(f,((Date.now()-t)/1000).toFixed(1)+'s'); }
+await br.close(); srv.close(); process.exit(0);
