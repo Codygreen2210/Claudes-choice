@@ -1,0 +1,65 @@
+# Fast 3D farm: three.js scenes drawn by render2.mjs on 20 normal runners (samples/web). Push render/fast-<id> with render/fast.env:
+#   PAGE="para3d.html?n=12"  NF=1042  CH=53  W=1080  H=1920     clips land on render/fastout-<id>
+name: Fast farm
+on:
+  push:
+    branches: ['render/fast-*']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {starts: '${{ steps.p.outputs.starts }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: render}
+      - id: p
+        run: |
+          source render/fast.env
+          echo "starts=$(python3 -c "import json,sys; print(json.dumps(list(range(0,int(sys.argv[1]),int(sys.argv[2])))))" $NF $CH)" >> "$GITHUB_OUTPUT"
+  render:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 20
+      matrix: {start: '${{ fromJson(needs.plan.outputs.starts) }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            render
+            studio/samples/web
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - id: pw
+        uses: actions/cache@v4
+        with: {path: /opt/pw-browsers, key: 'pw-1.48.2-chromium-${{ runner.os }}-v1'}
+      - name: Tools
+        timeout-minutes: 5
+        run: |
+          for k in 1 2 3; do sudo timeout 60 apt-get update -qq && break; done; sudo timeout 150 apt-get install -y -qq ffmpeg fonts-inter libegl1 libegl-mesa0 libgl1-mesa-dri libgbm1 > /dev/null
+          cd studio/samples/web; npm install --no-audit --no-fund --silent playwright-core@1.48.2 three@0.169.0
+          sudo mkdir -p /opt/pw-browsers && sudo chown -R "$USER" /opt/pw-browsers
+          if [ "${{ steps.pw.outputs.cache-hit }}" = true ]; then PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers npx playwright-core install-deps chromium > /dev/null; else PLAYWRIGHT_BROWSERS_PATH=/opt/pw-browsers npx playwright-core install --with-deps chromium; fi
+      - name: Draw
+        run: |
+          cd studio/samples/web; source ../../../render/fast.env; s=${{ matrix.start }}; e=$((s+CH)); ((e>NF)) && e=$NF; out=$RUNNER_TEMP/out; mkdir -p $out; t0=$(date +%s)
+          timeout 3300 node render2.mjs "$PAGE" $e $W $H $s 2> $out/log_$s.txt | ffmpeg -y -loglevel error -f rawvideo -pix_fmt rgba -s ${W}x$H -r 30 -i - -vf vflip -c:v libx264 -crf 12 -preset medium -pix_fmt yuv420p $(printf "$out/clip_%05d.mp4" $s)
+          echo "chunk $s-$e in $(( $(date +%s)-t0 )) s cores $(nproc)" | tee -a $out/log_$s.txt; tail -3 $out/log_$s.txt
+          [ "$(ffprobe -v error -count_frames -select_streams v -show_entries stream=nb_read_frames -of csv=p=0 $out/clip_*.mp4)" = "$((e-s))" ]
+      - if: always()
+        uses: actions/upload-artifact@v4
+        with: {name: 'c-${{ matrix.start }}', path: '${{ runner.temp }}/out', retention-days: 3}
+  collect:
+    needs: render
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - env: {GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
+        run: |
+          mkdir -p dl out && gh run download ${{ github.run_id }} -R "${{ github.repository }}" -p 'c-*' -D dl; find dl -type f -exec cp {} out/ \;
+          cd out && git init -q && git checkout -q -b out && git add -A && git -c user.name=render-farm -c user.email=render-farm@users.noreply.github.com commit -qm "fast farm"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/render/fastout-${GITHUB_REF_NAME#render/fast-}
