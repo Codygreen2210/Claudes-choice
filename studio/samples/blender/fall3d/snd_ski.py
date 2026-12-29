@@ -29,6 +29,7 @@ fx(snowst2,38.93,0); fx(filt(thud,None,500),38.93,-4); fx(slide,39.0,-1,-.1); fx
 fx(hyd,41.6,-5); fx(lever2,41.9,-5); fx(metal,42.75,-6); fx(ld(W2_,fi=.1,fo=.3),44.85,-8,0,1.4); fx(btn,45.15,2); fx(sw,45.16,1); fx(clk,45.16,1); fx(filt(thud,None,700),45.16,-2)
 fx(hyd,45.45,-2,0,1.2); fx(door,45.70,0); fx(metal,45.70,1); fx(filt(thud,None,500),45.70,1); fx(sq,45.78,-1,0,.9); fx(sq,46.2,-4,0,.65); fx(spk,45.75,-5); fx(thud,46.93,-3); fx(chain,47.0,-6); fx(chain,47.5,-10,.3)
 fx(btn,48.57,-3); fx(clk,50.5,-1); fx(clk,51.88,-1); fx(clk,53.6,-2); fx(clk,55.71,-1); fx(btn,56.6,-3)
+fx(ld(W3_,.6,2.4,fi=.2,fo=.5),56.75,2); fx(ld(W2_,fi=.1,fo=.3),57.2,2,.2); fx(sq,57.0,-9,0,.6)
 q4=lambda t:(1. if t<41 else .9)*(1-.8*ss(22.9,23.1,t)*(1-ss(24.2,24.4,t)))*(.55 if 47<t<54.8 else 1)*(1-ss(46.9,47.0,t)*(1-ss(48.0,48.2,t)))*(ss(.3,.5,t))
-M.pulse(q4,0.,54.8,128.); M.kick(7.0,.7); M.kick(45.7,.7); M.chord(46.95,(50,57,62,66,69)); M.chord(55.75,(50,57,62,66),2.2,.16)
+M.pulse(q4,0.,54.8,128.); M.kick(7.0,.7); M.kick(45.7,.7); M.chord(46.95,(50,57,62,66,69)); M.chord(55.75,(50,57,62,66),2.2,.16); M.chord(56.95,(38,50,57,62),1.6,.3)
 M.out('/root/vt/fall/ski/mix.wav',float(os.environ.get('UNDER',16.5)))

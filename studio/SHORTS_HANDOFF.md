@@ -618,3 +618,11 @@ Copy the way the lines are built, never his actual lines, his name, logo or shir
 **Stretching a finished scene for a new voice section (para3d/tmap.py).** Build the scene on one clock and map screen time to scene time; he nearly freezes while the camera goes inside the box. Camera keys for the new part are in screen time, the rest go through Ti(). Sound uses the same map.
 **Clothes.** Store-bought suit meshes have pockets and flaps that a harness crushes into rags. Build one seamless jumpsuit off the body (clipf with an offset per area, then `rounder`).
 **Showing how a gadget works (web/para3d_box.js).** Lift the lid straight up with its screen still working, real parts under it, and one moving thing that carries the idea (bits of air hitting the sensor). Clear away anything in the lid's path. Leave the band y 290 to 1200 for the object, labels above it, captions under it.
+
+## 3-in-1 TV-show episodes (Dec 29, 2026, "3 Ways To Fall")
+Build the whole episode first, then cut the Shorts out of it (Cody, Dec 28). Everything is in `studio/samples/blender/fall3d/`.
+- One engine, many stories: `web/para3d.html?s=STORY` loads `STORY/dat` and `STORY_scene.js`. Wide frames narrow the lens by itself (`wf`), so one camera path serves both shapes. Check both with `sheet.py` before the farm.
+- `farm.sh TAG STORY NF CH W H` = 10 to 20 min a pass. A machine that fails on setup: `gh run rerun RUN --failed`, results land on `render/fastout-ID-r2`.
+- `mixer.py` + `snd_STORY.py` = sound (also writes `stem.wav`, effects only, which the opening, links and teases reuse). `edl.py` = cut lists, `labels.py` = words on screen, `show.py wide PART | tall STORY` = finished parts, `join.py` = the episode.
+- Lessons: a person hanging upside down in a loop has the next row in his face, so hide the car ahead for close shots. A move out of a seat needs its own fine clip check (every 2 frames): bar, neighbors, bucket. Flat pushing hands on a bar clip; keep the grip and shake the bar instead. Upside-down faces sit low in a tall frame, so lift the captions (`cap.yAt`). The MakeHuman eye has a clear outer layer that must be cut away or the eyes go white. The MakeHuman shirt has a logo: paint it over.
+- Don't let the end of a story go quiet before the next one starts: whoosh across the join.

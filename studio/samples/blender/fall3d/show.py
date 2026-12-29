@@ -1,6 +1,6 @@
 # farm clips + sound -> finished parts.   python3 show.py wide PART | tall STORY [--still t,t,..]      (then: python3 show.py join)
 import sys,os,json,glob,subprocess,numpy as np,cv2; from PIL import Image,ImageDraw,ImageFont,ImageFilter
-sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from edl import cuts,TT; import labels as LB; import soundfile as sf
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from edl import cuts,TT,SPLIT; import labels as LB; import soundfile as sf
 FD='/root/vt/fall/'; mode=sys.argv[1]; part=sys.argv[2] if len(sys.argv)>2 else ''; still=[float(x) for x in sys.argv[sys.argv.index('--still')+1].split(',')] if '--still' in sys.argv else None
 DIR={('ski','wide'):FD+'farm-ski-wide',('ski','tall'):FD+'farm-ski-tall',('coaster','wide'):FD+'farm-coaster-wide',('coaster','tall'):FD+'farm-coaster-tall',('para','wide'):'/root/vt/para/farm-v8-wide',('para','tall'):'/root/vt/para/farm-v8'}
 class Src:
@@ -37,7 +37,7 @@ if mode=='wide':
         u=t0+t-a
         if s!='split': return S[s].get(int(round(u*30)))[...,::-1].copy(),s,u
         o=np.zeros((H,W,3),np.uint8)
-        for i,k in enumerate(('ski','coaster','para')): g=cv2.resize(ST[k].get(int(round((u+dict(ski=1.6,coaster=3.0,para=0)[k])*30))),(640,1138),interpolation=cv2.INTER_AREA); o[:,i*640:i*640+640]=g[29:1109,:,::-1]
+        for i,k in enumerate(('ski','coaster','para')): g=cv2.resize(ST[k].get(int(round((SPLIT[t0][k]+u-t0)*30))),(640,1138),interpolation=cv2.INTER_AREA); o[:,i*640:i*640+640]=g[29:1109,:,::-1]
         o[:,636:644]=o[:,1276:1284]=(255,222,60); return o,s,u
     LABS=LB.L.get(part,[]); alt=None
     if part=='para':
@@ -101,10 +101,10 @@ if mode=='wide':
 else:
     W,H=1080,1920; st=part; tz='tease_'+st; P='/root/vt/para/' if st=='para' else FD+st+'/'; T0,T1=json.load(open(P+'times.json')),json.load(open(FD+tz+'/times.json')); o=T0['total']; sh=lambda q:[[a+o,b+o] for a,b in q]
     TM=dict(total=o+T1['total'],starts=T0['starts']+[a+o for a in T1['starts']],durs=T0['durs']+T1['durs'],voice=[list(v) for v in T0['voice']]+sh(T1['voice']),words=T0['words']+[sh(w) for w in T1['words']]); LN=json.load(open(P+'lines.json'))+json.load(open(FD+tz+'/lines.json')); TOT=TM['total']; NF=int(round(TOT*30)); os.makedirs(FD+'w',exist_ok=True); w=FD+'w/'+st
-    cfg=dict(hook=LB.HOOK[st][0],hookEnd=False,subButton=False,labels=[],layout=dict(hookY=330,hookSize=128 if len(LB.HOOK[st][0])<11 else 112,labelY=480 if st=='para' else 330,labelScale=.86,labelYAt=[[13.0,24.0,292]] if st=='para' else []),cap=dict(size=90,y=1290,x=500,maxW=860,stroke=11,case='upper',hot=LB.HOT[st]+['full','episode,','knot.','down.','backward,'],yAt=[]))
+    cfg=dict(hook=LB.HOOK[st][0],hookEnd=False,subButton=False,labels=[],layout=dict(hookY=330,hookSize=128 if len(LB.HOOK[st][0])<11 else 112,labelY=480 if st=='para' else 330,labelScale=.86,labelYAt=[[13.0,24.0,292]] if st=='para' else []),cap=dict(size=90,y=1290,x=500,maxW=860,stroke=11,case='upper',hot=LB.HOT[st]+['full','episode,','knot.','down.','backward,'],yAt=[[3.3,5.35,1075],[7.3,9.4,1075],[30.4,35.95,1075],[40.8,45.3,1075],[57.2,60.88,1075]] if st=='coaster' else []))
     if st=='para': J=json.load(open(P+'dat/anim.json')); o_,n_,_=J['tracks']['altft'][:3]; alt=np.frombuffer(open(P+'dat/anim.bin','rb').read(),np.float32,n_,o_); cfg['readout']=dict(keys=[[round(i/30,3),float(round(alt[i]/10)*10)] for i in range(0,len(alt),3)],fmt='{:,.0f} FT',redbelow=1000,x=540,y=345,size=84,show=[[2.45,11.1],[25.4,35.0],[39.5,42.05]])
-    if st=='ski': J=json.load(open(P+'dat/anim.json')); o_,n_,_=J['tracks']['gap'][:3]; g_=np.frombuffer(open(P+'dat/anim.bin','rb').read(),np.float32,n_,o_); cfg['readout']=dict(keys=[[round(i/30,3),float(round(g_[i]))] for i in range(0,len(g_),2)],fmt='{:.0f} FT DOWN',red=6.5,x=540,y=475,size=70,show=[[35.1,38.5]])
-    json.dump(TM,open(w+'_t.json','w')); json.dump(LN,open(w+'_l.json','w')); json.dump(cfg,open(w+'_c.json','w')); sys.path.insert(0,'/home/claude/claudes-choice/studio/samples'); av=sys.argv; sys.argv=['x','x',w+'_t.json',w+'_l.json','--cfg',w+'_c.json']; import qs_finish as Q; sys.argv=av
+    if st=='ski': J=json.load(open(P+'dat/anim.json')); o_,n_,_=J['tracks']['gap'][:3]; g_=np.frombuffer(open(P+'dat/anim.bin','rb').read(),np.float32,n_,o_); cfg['readouts']=[dict(keys=[[round(i/30,3),float(round(g_[i]))] for i in range(0,len(g_),2)],fmt='{:.0f} FT DOWN',red=6.5,x=x_,y=y_,size=70,show=[w_]) for x_,y_,w_ in((540,475,[35.1,36.3]),(330,1150,[36.3,38.5]))]
+    json.dump(TM,open(w+'_t.json','w')); json.dump(LN,open(w+'_l.json','w')); json.dump(cfg,open(w+'_c.json','w')); sys.path.insert(0,'/home/claude/claudes-choice/studio/samples'); av=sys.argv; sys.argv=['x','x',w+'_t.json',w+'_l.json','--cfg',w+'_c.json']; import qs_finish as Q   # (it reads sys.argv again later, so leave it)
     Q.B=list(Q.B); Q.DUR=list(Q.DUR); Q.B[1]=LB.HOOK[st][1]
     for l in LB.L[st]+[(o+.25,TOT,'FULL EPISODE')]: Q.B.append(l[0]); Q.DUR.append(l[1]-l[0]); Q.LABELS.append((len(Q.B)-1,0,1,*l[2:]))
     E=[(st,0.,o)]+cuts(tz); S={k:Src(k,'tall') for k in {e[0] for e in E}}
