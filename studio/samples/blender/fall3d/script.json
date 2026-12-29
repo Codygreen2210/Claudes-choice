@@ -1,0 +1,118 @@
+{
+ "open": {
+  "L": [
+   "Your parachute comes out in a knot.",
+   "Your ski lift starts rolling backward.",
+   "And your roller coaster stops, upside down.",
+   "Three ways to fall, and in every one, something already broke, so all you've got left is a backup you've never even heard of."
+  ],
+  "B": [
+   4
+  ],
+  "tail": 0.5
+ },
+ "ski": {
+  "L": [
+   "You're halfway up the mountain when your ski lift stops, and then it starts going backward.",
+   "The motor can't help you, because the shaft that turns the big wheel just snapped, and the main brake was on the wrong side of the break.",
+   "So now it's all about weight. Every chair going up is full of people, and every chair going down is empty, so the full side sinks, and it keeps going faster.",
+   "There's a backup for this, a steel bar that drops into the big wheel like a stick in a bike wheel, but one bad switch means it never falls.",
+   "And at the bottom, every chair whips around that wheel and throws people off like a slingshot.",
+   "You should almost never jump off a ski lift, but this time, the people who stay on get thrown, or pinned where the chairs pile up.",
+   "So lift the bar, drop your poles, and wait until the snow is close. Keep your skis straight, slide off, and get out from under the chairs.",
+   "There's one last brake, two steel jaws that bite right onto the wheel, and when a worker hits the big red button, they clamp down and drag it to a stop.",
+   "This happened in Maine in twenty fifteen. The lift ran back four hundred and fifty feet, seven people got hurt, and every one of them lived.",
+   "So next time you get on a lift, look for that big red button."
+  ],
+  "B": [
+   2,
+   4,
+   6,
+   8,
+   10
+  ],
+  "tail": 0.8
+ },
+ "link1": {
+  "L": [
+   "That lift had four ways to stop, and three of them failed. Your next ride only has to hold you, but it might have to do it for hours."
+  ],
+  "B": [
+   1
+  ],
+  "tail": 0.5
+ },
+ "coaster": {
+  "L": [
+   "Your roller coaster flies up into the loop, and right at the very top, it stops.",
+   "Now you're hanging upside down, seven stories up, and the only thing holding you is the bar across your chest.",
+   "But the train can't fall, because every car has three sets of wheels, one on top of the rail, one on the side, and one underneath, so it's locked on from every direction.",
+   "The bad news is, one of those wheels is why you're stuck. It broke, the train lost its speed, and there's no motor on board to push it over.",
+   "Your bar won't pop open, either. It has two locks on it, and they don't need power to stay shut, so even if the whole park goes dark, it holds.",
+   "The real trouble is inside you. Your heart is made to push blood up to your head, but now the blood is running down there on its own.",
+   "After a few minutes your face turns red, your head pounds, and it feels like your eyes are going to pop out.",
+   "So don't fight the bar, and don't try to climb out. Hold on to it, breathe slow, and wait.",
+   "The crew comes up in a bucket truck, and they strap you in before anybody touches those locks. Then they open one bar at a time, and bring you down.",
+   "In nineteen ninety eight, twenty three people hung like this for more than two hours in Illinois, and every single one of them went home.",
+   "So that bar that's digging into your shoulders is the best friend you've got."
+  ],
+  "B": [
+   2,
+   4,
+   6,
+   8,
+   11
+  ],
+  "tail": 0.8
+ },
+ "link2": {
+  "L": [
+   "On a roller coaster, help can come up and get you. This time nobody's coming, and you've got seventeen seconds."
+  ],
+  "B": [
+   1
+  ],
+  "tail": 0.5
+ },
+ "end": {
+  "L": [
+   "So which one should really scare you?",
+   "At a park, the odds of getting badly hurt on a ride are about one in fifteen million.",
+   "Skydivers have to use their spare about once in every seven hundred jumps.",
+   "But almost all of them walk away, because somebody asked what happens if it breaks, and built a backup for it.",
+   "Tell us which one you'd never get on, and what we should break next."
+  ],
+  "B": [
+   3,
+   5
+  ],
+  "tail": 1.0
+ },
+ "tease_ski": {
+  "L": [
+   "And in the full episode, a roller coaster stops upside down, and a parachute comes out in a knot."
+  ],
+  "B": [
+   1
+  ],
+  "tail": 0.35
+ },
+ "tease_coaster": {
+  "L": [
+   "And in the full episode, a ski lift runs backward, and a parachute comes out in a knot."
+  ],
+  "B": [
+   1
+  ],
+  "tail": 0.35
+ },
+ "tease_para": {
+  "L": [
+   "And in the full episode, a ski lift runs backward, and a roller coaster stops upside down."
+  ],
+  "B": [
+   1
+  ],
+  "tail": 0.35
+ }
+}

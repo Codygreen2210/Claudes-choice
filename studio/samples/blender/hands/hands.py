@@ -79,6 +79,19 @@ def face(k,palm,fingers=None,ease=1.,keep=0.):
     b=math.atan2(-p.dot(u),max(.15,p.dot(n1)))/R_D; s=0.
     if fingers is not None: f=Vector(fingers).normalized(); s=math.atan2(f.dot(a1),max(.2,f.dot(u)))/R_D
     return tc,clampd(b,L['bend']),clampd(s,L['side'])
+def match(k,G,clamp=True):
+    """the forearm twist, wrist bend and side that give EXACTLY the hand frame G (columns: thumb side, fingers, out of the palm), then held inside real limits. Second value: degrees it had to give up"""
+    u,a0,n0=_frame0(k); a,d,n=(G.col[i].normalized() for i in range(3)); b_=-math.asin(max(-1,min(1,n.dot(u)))); n1=(n+u*math.sin(b_))/max(.05,math.cos(b_)); t=math.atan2(-n1.dot(a0),n1.dot(n0)); a1=a0*math.cos(t)+n0*math.sin(t); s_=math.atan2(d.dot(a1),a.dot(a1)); r=(t/R_D,b_/R_D,s_/R_D); c=(clampd(r[0],LIM['turn']),clampd(r[1],LIM['bend']),clampd(r[2],LIM['side'])); return (c if clamp else r),sum(abs(x-y) for x,y in zip(r,c))
+def lock(k,F,rel,pole,shape,roll=None):
+    """keep a grip exactly as it was fitted: F = the prop's frame now, rel = the hand frame and wrist point in the prop's frame. roll=(axis,[angles]) lets a hand slide round a round bar to stay comfortable"""
+    Gr,Wr=rel; best=None
+    for q in (roll[1] if roll else (0,)):
+        Q=F@Matrix.Rotation(q,4,roll[0]) if roll else F; T=Q@Wr; arm(k,T,pole); G=Q.to_3x3()@Gr; tb,ov=match(k,G); c=ov*10+(tb[1]/45)**2+(tb[0]/70)**2*.5+(tb[2]/14)**2*.3+(roll[2](q) if roll and len(roll)>2 else 0)
+        if best is None or c<best[0]: best=(c,T,tb,ov)
+    _,T,tb,ov=best; arm(k,T,pole); set_hand(k,*tb,shape); return T,tb,ov
+def aim(k,T,pole,palm,fingers,shape):
+    """a hand put at wrist point T with the palm and fingers pointing exactly this way if a person could do it"""
+    arm(k,T,pole); n=Vector(palm).normalized(); d=Vector(fingers); d=(d-n*d.dot(n)).normalized(); a=(n.cross(d) if k=='L' else d.cross(n)); G=Matrix((a,d,n)).transposed(); tb,ov=match(k,G); set_hand(k,*tb,shape); return tb,ov
 def palm_c(k): return hd('wrist.'+k)*.42+hd('finger3-1.'+k)*.58
 def put(k,c,palm,fingers,pole,shape='relaxed',off=(0,0,0),ease=1.,it=7,tbs=None):
     """palm centre on c (+off in the hand's own axes: thumb side, fingers, out of palm); the arm and wrist find a legal way there"""
