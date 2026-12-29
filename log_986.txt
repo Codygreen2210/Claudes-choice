@@ -1,0 +1,4 @@
+frame 1001/1044 2.97 s/frame
+frame 1016/1044 2.56 s/frame
+frame 1031/1044 2.49 s/frame
+done 1044 frames in 141.8 s

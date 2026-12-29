@@ -1,0 +1,2 @@
+frame 305/348 4.14 s/frame
+frame 320/348 3.93 s/frame

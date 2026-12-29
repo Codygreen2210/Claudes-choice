@@ -1,0 +1,3 @@
+frame 1117/1160 3.43 s/frame
+frame 1132/1160 3.06 s/frame
+frame 1147/1160 2.92 s/frame

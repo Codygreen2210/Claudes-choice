@@ -1,0 +1,3 @@
+frame 479/522 3.33 s/frame
+frame 494/522 2.94 s/frame
+frame 509/522 2.83 s/frame

@@ -1,0 +1,2 @@
+frame 653/696 4.55 s/frame
+frame 668/696 4.56 s/frame

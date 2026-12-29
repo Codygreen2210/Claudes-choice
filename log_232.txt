@@ -1,0 +1,3 @@
+frame 247/290 3.64 s/frame
+frame 262/290 3.22 s/frame
+frame 277/290 3.11 s/frame

@@ -1,0 +1,3 @@
+frame 943/986 3.09 s/frame
+frame 958/986 2.71 s/frame
+frame 973/986 2.56 s/frame

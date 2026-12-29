@@ -1,0 +1,3 @@
+frame 769/812 3.40 s/frame
+frame 784/812 3.08 s/frame
+frame 799/812 3.00 s/frame
