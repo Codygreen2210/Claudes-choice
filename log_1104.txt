@@ -1,0 +1,8 @@
+frame 1119/1196 5.74 s/frame
+frame 1134/1196 5.40 s/frame
+frame 1149/1196 5.32 s/frame
+frame 1164/1196 5.32 s/frame
+frame 1179/1196 5.35 s/frame
+frame 1194/1196 5.39 s/frame
+done 1196 frames in 496.5 s
+chunk 1104-1196 in 499 s cores 4
