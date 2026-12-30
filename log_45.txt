@@ -1,0 +1,5 @@
+frame 60/90 5.08 s/frame
+frame 75/90 4.85 s/frame
+frame 90/90 4.40 s/frame
+done 90 frames in 198.8 s
+chunk 45-90 in 202 s cores 4
