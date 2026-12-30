@@ -1,6 +1,6 @@
 # sound for the show parts, from each story's own recorded effects.  python3 snd_show.py
 from snd_lib3 import *; from edl import cuts,SPLIT,TT,TG,TR_
-import os; R='/root/vt/ep3/'; ST={k:sf.read(R+f'{k}/stem.wav',always_2d=True)[0].astype(float) for k in('tire','gas','train')}; LIM={k:TT(k) for k in ST}
+import os,sys; R='/root/vt/ep3/'; ST={k:sf.read(R+f'{k}/stem.wav',always_2d=True)[0].astype(float) for k in('tire','gas','train')}; LIM={k:TT(k) for k in ST}
 bell=ld(A+'1109_r6_00074',0,8,pk=False); fr=ld(A+'1109_r1_00245',0,8,pk=False); night=ld('r6_00011',0,8,pk=False)
 def headon(M,t0,d,g=1.):
     """the train coming straight at us"""
@@ -21,5 +21,8 @@ def f_end(M):
     M.pulse(lambda t:.65 if t<9.2 else .85,0.,12.6,126.,(38,38,45,43,38,38,43,45)); [M.kick(q,.7) for q in(.12,1.1,2.2)]; M.chord(5.6,(50,57,62,66,69)); M.fx(W3,7.75,-3); M.fx(btn,9.32,-2); M.fx(clk,10.26,3); M.fx(ld(A+'1106_r3_00195'),10.27,0); M.fx(ld('r6_00061',0,1.6,fo=.8),10.42,-3); M.chord(12.55,(50,57,62,66,69),2.,.2)
 def f_tz(M):
     M.pulse(lambda t:.85,0.,M.TOT-.6,126.); t1=1.28+1.56+2.36; headon(M,t1,M.TOT-t1,.6); M.kick(1.28,.8); M.kick(3.2,.8); M.fx(btn,6.02,-2); M.fx(clk,6.96,3); M.fx(ld('r6_00061',0,1.4,fo=.7),7.1,-3); M.fx(clk,4.5,0,-.3); M.chord(M.TOT-.75,(50,57,62,66),1.2,.16)
-part('open',f_open); part('link1',f_l1); part('link2',f_l2); part('end',f_end); part('tease',f_tz)
+for p_,f_ in(('open',f_open),('link1',f_l1),('link2',f_l2),('end',f_end),('tease',f_tz)):
+    if not sys.argv[1:] or p_ in sys.argv[1:]: part(p_,f_)
+    if p_=='end' and (not sys.argv[1:] or p_ in sys.argv[1:]): y,q=sf.read(R+'end/mix.wav',always_2d=True); n=int(.55*SR); y[-n:]*=(np.linspace(1,0,n)**1.5)[:,None]; sf.write(R+'end/mix.wav',y,q,subtype='PCM_16')      # the last chord fades out
+if sys.argv[1:]: sys.exit()
 os.makedirs(R+'title',exist_ok=True); json.dump(dict(total=2.4),open(R+'title/times.json','w')); sf.write(R+'title/narration.wav',np.zeros((int(2.4*SR),1)),SR); M=Mix('title'); s,a,d=cuts('title')[0]; x=ST[s][int(a*SR):int(a*SR)+M.N]; M.kick(.02,1.); M.chord(.02,(38,50,57,62,65,69),3.,.22); M.fx(thud,.0,0); M.fx(door,.0,-3); y=x*1.0+M.FX.y[:M.N]*.12+M.MU[:M.N]*.16; y[-int(.1*SR):]*=np.linspace(1,.0,int(.1*SR))[:,None]; O=Bus(2.4); O.y[:M.N]=y; sf.write(R+'title/mix.wav',O.render(2.4,-15.,-1.8),SR,subtype='PCM_16')

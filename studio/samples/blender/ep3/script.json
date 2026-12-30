@@ -45,7 +45,7 @@
  "end": {"L": [
    "A brake you shouldn't hit, a switch you shouldn't flip, and a train you should run at.",
    "Your body picks fast, and it picks wrong, so now you know the right move before you ever need it.",
-   "Send this to somebody who drives, and subscribe, because next time, we're breaking something else."],
-  "B": [3], "tail": 1.4},
+   "Send this to somebody who drives, and subscribe, so you know what to do when death tries to catch you slipping."],
+  "B": [3], "tail": 1.05},
  "tease": {"L": ["In the full video, one light switch blows up a whole house, and a train comes for your truck. It's linked right down here, so go watch it, and subscribe for the next one."], "B": [1], "tail": 0.7}
 }
