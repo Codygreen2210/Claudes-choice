@@ -1,0 +1,6 @@
+frame 1215/1260 10.95 s/frame
+frame 1230/1260 12.48 s/frame
+frame 1245/1260 11.52 s/frame
+frame 1260/1260 10.70 s/frame
+done 1260 frames in 642.8 s
+chunk 1200-1260 in 647 s cores 4

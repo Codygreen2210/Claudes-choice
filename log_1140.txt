@@ -1,0 +1,6 @@
+frame 1155/1200 4.80 s/frame
+frame 1170/1200 5.79 s/frame
+frame 1185/1200 5.22 s/frame
+frame 1200/1200 4.92 s/frame
+done 1200 frames in 295.7 s
+chunk 1140-1200 in 298 s cores 4

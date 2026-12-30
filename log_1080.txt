@@ -1,0 +1,6 @@
+frame 1095/1140 4.54 s/frame
+frame 1110/1140 4.03 s/frame
+frame 1125/1140 3.86 s/frame
+frame 1140/1140 3.79 s/frame
+done 1140 frames in 227.9 s
+chunk 1080-1140 in 230 s cores 4

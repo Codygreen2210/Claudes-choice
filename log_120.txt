@@ -1,0 +1,6 @@
+frame 135/180 4.89 s/frame
+frame 150/180 6.18 s/frame
+frame 165/180 5.62 s/frame
+frame 180/180 5.17 s/frame
+done 180 frames in 310.6 s
+chunk 120-180 in 313 s cores 4
