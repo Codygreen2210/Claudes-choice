@@ -3,10 +3,14 @@ import sys,os,json,glob,math,subprocess,numpy as np,cv2; from PIL import Image,I
 sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); from edl import cuts,TT,SPLIT; import labels as LB; import soundfile as sf
 FD='/root/vt/ep3/'; mode=sys.argv[1]; part=sys.argv[2] if len(sys.argv)>2 else ''; still=[float(x) for x in sys.argv[sys.argv.index('--still')+1].split(',')] if '--still' in sys.argv else None
 DIR={('tire','wide'):[('tire',0)],('gas','wide'):[('gas',0)],('train','wide'):[('train',0)],('tire','tall'):[('tiret',0)],('gas','tall'):[('gast',655)],('train','tall'):[('traint',546),('traintx',1400)]}
+PATCH={('gas','wide'):[('gasp0',0,270),('gasp7',1176,148),('gasp9',1427,163)]}      # shots drawn again after a fix
 class Src:
-    def __init__(s,story,shape): q=sorted((int(p[-9:-4])+o,p) for d,o in DIR[story,shape] for p in glob.glob(f'{FD}farm-{d}/clip_*.mp4')); s.st=[x[0] for x in q]; s.L=[x[1] for x in q]; s.c=None; s.j=-1; s.at=-1; c=cv2.VideoCapture(s.L[-1]); s.N=s.st[-1]+int(c.get(7))
+    def __init__(s,story,shape,dirs=None):
+        s.pt=[] if dirs else [((o,o+n),Src(story,shape,[(d,o)])) for d,o,n in PATCH.get((story,shape),[])]; q=sorted((int(p[-9:-4])+o,p) for d,o in (dirs or DIR[story,shape]) for p in glob.glob(f'{FD}farm-{d}/clip_*.mp4')); s.st=[x[0] for x in q]; s.L=[x[1] for x in q]; s.c=None; s.j=-1; s.at=-1; c=cv2.VideoCapture(s.L[-1]); s.N=s.st[-1]+int(c.get(7))
     def get(s,k):
         k=min(max(s.st[0],k),s.N-1)
+        for (a,b),q in s.pt:
+            if a<=k<b: return q.get(k)
         if s.at==k: return s.f
         j=max(q for q in range(len(s.st)) if s.st[q]<=k)
         if j!=s.j: s.c=cv2.VideoCapture(s.L[j]); s.j=j; s.at=s.st[j]-1
@@ -25,7 +29,7 @@ def layer(W,H,key,draw):
     return C_[key]
 ez=lambda u:1-(1-min(1,max(0,u)))**3
 def subbtn(f,u,cx,cy,k=1.):
-    if u<0: return f
+    if u<=.02: return f
     H,W=f.shape[:2]; e=round(ez(u/.25)*10)/10; TP=.95; dn=.93 if TP<=u<TP+.12 else 1.; done=u>=TP+.06; pu=round(max(0,min(1,(u-.35)/.6))*12)/12; lv=round(max(0,min(1,(u-TP-.25)/.35))*8)/8; wv=round(math.sin(max(0,u-TP)*22)*math.exp(-max(0,u-TP)*3)*6)/6 if done else 0; key=('sub',W,e,dn,done,pu,lv,wv)
     if key not in C_:
         q=2; im=Image.new('RGBA',(W*q,H*q) if W<1200 else (W*q,H*q),(0,0,0,0)); d=ImageDraw.Draw(im); K=k*e*dn; w,h=300*K,68*K; b=lambda *a:[v*q for v in a]; R=lambda m:b(cx-w-m,cy-h-m,cx+w+m,cy+h+m)
@@ -94,7 +98,7 @@ if mode=='wide':
 else:
     W,H=1080,1920; st=part; tz='tease'; P=FD+st+'/'; T0,T1=json.load(open(P+'times.json')),json.load(open(FD+tz+'/times.json')); o=T0['total']; sh=lambda q:[[a+o,b+o] for a,b in q]
     TM=dict(total=o+T1['total'],starts=T0['starts']+[a+o for a in T1['starts']],durs=T0['durs']+T1['durs'],voice=[list(v) for v in T0['voice']]+sh(T1['voice']),words=T0['words']+[sh(w) for w in T1['words']]); LN=json.load(open(P+'lines.json'))+json.load(open(FD+tz+'/lines.json')); TOT=TM['total']; NF=int(round(TOT*30)); os.makedirs(FD+'w',exist_ok=True); w=FD+'w/'+st
-    cfg=dict(hook=LB.HOOK[st][0],hookEnd=False,subButton=False,labels=[],layout=dict(hookY=300,hookSize=128,labelY=300,labelScale=.86,labelYAt=[[51.8,54.27,1130]]),cap=dict(size=90,y=1330,x=500,maxW=860,stroke=11,case='upper',hot=LB.HOT[st],yAt=[[o+5.0,o+9.,1120]]))
+    cfg=dict(hook=LB.HOOK[st][0],hookEnd=False,subButton=False,labels=[],layout=dict(hookY=300,hookSize=128,labelY=300,labelScale=.86,labelYAt=[[51.8,54.27,1130]]),cap=dict(size=90,y=1330,x=500,maxW=860,stroke=11,case='upper',hot=LB.HOT[st],yAt=[[43.0,54.2,1500],[o+5.0,o+9.,1120]]))
     json.dump(TM,open(w+'_t.json','w')); json.dump(LN,open(w+'_l.json','w')); json.dump(cfg,open(w+'_c.json','w')); sys.path.insert(0,'/home/claude/claudes-choice/studio/samples'); av=sys.argv; sys.argv=['x','x',w+'_t.json',w+'_l.json','--cfg',w+'_c.json']; import qs_finish as Q   # (it reads sys.argv again later, so leave it)
     Q.B=list(Q.B); Q.DUR=list(Q.DUR); Q.B[1]=LB.HOOK[st][1]
     for l in [q for q in LB.L[st] if q[0]>LB.HOOK[st][1]]: Q.B.append(l[0]); Q.DUR.append(l[1]-l[0]); Q.LABELS.append((len(Q.B)-1,0,1,*l[2:]))
