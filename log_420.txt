@@ -1,0 +1,6 @@
+frame 435/480 1.40 s/frame
+frame 450/480 1.28 s/frame
+frame 465/480 1.32 s/frame
+frame 480/480 1.35 s/frame
+done 480 frames in 81.6 s
+chunk 420-480 in 83 s cores 4

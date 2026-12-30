@@ -1,0 +1,6 @@
+frame 555/600 5.98 s/frame
+frame 570/600 4.97 s/frame
+frame 585/600 4.71 s/frame
+frame 600/600 4.60 s/frame
+done 600 frames in 276.4 s
+chunk 540-600 in 279 s cores 4
