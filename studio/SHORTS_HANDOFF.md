@@ -653,3 +653,12 @@ Build the whole episode first, then cut the Shorts out of it (Cody, Dec 28). Eve
 - Subscribe button that gets tapped: `subbtn()` in show.py. Outline and arrow for the full-video link: `link()`.
 - **Where YouTube puts the full-video link (his phone, 1080x1920 video pixels):** viewers see name 1650, title 1735, link 1842. On his OWN videos two more rows ("Public · views", "Share your video") push it up to name 1440, title 1530, link 1613. The outline is set for viewers. The yellow tag must end above y 1385 so it never covers the channel name in either view (`link()` in ep3/show.py, moved Dec 31). Test both views before sending.
 - Already done, don't pitch: falling through ice (`toon/shorts/ice.py`), carbon monoxide from a running truck (`web/monoxide.js`).
+
+## What If It Breaks, episode 4 (Dec 31): ice off a semi, hitch ball, jump start
+- Code: `studio/samples/blender/ep4/` (`base.py` builds on ep3's). Scenes: `studio/samples/web/{ice,hitch,battery}3d_scene.js`, shared winter parts in `ep4_lib.js`.
+- **The picture is timed from the spoken words** (`wd(line,'word')` in base.py; labels.py, edl.py and the sound use the same). A new read moves everything with it. `fake.py` gives stand-in times so building can start before the voice is ready.
+- **Voice takes run on the farm** (`studio/voice/farm.sh`, workflow `voice.yml`): 14 jobs at once, about 7 minutes each, where this box needs 20 minutes for one. A job past 12 minutes has run away: `gh run cancel ID` still hands back the good takes. Qwen held up over full 75-second stories: no wrong words, no drift. `vo4.py score PART` picks, `vo4.py use PART TAKE 1.05` closes the long pauses and times every word.
+- **Two hands on a pole** (broom, shovel, clamp, strap): `Pole` in base.py tries every way to hold it and keeps the one real wrists can hold through the whole stroke. If fingertips miss by 30+ mm, the stance is wrong: turn him so the handle crosses his body.
+- **Skin poking through the shirt** is fixed for good: `man()` in `ep4_lib.js` takes out the skin that is under the clothes. Use it in every new scene.
+- A hole in glass must be a real hole (cut out of the crack picture), not a black shape.
+- Check ropes and straps against the truck too: the flying strap went through the hood until it was laid over the nose.

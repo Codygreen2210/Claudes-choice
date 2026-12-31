@@ -1,0 +1,55 @@
+# The narrator on the farm: many takes at once (studio/voice/qwen_read.py).  Push render/voice-<id> with render/voice.json:
+#   {"script":"studio/samples/blender/ep4/script.json","jobs":[{"parts":"hitch","seed":1}, ...]}     takes land on render/voiceout-<id> as PART_takeN.wav
+name: Voice farm
+on:
+  push:
+    branches: ['render/voice-*']
+permissions:
+  contents: write
+  actions: read
+jobs:
+  plan:
+    runs-on: ubuntu-latest
+    outputs: {jobs: '${{ steps.p.outputs.jobs }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with: {sparse-checkout: render}
+      - id: p
+        run: echo "jobs=$(python3 -c "import json; print(json.dumps(json.load(open('render/voice.json'))['jobs']))")" >> "$GITHUB_OUTPUT"
+  read:
+    needs: plan
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 18
+      matrix: {job: '${{ fromJson(needs.plan.outputs.jobs) }}'}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: |
+            render
+            studio/voice
+            studio/samples/blender/ep4
+      - uses: actions/setup-python@v5
+        with: {python-version: '3.12'}
+      - name: Tools
+        run: |
+          df -h / | tail -1; pip install -q torch torchaudio --index-url https://download.pytorch.org/whl/cpu; pip install -q qwen-tts soundfile
+          bash studio/voice/qwen_setup.sh $HOME/qwen/cv
+      - name: Read
+        env: {SEED: '${{ matrix.job.seed }}', PARTS: '${{ matrix.job.parts }}'}
+        run: |
+          mkdir -p $RUNNER_TEMP/out; python studio/voice/farm_read.py "$(python3 -c "import json; print(json.load(open('render/voice.json'))['script'])")" "$PARTS" "$SEED" $RUNNER_TEMP/out
+      - uses: actions/upload-artifact@v4
+        with: {name: 'v-${{ strategy.job-index }}', path: '${{ runner.temp }}/out', retention-days: 3}
+  collect:
+    needs: read
+    if: always()
+    runs-on: ubuntu-latest
+    steps:
+      - env: {GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}'}
+        run: |
+          mkdir -p dl out && gh run download ${{ github.run_id }} -R "${{ github.repository }}" -p 'v-*' -D dl; find dl -type f -exec cp {} out/ \;
+          cd out && git init -q && git checkout -q -b out && git add -A && git -c user.name=render-farm -c user.email=render-farm@users.noreply.github.com commit -qm "voice farm"
+          git push -q "https://x-access-token:${GH_TOKEN}@github.com/${{ github.repository }}" HEAD:refs/heads/render/voiceout-${GITHUB_REF_NAME#render/voice-}

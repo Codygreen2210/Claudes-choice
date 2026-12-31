@@ -1,0 +1,6 @@
+from mixer import *
+A='20261114-20'; B={}
+thud=ld(A+'1109_r1_00005',0,1.6,fo=.8); metal=ld(A+'1109_r1_00045'); door=ld(A+'1109_r1_00046',0,2.6,fo=1.2); plate=ld(A+'1115_r1_00070',0,1.2,fo=.6); snap=ld(A+'1112_r8_00034',4.75,5.3,fo=.2); lever=ld(A+'1115_r1_00027'); lever2=ld(A+'1115_r1_00028'); clk=ld('r7_00064'); sq=ld(A+'1112_r8_00023',.7,2.1,fo=.4); spk=ld(A+'1109_r1_00178',.2,1.0,fo=.4); rat=ld(A+'1112_r6_00099',4.4,7.2); chain=ld(A+'1112_r7_00200'); chain2=ld(A+'1112_r7_00203'); ring=ld(A+'1109_r3_00013'); glove=ld(A+'1109_r1_00090'); cloth=ld(A+'1106_r3_00012'); sw=ld(A+'1106_r6_00090'); btn=ld(A+'1106_r3_00195'); gasp=ld(A+'1115_r9_00020'); hyd=ld(A+'1112_r8_00035',1.2,2.0,fo=.3); creak=ld(A+'1106_r5_00091',.3,2.6,fi=.1,fo=.6); strain=ld(A+'1109_r2_00043',fo=.4); tank=ld(A+'1109_r1_00047',0,3.6,fo=1.5); barrel=ld(A+'1109_r1_00048',fo=.8); W1=ld(W1_,.1,1.6,fi=.15,fo=.5); W2=ld(W2_,fi=.1,fo=.3); W3=ld(W3_,.6,2.4,fi=.2,fo=.6); body=[ld(A+'1109_r5_00034'),ld(A+'1106_r6_00027'),ld(A+'1109_r5_00032'),ld(A+'1109_r5_00033')]
+def whips(M,ts):
+    for i,t in enumerate(ts): M.fx(W2,t-.26,-3,.4*(-1)**i,1.15); M.fx(W1,t-.20,-8,-.3*(-1)**i,1.7)
+def cur2(part,k): x=track(part,k)[:,0].astype(float); tv=np.arange(len(x))/30; return lambda t:float(np.interp(t,tv,x))

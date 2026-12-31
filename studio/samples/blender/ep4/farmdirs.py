@@ -1,0 +1,1 @@
+DIR={('ice','wide'):[('ice',0)],('hitch','wide'):[('hitch',0)],('battery','wide'):[('battery',0)],('ice','tall'):[('icet',0)],('hitch','tall'):[('hitcht',205)],('battery','tall'):[('batteryt',246),('batterytx',962)]}; PATCH={}
