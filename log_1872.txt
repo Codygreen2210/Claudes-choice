@@ -1,0 +1,8 @@
+frame 1887/1976 6.01 s/frame
+frame 1902/1976 5.34 s/frame
+frame 1917/1976 5.12 s/frame
+frame 1932/1976 5.00 s/frame
+frame 1947/1976 4.91 s/frame
+frame 1962/1976 4.86 s/frame
+done 1976 frames in 501.4 s
+chunk 1872-1976 in 503 s cores 4
