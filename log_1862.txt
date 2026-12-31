@@ -1,0 +1,7 @@
+frame 1877/1941 4.69 s/frame
+frame 1892/1941 4.30 s/frame
+frame 1907/1941 4.17 s/frame
+frame 1922/1941 4.10 s/frame
+frame 1937/1941 4.03 s/frame
+done 1941 frames in 317.5 s
+chunk 1862-1941 in 320 s cores 4

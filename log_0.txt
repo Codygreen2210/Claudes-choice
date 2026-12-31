@@ -1,0 +1,8 @@
+frame 15/98 5.71 s/frame
+frame 30/98 5.28 s/frame
+frame 45/98 6.84 s/frame
+frame 60/98 6.74 s/frame
+frame 75/98 7.32 s/frame
+frame 90/98 7.09 s/frame
+done 98 frames in 677.1 s
+chunk 0-98 in 680 s cores 4
