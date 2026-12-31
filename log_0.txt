@@ -1,0 +1,4 @@
+frame 15/39 5.77 s/frame
+frame 30/39 5.52 s/frame
+done 39 frames in 254.5 s
+chunk 0-39 in 258 s cores 4
