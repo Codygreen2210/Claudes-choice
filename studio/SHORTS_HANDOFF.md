@@ -651,3 +651,5 @@ Build the whole episode first, then cut the Shorts out of it (Cody, Dec 28). Eve
 - A thrown car is placed from the train's nose (`thrown()`), so the train can never pass through it.
 - Fix one shot without a full render: `F0=<first frame>` on farm.sh, then add it to `PATCH` in show.py. A farm clip that fails at "Tools" is only a bad install: `gh run rerun ID --failed`, then `fetch2.sh TAG ID`.
 - Subscribe button that gets tapped: `subbtn()` in show.py. Outline and arrow for the full-video link: `link()`.
+- **Where YouTube puts the full-video link (his phone, 1080x1920 video pixels):** viewers see name 1650, title 1735, link 1842. On his OWN videos two more rows ("Public · views", "Share your video") push it up to name 1440, title 1530, link 1613. The outline is set for viewers. The yellow tag must end above y 1385 so it never covers the channel name in either view (`link()` in ep3/show.py, moved Dec 31). Test both views before sending.
+- Already done, don't pitch: falling through ice (`toon/shorts/ice.py`), carbon monoxide from a running truck (`web/monoxide.js`).

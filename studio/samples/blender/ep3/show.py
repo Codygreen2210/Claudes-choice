@@ -98,7 +98,7 @@ if mode=='wide':
 else:
     W,H=1080,1920; st=part; tz='tease'; P=FD+st+'/'; T0,T1=json.load(open(P+'times.json')),json.load(open(FD+tz+'/times.json')); o=T0['total']; sh=lambda q:[[a+o,b+o] for a,b in q]
     TM=dict(total=o+T1['total'],starts=T0['starts']+[a+o for a in T1['starts']],durs=T0['durs']+T1['durs'],voice=[list(v) for v in T0['voice']]+sh(T1['voice']),words=T0['words']+[sh(w) for w in T1['words']]); LN=json.load(open(P+'lines.json'))+json.load(open(FD+tz+'/lines.json')); TOT=TM['total']; NF=int(round(TOT*30)); os.makedirs(FD+'w',exist_ok=True); w=FD+'w/'+st
-    cfg=dict(hook=LB.HOOK[st][0],hookEnd=False,subButton=False,labels=[],layout=dict(hookY=300,hookSize=128,labelY=300,labelScale=.86,labelYAt=[[51.8,54.27,1130]]),cap=dict(size=90,y=1330,x=500,maxW=860,stroke=11,case='upper',hot=LB.HOT[st],yAt=[[43.0,54.2,1500],[o+5.0,o+9.,1120]]))
+    cfg=dict(hook=LB.HOOK[st][0],hookEnd=False,subButton=False,labels=[],layout=dict(hookY=300,hookSize=128,labelY=300,labelScale=.86,labelYAt=[[51.8,54.27,1130]]),cap=dict(size=90,y=1330,x=500,maxW=860,stroke=11,case='upper',hot=LB.HOT[st],yAt=[[43.0,54.2,1500],[o,o+9.,1000]]))
     json.dump(TM,open(w+'_t.json','w')); json.dump(LN,open(w+'_l.json','w')); json.dump(cfg,open(w+'_c.json','w')); sys.path.insert(0,'/home/claude/claudes-choice/studio/samples'); av=sys.argv; sys.argv=['x','x',w+'_t.json',w+'_l.json','--cfg',w+'_c.json']; import qs_finish as Q   # (it reads sys.argv again later, so leave it)
     Q.B=list(Q.B); Q.DUR=list(Q.DUR); Q.B[1]=LB.HOOK[st][1]
     for l in [q for q in LB.L[st] if q[0]>LB.HOOK[st][1]]: Q.B.append(l[0]); Q.DUR.append(l[1]-l[0]); Q.LABELS.append((len(Q.B)-1,0,1,*l[2:]))
@@ -116,16 +116,16 @@ else:
         e=round(ez(u/.28)*10)/10; q=int(round(u*30))%15; w=.5-.5*math.cos(q/15*2*math.pi); k=2
         key=('link',e,q)
         if key not in C_:
-            im=Image.new('RGBA',(W*k,620*k),(0,0,0,0)); d=ImageDraw.Draw(im); S_=lambda *a:[v*k for v in a]; oy=1300; g=4+7*w
+            im=Image.new('RGBA',(W*k,760*k),(0,0,0,0)); d=ImageDraw.Draw(im); S_=lambda *a:[v*k for v in a]; oy=1160; g=4+7*w
             bx=lambda m:S_(32-m,1786-m-oy,812+m,1898+m-oy); gl=Image.new('RGBA',im.size,(0,0,0,0)); ImageDraw.Draw(gl).rounded_rectangle(bx(4),66*k,outline=(255,200,20,int(150+90*w)),width=30*k); im.alpha_composite(gl.filter(ImageFilter.GaussianBlur(13*k)))
             d.rounded_rectangle(bx(8),68*k,outline=INK,width=int(30*k)); d.rounded_rectangle(bx(2),62*k,outline=YEL,width=int((14+4*w)*k))
-            A_,B_=np.array([898.,1530.]),np.array([800.,1786.]); D=(B_-A_)/np.linalg.norm(B_-A_); N_=np.array([-D[1],D[0]]); B_=B_-D*20*w       # one bold arrow, tag -> link; it pokes at the link in time with the glow
+            A_,B_=np.array([905.,1360.]),np.array([815.,1782.]); D=(B_-A_)/np.linalg.norm(B_-A_); N_=np.array([-D[1],D[0]]); B_=B_-D*20*w       # one bold arrow, tag -> link; it pokes at the link in time with the glow
             for g_,c in((11,INK),(0,RED)):
                 L_=100; sh,hw=21+g_,60+g_*1.7; tp=B_+D*g_*1.9; nb=B_-D*(L_+g_*.9); pt=[A_+N_*sh,nb+N_*sh,nb+N_*hw,tp,nb-N_*hw,nb-N_*sh,A_-N_*sh]; d.polygon([(float(x)*k,(float(y)-oy)*k) for x,y in pt],fill=c)
-            d.rounded_rectangle(S_(30,1428-oy,898,1560-oy),30*k,fill=YEL,outline=INK,width=8*k); d.text(S_(464,1494-oy),'SEE THE FULL VIDEO',font=FT(76*k),fill=INK,anchor='mm')
-            a=np.asarray(im.resize((W,620),Image.LANCZOS)).astype(np.float32); al=a[...,3:]/255*e; C_[key]=(oy,1920,0,W,a[...,:3]*al,1-al)
+            d.rounded_rectangle(S_(30,1252-oy,898,1380-oy),30*k,fill=YEL,outline=INK,width=8*k); d.text(S_(464,1316-oy),'SEE THE FULL VIDEO',font=FT(76*k),fill=INK,anchor='mm')
+            a=np.asarray(im.resize((W,760),Image.LANCZOS)).astype(np.float32); al=a[...,3:]/255*e; C_[key]=(oy,1920,0,W,a[...,:3]*al,1-al)
         f=np.ascontiguousarray(f).copy(); comp(f,C_[key]); return f
-    fr=lambda t:subbtn(link(Q.overlay(pic(t),t),t),t-o-6.0,470,1300,1.12); out=FD+f'parts/t_{part}.mp4'
+    fr=lambda t:subbtn(link(Q.overlay(pic(t),t),t),t-o-6.0,470,1140,1.0); out=FD+f'parts/t_{part}.mp4'
 os.makedirs(FD+'parts',exist_ok=True)
 if still: 
     for i,t in enumerate(still): cv2.imwrite(FD+f'w/{mode}_{part}_{i}.jpg',np.ascontiguousarray(fr(round(t*30)/30))[...,::-1])
