@@ -1,0 +1,8 @@
+frame 1991/2074 4.26 s/frame
+frame 2006/2074 3.74 s/frame
+frame 2021/2074 3.51 s/frame
+frame 2036/2074 3.37 s/frame
+frame 2051/2074 3.29 s/frame
+frame 2066/2074 3.23 s/frame
+done 2074 frames in 313.8 s
+chunk 1976-2074 in 316 s cores 4
