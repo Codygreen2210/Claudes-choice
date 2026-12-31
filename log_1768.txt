@@ -1,0 +1,8 @@
+frame 1783/1872 4.95 s/frame
+frame 1798/1872 4.51 s/frame
+frame 1813/1872 4.35 s/frame
+frame 1828/1872 4.27 s/frame
+frame 1843/1872 4.17 s/frame
+frame 1858/1872 4.07 s/frame
+done 1872 frames in 444.8 s
+chunk 1768-1872 in 448 s cores 4
