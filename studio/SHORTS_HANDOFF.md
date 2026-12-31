@@ -160,7 +160,16 @@ Read `studio/RIGGING.md` (study notes, basics to advanced, with sources). The ru
 
 ## 4. Sound rules
 
-- **Narrator** (default, male): Kokoro `am_fenrir:0.65,am_puck:0.35`, speed 1.12, tone-matched to `studio/voice/beer_ref.wav`.
+- **Narrator from Dec 31 2026 on (owner picked it: "I like 2 ... just use it on the next video"):** the same narrator, now
+  taking acting notes in plain words: `studio/voice/qwen_read.py` (setup: `studio/voice/qwen_setup.sh`). The owner says how
+  each script should feel; put that in `--notes`. If he gives no notes, write them from the story in the same spirit as take 2.
+  - Read the whole script in ONE pass, 4+ takes, and keep the best: words right (`studio/voice/asr.py`), no pause over about 0.45 s, no whisper,
+    pitch and level really move where the notes say. Never send him the first take unchecked.
+  - Only tested on a 6-second read so far. On the first full script, check that the voice does not drift or lose energy by the end. If it does,
+    fall back to the Kokoro narrator below and tell him.
+  - `narrator_qwen.npy` is his voice print. Do not use the VoiceDesign model for the channel: it makes up a new voice every take.
+  - The 2-core box makes about 5-6 s of work per second of speech. `say.json` spellings are for Kokoro only; respell odd words in the script instead.
+- **Narrator** (the fallback, and the default before Dec 31): Kokoro `am_fenrir:0.65,am_puck:0.35`, speed 1.12, tone-matched to `studio/voice/beer_ref.wav`.
 - **Female narrator "A3"** (`--preset female`, `af_heart`, speed 1.24): only when the owner asks for it.
 - **Pacing is tight with no dead air.** These are now the defaults:
   - gap after a sentence: 0.12 s;
