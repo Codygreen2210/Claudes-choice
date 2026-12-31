@@ -1,0 +1,8 @@
+frame 1500/1584 6.54 s/frame
+frame 1515/1584 7.15 s/frame
+frame 1530/1584 5.80 s/frame
+frame 1545/1584 4.91 s/frame
+frame 1560/1584 4.38 s/frame
+frame 1575/1584 4.04 s/frame
+done 1584 frames in 386.3 s
+chunk 1485-1584 in 388 s cores 4
