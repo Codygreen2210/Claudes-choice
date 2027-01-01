@@ -1,1 +1,2 @@
-DIR={('ice','wide'):[('ice',0)],('hitch','wide'):[('hitch',0)],('battery','wide'):[('battery',0)],('ice','tall'):[('icet',0)],('hitch','tall'):[('hitcht',205)],('battery','tall'):[('batteryt',246),('batterytx',962)]}; PATCH={}
+DIR={('ice','wide'):[('ice',0)],('hitch','wide'):[('hitch',0)],('battery','wide'):[('battery',0)],('ice','tall'):[('icet',0)],('hitch','tall'):[('hitcht',205)],('battery','tall'):[('batteryt',246),('batterytx',962)]}
+_p=[(1,159,44),(2,252,144),(3,1049,111),(4,1544,38)]; PATCH={('hitch','wide'):[('hitchp1',528,83),('hitchp2',1525,124)],('battery','wide'):[('batteryp1',1515,111)],('ice','wide'):[(f'icep{i}',o,n) for i,o,n in _p],('ice','tall'):[(f'icetp{i}',o,n) for i,o,n in _p]}      # the ice used to pass through the truck in these shots

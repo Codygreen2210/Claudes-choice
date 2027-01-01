@@ -18,7 +18,7 @@ def hang(p):
     return [tuple(q) for q in o]
 L={p:hang(p) for p in D if os.path.exists(R+p+'/times.json')}
 we=W('end'); wt=W('tease'); wi=W('ice'); SUB_END=round(we(2,'subscribe')-.95,2); SUB_TZ=round(wt(0,'subscribe')-.95,2)
-HOOK=dict(ice=('ICE AT 70 MPH!',3.6)); LABY=[]; CAPY=[]
+HOOK=dict(ice=('ICE AT 70 MPH!',3.6)); LABY=[[41.3,42.95,1120],[48.4,50.33,1120]]; CAPY=[]
 HOT=dict(ice="ice door spinning yank wheel roll under trailer melted froze flat sheet thirteen wind digs lifts wing crazy slows flying windshield driver's lived face hands never stopped straight both gas lane trick second five six breaks road sweep roof full video, hitch cannonball battery shotgun subscribe".split())
 if __name__=='__main__':
     for p in L: print(p,L[p])

@@ -41,10 +41,10 @@ def ice(t):
         y0=SY(0)+7.7
         if t<T_P: return T((.05,SY(t)+7.7,RZ+.04+.03*abs(math.sin(t*19))))@R(-2-3*ss(T_P-1.4,T_P,t),0,0),.42+.30*abs(math.sin(t*11))+.45*ss(T_P-1.2,T_P,t)
         if t<T_IN: u=(t-T_P)/(T_IN-T_P); return T((.05+.35*u,lerp(y0,-9.8,u**1.25),RZ+.05+1.15*math.sin(math.pi*min(1,u*.72))))@R(-60*u-150*u*u,25*u,40*u*u),.45*(1-u)
-        u=(t-T_IN)/(S_[1]-T_IN); return T((.40-.02*u,lerp(-15.0,-2.35,u**1.15),lerp(3.35,1.72,u**1.4)))@R(-150-330*u,20+30*u,25+50*u),0.
+        u=(t-T_IN)/(S_[1]-T_IN); return T((.40-.02*u,lerp(-15.0,-4.25,u**1.15),lerp(3.35,1.95,u**1.4)))@R(-150-330*u,20+30*u,25+50*u),0.
     if s==1:
         if t<T_Y2: return no
-        u=(t-T_Y2)/(S_[2]-T_Y2); return T((-.55-.5*u,lerp(-9.5,3.4,u),lerp(2.6,1.0,u)))@R(-40-200*u,40*u,30),0.
+        u=(t-T_Y2)/(S_[2]-T_Y2); return T((-.35-.4*u,lerp(-9.0,3.6,u),lerp(4.15,3.75,u)))@R(-20-150*u,40*u,20),0.
     if s==3:
         y=SY(t)+7.7; f=ss(L0(3)+.9,T_LET,t); w=max(0,t-T_LET)/(S_[4]-T_LET)
         return T((.05,y+1.6*w*w+2.2*w**3,RZ+.02+.10*f*abs(math.sin(t*15))*(1-ss(0,.3,w))+1.9*w**1.1))@R(-26*ss(0,.5,w)-30*w*w,6*w,5*w),(.08+.05*abs(math.sin(t*17)))*(t>L0(3)+.5)+.62*f*(1+.18*math.sin(t*23)*(1-ss(0,.4,w)))*(1-.8*ss(.2,.9,w))
@@ -52,12 +52,12 @@ def ice(t):
         u=(t-S_[4])/(S_[5]-S_[4]); q=ss(T_FLY-.2,S_[5],t); return T((.30,lerp(-15.5,-13.,min(1,u*1.6))*(1-q)+q*-3.75,lerp(2.75,1.85,u)))@R(-62-50*u,58-30*u,18+10*u),.12
     if s==5:
         u=(t-S_[5])/(T_HIT-S_[5])
-        if u<1: return T((.42,lerp(-17.5,-1.35,u**1.35),lerp(4.6,1.72,u**1.6)))@R(-90-250*u,24*u,30),0.
+        if u<1: return T((.42,lerp(-17.5,-1.35,u**1.35),lerp(4.9,1.85,u**3.2)))@R(-90-250*u,24*u,30),0.
         return no
     if s==6:
         if t<T_FT-.9: return no
         u=(t-(T_FT-.9))/(T_H2-(T_FT-.9))
-        return (T((-.25,lerp(-26,-1.05,min(1,u)**1.2),lerp(4.4,1.92,min(1,u)**1.4)))@R(-60-300*u,40*u,20),0.) if u<1 else no
+        return (T((-.25,lerp(-26,-1.05,min(1,u)**1.2),lerp(4.7,2.05,min(1,u)**3.0)))@R(-60-300*u,40*u,20),0.) if u<1 else no
     if s==7:
         y=lambda q:SY(q)+7.7
         if t<T_FALL: return T((.05,y(t),RZ+.02+.02*abs(math.sin(t*15))))@R(0,0,0),.10+.10*abs(math.sin(t*13))

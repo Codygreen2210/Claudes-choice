@@ -662,3 +662,6 @@ Build the whole episode first, then cut the Shorts out of it (Cody, Dec 28). Eve
 - **Skin poking through the shirt** is fixed for good: `man()` in `ep4_lib.js` takes out the skin that is under the clothes. Use it in every new scene.
 - A hole in glass must be a real hole (cut out of the crack picture), not a black shape.
 - Check ropes and straps against the truck too: the flying strap went through the hood until it was laid over the nose.
+- Flying things need their own clip check against the truck on every frame (the ice went through the cab in one shot; the quick test in the ep 4 notes is: sheet corners against the truck's outline). Fixed shots go in `farmdirs.py` PATCH.
+- Arrows and red shapes: look at the whole shot, not one frame, to be sure they stay inside the picture.
+- Farm queue: one big wide story takes about 40 minutes when several are pushed at once; push the Short first. Delivered Dec 31.

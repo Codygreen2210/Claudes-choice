@@ -7,7 +7,7 @@ CUT=dict(open=[('ice',I['P']-.15,1.35),('ice',I['IN']+.30,1.12),('hitch',H['BG']
  title=[('battery',B['B']+.35,2.4)], link1=[('ice',TT('ice'),1.85),('hitch',SH[2]+.32,3.)], link2=[('hitch',TT('hitch'),2.3),('battery',B['MA']+.05,3.)],
  end=[('ice',SI[7]+.75,1.75),('hitch',SH[5]+.25,1.25),('battery',B['ON4']-.95,2.40),('hitch',H['PU']+.35,2.30),('battery',SB[7]+1.0,2.45),('split',0.,5.)],
  tease=[('hitch',H['BG']-.45,3.05),('battery',B['B']-.95,2.35),('battery',B['B2']-2.2,3.30),('hitch',SH[2]-2.05,1.)])
-SPLIT=dict(ice=(SI[8]+.1,.52),hitch=(H['YK']+.05,.50),battery=(SB[5]+.35,.50))      # what each of the three panels shows: second, and where its middle sits in the wide picture
+SPLIT=dict(ice=(SI[8]+.1,.52),hitch=(H['BG']-1.0,.53),battery=(SB[1]+.2,.47))      # what each of the three panels shows: second, and where its middle sits in the wide picture
 def cuts(p):
     if p in('ice','hitch','battery'): return [(p,0.,TT(p))]
     c=[list(x) for x in CUT[p]]; c[-1][2]+=TT(p)-sum(x[2] for x in c); assert c[-1][2]>.3,(p,c); return [tuple(x) for x in c]
