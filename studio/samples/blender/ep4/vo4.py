@@ -33,7 +33,8 @@ for a,d in g:
     if a<=h0 or a>=t1-.01 or d<.24: continue
     nd=.15+.24*d; c=a+d/2; k=(d-nd)/2; seg=y[int(p*sr):int((c-k)*sr)].copy(); f=int(.008*sr); seg[-f:]*=np.linspace(1,0,f); seg[:f]*=np.linspace(0,1,f); o.append(seg); p=c+k
 seg=y[int(p*sr):int(min(len(y)/sr,t1+.10)*sr)].copy(); f=int(.03*sr); seg[-f:]*=np.linspace(1,0,f); o.append(seg); y=np.concatenate(o)
-if sp!=1.: sf.write('/tmp/v4.wav',y,sr); subprocess.run(['ffmpeg','-y','-loglevel','error','-i','/tmp/v4.wav','-af',f'rubberband=tempo={sp}:formant=preserved','/tmp/v4b.wav'],check=True); y,sr=sf.read('/tmp/v4b.wav')
+if sp!=1.:      # pulse by pulse (PSOLA): rubberband's default smeared the word tails and he heard it as echo (Dec 31)
+    import parselmouth; from parselmouth.praat import call; m_=call(parselmouth.Sound(y,sr),'To Manipulation',.01,60,320); d_=call('Create DurationTier','d',0,len(y)/sr); call(d_,'Add point',0,1/sp); call([m_,d_],'Replace duration tier'); y=call(m_,'Get resynthesis (overlap-add)').values[0]
 DIR=R+PART; L=S[PART]['L']; json.dump([{'text':t} for t in L],open(DIR+'/lines.json','w'),indent=0); src=open(HD+'gem3d/voice_flow.py').read().split('import librosa, subprocess')[0]; av=sys.argv; exec(src); assert SR==sr,(SR,sr)
 import librosa, subprocess, pyloudnorm as pyln
 from scipy import signal as sg
