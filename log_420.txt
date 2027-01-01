@@ -1,0 +1,2 @@
+done 432 frames in 47.4 s
+chunk 420-432 in 48 s cores 4

@@ -1,0 +1,2 @@
+done 300 frames in 63.6 s
+chunk 288-300 in 65 s cores 4
