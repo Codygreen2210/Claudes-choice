@@ -1,0 +1,2 @@
+done 372 frames in 142.7 s
+chunk 360-372 in 144 s cores 4
