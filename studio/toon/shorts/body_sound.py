@@ -89,8 +89,8 @@ def ring(t, dur, db=-13):
 
 HYPE = ('ele', 'g9', 'foot', 'cramp', 'robot', 'stone')                 # fun science Shorts: the upbeat bed (kit.hype_score) instead of the light one
 M.swishes(-18)
-(M.light_score if name not in HYPE else (lambda **k: None))(key={'hiccup': 62, 'yawn': 57, 'diarrhea': 59, 'gum': 64, 'dream': 55, 'twitch': 61, 'greenpoop': 58, 'fart': 63, 'regum': 64, 'candy': 57, 'flu': 59, 'clocks': 62, 'turkey': 60, 'octopus': 55, 'tattoo': 58, 'digest': 62, 'bored': 57, 'ocean': 60, 'scared': 55, 'spider': 58, 'sneeze': 57, 'ice': 56, 'nosleep': 55, 'lightning': 54, 'knuckles': 59, 'pepper': 57, 'bat': 53, 'water': 60, 'contacts': 56, 'lava': 52, 'blackhole': 50, 'quicksand': 57, 'avalanche': 52, 'mold': 60, 'elevator': 55, 'sink': 57, 'bleach': 56, 'gum3d': 62, 'diesel': 55, 'plane': 53, 'estop': 55, 'yellowstone': 52, 'heartstop': 50, 'afterdeath': 48, 'dogchoc': 57, 'choke': 53, 'grease': 55, 'fryer': 54, 'energy': 56, 'cola': 57, 'monoxide': 53, 'starve': 52, 'brokenheart': 50, 'bruise': 58, 'screens': 57, 'moon': 52, 'sled': 55, 'jet': 50, 'af447': 48, 'tackle': 50, 'coaster': 52, 'heli': 50, 'grizzly': 50, 'campbell': 50, 'campbellx': 50, 'acid': 52, 'clock': 48, 'ele': 57, 'g9': 57, 'foot': 55, 'cramp': 53, 'robot': 57, 'stone': 50, 'vertigo': 55, 'freeze': 58, 'onion': 52, 'goose': 57, 'jdub': 50, 'eas': 57, 'outage': 52, 'starcatch': 55, 'gta6': 53, 'vcbeach': 62, 'cullcity': 50, 'magneto': 55, 'iowablast': 52, 'loophist': 55, 'babycalm': 57, 'calbomb': 50, 'highbridge': 52, 'cantab': 57, 'topshort': 55, 'rocksleep': 53, 'molasses': 50, 'rockslide': 52, 'perubus': 50, 'newyear27': 55, 'xmashippo': 57, 'betababy': 60, 'babybones': 62}[name], db=-21)
-reveal = {'hiccup': 4, 'yawn': 4, 'diarrhea': 6, 'gum': 5, 'dream': 3, 'twitch': 3, 'greenpoop': 6, 'fart': 3, 'regum': 5, 'candy': 5, 'flu': 5, 'clocks': 5, 'turkey': 5, 'octopus': 4, 'tattoo': 5, 'digest': 7, 'bored': 5, 'ocean': 7, 'scared': 8, 'spider': 7, 'sneeze': 6, 'ice': 5, 'nosleep': 7, 'lightning': 6, 'knuckles': 7, 'pepper': 7, 'bat': 6, 'water': 6, 'contacts': 6, 'lava': 5, 'blackhole': 6, 'quicksand': 5, 'avalanche': 8, 'mold': 8, 'elevator': 7, 'sink': 3, 'bleach': 7, 'gum3d': 7, 'diesel': 7, 'plane': 8, 'estop': 8, 'yellowstone': 8, 'heartstop': 5, 'afterdeath': 8, 'dogchoc': 6, 'choke': 5, 'grease': 4, 'fryer': 4, 'energy': 5, 'cola': 4, 'monoxide': 5, 'starve': 5, 'brokenheart': 4, 'bruise': 4, 'screens': 6, 'moon': 7, 'sled': 6, 'jet': 7, 'af447': 9, 'tackle': 5, 'coaster': 7, 'heli': 7, 'grizzly': 8, 'campbell': 12, 'campbellx': 11, 'acid': 8, 'clock': 9, 'ele': 11, 'g9': 10, 'foot': 4, 'cramp': 4, 'robot': 6, 'stone': 7, 'vertigo': 7, 'freeze': 8, 'onion': 6, 'goose': 9, 'jdub': 5, 'eas': 10, 'outage': 10, 'starcatch': 10, 'gta6': 9, 'vcbeach': 9, 'cullcity': 9, 'magneto': 10, 'iowablast': 9, 'loophist': 9, 'babycalm': 9, 'calbomb': 9, 'highbridge': 9, 'cantab': 9, 'topshort': 9, 'rocksleep': 9, 'molasses': 6, 'rockslide': 6, 'perubus': 6, 'newyear27': 6, 'xmashippo': 5, 'betababy': 5, 'babybones': 5}[name]
+(M.light_score if name not in HYPE else (lambda **k: None))(key={'hiccup': 62, 'yawn': 57, 'diarrhea': 59, 'gum': 64, 'dream': 55, 'twitch': 61, 'greenpoop': 58, 'fart': 63, 'regum': 64, 'candy': 57, 'flu': 59, 'clocks': 62, 'turkey': 60, 'octopus': 55, 'tattoo': 58, 'digest': 62, 'bored': 57, 'ocean': 60, 'scared': 55, 'spider': 58, 'sneeze': 57, 'ice': 56, 'nosleep': 55, 'lightning': 54, 'knuckles': 59, 'pepper': 57, 'bat': 53, 'water': 60, 'contacts': 56, 'lava': 52, 'blackhole': 50, 'quicksand': 57, 'avalanche': 52, 'mold': 60, 'elevator': 55, 'sink': 57, 'bleach': 56, 'gum3d': 62, 'diesel': 55, 'plane': 53, 'estop': 55, 'yellowstone': 52, 'heartstop': 50, 'afterdeath': 48, 'dogchoc': 57, 'choke': 53, 'grease': 55, 'fryer': 54, 'energy': 56, 'cola': 57, 'monoxide': 53, 'starve': 52, 'brokenheart': 50, 'bruise': 58, 'screens': 57, 'moon': 52, 'sled': 55, 'jet': 50, 'af447': 48, 'tackle': 50, 'coaster': 52, 'heli': 50, 'grizzly': 50, 'campbell': 50, 'campbellx': 50, 'acid': 52, 'clock': 48, 'ele': 57, 'g9': 57, 'foot': 55, 'cramp': 53, 'robot': 57, 'stone': 50, 'vertigo': 55, 'freeze': 58, 'onion': 52, 'goose': 57, 'jdub': 50, 'eas': 57, 'outage': 52, 'starcatch': 55, 'gta6': 53, 'vcbeach': 62, 'cullcity': 50, 'magneto': 55, 'iowablast': 52, 'loophist': 55, 'babycalm': 57, 'calbomb': 50, 'highbridge': 52, 'cantab': 57, 'topshort': 55, 'rocksleep': 53, 'molasses': 50, 'rockslide': 52, 'perubus': 50, 'newyear27': 55, 'xmashippo': 57, 'betababy': 60, 'babybones': 62, 'sydfire': 57}[name], db=-21)
+reveal = {'hiccup': 4, 'yawn': 4, 'diarrhea': 6, 'gum': 5, 'dream': 3, 'twitch': 3, 'greenpoop': 6, 'fart': 3, 'regum': 5, 'candy': 5, 'flu': 5, 'clocks': 5, 'turkey': 5, 'octopus': 4, 'tattoo': 5, 'digest': 7, 'bored': 5, 'ocean': 7, 'scared': 8, 'spider': 7, 'sneeze': 6, 'ice': 5, 'nosleep': 7, 'lightning': 6, 'knuckles': 7, 'pepper': 7, 'bat': 6, 'water': 6, 'contacts': 6, 'lava': 5, 'blackhole': 6, 'quicksand': 5, 'avalanche': 8, 'mold': 8, 'elevator': 7, 'sink': 3, 'bleach': 7, 'gum3d': 7, 'diesel': 7, 'plane': 8, 'estop': 8, 'yellowstone': 8, 'heartstop': 5, 'afterdeath': 8, 'dogchoc': 6, 'choke': 5, 'grease': 4, 'fryer': 4, 'energy': 5, 'cola': 4, 'monoxide': 5, 'starve': 5, 'brokenheart': 4, 'bruise': 4, 'screens': 6, 'moon': 7, 'sled': 6, 'jet': 7, 'af447': 9, 'tackle': 5, 'coaster': 7, 'heli': 7, 'grizzly': 8, 'campbell': 12, 'campbellx': 11, 'acid': 8, 'clock': 9, 'ele': 11, 'g9': 10, 'foot': 4, 'cramp': 4, 'robot': 6, 'stone': 7, 'vertigo': 7, 'freeze': 8, 'onion': 6, 'goose': 9, 'jdub': 5, 'eas': 10, 'outage': 10, 'starcatch': 10, 'gta6': 9, 'vcbeach': 9, 'cullcity': 9, 'magneto': 10, 'iowablast': 9, 'loophist': 9, 'babycalm': 9, 'calbomb': 9, 'highbridge': 9, 'cantab': 9, 'topshort': 9, 'rocksleep': 9, 'molasses': 6, 'rockslide': 6, 'perubus': 6, 'newyear27': 6, 'xmashippo': 5, 'betababy': 5, 'babybones': 5, 'sydfire': 5}[name]
 
 if name == 'hiccup':
     hic(0.0); hic(2.0, -8)
@@ -4442,6 +4442,74 @@ elif name == 'babybones':
     for j in range(int(DUR[6] * 0.7 / 0.12)): M.fx_(fol('tick'), B[6] + j * 0.12, -25)
     M.fx_(fol('riser', dur=DUR[6] * 0.7), B[6], -23); M.fx_(fol('cheer', dur=1.5), B[6] + DUR[6] * 0.7, -21)
     giggle(B[6] + DUR[6] * 0.8, -20)
+elif name == 'sydfire':
+    # Sydney's record fireworks. Hyped bed + slams on the hits. Every burst on screen: whistle, boom, crackle; the bridge
+    # waterfall: a fizzing hiss; the crowd in the rain: cheers and rain; 270 spots: a rising pop per spot; 13,500 shells:
+    # a rolling barrage; 19 a second: a ticking stopwatch and a rapid launch volley; the computer: beeps on every cue;
+    # the end: the last booms fade to crackle, a page flip per month.
+    from studio.sfx import foley as F
+    def fol(nm, **kw): return np.asarray(F.Track.make(nm, **kw), float)
+    g_ = np.random.default_rng(2027)
+    TOT = B[7] + DUR[7]
+    def boom(t, db=-17):
+        n = int(1.0 * SR); x = S.lp(g_.standard_normal(n), 140 + 60 * g_.random()) * np.exp(-np.arange(n) / (0.22 * SR))
+        M.fx_(S.norm(x), t % TOT, db, float(g_.uniform(-0.6, 0.6)))
+    def crackle(t, dur=0.8, db=-22):
+        n = int(dur * SR); x = S.hp(g_.standard_normal(n), 2500) * (g_.random(n) < 0.02)
+        M.fx_(S.norm(x) * np.exp(-np.arange(n) / (0.35 * SR)), (t + 0.08) % TOT, db, float(g_.uniform(-0.8, 0.8)))
+    def whistle(t, db=-26):
+        n = int(0.4 * SR); tt = np.arange(n) / SR
+        M.fx_(np.sin(2 * np.pi * (1200 * tt + 1400 * tt * tt)) * M.env(n, 0.05, 0.05), (t - 0.4) % TOT, db)
+    def burst(t, db=-17):
+        whistle(t); boom(t, db); crackle(t)
+    def pop(t, f=600, db=-22):
+        n = int(0.08 * SR); tt = np.arange(n) / SR
+        M.fx_(np.sin(2 * np.pi * (f + 900 * tt / 0.08) * tt) * np.exp(-tt / 0.025), t % TOT, db, float(g_.uniform(-0.6, 0.6)))
+    def bursts(t0, t1, n, period, T0=0.0, db=-17):
+        offs = [j * period / n * 1.7 for j in range(n)]              # matches newyear27.show(): burst when phase hits 0.25
+        for o in offs:
+            for k in range(-3, 40):
+                T_ = 0.25 * period - o + k * period - T0
+                if t0 <= T_ < t1: burst(T_, db)
+    def fizz(t, dur, db=-27):
+        n = int(dur * SR); M.fx_(S.hp(g_.standard_normal(n), 4000) * M.env(n, 0.2, 0.3), t % TOT, db)
+    M.music_drop = 3.0
+    M.lufs = -15.0; M.fx_under = 9.0; M.air = 0.0
+    M.hype_score(bpm=128, key=57, db=-18, anchor=B[1] + 0.4, plan=[(B[5], B[6], 'light')])
+    HITS = [0.4, B[1] + 0.4, B[2] + DUR[2] * 0.75, B[3] + 0.2, B[4], B[5] + 0.4, B[6] + DUR[6] * 0.85]
+    for h in HITS:
+        M.fx_(S.impact(1.0), h, -15); M.fx_(S.whoosh(0.35, 3000, 500), h - 0.3, -22)
+    # 0 (and the loop beat): harbour show on T = lt + 0.7, period 1.2, six bursts
+    for j in range(6):
+        o = j * 1.2 / 6 * 1.7
+        for k in range(-8, 8):
+            lt = 0.25 * 1.2 - o + k * 1.2 - 0.7
+            if -DUR[7] <= lt < DUR[0]: burst(lt % TOT, -16)
+    fizz(0.0, DUR[0]); fizz(B[7], DUR[7]); M.fx_(fol('cheer', dur=DUR[0]), 0.0, -22); M.fx_(fol('cheer', dur=DUR[7]), B[7], -21)
+    # 1: a million people in the rain
+    M.fx_(fol('cheer', dur=DUR[1]), B[1], -19); bursts(B[1], B[2], 6, 1.4, db=-19)
+    n = int(DUR[1] * SR); M.fx_(S.lp(g_.standard_normal(n), 6000) * 0.5, B[1], -30)
+    # 2: 270 firing spots light up
+    for j in range(33): pop(B[2] + j / 33 * DUR[2] * 0.75, 400 + 25 * j, -21)
+    M.fx_(fol('riser', dur=DUR[2] * 0.75), B[2], -23)
+    # 3: 13,500 shells, a rolling barrage
+    bursts(B[3], B[4], 6, 0.9, db=-18)
+    for j in range(int(DUR[3] / 0.12)): crackle(B[3] + j * 0.12, 0.3, -25)
+    # 4: 19 every second
+    for j in range(int(DUR[4] / 0.25)): M.fx_(fol('tick'), B[4] + j * 0.25, -19)
+    for c in range(int(DUR[4]) + 1):
+        for j in range(19):
+            t = B[4] + c + j * 0.03 / 1.6
+            if t < B[5]: whistle(t + 0.4, -30)
+    # 5: fired by computer
+    for j in range(int(DUR[5] / 0.5)):
+        M.fx_(fol('beep', f=1200 + 200 * (j % 3), dur=0.06), B[5] + j * 0.5, -21)
+    bursts(B[5], B[6], 3, 1.0, db=-19)
+    M.fx_(fol('typekey'), B[5] + 0.1, -22)
+    # 6: 15 months, gone in 12 minutes
+    for j in range(15): M.fx_(fol('page'), B[6] + j * DUR[6] * 0.4 / 15, -22)
+    bursts(B[6], B[6] + DUR[6] * 0.6, 6, 1.0, db=-19)
+    crackle(B[6] + DUR[6] * 0.7, 1.2, -22); M.fx_(fol('cheer', dur=1.5), B[6] + DUR[6] * 0.85, -20)
 elif name == 'jdub':
     # Jalen Williams' injury. Arena roar and sneaker squeaks, the bump, the landing thud and the crowd's gasp; the crowd hushes under the
     # x-ray; a tape-rewind zip into the replay; a hum and a 'ping' as each bone is named; the clamp clicks shut; the twist (a rising creak

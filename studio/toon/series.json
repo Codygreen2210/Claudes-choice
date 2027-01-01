@@ -604,6 +604,13 @@
    "status": "sent",
    "style": "hyped",
    "scene": "studio/toon/shorts/babybones.py"
+  },
+  {
+   "id": "sydfire",
+   "title": "Sydney Just Fired 9 TONNES of Fireworks!",
+   "status": "sent",
+   "style": "hyped",
+   "scene": "studio/toon/shorts/sydfire.py"
   }
  ]
 }
