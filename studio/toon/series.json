@@ -611,6 +611,13 @@
    "status": "sent",
    "style": "hyped",
    "scene": "studio/toon/shorts/sydfire.py"
+  },
+  {
+   "id": "rosebowl",
+   "title": "A Storm Just Did Something to the Rose Bowl That NEVER Happened",
+   "status": "sent",
+   "style": "hyped",
+   "scene": "studio/toon/shorts/rosebowl.py"
   }
  ]
 }
